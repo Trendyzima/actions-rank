@@ -1,5 +1,5 @@
 {
-  "contract_version": 5,
+  "contract_version": 6,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -36,7 +36,8 @@
     "src/federated-feed-card.tsx",
     "tool/test_organic_feed.mjs",
     "tests/federation_discovery_test.py",
-    "docs/MEDIA_STORAGE.md"
+    "docs/MEDIA_STORAGE.md",
+    "tests/media_metadata_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -137,17 +138,26 @@
       "duration_seconds",
       "location:asset.media_url",
       "Direct binary uploads are disabled",
-      "Blogger API v3 does not expose a supported media-upload method"
+      "Blogger API v3 does not expose a supported media-upload method",
+      "ON CONFLICT(owner_id,blog_id,media_url) DO UPDATE SET",
+      "COALESCE(excluded.duration_seconds,media_assets.duration_seconds)",
+      "CASE WHEN excluded.alt_text<>'' THEN excluded.alt_text ELSE media_assets.alt_text END"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
       "Cloudflare D1 stores metadata",
       "Direct `POST /api/upload` intentionally returns HTTP 410",
       "Audio and arbitrary document uploads:** not supported yet",
-      "Video delivery redirects to the original Blogger URL"
+      "Video delivery redirects to the original Blogger URL",
+      "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID"
     ],
     "tool/test_repository_fusion.mjs": [
-      "Blogger remains the binary media store for registered images and videos"
+      "Blogger remains the binary media store for registered images and videos",
+      "test_existing_media_metadata_is_updated_without_replacing_asset_identity"
+    ],
+    "tests/media_metadata_test.py": [
+      "test_existing_media_metadata_is_updated_without_replacing_asset_identity",
+      "test_missing_metadata_does_not_erase_existing_values"
     ]
   }
 }
