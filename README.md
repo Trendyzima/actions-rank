@@ -2,9 +2,9 @@
 
 This repository is the original workspace for the Testagram Actions Rank concept.
 
-**The production implementation is being fused directly into the authoritative Testagram repository:** [Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-).
+**The production implementation has been fused directly into the authoritative Testagram repository:** [Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-).
 
-Implementation and review: [PR #8 — Fuse Actions Rank into Testagram discovery and editorial automation](https://github.com/Trendyzima/blogger-and-GitHub-/pull/8).
+Merged implementation: [PR #8 — Fuse Actions Rank into Testagram discovery and editorial automation](https://github.com/Trendyzima/blogger-and-GitHub-/pull/8).
 
 ## Integration decision
 
