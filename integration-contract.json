@@ -8,7 +8,7 @@
   "allowed_capabilities": [
     "architecture documentation",
     "integration contract",
-    "documentation and contract validation workflow"
+    "cross-repository runtime contract validation"
   ],
   "prohibited_capabilities": [
     "production frontend",
@@ -19,10 +19,40 @@
     "VPS or always-on deployment",
     "production credentials or publishing secrets"
   ],
-  "authoritative_paths": [
-    "docs/ACTIONS_RANK_CONTRACT.md",
-    "docs/ACTIONS_RANK_INTEGRATION.md",
-    ".github/workflows/scheduled-editorial.yml",
-    "src/discovery-signals.ts"
-  ]
+  "required_runtime_files": [
+    "scripts/testagram_editorial_publish.py",
+    "scripts/testagram_automation_health.py",
+    "scripts/testagram_weekly_intelligence.py",
+    "src/discovery-signals.ts",
+    "src/discovery-panel.tsx",
+    "src/discovery.css"
+  ],
+  "required_runtime_workflows": {
+    ".github/workflows/scheduled-editorial.yml": [
+      "schedule:",
+      "workflow_dispatch:",
+      "scripts/testagram_editorial_publish.py",
+      "TESTAGRAM_AUTOMATION_ENABLED",
+      "TESTAGRAM_EDITORIAL_PUBLISHING_ENABLED",
+      "BLOGGER_REFRESH_TOKEN"
+    ],
+    ".github/workflows/activity-monitor.yml": [
+      "schedule:",
+      "scripts/testagram_automation_health.py"
+    ],
+    ".github/workflows/weekly-intelligence.yml": [
+      "schedule:",
+      "scripts/testagram_weekly_intelligence.py",
+      "upload-artifact@v4"
+    ],
+    ".github/workflows/testagram-automation-tests.yml": [
+      "scripts/testagram_editorial_publish.py",
+      "scripts/testagram_automation_health.py",
+      "tool/test_discovery_signals.mjs"
+    ],
+    ".github/workflows/testagram-ci.yml": [
+      "tool/test_discovery_signals.mjs",
+      "npm run build"
+    ]
+  }
 }
