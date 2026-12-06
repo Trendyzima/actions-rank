@@ -1,16 +1,18 @@
 # Actions Rank integration contract
 
+**Machine-readable contract version: 5**
+
 ## Purpose
 
-Actions Rank is Testagram's scheduled orchestration and cross-repository contract guard. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
+Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
 
 ## Component boundaries
 
 | Component | Owns | Must not do |
 |---|---|---|
-| Testagram frontend | Discovery signals over public posts already loaded in the client | Fetch a second feed or expose private data |
-| Existing Worker | Authenticated social APIs, personalized feed ranking, and production federation HTTP routes | Delegate member-specific ranking or identity to scheduled jobs |
-| Blogger | Canonical public posts and media | Become a source for synthetic member activity |
+| Testagram frontend | Discovery signals and deterministic two-hour 2:1 Blogger/Fediverse feed interleaving over authenticated, eligible public remote posts | Fetch an unbounded second feed or expose private data |
+| Existing Worker | Authenticated social APIs, personalized feed ranking, authenticated federation discovery, Blogger media metadata and production federation HTTP routes | Delegate member-specific ranking or identity to scheduled jobs |
+| Blogger | Canonical public posts and image/video binary media | Become a source for synthetic member activity or move binaries into a competing store |
 | GitHub Actions in Testagram | Scheduled editorial execution, read-only health, weekly report, CI | Run a VPS, access D1/PostgreSQL, or create a new API |
 | `actions-rank` repository | Cross-repository contract and CI verification | Host duplicate application, publisher, API, database, or deployment runtime |
 | `federation` repository | ActivityPub protocol primitives, profile contract and conformance tests | Host a second production Worker, database, member identity, or delivery service |
@@ -36,6 +38,15 @@ Actions Rank is Testagram's scheduled orchestration and cross-repository contrac
 - Only definite rate-limit rejections may retry, with backoff and the same job identity.
 - No production database access, member impersonation, or synthetic engagement.
 
+## Blogger media storage contract
+
+- Blogger is the canonical binary store for images and videos.
+- Cloudflare D1 stores ownership, Blogger URLs, MIME type, captions/alt text, optional dimensions and duration; no R2 media origin is introduced.
+- Images are uploaded through Blogger Media Manager and videos through Blogger's native post editor, then their Blogger-hosted URLs are registered in Testagram.
+- Direct binary upload through the public Blogger API is not assumed; `POST /api/upload` remains disabled until Blogger exposes a supported upload contract.
+- Video delivery redirects to the validated Blogger URL. Image previews may use temporary Cloudflare edge caching.
+- Audio and arbitrary document uploads remain unsupported until a supported Blogger-native storage path is verified.
+
 ## Federation safety contract
 
 - The production runtime owns all actor routes, identity, follow state, moderation, storage and delivery queues.
@@ -49,7 +60,7 @@ Actions Rank is Testagram's scheduled orchestration and cross-repository contrac
 
 ## Cross-repository enforcement
 
-The Actions Rank workflow checks out the authoritative Testagram main branch and the federation protocol repository read-only. It validates repository ownership, required runtime files/workflows, editorial safety wiring, federation contract files, and the absence of competing runtime/deployment assets.
+The Actions Rank workflow checks out the authoritative Testagram main branch and the federation protocol repository read-only. It validates repository ownership, required runtime files/workflows, editorial safety wiring, Blogger media ownership and metadata wiring, federation contract files, and the absence of competing runtime/deployment assets.
 
 The checkout introduces no API endpoint, service, VPS, database connection, or production credentials.
 
