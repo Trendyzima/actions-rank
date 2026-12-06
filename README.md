@@ -15,6 +15,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Scheduled editorial publishing | GitHub Actions in the main Testagram repository, reusing Blogger OAuth |
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
 | Hashtag suggestions | Existing frontend, computed from posts already loaded |
+| Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Personalized recommendations | Existing Testagram Worker ranking engine |
 | Operational health and weekly report | GitHub Actions in the main repository |
