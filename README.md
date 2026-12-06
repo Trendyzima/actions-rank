@@ -1,18 +1,18 @@
 # Actions Rank — Testagram integrated automation
 
-This repository is the original workspace for the Testagram Actions Rank concept.
+The Actions Rank concept has been fused into the authoritative Testagram application repository:
 
-**The production implementation has been fused directly into the authoritative Testagram repository:** [Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-).
+[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)
 
 Merged implementation: [PR #8 — Fuse Actions Rank into Testagram discovery and editorial automation](https://github.com/Trendyzima/blogger-and-GitHub-/pull/8).
 
 ## Integration decision
 
-- No standalone automation service or VPS.
+- GitHub Actions workflows live in the authoritative Testagram repository; no VPS or standalone automation service.
 - No new Testagram API endpoints.
-- GitHub Actions workflows, scripts, editorial library, discovery UI and publishing ledger live in the authoritative Testagram repository.
-- Discovery is built from the existing public Blogger feed and shipped as a static asset.
-- Editorial publishing reuses the existing Blogger publishing integration and remains disabled until explicitly approved.
+- Hashtag and trending suggestions are computed in the existing frontend from the same posts already loaded by Testagram.
+- Personalized recommendations continue to use the existing Worker feed-ranking engine and member preferences.
+- Scheduled editorial publishing reuses the existing Blogger publishing integration and requires an explicitly verified Testagram Editorial account.
 - No direct D1/database access, fake engagement or member impersonation.
 
-Do not configure production secrets or run duplicate publishing workflows from this repository. The authoritative application repository owns the implementation and production deployment.
+This repository is a reference pointer only. Do not configure duplicate production secrets or run independent publishing workflows here.
