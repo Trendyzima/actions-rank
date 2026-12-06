@@ -13,13 +13,24 @@ concurrency:
 jobs:
   validate-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate machine-readable ownership contract
+      - name: Checkout Actions Rank contract
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout authoritative Testagram runtime (public read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/blogger-and-GitHub-
+          ref: main
+          path: testagram-source
+          persist-credentials: false
+      - name: Validate ownership and live runtime integration
         run: |
           python3 - <<'PY'
           import json
+          import subprocess
           from pathlib import Path
 
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
@@ -35,6 +46,7 @@ jobs:
           for key, value in expected.items():
               if contract.get(key) != value:
                   raise SystemExit(f"Invalid integration contract field: {key}")
+
           for required in ("blogger-and-GitHub-", "No VPS", "No new Testagram API", "no duplicate"):
               if required.lower() not in readme.lower():
                   raise SystemExit(f"README is missing required ownership statement: {required}")
@@ -45,13 +57,11 @@ jobs:
               "integration-contract.json",
               ".github/workflows/integration-contract.yml",
           }
-          tracked = set(__import__("subprocess").check_output(
-              ["git", "ls-files"], text=True
-          ).splitlines())
+          tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           unexpected = sorted(tracked - allowed)
           if unexpected:
               raise SystemExit(
-                  "Actions Rank is documentation-only; remove duplicate runtime files: "
+                  "Actions Rank is contract-only; remove duplicate runtime files: "
                   + ", ".join(unexpected)
               )
 
@@ -60,9 +70,38 @@ jobs:
               "database migrations or direct database access", "scheduled publishing runtime",
               "VPS or always-on deployment", "production credentials or publishing secrets",
           }
-          declared = set(contract.get("prohibited_capabilities", []))
-          missing = sorted(prohibited - declared)
+          missing = sorted(prohibited - set(contract.get("prohibited_capabilities", [])))
           if missing:
               raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
-          print("Actions Rank ownership contract is valid; only approved documentation and contract CI files are tracked.")
+
+          source = Path("testagram-source")
+          missing_files = [
+              path for path in contract.get("required_runtime_files", [])
+              if not (source / path).is_file()
+          ]
+          if missing_files:
+              raise SystemExit("Authoritative Testagram runtime files are missing: " + ", ".join(missing_files))
+
+          for path, required_tokens in contract.get("required_runtime_workflows", {}).items():
+              workflow_path = source / path
+              if not workflow_path.is_file():
+                  raise SystemExit(f"Required Testagram workflow is missing: {path}")
+              content = workflow_path.read_text(encoding="utf-8")
+              absent = [token for token in required_tokens if token not in content]
+              if absent:
+                  raise SystemExit(f"{path} is not wired to the Actions Rank runtime contract; missing: {absent}")
+
+          publisher = (source / "scripts/testagram_editorial_publish.py").read_text(encoding="utf-8")
+          for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.site/api"):
+              if forbidden.lower() in publisher.lower():
+                  raise SystemExit(f"Publisher violates the no-production-database/no-new-API boundary: {forbidden}")
+
+          source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
+          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs:
+              raise SystemExit("Authoritative Testagram documentation does not point back to Actions Rank")
+
+          print("Actions Rank contract passed.")
+          print("Verified the live Testagram runtime checkout, scheduled Blogger workflow, safety/health jobs,")
+          print("weekly intelligence, discovery implementation, and CI wiring.")
+          print("The companion repository remains contract-only; no second runtime or credentials are introduced.")
           PY
