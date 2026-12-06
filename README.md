@@ -37,7 +37,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 
 [`integration-contract.json`](integration-contract.json) defines the source repository, production domains, ownership, required runtime files, required workflows, and prohibited duplicate runtime. The `Actions Rank integration contract` workflow checks both repositories: it rejects extra runtime files here, checks out the public authoritative Testagram source, and fails if the scheduled publisher, health monitor, weekly report, discovery module, or their CI wiring disappears or drifts.
 
-This is deliberately stronger than a documentation-only self-check: it verifies the other repository's actual current contents without adding a Testagram API, a service, or production credentials to Actions Rank.
+The two-hour contract also runs Testagram's cache/scaling regression suite and rejects removal of the edge-feed cache, stale fallback, batched engagement reads, D1 indexes, or per-surface rate limiters. This is deliberately stronger than a documentation-only self-check: it verifies the other repository's actual current contents without adding a Testagram API, a service, or production credentials to Actions Rank.
 
 ## Contributor workflow
 
