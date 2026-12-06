@@ -36,6 +36,9 @@ jobs:
           ref: main
           path: federation-source
           persist-credentials: false
+      - name: Run Testagram cache and scaling regression suite
+        working-directory: testagram-source
+        run: python3 -m unittest discover -s tests -p 'cache_scaling_test.py' -v
       - name: Run federation protocol conformance tests
         working-directory: federation-source
         run: npm test
@@ -109,6 +112,52 @@ jobs:
               absent = [token for token in required_tokens if token not in content]
               if absent:
                   raise SystemExit(f"{path} is missing required fused feature wiring: {absent}")
+
+          # Cache-first scaling is an executable cross-repository contract, not just a design note.
+          scaling_requirements = {
+              "wrangler.toml": [
+                  "[cache]",
+                  "enabled = true",
+                  'name = "API_RATE_LIMITER"',
+                  'name = "FEDERATION_RATE_LIMITER"',
+                  'name = "BLOGGER_RATE_LIMITER"',
+              ],
+              "worker/index.ts": [
+                  'p===" /api/public/feed"',
+                  "cache.match(freshKey)",
+                  "cache.match(staleKey)",
+                  "ctx.waitUntil(refreshPublicFeed",
+                  "stale-if-error=3600",
+                  'p==="/api/feed/engagement"',
+                  'cacheTtlByStatus:{"200-299":60,"400-599":0}',
+              ],
+              "tests/cache_scaling_test.py": [
+                  "test_public_feed_is_served_through_worker_cache_with_stale_fallback",
+                  "test_engagement_reads_are_batched_and_indexed",
+                  "test_worker_level_response_caching_is_enabled",
+                  "test_background_polling_respects_visibility_and_lower_frequency",
+              ],
+              "worker/schema.sql": [
+                  "idx_reactions_post",
+                  "idx_reposts_post",
+                  "idx_poll_votes_poll_user",
+                  "idx_federation_objects_replies",
+              ],
+          }
+          for relative_path, required_tokens in scaling_requirements.items():
+              path = source / relative_path
+              if not path.is_file():
+                  raise SystemExit(f"Cache/scaling contract file is missing: {relative_path}")
+              content = path.read_text(encoding="utf-8")
+              absent = [token for token in required_tokens if token not in content]
+              if absent:
+                  raise SystemExit(f"{relative_path} has lost cache/scaling guarantees: {absent}")
+
+          # Keep the companion repository genuinely active: its scheduled job must
+          # continue checking all three repositories on a two-hour cadence.
+          rank_workflow = Path(".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+          if 'cron: "23 */2 * * *"' not in rank_workflow:
+              raise SystemExit("Actions Rank must retain its two-hour three-repository integration schedule.")
 
           publisher = (source / "scripts/testagram_editorial_publish.py").read_text(encoding="utf-8")
           for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.site/api"):
