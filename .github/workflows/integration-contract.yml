@@ -13,7 +13,7 @@ concurrency:
 jobs:
   validate-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - name: Checkout Actions Rank contract
         uses: actions/checkout@v4
@@ -26,7 +26,17 @@ jobs:
           ref: main
           path: testagram-source
           persist-credentials: false
-      - name: Validate ownership and live runtime integration
+      - name: Checkout federation protocol library (public read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/federation
+          ref: main
+          path: federation-source
+          persist-credentials: false
+      - name: Run federation protocol conformance tests
+        working-directory: federation-source
+        run: npm test
+      - name: Validate three-repository ownership and integration
         run: |
           python3 - <<'PY'
           import json
@@ -36,12 +46,14 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 1,
+              "contract_version": 2,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
-              "companion_role": "documentation-and-ci",
+              "companion_role": "cross-repository-contract-and-ci",
               "runtime_owned_by_source": True,
+              "federation_repository": "Trendyzima/federation",
+              "federation_role": "activitypub-protocol-library-and-conformance-tests",
           }
           for key, value in expected.items():
               if contract.get(key) != value:
@@ -60,10 +72,7 @@ jobs:
           tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           unexpected = sorted(tracked - allowed)
           if unexpected:
-              raise SystemExit(
-                  "Actions Rank is contract-only; remove duplicate runtime files: "
-                  + ", ".join(unexpected)
-              )
+              raise SystemExit("Actions Rank is contract-only; remove duplicate runtime files: " + ", ".join(unexpected))
 
           prohibited = {
               "production frontend", "worker runtime", "Testagram API endpoints",
@@ -75,10 +84,7 @@ jobs:
               raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
           source = Path("testagram-source")
-          missing_files = [
-              path for path in contract.get("required_runtime_files", [])
-              if not (source / path).is_file()
-          ]
+          missing_files = [path for path in contract.get("required_runtime_files", []) if not (source / path).is_file()]
           if missing_files:
               raise SystemExit("Authoritative Testagram runtime files are missing: " + ", ".join(missing_files))
 
@@ -89,7 +95,7 @@ jobs:
               content = workflow_path.read_text(encoding="utf-8")
               absent = [token for token in required_tokens if token not in content]
               if absent:
-                  raise SystemExit(f"{path} is not wired to the Actions Rank runtime contract; missing: {absent}")
+                  raise SystemExit(f"{path} is missing required integration wiring: {absent}")
 
           publisher = (source / "scripts/testagram_editorial_publish.py").read_text(encoding="utf-8")
           for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.site/api"):
@@ -100,8 +106,22 @@ jobs:
           if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs:
               raise SystemExit("Authoritative Testagram documentation does not point back to Actions Rank")
 
+          federation = Path("federation-source")
+          missing_federation = [path for path in contract.get("required_federation_files", []) if not (federation / path).is_file()]
+          if missing_federation:
+              raise SystemExit("Federation protocol contract is incomplete: " + ", ".join(missing_federation))
+
+          package = json.loads((federation / "package.json").read_text(encoding="utf-8"))
+          if package.get("name") != "@testagram/federation" or "test" not in package.get("scripts", {}):
+              raise SystemExit("Federation repository is not the expected testable protocol package")
+
+          forbidden_federation_paths = [p for p in federation.rglob("*") if p.is_file() and (
+              p.name in {"wrangler.toml", "Dockerfile"} or p.parts[0] in {"worker", "deploy"}
+          )]
+          if forbidden_federation_paths:
+              raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
+
           print("Actions Rank contract passed.")
-          print("Verified the live Testagram runtime checkout, scheduled Blogger workflow, safety/health jobs,")
-          print("weekly intelligence, discovery implementation, and CI wiring.")
-          print("The companion repository remains contract-only; no second runtime or credentials are introduced.")
+          print("Verified the authoritative Testagram runtime, editorial safeguards, and Fediverse protocol package.")
+          print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
