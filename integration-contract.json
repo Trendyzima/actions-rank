@@ -1,5 +1,5 @@
 {
-  "contract_version": 3,
+  "contract_version": 4,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -34,7 +34,8 @@
     "src/discovery.css",
     "src/organic-feed.ts",
     "src/federated-feed-card.tsx",
-    "tool/test_organic_feed.mjs"
+    "tool/test_organic_feed.mjs",
+    "tests/federation_discovery_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -58,12 +59,16 @@
       "scripts/testagram_editorial_publish.py",
       "scripts/testagram_automation_health.py",
       "tool/test_discovery_signals.mjs",
-      "tool/test_organic_feed.mjs"
+      "tool/test_organic_feed.mjs",
+      "python3 -m unittest discover -s tests -p '*_test.py' -v"
     ],
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
       "npm run build",
       "tool/test_organic_feed.mjs"
+    ],
+    ".github/workflows/deploy-worker.yml": [
+      "/api/federation/discovery?limit=1"
     ]
   },
   "required_federation_files": [
@@ -98,6 +103,24 @@
       "FederatedDiscoveryCard",
       "Read original post",
       "noopener noreferrer"
+    ],
+    "worker/federation.ts": [
+      "path === \"/api/federation/discovery\"",
+      "services.rateLimitScoped",
+      "o.visibility='public'",
+      "o.in_reply_to IS NULL",
+      "federation_moderation",
+      "federation_remote_blocks",
+      "actor_rank<=4",
+      "domain_rank<=20",
+      "duplicate_rank=1",
+      "safeRemoteUrl",
+      "private, no-store"
+    ],
+    "tests/federation_discovery_test.py": [
+      "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
+      "test_actor_domain_and_canonical_url_caps_are_enforced",
+      "test_requested_result_limit_is_applied"
     ]
   }
 }

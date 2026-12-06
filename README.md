@@ -6,7 +6,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, two-hour community feed mixer, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, two-hour community feed mixer, authenticated federation discovery API, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -17,6 +17,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Hashtag suggestions | Existing frontend, computed from posts already loaded |
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Community feed mixing | Authoritative frontend, stable two-hour 2:1 Blogger/Fediverse source rotation, attributed remote links |
+| Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Personalized recommendations | Existing Testagram Worker ranking engine |
 | Operational health and weekly report | GitHub Actions in the main repository |
