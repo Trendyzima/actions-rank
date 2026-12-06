@@ -1,5 +1,5 @@
 {
-  "contract_version": 2,
+  "contract_version": 3,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -31,7 +31,10 @@
     "scripts/testagram_weekly_intelligence.py",
     "src/discovery-signals.ts",
     "src/discovery-panel.tsx",
-    "src/discovery.css"
+    "src/discovery.css",
+    "src/organic-feed.ts",
+    "src/federated-feed-card.tsx",
+    "tool/test_organic_feed.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -54,11 +57,13 @@
     ".github/workflows/testagram-automation-tests.yml": [
       "scripts/testagram_editorial_publish.py",
       "scripts/testagram_automation_health.py",
-      "tool/test_discovery_signals.mjs"
+      "tool/test_discovery_signals.mjs",
+      "tool/test_organic_feed.mjs"
     ],
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
-      "npm run build"
+      "npm run build",
+      "tool/test_organic_feed.mjs"
     ]
   },
   "required_federation_files": [
@@ -79,7 +84,20 @@
     ],
     "src/main.tsx": [
       "ComposerHashtagSuggestions",
-      "posts={discoveryPosts}"
+      "posts={discoveryPosts}",
+      "mixCommunityFeed",
+      "FederatedDiscoveryCard",
+      "feedMixWindow"
+    ],
+    "src/organic-feed.ts": [
+      "mixCommunityFeed",
+      "twoHourBucket",
+      "isHttpsUrl"
+    ],
+    "src/federated-feed-card.tsx": [
+      "FederatedDiscoveryCard",
+      "Read original post",
+      "noopener noreferrer"
     ]
   }
 }
