@@ -1,0 +1,48 @@
+name: Actions Rank integration contract
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: actions-rank-contract-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate machine-readable ownership contract
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          contract = json.loads(Path("integration-contract.json").read_text())
+          readme = Path("README.md").read_text()
+          assert contract["contract_version"] == 1
+          assert contract["source_repository"] == "Trendyzima/blogger-and-GitHub-"
+          assert contract["source_branch"] == "main"
+          assert contract["production_domains"] == ["testagram.site", "www.testagram.site"]
+          assert contract["companion_role"] == "documentation-and-ci"
+          assert contract["runtime_owned_by_source"] is True
+          assert "blogger-and-GitHub-" in readme
+          assert "No VPS" in readme
+          assert "No new Testagram API" in readme
+          assert "no duplicate" in readme.lower()
+          forbidden = [
+              "package.json", "wrangler.toml", "Dockerfile", "docker-compose.yml",
+              "src", "worker", "api", "database", "migrations",
+          ]
+          tracked = __import__("subprocess").check_output(
+              ["git", "ls-files"], text=True
+          ).splitlines()
+          unexpected = [p for p in tracked if p in forbidden or p.startswith(("src/", "worker/", "api/", "migrations/"))]
+          if unexpected:
+              raise SystemExit("Actions Rank must remain documentation-only: " + ", ".join(unexpected))
+          print("Actions Rank ownership contract is valid; no duplicate runtime detected.")
+          PY
