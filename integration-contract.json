@@ -1,5 +1,5 @@
 {
-  "contract_version": 4,
+  "contract_version": 5,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -35,7 +35,8 @@
     "src/organic-feed.ts",
     "src/federated-feed-card.tsx",
     "tool/test_organic_feed.mjs",
-    "tests/federation_discovery_test.py"
+    "tests/federation_discovery_test.py",
+    "docs/MEDIA_STORAGE.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -68,7 +69,8 @@
       "tool/test_organic_feed.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
-      "/api/federation/discovery?limit=1"
+      "/api/federation/discovery?limit=1",
+      "SELECT media_url,mime_type,duration_seconds,storage_provider FROM media_assets LIMIT 0"
     ]
   },
   "required_federation_files": [
@@ -92,7 +94,13 @@
       "posts={discoveryPosts}",
       "mixCommunityFeed",
       "FederatedDiscoveryCard",
-      "feedMixWindow"
+      "feedMixWindow",
+      "mediaType:\"video\"",
+      "bloggerVideoHost",
+      "Your registered Blogger media",
+      "duration_seconds",
+      "Open Blogger editor",
+      "Audio and document uploads are not supported yet"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -121,6 +129,25 @@
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
       "test_actor_domain_and_canonical_url_caps_are_enforced",
       "test_requested_result_limit_is_applied"
+    ],
+    "worker/index.ts": [
+      "mediaType?:\"image\"|\"video\"",
+      "mediaType===\"video\"?\"video/mp4\":\"image/jpeg\"",
+      "video/webm",
+      "duration_seconds",
+      "location:asset.media_url",
+      "Direct binary uploads are disabled",
+      "Blogger API v3 does not expose a supported media-upload method"
+    ],
+    "docs/MEDIA_STORAGE.md": [
+      "Blogger is the canonical binary store",
+      "Cloudflare D1 stores metadata",
+      "Direct `POST /api/upload` intentionally returns HTTP 410",
+      "Audio and arbitrary document uploads:** not supported yet",
+      "Video delivery redirects to the original Blogger URL"
+    ],
+    "tool/test_repository_fusion.mjs": [
+      "Blogger remains the binary media store for registered images and videos"
     ]
   }
 }
