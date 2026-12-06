@@ -1,5 +1,5 @@
 {
-  "contract_version": 6,
+  "contract_version": 7,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -158,6 +158,32 @@
     "tests/media_metadata_test.py": [
       "test_existing_media_metadata_is_updated_without_replacing_asset_identity",
       "test_missing_metadata_does_not_erase_existing_values"
+    ]
+  },
+  "required_scaling_files": [
+    "wrangler.toml",
+    "worker/index.ts",
+    "worker/schema.sql",
+    "tests/cache_scaling_test.py"
+  ],
+  "required_scaling_features": {
+    "wrangler.toml": [
+      "[cache]",
+      "enabled = true",
+      "name = \"API_RATE_LIMITER\"",
+      "name = \"FEDERATION_RATE_LIMITER\"",
+      "name = \"BLOGGER_RATE_LIMITER\""
+    ],
+    "worker/index.ts": [
+      "cache.match(freshKey)",
+      "cache.match(staleKey)",
+      "ctx.waitUntil(refreshPublicFeed",
+      "p===\"/api/feed/engagement\""
+    ],
+    "tests/cache_scaling_test.py": [
+      "test_public_feed_is_served_through_worker_cache_with_stale_fallback",
+      "test_engagement_reads_are_batched_and_indexed",
+      "test_worker_level_response_caching_is_enabled"
     ]
   }
 }
