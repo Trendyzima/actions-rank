@@ -47,3 +47,7 @@ The two-hour contract also runs Testagram's cache/scaling regression suite and r
 4. Never configure this repository as a production deployment target for `testagram.site` or `www.testagram.site`.
 
 One source of truth prevents duplicate posts, divergent algorithms, and competing production deployments.
+
+## Cache-first capacity strategy
+
+The main Worker enables Cloudflare Workers Caching for cacheable GET/HEAD responses. Public Blogger feed responses and immutable Blogger media are cache candidates; personalized, authenticated, private, and write responses must remain non-cacheable. Cloudflare Workers Caching supplies lower- and upper-tier cache plus request collapsing for cacheable Worker responses. The Worker's explicit Cache API fresh/stale entries are a separate per-data-center fallback and are not treated as globally replicated or tiered. The two-hour integration workflow runs the main repository's cache/scaling regression suite and checks that the cache configuration, stale fallback, batched engagement reads, and D1 indexes remain wired together.
