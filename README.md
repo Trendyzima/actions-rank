@@ -28,6 +28,10 @@ The integration was introduced in [PR #8](https://github.com/Trendyzima/blogger-
 - No synthetic likes, views, comments, follows, reposts, or member impersonation.
 - Scheduled publication remains disabled until a human verifies the Testagram Editorial Blogger identity and explicitly enables both repository Actions variables.
 
+## Machine-readable contract and guardrails
+
+[`integration-contract.json`](integration-contract.json) defines the source repository, production domains, ownership, allowed companion capabilities and prohibited duplicate runtime. The `Actions Rank integration contract` workflow validates that contract on every pull request and push. It also rejects application, Worker, API, database and deployment runtime files in this repository.
+
 ## Contributor workflow
 
 1. Implement runtime changes in [the authoritative Testagram repository](https://github.com/Trendyzima/blogger-and-GitHub-).
