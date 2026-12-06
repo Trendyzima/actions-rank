@@ -1,0 +1,28 @@
+{
+  "contract_version": 1,
+  "source_repository": "Trendyzima/blogger-and-GitHub-",
+  "source_branch": "main",
+  "production_domains": ["testagram.site", "www.testagram.site"],
+  "companion_role": "documentation-and-ci",
+  "runtime_owned_by_source": true,
+  "allowed_capabilities": [
+    "architecture documentation",
+    "integration contract",
+    "documentation and contract validation workflow"
+  ],
+  "prohibited_capabilities": [
+    "production frontend",
+    "worker runtime",
+    "Testagram API endpoints",
+    "database migrations or direct database access",
+    "scheduled publishing runtime",
+    "VPS or always-on deployment",
+    "production credentials or publishing secrets"
+  ],
+  "authoritative_paths": [
+    "docs/ACTIONS_RANK_CONTRACT.md",
+    "docs/ACTIONS_RANK_INTEGRATION.md",
+    ".github/workflows/scheduled-editorial.yml",
+    "src/discovery-signals.ts"
+  ]
+}
