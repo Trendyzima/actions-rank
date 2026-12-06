@@ -1,14 +1,17 @@
 {
-  "contract_version": 1,
+  "contract_version": 2,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": ["testagram.site", "www.testagram.site"],
-  "companion_role": "documentation-and-ci",
+  "companion_role": "cross-repository-contract-and-ci",
   "runtime_owned_by_source": true,
+  "federation_repository": "Trendyzima/federation",
+  "federation_role": "activitypub-protocol-library-and-conformance-tests",
   "allowed_capabilities": [
     "architecture documentation",
     "integration contract",
-    "cross-repository runtime contract validation"
+    "cross-repository runtime contract validation",
+    "federation protocol library and conformance tests"
   ],
   "prohibited_capabilities": [
     "production frontend",
@@ -54,5 +57,13 @@
       "tool/test_discovery_signals.mjs",
       "npm run build"
     ]
-  }
+  },
+  "required_federation_files": [
+    "README.md",
+    "INTEGRATION_CONTRACT.md",
+    "protocol/ACTIVITYPUB_PROFILE.md",
+    "src/index.js",
+    "test/activitypub.test.js",
+    ".github/workflows/ci.yml"
+  ]
 }
