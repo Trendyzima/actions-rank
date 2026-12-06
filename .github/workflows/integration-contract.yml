@@ -97,6 +97,15 @@ jobs:
               if absent:
                   raise SystemExit(f"{path} is missing required integration wiring: {absent}")
 
+          for path, required_tokens in contract.get("required_runtime_features", {}).items():
+              feature_path = source / path
+              if not feature_path.is_file():
+                  raise SystemExit(f"Required Testagram feature file is missing: {path}")
+              content = feature_path.read_text(encoding="utf-8")
+              absent = [token for token in required_tokens if token not in content]
+              if absent:
+                  raise SystemExit(f"{path} is missing required fused feature wiring: {absent}")
+
           publisher = (source / "scripts/testagram_editorial_publish.py").read_text(encoding="utf-8")
           for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.site/api"):
               if forbidden.lower() in publisher.lower():
