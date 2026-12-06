@@ -1,6 +1,6 @@
 # Actions Rank — Testagram integration contract
 
-<badge>Fused into Testagram</badge>
+**Status: fused into Testagram's authoritative repository.**
 
 Actions Rank is the automation and discovery initiative for Testagram. Its production implementation is maintained in the authoritative application repository:
 
