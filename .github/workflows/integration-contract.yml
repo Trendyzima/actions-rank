@@ -43,6 +43,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import re
           import subprocess
           from pathlib import Path
 
@@ -126,6 +127,29 @@ jobs:
           package = json.loads((federation / "package.json").read_text(encoding="utf-8"))
           if package.get("name") != "@testagram/federation" or "test" not in package.get("scripts", {}):
               raise SystemExit("Federation repository is not the expected testable protocol package")
+
+          # The application dependency, its CI conformance checkout, and the
+          # federation source checked out above must all identify one immutable commit.
+          federation_commit = subprocess.check_output(
+              ["git", "-C", str(federation), "rev-parse", "HEAD"], text=True
+          ).strip()
+          runtime_package = json.loads((source / "package.json").read_text(encoding="utf-8"))
+          expected_tarball = f"https://github.com/Trendyzima/federation/archive/{federation_commit}.tar.gz"
+          if runtime_package.get("dependencies", {}).get("@testagram/federation") != expected_tarball:
+              raise SystemExit(
+                  "Testagram package.json does not pin the exact Federation main commit: "
+                  + federation_commit
+              )
+          runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+          if not re.search(
+              r"repository:\s*Trendyzima/federation\s+ref:\s*"
+              + re.escape(federation_commit),
+              runtime_ci,
+          ):
+              raise SystemExit(
+                  "Testagram CI conformance checkout does not match the pinned Federation commit: "
+                  + federation_commit
+              )
 
           forbidden_federation_paths = [p for p in federation.rglob("*") if p.is_file() and (
               p.name in {"wrangler.toml", "Dockerfile"} or p.parts[0] in {"worker", "deploy"}
