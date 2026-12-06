@@ -140,12 +140,11 @@ jobs:
                   + federation_commit
               )
           runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
-          expected_checkout = (
-              "repository: Trendyzima/federation\\n"
-              + "          ref: "
-              + federation_commit
-          )
-          if expected_checkout not in runtime_ci:
+          if not re.search(
+              r"repository:\\s*Trendyzima/federation\\s+ref:\\s*"
+              + re.escape(federation_commit),
+              runtime_ci,
+          ):
               raise SystemExit(
                   "Testagram CI conformance checkout does not match the pinned Federation commit: "
                   + federation_commit
