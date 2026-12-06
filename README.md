@@ -6,7 +6,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The integration was introduced in [PR #8](https://github.com/Trendyzima/blogger-and-GitHub-/pull/8). The latest implementation work is tracked in the main repository; this repository is deliberately not a second runtime.
+The runtime is not duplicated here. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -15,9 +15,10 @@ The integration was introduced in [PR #8](https://github.com/Trendyzima/blogger-
 | Scheduled editorial publishing | GitHub Actions in the main Testagram repository, reusing Blogger OAuth |
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
 | Hashtag suggestions | Existing frontend, computed from posts already loaded |
-| Topic momentum | Existing frontend, recent-vs-baseline post-title signals |
+| Topic momentum and public place signals | Existing frontend discovery module |
 | Personalized recommendations | Existing Testagram Worker ranking engine |
 | Operational health and weekly report | GitHub Actions in the main repository |
+| Cross-repository integration guard | This repository's GitHub Actions workflow |
 
 ## Non-negotiable boundaries
 
@@ -30,13 +31,15 @@ The integration was introduced in [PR #8](https://github.com/Trendyzima/blogger-
 
 ## Machine-readable contract and guardrails
 
-[`integration-contract.json`](integration-contract.json) defines the source repository, production domains, ownership, allowed companion capabilities and prohibited duplicate runtime. The `Actions Rank integration contract` workflow validates that contract on every pull request and push. It also rejects application, Worker, API, database and deployment runtime files in this repository.
+[`integration-contract.json`](integration-contract.json) defines the source repository, production domains, ownership, required runtime files, required workflows, and prohibited duplicate runtime. The `Actions Rank integration contract` workflow checks both repositories: it rejects extra runtime files here, checks out the public authoritative Testagram source, and fails if the scheduled publisher, health monitor, weekly report, discovery module, or their CI wiring disappears or drifts.
+
+This is deliberately stronger than a documentation-only self-check: it verifies the other repository's actual current contents without adding a Testagram API, a service, or production credentials to Actions Rank.
 
 ## Contributor workflow
 
 1. Implement runtime changes in [the authoritative Testagram repository](https://github.com/Trendyzima/blogger-and-GitHub-).
 2. Run its automation tests and full CI.
-3. Update this README only when the ownership contract or integration status changes.
+3. Keep the machine-readable contract aligned with intentional runtime path changes.
 4. Never configure this repository as a production deployment target for `testagram.site` or `www.testagram.site`.
 
-This repository is intentionally a small architecture pointer. Keeping one source of truth prevents duplicate posts, divergent algorithms, and competing production deployments.
+One source of truth prevents duplicate posts, divergent algorithms, and competing production deployments.
