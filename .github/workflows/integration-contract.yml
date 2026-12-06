@@ -46,7 +46,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 3,
+              "contract_version": 4,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -131,6 +131,6 @@ jobs:
               raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
 
           print("Actions Rank contract passed.")
-          print("Verified the authoritative Testagram runtime, two-hour organic feed, editorial safeguards, and Fediverse protocol package.")
+          print("Verified the authoritative Testagram runtime, two-hour organic feed, authenticated federation discovery API, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
