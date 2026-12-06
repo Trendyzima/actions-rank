@@ -18,7 +18,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Community feed mixing | Authoritative frontend, stable two-hour 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
-| Blogger media storage | Blogger-only image/video binaries, D1 metadata, image proxy, video redirect, no R2 or direct upload endpoint |
+| Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, image proxy, video redirect, no R2 or direct upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Personalized recommendations | Existing Testagram Worker ranking engine |
 | Operational health and weekly report | GitHub Actions in the main repository |
