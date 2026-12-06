@@ -143,7 +143,7 @@
       "Blogger is the canonical binary store",
       "Cloudflare D1 stores metadata",
       "Direct `POST /api/upload` intentionally returns HTTP 410",
-      "Audio and arbitrary document uploads: not supported yet",
+      "Audio and arbitrary document uploads:** not supported yet",
       "Video delivery redirects to the original Blogger URL"
     ],
     "tool/test_repository_fusion.mjs": [
