@@ -123,7 +123,7 @@ jobs:
                   'name = "BLOGGER_RATE_LIMITER"',
               ],
               "worker/index.ts": [
-                  'p===" /api/public/feed"',
+                  'p==="/api/public/feed"',
                   "cache.match(freshKey)",
                   "cache.match(staleKey)",
                   "ctx.waitUntil(refreshPublicFeed",
