@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Actions Rank is Testagram's scheduled orchestration and cross-repository contract guard. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
+Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
 
 ## Component boundaries
 
