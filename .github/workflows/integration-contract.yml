@@ -43,6 +43,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import re
           import subprocess
           from pathlib import Path
 
@@ -141,7 +142,7 @@ jobs:
               )
           runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
           if not re.search(
-              r"repository:\\s*Trendyzima/federation\\s+ref:\\s*"
+              r"repository:\s*Trendyzima/federation\s+ref:\s*"
               + re.escape(federation_commit),
               runtime_ci,
           ):
