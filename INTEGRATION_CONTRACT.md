@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 5**
+**Machine-readable contract version: 6**
 
 ## Purpose
 
@@ -46,6 +46,8 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 - Direct binary upload through the public Blogger API is not assumed; `POST /api/upload` remains disabled until Blogger exposes a supported upload contract.
 - Video delivery redirects to the validated Blogger URL. Image previews may use temporary Cloudflare edge caching.
 - Audio and arbitrary document uploads remain unsupported until a supported Blogger-native storage path is verified.
+
+- Re-registering the same Blogger URL for the same member and blog updates supplied metadata without changing the stable media asset ID; omitted optional values do not erase existing metadata. The exact Worker upsert SQL is exercised by SQLite regression tests.
 
 ## Federation safety contract
 
