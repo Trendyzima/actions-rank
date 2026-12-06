@@ -4,6 +4,9 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    # Reconcile all three repositories without a VPS; GitHub Actions may start a few minutes late.
+    - cron: "23 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: read
