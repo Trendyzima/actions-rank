@@ -17,7 +17,7 @@ Actions Rank is the name for Testagram's scheduled automation and discovery inte
 ## Discovery signal contract
 
 - Hashtags are derived from Blogger labels on the currently loaded posts.
-- Topic terms are derived from unique words in post titles, with stop words and numeric-only terms excluded.
+- Topic terms use a bounded English, Swahili, French, and Spanish stop-word list and adjacent title phrases. This is lightweight text cleanup, not automatic language detection or translation.
 - Hashtag ranking weights recency rather than raw volume alone.
 - Topic momentum compares posts from the last three days with the preceding eleven days.
 - No likes, views, comments, reposts, or other engagement counters are fabricated or used as substitutes for missing data.
