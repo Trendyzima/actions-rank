@@ -22,27 +22,47 @@ jobs:
           import json
           from pathlib import Path
 
-          contract = json.loads(Path("integration-contract.json").read_text())
-          readme = Path("README.md").read_text()
-          assert contract["contract_version"] == 1
-          assert contract["source_repository"] == "Trendyzima/blogger-and-GitHub-"
-          assert contract["source_branch"] == "main"
-          assert contract["production_domains"] == ["testagram.site", "www.testagram.site"]
-          assert contract["companion_role"] == "documentation-and-ci"
-          assert contract["runtime_owned_by_source"] is True
-          assert "blogger-and-GitHub-" in readme
-          assert "No VPS" in readme
-          assert "No new Testagram API" in readme
-          assert "no duplicate" in readme.lower()
-          forbidden = [
-              "package.json", "wrangler.toml", "Dockerfile", "docker-compose.yml",
-              "src", "worker", "api", "database", "migrations",
-          ]
-          tracked = __import__("subprocess").check_output(
+          contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
+          readme = Path("README.md").read_text(encoding="utf-8")
+          expected = {
+              "contract_version": 1,
+              "source_repository": "Trendyzima/blogger-and-GitHub-",
+              "source_branch": "main",
+              "production_domains": ["testagram.site", "www.testagram.site"],
+              "companion_role": "documentation-and-ci",
+              "runtime_owned_by_source": True,
+          }
+          for key, value in expected.items():
+              if contract.get(key) != value:
+                  raise SystemExit(f"Invalid integration contract field: {key}")
+          for required in ("blogger-and-GitHub-", "No VPS", "No new Testagram API", "no duplicate"):
+              if required.lower() not in readme.lower():
+                  raise SystemExit(f"README is missing required ownership statement: {required}")
+
+          allowed = {
+              "README.md",
+              "INTEGRATION_CONTRACT.md",
+              "integration-contract.json",
+              ".github/workflows/integration-contract.yml",
+          }
+          tracked = set(__import__("subprocess").check_output(
               ["git", "ls-files"], text=True
-          ).splitlines()
-          unexpected = [p for p in tracked if p in forbidden or p.startswith(("src/", "worker/", "api/", "migrations/"))]
+          ).splitlines())
+          unexpected = sorted(tracked - allowed)
           if unexpected:
-              raise SystemExit("Actions Rank must remain documentation-only: " + ", ".join(unexpected))
-          print("Actions Rank ownership contract is valid; no duplicate runtime detected.")
+              raise SystemExit(
+                  "Actions Rank is documentation-only; remove duplicate runtime files: "
+                  + ", ".join(unexpected)
+              )
+
+          prohibited = {
+              "production frontend", "worker runtime", "Testagram API endpoints",
+              "database migrations or direct database access", "scheduled publishing runtime",
+              "VPS or always-on deployment", "production credentials or publishing secrets",
+          }
+          declared = set(contract.get("prohibited_capabilities", []))
+          missing = sorted(prohibited - declared)
+          if missing:
+              raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
+          print("Actions Rank ownership contract is valid; only approved documentation and contract CI files are tracked.")
           PY
