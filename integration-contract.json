@@ -2,7 +2,10 @@
   "contract_version": 2,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
-  "production_domains": ["testagram.site", "www.testagram.site"],
+  "production_domains": [
+    "testagram.site",
+    "www.testagram.site"
+  ],
   "companion_role": "cross-repository-contract-and-ci",
   "runtime_owned_by_source": true,
   "federation_repository": "Trendyzima/federation",
@@ -65,5 +68,18 @@
     "src/index.js",
     "test/activitypub.test.js",
     ".github/workflows/ci.yml"
-  ]
+  ],
+  "required_runtime_features": {
+    "src/discovery-signals.ts": [
+      "rankDiscoverySignals",
+      "suggestComposerHashtags"
+    ],
+    "src/discovery-panel.tsx": [
+      "ComposerHashtagSuggestions"
+    ],
+    "src/main.tsx": [
+      "ComposerHashtagSuggestions",
+      "posts={discoveryPosts}"
+    ]
+  }
 }
