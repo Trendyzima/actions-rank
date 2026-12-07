@@ -43,7 +43,9 @@
     "tests/community_discussions_test.py",
     "tests/community_submissions_test.py",
     "tests/community_roles_test.py",
-    "tests/community_question_sort_test.py"
+    "tests/community_question_sort_test.py",
+    "tool/test_internal_post_navigation.mjs",
+    "src/quality-polish.css"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -73,7 +75,9 @@
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
       "npm run build",
-      "tool/test_organic_feed.mjs"
+      "tool/test_organic_feed.mjs",
+      "Prevent Blogger post redirects outside Testagram",
+      "node --test tool/test_internal_post_navigation.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -111,7 +115,9 @@
       "Audio and document uploads are not supported yet",
       "Staff permission controls",
       "community-role-permissions",
-      "saveCommunityRolePermission"
+      "saveCommunityRolePermission",
+      "import \"./quality-polish.css\";",
+      "function isBloggerPostUrl(value:string)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -200,6 +206,10 @@
     "worker/schema.sql": [
       "CREATE TABLE IF NOT EXISTS community_role_permissions",
       "idx_community_role_permissions_role"
+    ],
+    "tool/test_internal_post_navigation.mjs": [
+      "Blogger URLs from notifications and quoted posts stay inside Testagram",
+      "openPostByKey(quotedPost.url)"
     ]
   },
   "required_scaling_files": [
