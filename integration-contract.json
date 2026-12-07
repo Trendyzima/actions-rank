@@ -45,7 +45,8 @@
     "tests/community_roles_test.py",
     "tests/community_question_sort_test.py",
     "tool/test_internal_post_navigation.mjs",
-    "src/quality-polish.css"
+    "src/quality-polish.css",
+    "tests/media_proxy_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -152,7 +153,6 @@
       "mediaType===\"video\"?\"video/mp4\":\"image/jpeg\"",
       "video/webm",
       "duration_seconds",
-      "location:asset.media_url",
       "ON CONFLICT(owner_id,blog_id,media_url) DO UPDATE SET",
       "COALESCE(excluded.duration_seconds,media_assets.duration_seconds)",
       "CASE WHEN excluded.alt_text<>'' THEN excluded.alt_text ELSE media_assets.alt_text END",
@@ -169,15 +169,21 @@
       "hasCommunityPermission(e,id,me.id,\"moderate_content\")",
       "hasCommunityPermission(e,id,me.id,\"review_appeals\")",
       "hasCommunityPermission(e,c.id,me.id,\"manage_settings\")",
-      "hasCommunityPermission(e,link.community_id,me.id,\"feature_answers\")"
+      "hasCommunityPermission(e,link.community_id,me.id,\"feature_answers\")",
+      "proxyBloggerVideo",
+      "headers.set(\"Range\",range)",
+      "redirect:\"error\"",
+      "return proxyBloggerVideo(r,asset.media_url,asset.mime_type)",
+      "if(p===\"/media/proxy\""
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
       "Cloudflare D1 stores metadata",
       "Direct `POST /api/upload` intentionally returns HTTP 410",
       "Audio and arbitrary document uploads:** not supported yet",
-      "Video delivery redirects to the original Blogger URL",
-      "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID"
+      "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
+      "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
+      "byte-range support"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
@@ -210,6 +216,11 @@
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram",
       "openPostByKey(quotedPost.url)"
+    ],
+    "src/blogger.ts": [
+      "bloggerVideoProxyUrl",
+      "/media/proxy?url=",
+      "parseEntry(entry,apiBase)"
     ]
   },
   "required_scaling_files": [
