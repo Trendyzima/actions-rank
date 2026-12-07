@@ -1,5 +1,5 @@
 {
-  "contract_version": 9,
+  "contract_version": 10,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -112,7 +112,6 @@
       "bloggerVideoHost",
       "Your registered Blogger media",
       "duration_seconds",
-      "Open Blogger editor",
       "Audio and document uploads are not supported yet",
       "Staff permission controls",
       "community-role-permissions",
@@ -160,7 +159,6 @@
       "if(p===\"/api/upload\"&&r.method===\"POST\")",
       "Direct binary uploads are gated pending a controlled test",
       "Blogger's multipart media-ingestion support",
-      "uploadUrl:\"https://www.blogger.com/mediamanager\"",
       "storage:\"blogger\"",
       "const COMMUNITY_PERMISSION_KEYS=",
       "async function hasCommunityPermission",
@@ -274,5 +272,12 @@
     "idx_community_submissions_queue",
     "idx_community_submissions_author",
     "idx_community_role_permissions_role"
-  ]
+  ],
+  "browser_navigation_policy": {
+    "blogger_is_backend_only": true,
+    "user_facing_blogger_navigation": false,
+    "post_quote_notification_profile_and_answer_links": "internal-testagram-navigation",
+    "video_delivery": "cloudflare-worker-byte-range-stream",
+    "reject_upstream_redirects": true
+  }
 }
