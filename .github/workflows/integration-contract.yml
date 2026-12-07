@@ -45,6 +45,9 @@ jobs:
       - name: Run federation protocol conformance tests
         working-directory: federation-source
         run: npm test
+      - name: Run Testagram internal post navigation regression
+        working-directory: testagram-source
+        run: node --test tool/test_internal_post_navigation.mjs
       - name: Validate three-repository ownership and integration
         run: |
           python3 - <<'PY'
