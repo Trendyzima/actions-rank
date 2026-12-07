@@ -45,6 +45,9 @@ jobs:
       - name: Run federation protocol conformance tests
         working-directory: federation-source
         run: npm test
+      - name: Run Testagram internal navigation regression
+        working-directory: testagram-source
+        run: node --test tool/test_internal_post_navigation.mjs
       - name: Validate three-repository ownership and integration
         run: |
           python3 - <<'PY'
@@ -56,7 +59,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 8,
+              "contract_version": 9,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],

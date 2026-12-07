@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 6**
+**Machine-readable contract version: 9**
 
 ## Purpose
 
@@ -77,3 +77,4 @@ The checkout introduces no API endpoint, service, VPS, database connection, or p
 ## Community Knowledge Network enforcement
 
 Contract version 8 checks the community knowledge implementation across the authoritative runtime: bounded keyset discussion pagination, immutable answer revision history, featured answers, membership-scoped expertise/reputation, appeals, reviewed submissions, and private-community isolation from public discovery and federation outbox delivery. The guard validates required D1 tables and indexes against `worker/schema.sql`, verifies that `deploy-worker.yml` probes the tables, and runs the community regression tests on the two-hour schedule. No runtime or database ownership moves into Actions Rank.
+\n\n## Community staff permissions\n\nVersion 9 adds per-community, owner-configurable permissions for admins and moderators. The owner retains full control, staff-role changes remain owner-only, and permission changes are audit logged.\n

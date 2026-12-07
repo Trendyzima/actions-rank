@@ -56,3 +56,10 @@ The main Worker enables Cloudflare Workers Caching for cacheable GET/HEAD respon
 ## Community Knowledge Network contract (version 8)
 
 The two-hour integration guard now runs the community regression suite and verifies the authoritative runtime's keyset-paginated discussions, immutable answer revisions, featured answers, contributor expertise and reputation, moderator appeals, reviewed submissions, and privacy-safe discovery/federation boundaries. It checks that the D1 tables and high-volume indexes exist in the schema and that the Worker deployment workflow probes those tables. The runtime remains exclusively in `blogger-and-GitHub-`; Actions Rank only enforces the contract.
+
+
+### Internal navigation and media delivery
+
+- Blogger remains the canonical post and media backend; Testagram post links, quoted posts and notification targets resolve inside the Testagram application.
+- Blogger-hosted video bytes remain on Blogger and are streamed through the Testagram Cloudflare Worker with byte-range support; the Worker rejects upstream redirects.
+- The companion contract verifies the Testagram navigation regression, Cloudflare media proxy, community permission schema and Worker enforcement without creating a second runtime.

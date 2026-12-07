@@ -1,5 +1,5 @@
 {
-  "contract_version": 8,
+  "contract_version": 9,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -43,7 +43,10 @@
     "tests/community_discussions_test.py",
     "tests/community_submissions_test.py",
     "tests/community_roles_test.py",
-    "tests/community_question_sort_test.py"
+    "tests/community_question_sort_test.py",
+    "tool/test_internal_post_navigation.mjs",
+    "src/quality-polish.css",
+    "tests/media_proxy_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -73,7 +76,9 @@
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
       "npm run build",
-      "tool/test_organic_feed.mjs"
+      "tool/test_organic_feed.mjs",
+      "Prevent Blogger post redirects outside Testagram",
+      "node --test tool/test_internal_post_navigation.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -108,7 +113,13 @@
       "Your registered Blogger media",
       "duration_seconds",
       "Open Blogger editor",
-      "Audio and document uploads are not supported yet"
+      "Audio and document uploads are not supported yet",
+      "Staff permission controls",
+      "community-role-permissions",
+      "saveCommunityRolePermission",
+      "import \"./quality-polish.css\";",
+      "function isBloggerPostUrl(value:string)",
+      "onClick={()=>void openPostByKey(quotedPost.url)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -143,7 +154,6 @@
       "mediaType===\"video\"?\"video/mp4\":\"image/jpeg\"",
       "video/webm",
       "duration_seconds",
-      "location:asset.media_url",
       "ON CONFLICT(owner_id,blog_id,media_url) DO UPDATE SET",
       "COALESCE(excluded.duration_seconds,media_assets.duration_seconds)",
       "CASE WHEN excluded.alt_text<>'' THEN excluded.alt_text ELSE media_assets.alt_text END",
@@ -151,15 +161,30 @@
       "Direct binary uploads are gated pending a controlled test",
       "Blogger's multipart media-ingestion support",
       "uploadUrl:\"https://www.blogger.com/mediamanager\"",
-      "storage:\"blogger\""
+      "storage:\"blogger\"",
+      "const COMMUNITY_PERMISSION_KEYS=",
+      "async function hasCommunityPermission",
+      "if(p===\"/api/communities/permissions\"",
+      "staff_permission_updated",
+      "hasCommunityPermission(e,id,me.id,\"review_submissions\")",
+      "hasCommunityPermission(e,id,me.id,\"moderate_content\")",
+      "hasCommunityPermission(e,id,me.id,\"review_appeals\")",
+      "hasCommunityPermission(e,c.id,me.id,\"manage_settings\")",
+      "hasCommunityPermission(e,link.community_id,me.id,\"feature_answers\")",
+      "proxyBloggerVideo",
+      "headers.set(\"Range\",range)",
+      "redirect:\"error\"",
+      "return proxyBloggerVideo(r,asset.media_url,asset.mime_type)",
+      "if(p===\"/media/proxy\""
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
       "Cloudflare D1 stores metadata",
       "Direct `POST /api/upload` intentionally returns HTTP 410",
       "Audio and arbitrary document uploads:** not supported yet",
-      "Video delivery redirects to the original Blogger URL",
-      "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID"
+      "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
+      "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
+      "byte-range support"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
@@ -182,7 +207,20 @@
       "test_existing_private_question_guards_remain_in_place",
       "test_live_discovery_sql_hides_private_questions_and_personalizes_public_communities",
       "test_live_federation_outbox_query_never_serializes_private_community_posts",
-      "test_worker_deploy_verifies_community_knowledge_network_tables"
+      "test_worker_deploy_verifies_community_knowledge_network_tables",
+      "test_staff_permission_overrides_are_scoped_and_enforced"
+    ],
+    "worker/schema.sql": [
+      "CREATE TABLE IF NOT EXISTS community_role_permissions",
+      "idx_community_role_permissions_role"
+    ],
+    "tool/test_internal_post_navigation.mjs": [
+      "Blogger URLs from notifications and quoted posts stay inside Testagram"
+    ],
+    "src/blogger.ts": [
+      "bloggerVideoProxyUrl",
+      "/media/proxy?url=",
+      "parseEntry(entry,apiBase)"
     ]
   },
   "required_scaling_files": [
@@ -220,7 +258,8 @@
     "community_member_expertise",
     "community_appeals",
     "featured_answers",
-    "community_submissions"
+    "community_submissions",
+    "community_role_permissions"
   ],
   "required_community_knowledge_indexes": [
     "idx_community_audit_log_feed",
@@ -233,6 +272,7 @@
     "idx_community_appeals_queue",
     "idx_featured_answers_selected",
     "idx_community_submissions_queue",
-    "idx_community_submissions_author"
+    "idx_community_submissions_author",
+    "idx_community_role_permissions_role"
   ]
 }
