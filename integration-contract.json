@@ -1,5 +1,5 @@
 {
-  "contract_version": 7,
+  "contract_version": 8,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -37,7 +37,13 @@
     "tool/test_organic_feed.mjs",
     "tests/federation_discovery_test.py",
     "docs/MEDIA_STORAGE.md",
-    "tests/media_metadata_test.py"
+    "tests/media_metadata_test.py",
+    "tests/community_knowledge_network_test.py",
+    "tests/community_governance_test.py",
+    "tests/community_discussions_test.py",
+    "tests/community_submissions_test.py",
+    "tests/community_roles_test.py",
+    "tests/community_question_sort_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -71,7 +77,8 @@
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
-      "SELECT media_url,mime_type,duration_seconds,storage_provider FROM media_assets LIMIT 0"
+      "SELECT media_url,mime_type,duration_seconds,storage_provider FROM media_assets LIMIT 0",
+      "community_discussion_replies community_discussion_subscriptions community_discussion_reactions answer_revisions community_member_expertise community_appeals featured_answers community_submissions"
     ]
   },
   "required_federation_files": [
@@ -158,6 +165,21 @@
     "tests/media_metadata_test.py": [
       "test_existing_media_metadata_is_updated_without_replacing_asset_identity",
       "test_missing_metadata_does_not_erase_existing_values"
+    ],
+    "tests/community_knowledge_network_test.py": [
+      "test_schema_is_valid_and_creates_knowledge_governance_tables",
+      "test_answer_revision_history_is_immutable",
+      "test_discussion_cursor_is_keyset_paginated_and_bounded",
+      "test_answer_editing_uses_author_guard_and_optimistic_revision",
+      "test_featured_and_related_question_routes_are_present",
+      "test_expertise_appeals_and_reputation_are_membership_scoped",
+      "test_public_discovery_excludes_private_content_for_non_members",
+      "test_community_reply_reporting_and_moderation_are_connected",
+      "test_private_community_content_is_not_exported_to_federation",
+      "test_existing_private_question_guards_remain_in_place",
+      "test_live_discovery_sql_hides_private_questions_and_personalizes_public_communities",
+      "test_live_federation_outbox_query_never_serializes_private_community_posts",
+      "test_worker_deploy_verifies_community_knowledge_network_tables"
     ]
   },
   "required_scaling_files": [
@@ -185,5 +207,29 @@
       "test_engagement_reads_are_batched_and_indexed",
       "test_worker_level_response_caching_is_enabled"
     ]
-  }
+  },
+  "required_community_knowledge_tables": [
+    "community_audit_log",
+    "community_discussion_replies",
+    "community_discussion_subscriptions",
+    "community_discussion_reactions",
+    "answer_revisions",
+    "community_member_expertise",
+    "community_appeals",
+    "featured_answers",
+    "community_submissions"
+  ],
+  "required_community_knowledge_indexes": [
+    "idx_community_audit_log_feed",
+    "idx_community_discussion_replies_post",
+    "idx_community_discussion_replies_parent",
+    "idx_community_discussion_subscriptions_user",
+    "idx_community_discussion_reactions_post",
+    "idx_answer_revisions_answer",
+    "idx_community_expertise_user",
+    "idx_community_appeals_queue",
+    "idx_featured_answers_selected",
+    "idx_community_submissions_queue",
+    "idx_community_submissions_author"
+  ]
 }
