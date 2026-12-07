@@ -1,5 +1,5 @@
 {
-  "contract_version": 8,
+  "contract_version": 9,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -108,7 +108,10 @@
       "Your registered Blogger media",
       "duration_seconds",
       "Open Blogger editor",
-      "Audio and document uploads are not supported yet"
+      "Audio and document uploads are not supported yet",
+      "Staff permission controls",
+      "community-role-permissions",
+      "saveCommunityRolePermission"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -151,7 +154,16 @@
       "Direct binary uploads are gated pending a controlled test",
       "Blogger's multipart media-ingestion support",
       "uploadUrl:\"https://www.blogger.com/mediamanager\"",
-      "storage:\"blogger\""
+      "storage:\"blogger\"",
+      "const COMMUNITY_PERMISSION_KEYS=",
+      "async function hasCommunityPermission",
+      "if(p===\"/api/communities/permissions\"",
+      "staff_permission_updated",
+      "hasCommunityPermission(e,id,me.id,\"review_submissions\")",
+      "hasCommunityPermission(e,id,me.id,\"moderate_content\")",
+      "hasCommunityPermission(e,id,me.id,\"review_appeals\")",
+      "hasCommunityPermission(e,c.id,me.id,\"manage_settings\")",
+      "hasCommunityPermission(e,link.community_id,me.id,\"feature_answers\")"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -182,7 +194,12 @@
       "test_existing_private_question_guards_remain_in_place",
       "test_live_discovery_sql_hides_private_questions_and_personalizes_public_communities",
       "test_live_federation_outbox_query_never_serializes_private_community_posts",
-      "test_worker_deploy_verifies_community_knowledge_network_tables"
+      "test_worker_deploy_verifies_community_knowledge_network_tables",
+      "test_staff_permission_overrides_are_scoped_and_enforced"
+    ],
+    "worker/schema.sql": [
+      "CREATE TABLE IF NOT EXISTS community_role_permissions",
+      "idx_community_role_permissions_role"
     ]
   },
   "required_scaling_files": [
@@ -220,7 +237,8 @@
     "community_member_expertise",
     "community_appeals",
     "featured_answers",
-    "community_submissions"
+    "community_submissions",
+    "community_role_permissions"
   ],
   "required_community_knowledge_indexes": [
     "idx_community_audit_log_feed",
@@ -233,6 +251,7 @@
     "idx_community_appeals_queue",
     "idx_featured_answers_selected",
     "idx_community_submissions_queue",
-    "idx_community_submissions_author"
+    "idx_community_submissions_author",
+    "idx_community_role_permissions_role"
   ]
 }
