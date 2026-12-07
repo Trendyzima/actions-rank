@@ -72,3 +72,8 @@ The checkout introduces no API endpoint, service, VPS, database connection, or p
 - Runtime changes are reviewed and verified there through automation tests, frontend/Worker CI, build, and deployment checks.
 - `actions-rank` validates integration contracts but never owns runtime deployment or publishing.
 - `federation` supplies protocol primitives and conformance tests; it is not independently deployed.
+
+
+## Community Knowledge Network enforcement
+
+Contract version 8 checks the community knowledge implementation across the authoritative runtime: bounded keyset discussion pagination, immutable answer revision history, featured answers, membership-scoped expertise/reputation, appeals, reviewed submissions, and private-community isolation from public discovery and federation outbox delivery. The guard validates required D1 tables and indexes against `worker/schema.sql`, verifies that `deploy-worker.yml` probes the tables, and runs the community regression tests on the two-hour schedule. No runtime or database ownership moves into Actions Rank.

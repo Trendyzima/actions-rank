@@ -36,6 +36,9 @@ jobs:
           ref: main
           path: federation-source
           persist-credentials: false
+      - name: Run Testagram community knowledge network regression suite
+        working-directory: testagram-source
+        run: python3 -m unittest discover -s tests -p 'community_*_test.py' -v
       - name: Run Testagram cache and scaling regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'cache_scaling_test.py' -v
@@ -53,7 +56,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 7,
+              "contract_version": 8,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -113,6 +116,25 @@ jobs:
               if absent:
                   raise SystemExit(f"{path} is missing required fused feature wiring: {absent}")
 
+          # Community Knowledge Network is a production contract: schema, indexes,
+          # deployment verification and privacy/governance regressions must stay aligned.
+          knowledge_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+          deploy_workflow = (source / ".github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
+          for table in contract.get("required_community_knowledge_tables", []):
+              table_pattern = r"CREATE TABLE IF NOT EXISTS\s+" + re.escape(table) + r"\b"
+              if not re.search(table_pattern, knowledge_schema):
+                  raise SystemExit("Community Knowledge Network D1 table is missing: " + table)
+              if table not in deploy_workflow:
+                  raise SystemExit("Worker deployment does not verify the community table: " + table)
+          for index in contract.get("required_community_knowledge_indexes", []):
+              index_pattern = r"CREATE INDEX IF NOT EXISTS\s+" + re.escape(index) + r"\b"
+              if not re.search(index_pattern, knowledge_schema):
+                  raise SystemExit("Community Knowledge Network query index is missing: " + index)
+          community_tests = source / "tests/community_knowledge_network_test.py"
+          community_test_content = community_tests.read_text(encoding="utf-8")
+          for required_test in contract.get("required_runtime_features", {}).get("tests/community_knowledge_network_test.py", []):
+              if required_test not in community_test_content:
+                  raise SystemExit("Community Knowledge Network regression is missing: " + required_test)
           # Cache-first scaling is an executable cross-repository contract, not just a design note.
           scaling_requirements = {
               "wrangler.toml": [
@@ -207,6 +229,6 @@ jobs:
               raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
 
           print("Actions Rank contract passed.")
-          print("Verified the authoritative Testagram runtime, two-hour organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
+          print("Verified the authoritative Testagram runtime, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-hour organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
