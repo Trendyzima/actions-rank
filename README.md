@@ -51,3 +51,8 @@ One source of truth prevents duplicate posts, divergent algorithms, and competin
 ## Cache-first capacity strategy
 
 The main Worker enables Cloudflare Workers Caching for cacheable GET/HEAD responses. Public Blogger feed responses and immutable Blogger media are cache candidates; personalized, authenticated, private, and write responses must remain non-cacheable. Cloudflare Workers Caching supplies lower- and upper-tier cache plus request collapsing for cacheable Worker responses. The Worker's explicit Cache API fresh/stale entries are a separate per-data-center fallback and are not treated as globally replicated or tiered. The two-hour integration workflow runs the main repository's cache/scaling regression suite and checks that the cache configuration, stale fallback, batched engagement reads, and D1 indexes remain wired together.
+
+
+## Community Knowledge Network contract (version 8)
+
+The two-hour integration guard now runs the community regression suite and verifies the authoritative runtime's keyset-paginated discussions, immutable answer revisions, featured answers, contributor expertise and reputation, moderator appeals, reviewed submissions, and privacy-safe discovery/federation boundaries. It checks that the D1 tables and high-volume indexes exist in the schema and that the Worker deployment workflow probes those tables. The runtime remains exclusively in `blogger-and-GitHub-`; Actions Rank only enforces the contract.
