@@ -138,7 +138,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 29,
+              "contract_version": 30,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -173,6 +173,13 @@ jobs:
           federation_runtime = Path("testagram-source/worker/federation.ts").read_text(encoding="utf-8")
           federation_library = Path("federation-source/src/index.js").read_text(encoding="utf-8")
           member_ui = Path("testagram-source/src/member-pages.tsx").read_text(encoding="utf-8")
+          for activity_type in contract.get("required_federation_activity_types", []):
+              if f'"{activity_type}"' not in federation_library:
+                  raise SystemExit(f"Federation protocol library is missing required {activity_type} activity support")
+          if 'activity.type === "Update" && activity.object?.type === "Note"' not in federation_runtime:
+              raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
+          if 'type:"Update", actor:account.actor_url' not in federation_runtime:
+              raise SystemExit("Testagram runtime is missing outbound Note Update delivery")
           for source, token, label in [
               (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
               (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
