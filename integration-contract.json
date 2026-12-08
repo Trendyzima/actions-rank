@@ -1,5 +1,5 @@
 {
-  "contract_version": 12,
+  "contract_version": 13,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -50,7 +50,9 @@
     "src/social-feed-ranking.ts",
     "tool/test_social_feed_ranking.mjs",
     "tests/social_discovery_personalized_feeds_test.py",
-    "docs/SOCIAL_DISCOVERY.md"
+    "docs/SOCIAL_DISCOVERY.md",
+    "tests/social_conversations_test.py",
+    "worker/migrations/20261208_recursive_social_comment_replies.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -97,7 +99,9 @@
       "user_feed_preferences",
       "/api/feed-preferences",
       "/api/communities?limit=5&sort=popular",
-      "/api/questions?limit=5&sort=popular"
+      "/api/questions?limit=5&sort=popular",
+      "20261208_recursive_social_comment_replies.sql",
+      "parent_reply_id"
     ]
   },
   "required_federation_files": [
@@ -146,7 +150,11 @@
       "loadMoreQuestions",
       "Load more posts",
       "Sort communities",
-      "Sort questions"
+      "Sort questions",
+      "function ConversationReplyBranch",
+      "parentReplyId={item.id}",
+      "Load more replies",
+      "dateTime={item.created_at}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -210,7 +218,12 @@
       "u.searchParams.get(\"cursor\")||0",
       "candidate multipart protocol must first pass",
       "probeRequired:true",
-      "supported:false"
+      "supported:false",
+      "if(p===\"/api/comment-replies\"&&r.method===\"GET\")",
+      "parent_reply_id",
+      "beforeCreatedAt",
+      "nextCursor",
+      "WITH RECURSIVE reply_tree"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -249,7 +262,9 @@
     "worker/schema.sql": [
       "CREATE TABLE IF NOT EXISTS user_feed_preferences",
       "pinned_feed_ids_json",
-      "default_feed_id"
+      "default_feed_id",
+      "parent_reply_id",
+      "idx_social_comment_replies_parent_reply"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
