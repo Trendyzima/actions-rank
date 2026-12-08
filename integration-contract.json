@@ -615,7 +615,10 @@
       "latest",
       "media",
       "following",
-      "Counts reflect the posts currently available"
+      "Counts reflect the posts currently available",
+      "Creators in this conversation",
+      "Load more hashtag conversations",
+      "onOpenCreator"
     ],
     "tool/test_hashtag_discovery.mjs": [
       "Hashtag discovery contract passed",
