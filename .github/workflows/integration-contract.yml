@@ -233,6 +233,9 @@ jobs:
               raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
           source = Path("testagram-source")
+          for path in contract.get("required_companion_files", []):
+              if not Path(path).is_file():
+                  raise SystemExit("Actions Rank companion file is missing: " + path)
           missing_files = [path for path in contract.get("required_runtime_files", []) if not (source / path).is_file()]
           if missing_files:
               raise SystemExit("Authoritative Testagram runtime files are missing: " + ", ".join(missing_files))
