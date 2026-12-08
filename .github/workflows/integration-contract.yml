@@ -68,6 +68,9 @@ jobs:
       - name: Verify social discovery and timeline preferences explicitly
         working-directory: testagram-source
         run: python3 -m unittest tests.social_discovery_personalized_feeds_test -v
+      - name: Run member profile identity and photo consistency regression
+        working-directory: testagram-source
+        run: python3 -m unittest tests.profile_links_test -v
       - name: Run personalized social feed ranking regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_social_feed_ranking.mjs
@@ -109,7 +112,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 14,
+              "contract_version": 15,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -121,6 +124,41 @@ jobs:
           for key, value in expected.items():
               if contract.get(key) != value:
                   raise SystemExit(f"Invalid integration contract field: {key}")
+
+
+          profile_policy = contract.get("profile_identity_policy", {})
+          expected_profile_policy = {
+              "avatar_source": "member_profile_branding_then_google_identity_fallback",
+              "member_api_avatar_field": "effective_avatar_url",
+              "authenticated_identity_avatar": "effective_avatar_url",
+              "activitypub_actor_icon": "https_image",
+              "image_failure_fallback": "accessible_initials",
+              "identity_and_privacy_invariants": [
+                  "google_sign_in_identity_unchanged",
+                  "blogger_publishing_ownership_unchanged",
+                  "stable_activitypub_actor_id",
+                  "federation_remains_opt_in",
+                  "private_content_never_exported",
+              ],
+          }
+          if profile_policy != expected_profile_policy:
+              raise SystemExit("Profile identity and photo consistency policy is missing or changed.")
+          runtime = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
+          federation_runtime = Path("testagram-source/worker/federation.ts").read_text(encoding="utf-8")
+          federation_library = Path("federation-source/src/index.js").read_text(encoding="utf-8")
+          member_ui = Path("testagram-source/src/member-pages.tsx").read_text(encoding="utf-8")
+          for source, token, label in [
+              (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
+              (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
+              (runtime, "COALESCE(pb.avatar_url,other.avatar_url) AS avatar_url", "direct-message participant avatar"),
+              (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS creator_avatar", "creator marketplace avatar"),
+              (federation_runtime, "iconUrl: profile.avatar_url || undefined", "federated profile icon"),
+              (federation_library, 'type: "Image", url: requireHttpsUrl(iconUrl, "profile photo URL")', "HTTPS actor icon validation"),
+              (member_ui, 'onError={()=>setFailed(true)}', "broken image fallback"),
+              (member_ui, "member-cover-image", "profile cover image and fallback"),
+          ]:
+              if token not in source:
+                  raise SystemExit(f"Profile identity integration is missing {label}.")
 
           navigation_policy = {
               "blogger_is_backend_only": True,

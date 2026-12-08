@@ -114,3 +114,11 @@ Contract version 8 checks the community knowledge implementation across the auth
 - A diversity pass caps the leading ranked set at two posts per creator and four per topic before deferred eligible items are appended; relevance is not replaced by a rigid source quota.
 - Following remains strictly chronological. Custom latest-first feeds bypass For You ranking.
 - The runtime persists user feedback and preferences in its existing user-controlled preference mechanism; Actions Rank only verifies the contract and owns no runtime or user data.
+
+
+## Member profile identity and photo consistency (version 15)
+
+- The authoritative Worker owns the Testagram profile-photo override in `member_profile_branding`; Google sign-in avatar data remains the fallback.
+- Authenticated identity and member APIs resolve the same effective avatar. Profile and cover images use accessible initials fallbacks when an image fails to load.
+- ActivityPub actor documents publish the effective HTTPS profile photo as an actor icon through the Federation protocol library.
+- Profile photos do not change actor IDs, Google sign-in identity, Blogger publishing ownership, privacy, or federation opt-in. Private content remains excluded from federation.
