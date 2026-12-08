@@ -244,7 +244,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
