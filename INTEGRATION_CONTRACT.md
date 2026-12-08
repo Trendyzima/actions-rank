@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 13**
+**Machine-readable contract version: 14**
 
 ## Purpose
 
@@ -114,3 +114,13 @@ Contract version 8 checks the community knowledge implementation across the auth
 - A diversity pass caps the leading ranked set at two posts per creator and four per topic before deferred eligible items are appended; relevance is not replaced by a rigid source quota.
 - Following remains strictly chronological. Custom latest-first feeds bypass For You ranking.
 - The runtime persists user feedback and preferences in its existing user-controlled preference mechanism; Actions Rank only verifies the contract and owns no runtime or user data.
+
+
+## Member profile identity and photo consistency (version 14)
+
+- The authoritative Worker owns member identity and the Testagram profile-photo override in `member_profile_branding`; Google sign-in avatar data remains intact as the fallback.
+- Authenticated member context resolves the effective avatar as `COALESCE(member_profile_branding.avatar_url, users.avatar_url)`, so newly authored replies, notifications and other identity-bearing actions use the same profile photo.
+- Member profile, directory, follower and following responses expose the same effective avatar; image-load failures render an accessible initials fallback instead of a broken image.
+- The ActivityPub actor document publishes the effective profile photo as an HTTPS `icon` image through the federation protocol library. Remote actor media remains untrusted and subject to the existing safe-fetch and rendering policy.
+- Profile photos do not change actor IDs, Blogger ownership, authentication identity, account privacy, or federation opt-in rules. Profile images never authorize federation of private content.
+- The federation package validates optional actor icon URLs as HTTPS and has conformance coverage for valid and rejected photo URLs.
