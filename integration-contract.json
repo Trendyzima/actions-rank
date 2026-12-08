@@ -1,5 +1,5 @@
 {
-  "contract_version": 27,
+  "contract_version": 28,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -75,7 +75,13 @@
     "tool/test_question_answer_discovery.mjs",
     "tool/test_creator_ledger_studio.mjs",
     "tool/test_community_discussion_discovery.mjs",
-    "src/csv-export.ts"
+    "src/csv-export.ts",
+    "src/notification-center.tsx",
+    "src/notification-center.css",
+    "src/direct-messages.tsx",
+    "src/direct-messages.css",
+    "tool/test_notification_center_discovery.mjs",
+    "tool/test_direct_message_center.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -129,7 +135,9 @@
       "node --test tool/test_video_experience.mjs",
       "npm run test:question-answer-discovery",
       "npm run test:creator-ledger-studio",
-      "npm run test:community-discussion-discovery"
+      "npm run test:community-discussion-discovery",
+      "npm run test:notification-center-discovery",
+      "npm run test:direct-message-center"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -279,7 +287,11 @@
       "Sort community discussions",
       "pinned posts stay on top",
       "No discussions match your search",
-      "setCommunityPostSearch(\"\");setCommunityPostSort(\"newest\")"
+      "setCommunityPostSearch(\"\");setCommunityPostSort(\"newest\")",
+      "React.lazy(()=>import(\"./notification-center\")",
+      "React.lazy(()=>import(\"./direct-messages\")",
+      "NotificationCenter notifications={notifications}",
+      "DirectMessages signedIn={!!accountUser}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -587,6 +599,42 @@
       "csvCell(\"  +SUM(1,2)\")",
       "csvCell(\"\\t=1+1\")",
       "toCsv([[\"name\",\"amount\"],[\"=1+1\",20]])"
+    ],
+    "src/notification-center.tsx": [
+      "notificationQuery",
+      "notificationFilter",
+      "notificationSort",
+      "visible",
+      "Unread only",
+      "Social interactions",
+      "Content & communities",
+      "Marketplace & orders",
+      "No matching notifications",
+      "onMarkAllRead",
+      "onMarkRead"
+    ],
+    "src/notification-center.css": [
+      "notification-discovery-tools",
+      "notification-category-social",
+      "notification-category-content",
+      "notification-category-commerce"
+    ],
+    "src/direct-messages.tsx": [
+      "conversationQuery",
+      "conversationFilter",
+      "visibleConversations",
+      "Search conversations",
+      "Unread only",
+      "No matching conversations",
+      "Clear filters",
+      "onSearchMembers",
+      "onOpenConversation",
+      "onSendMessage",
+      "renderMessageBody"
+    ],
+    "src/direct-messages.css": [
+      "dm-inbox-filter",
+      "dm-conversation-empty"
     ]
   },
   "required_scaling_files": [
