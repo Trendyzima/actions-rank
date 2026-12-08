@@ -112,7 +112,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 15,
+              "contract_version": 16,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -159,6 +159,29 @@ jobs:
           ]:
               if token not in source:
                   raise SystemExit(f"Profile identity integration is missing {label}.")
+
+          ranking = Path("testagram-source/src/social-feed-ranking.ts").read_text(encoding="utf-8")
+          feed_session = Path("testagram-source/src/feed-session.ts").read_text(encoding="utf-8")
+          feed_ai = Path("testagram-source/worker/feed-topic-ai.ts").read_text(encoding="utf-8")
+          schema = Path("testagram-source/worker/schema.sql").read_text(encoding="utf-8")
+          app = Path("testagram-source/src/main.tsx").read_text(encoding="utf-8")
+          for source, token, label in [
+              (runtime, "feedTopicCacheKey", "server-side semantic cache key"),
+              (runtime, "feed_topic_annotations", "shared semantic annotation cache"),
+              (runtime, "cachedCount", "cache hit reporting"),
+              (runtime, "DELETE FROM feed_topic_annotations WHERE expires_at<=CURRENT_TIMESTAMP", "expired annotation cleanup"),
+              (feed_ai, "crypto.subtle.digest", "content-only SHA-256 cache key"),
+              (schema, "CREATE TABLE IF NOT EXISTS feed_topic_annotations", "semantic cache D1 table"),
+              (ranking, "aiTopicAffinity", "bounded AI semantic affinity"),
+              (ranking, "Gemini found related subjects", "transparent AI relevance explanation"),
+              (feed_session, "readAuthors", "meaningful reading-duration creator signal"),
+              (feed_session, "engagedTopics", "meaningful reading-duration topic signal"),
+              (app, "federatedDiscoveryPosts.map", "AI enrichment for federated posts"),
+              (app, "aiTopics:geminiFeedTopics", "AI semantic topics passed into final ranking"),
+              (app, "readAuthors:exposureSignals.readAuthors", "reading signal applied to personalized ranking"),
+          ]:
+              if token not in source:
+                  raise SystemExit(f"Gemini personalized feed integration is missing {label}.")
 
           navigation_policy = {
               "blogger_is_backend_only": True,
