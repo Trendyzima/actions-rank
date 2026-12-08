@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 28 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 29 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -16,7 +16,7 @@ The runtime is not duplicated here. The machine-readable integration contract is
 |---|---|
 | Scheduled editorial publishing | GitHub Actions in the main Testagram repository, reusing Blogger OAuth |
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
-| Hashtag suggestions | Existing frontend, computed from posts already loaded |
+| Hashtag discovery | Dedicated responsive Hashtag Discovery Studio with Trending, Latest, Media and Following views, scoped conversations, related topics, Unicode tags and persistent account-level follows/mutes |
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Community feed mixing | Authoritative frontend, stable ten-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |

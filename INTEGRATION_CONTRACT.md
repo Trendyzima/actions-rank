@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 28**
+**Machine-readable contract version: 29**
 
 ## Purpose
 
@@ -19,13 +19,25 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 
 ## Discovery signal contract
 
-- Hashtags are derived from Blogger labels on the currently loaded posts.
+- Hashtags are derived from Blogger labels and explicit hashtag tokens in public post text; hashtag discovery is scoped to the posts currently loaded by Testagram.
 - Topics use bounded English, Swahili, French, and Spanish stop-word cleanup plus adjacent title-phrase extraction; this is not language detection or translation.
 - Momentum compares the latest three days with the preceding eleven days.
 - Public place trends come only from place names explicitly present in public post titles or Blogger labels. They never use GPS or member profile locations.
 - No engagement counters are fabricated.
 - Suggestions use existing hashtag filtering and unified search.
 - Personalized ranking remains in the existing Worker and respects member-specific relationships and preferences.
+
+## Hashtag discovery studio contract
+
+- The authoritative runtime implements the responsive Hashtag Discovery Studio in `src/hashtag-discovery.tsx` and `src/hashtag-discovery.css`.
+- Discovery offers Trending, Latest, Media and Following views, topic detail pages, related tags, creator counts, rolling observed momentum and a hashtag-scoped conversation feed.
+- Counts and momentum must be labelled as observations from the loaded discovery window; they are not platform-wide totals.
+- Followed topics use the existing authenticated `/api/topics/follow` contract and are returned by `/api/topics` even when no current question uses the topic, so account-level ranking can apply them across devices.
+- Mute actions use the existing member keyword-mute contract. Private content is never promoted into public hashtag discovery.
+- Unicode hashtag parsing and stable keys must preserve non-Latin scripts; duplicate tags are normalized before aggregation.
+- Federated posts remain attributed to their originating account and server. Testagram does not claim remote posts as Blogger-authored content.
+- The hashtag discovery regression is `tool/test_hashtag_discovery.mjs`, invoked by the authoritative repository's `testagram-ci.yml` workflow.
+- No second database, ranking runtime, or publishing service is introduced.
 
 ## Editorial safety contract
 

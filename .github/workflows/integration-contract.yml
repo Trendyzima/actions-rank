@@ -103,6 +103,9 @@ jobs:
       - name: Run emerging topic velocity regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_trending_velocity.mjs
+      - name: Run hashtag discovery studio regression
+        working-directory: testagram-source
+        run: node tool/test_hashtag_discovery.mjs
       - name: Run exposure-aware feed session regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_feed_session.mjs
@@ -135,7 +138,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 28,
+              "contract_version": 29,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
