@@ -512,14 +512,14 @@
       "videoHistoryAccount"
     ],
     "src/home-discovery.tsx": [
-      "const publicationJobs: Array<Promise<Publication[]>> = [",
-      "setPublications(allPublications)",
+      "for (const page of orderedPages)",
+      "setPublications(results.slice(0, 15))",
       "Number(Boolean(b.is_following))",
       "normalized.includes(\" \" + topic + \" \")",
       "visiblePublications.map(post =>",
       "[apiBase, signedIn, accountKey]",
       "loadedAccountKey !== accountKey",
-      "Promise.allSettled(publicationJobs)",
+      "for (const community of orderedCommunities)",
       "accountKey: string",
       "setLoadedAccountKey(accountKey)",
       "source_followed: Number(Boolean(page.is_following))"
