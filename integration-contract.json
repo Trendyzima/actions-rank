@@ -1,5 +1,5 @@
 {
-  "contract_version": 20,
+  "contract_version": 21,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -67,7 +67,9 @@
     "tests/social_conversations_test.py",
     "tool/test_social_engagement_ui.mjs",
     "worker/schema.sql",
-    "tool/test_home_discovery_ui.mjs"
+    "tool/test_home_discovery_ui.mjs",
+    "tool/test-member-profile-studio.mjs",
+    "tool/test-marketplace-discovery.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -116,7 +118,8 @@
       "tool/test_gemini_feed_topics.mjs",
       "tool/test_social_engagement_ui.mjs",
       "python3 -m unittest tests.social_conversations_test -v",
-      "node --experimental-strip-types tool/test_home_discovery_ui.mjs"
+      "node --experimental-strip-types tool/test_home_discovery_ui.mjs",
+      "npm run test:marketplace-discovery"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -419,7 +422,15 @@
     ],
     "src/member-pages.tsx": [
       "onError={()=>setFailed(true)}",
-      "member-cover-image"
+      "member-cover-image",
+      "member-about-studio",
+      "member-profile-topic-cloud",
+      "member-media-grid",
+      "member-connection-tools",
+      "member-profile-featured",
+      "navigator.share",
+      "Search profile posts",
+      "Filter profile content"
     ],
     "worker/migrations/20261208_social_action_counts.sql": [
       "idx_saved_posts_post",
@@ -450,6 +461,24 @@
     "tests/cache_scaling_test.py": [
       "testagram:video-history:\"+encodeURIComponent(accountKey)",
       "videoHistoryAccount"
+    ],
+    "src/marketplace.tsx": [
+      "Minimum price in Kenyan shillings",
+      "Maximum price in Kenyan shillings",
+      "price_low",
+      "price_high",
+      "market-compare-grid",
+      "market-detail-dialog",
+      "aria-modal=\"true\"",
+      "Quick view",
+      "Compare up to three products at a time"
+    ],
+    "src/marketplace.css": [
+      "market-compare-grid",
+      "market-detail-backdrop",
+      "market-detail-dialog",
+      "market-product-actions",
+      "market-search{display:grid"
     ]
   },
   "required_scaling_files": [
