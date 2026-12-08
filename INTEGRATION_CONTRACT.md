@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 18**
+**Machine-readable contract version: 21**
 
 ## Purpose
 
@@ -146,3 +146,12 @@ Contract version 8 checks the community knowledge implementation across the auth
 ## Feature-route code splitting (contract version 19)
 
 The authoritative frontend lazy-loads route and feature surfaces (Pages, member directory/profile, Marketplace, Curation, Composer discovery, Home discovery, Federation and product-experience components) behind a root React Suspense fallback. The Home discovery UI regression verifies the lazy-loading boundary. This keeps feature code out of the initial route bundle while preserving the same application-owned routes and behavior. Actions Rank checks the lazy imports, fallback and regression test; it does not own or serve the runtime.
+
+
+## Member publication studio and marketplace discovery (contract version 21)
+
+- Member profiles expose an About workspace built from the member's public identity, public profile links, published labels/topics, and an actual featured or pinned post. The runtime continues to use the existing member/profile and Blogger post data; no profile content is fabricated.
+- Profile posts and media can be searched, filtered by content type and sorted chronologically. The media tab uses a responsive gallery and opens the canonical post inside Testagram. Follower and following lists are searchable, and profile sharing uses the native share sheet with a clipboard fallback.
+- Existing private-profile visibility checks remain authoritative: private post/media collections and derived topics are not exposed until the viewer is authorized to see the profile's content.
+- Marketplace discovery adds client-side KSh budget bounds and sorting over the real server-returned product set, product quick view, and comparison of up to three listings by price, category, stock and seller. Compare and quick-view actions continue to use the existing cart and order APIs; no payment capability or new backend endpoint is introduced.
+- The authoritative Testagram CI runs dedicated profile and marketplace regression tests. Actions Rank validates the required source files, UI contracts and CI wiring only; it owns no profile, product, cart, member or payment data.
