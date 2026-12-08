@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 27**
+**Machine-readable contract version: 28**
 
 ## Purpose
 
@@ -191,3 +191,11 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - Creator ledger CSV serialization is implemented in the shared `src/csv-export.ts` utility and behaviorally tested. It quotes cells, doubles embedded quotes, and neutralizes spreadsheet formula triggers including equals, plus, minus and at-sign prefixes, including whitespace/control-character prefixes.
 - Exports retain UTF-8 BOM and CRLF compatibility and revoke the temporary object URL after the browser has had time to start the download.
 - The Creator Studio regression tests verify actual serializer output for malicious formula-like names, control-character prefixes, commas, embedded quotes and complete CSV output. The authenticated ledger scope and existing payment-state semantics remain unchanged.
+
+
+## Notification center and private messaging studios (contract version 28)
+
+- Notifications are delivered by the existing authenticated notification API and can be searched by actor/activity/entity, filtered to unread/social/content/community/commerce categories, and sorted newest/oldest. Mark-one-read and mark-all-read continue to use existing server actions.
+- The notification center is a lazy-loaded route component with its own CSS chunk. It does not change notification persistence, push delivery, aggregation or account authorization.
+- Direct messages are presented by a separate lazy-loaded inbox/thread component. Conversation search checks the participant display name and last-message preview; unread-only filtering uses the server-returned unread count. Member search, message sending, read receipts and internal hashtag/mention navigation remain wired to existing authenticated runtime handlers.
+- Dedicated notification and direct-message regression tests are required in Testagram CI. Main remains the only runtime and owner of messaging/notification data and permissions.
