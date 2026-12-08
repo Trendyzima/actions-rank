@@ -1,5 +1,5 @@
 {
-  "contract_version": 18,
+  "contract_version": 19,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -66,7 +66,8 @@
     "worker/migrations/20261208_feed_engagement_versions.sql",
     "tests/social_conversations_test.py",
     "tool/test_social_engagement_ui.mjs",
-    "worker/schema.sql"
+    "worker/schema.sql",
+    "tool/test_home_discovery_ui.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -114,7 +115,8 @@
       "tool/test_feed_session.mjs",
       "tool/test_gemini_feed_topics.mjs",
       "tool/test_social_engagement_ui.mjs",
-      "python3 -m unittest tests.social_conversations_test -v"
+      "python3 -m unittest tests.social_conversations_test -v",
+      "node --experimental-strip-types tool/test_home_discovery_ui.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -207,7 +209,16 @@
       "(commentCountState[p.url]||0).toLocaleString()",
       "(bookmarkCountState[p.url]||0).toLocaleString()",
       "(quoteCountState[p.url]||0).toLocaleString()",
-      "federationCandidates"
+      "federationCandidates",
+      "React.lazy(()=>import(\"./page-experience\")",
+      "React.lazy(()=>import(\"./member-pages\")",
+      "React.lazy(()=>import(\"./marketplace\")",
+      "React.lazy(()=>import(\"./curation\")",
+      "React.lazy(()=>import(\"./discovery-panel\")",
+      "React.lazy(()=>import(\"./home-discovery\")",
+      "React.lazy(()=>import(\"./federation\")",
+      "React.lazy(()=>import(\"./product-experience\")",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
