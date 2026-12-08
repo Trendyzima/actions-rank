@@ -1,0 +1,64 @@
+name: Ten-minute personalized feed quality evaluation
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [feed-impulse]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feed-quality-evaluation
+  cancel-in-progress: true
+
+jobs:
+  evaluate-feed-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout ranking contract repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout authoritative Testagram runtime
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/blogger-and-GitHub-
+          ref: main
+          path: testagram-source
+          persist-credentials: false
+
+      - name: Checkout federation protocol library
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/federation
+          ref: main
+          path: federation-source
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Evaluate personalization, freshness and resurfacing
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_social_feed_ranking.mjs
+
+      - name: Verify chronological feed and pagination behavior
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_organic_feed.mjs
+
+      - name: Verify federation protocol conformance
+        working-directory: federation-source
+        run: npm test
+
+      - name: Report evaluation boundary
+        run: |
+          echo "Ranking and federation regression checks passed."
+          echo "This workflow evaluates quality; it does not access user feeds, personal data, or production databases."
+          echo "The Testagram Worker remains responsible for per-account ranking and safe refresh application."
