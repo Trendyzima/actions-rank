@@ -726,6 +726,13 @@
     "async function remoteFetchSignerForInbound",
     "method:\"GET\",bodyBytes:new Uint8Array(),keyId:signer.keyId",
     "if(signed.digest)headers.set(\"Digest\",signed.digest)",
-    "resolveRemoteActor(actorId, keyId, signer)"
+    "resolveRemoteActor(actorId, keyId, signer)",
+    "f.remote_actor_url=? AND f.direction IN ('outbound','inbound') AND f.status='accepted'",
+    "if(previous.type===\"Update\")recipientsQueued=await deliverToFollowers(env,user.id,previous)"
+  ],
+  "required_federation_ui_tokens": [
+    "url:a.url,storage:\"remote-reference\"",
+    "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
+    "referrerPolicy=\"no-referrer\""
   ]
 }
