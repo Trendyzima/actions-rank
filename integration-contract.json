@@ -54,7 +54,10 @@
     "tests/social_conversations_test.py",
     "worker/migrations/20261208_recursive_social_comment_replies.sql",
     "tool/test_social_engagement_ui.mjs",
-    "tests/__init__.py"
+    "tests/__init__.py",
+    "src/page-experience.tsx",
+    "src/page-experience.css",
+    "tool/test-pages-experience.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -92,7 +95,8 @@
       "node --test tool/test_internal_post_navigation.mjs",
       "tool/test_social_feed_ranking.mjs",
       "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
-      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v",
+      "npm run test:pages-ui"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -156,7 +160,11 @@
       "function ConversationReplyBranch",
       "parentReplyId={item.id}",
       "Load more replies",
-      "dateTime={item.created_at}"
+      "dateTime={item.created_at}",
+      "PageExperience",
+      "pageSectionFromHash",
+      "openPageSection",
+      "encodeURIComponent(pg.slug)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -228,7 +236,10 @@
       "parent_reply_id",
       "beforeCreatedAt",
       "nextCursor",
-      "WITH RECURSIVE reply_tree"
+      "WITH RECURSIVE reply_tree",
+      "if(p===\"/api/pages/followers\"&&r.method===\"GET\")",
+      "AS followed_at",
+      "LIMIT 100"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -311,6 +322,24 @@
       "social-discovery-rail",
       "@media(min-width:1360px)",
       "@media(max-width:1199px)"
+    ],
+    "src/page-experience.tsx": [
+      "export type PageSection=",
+      "label:\"Overview\"",
+      "label:\"Posts\"",
+      "label:\"About\"",
+      "label:\"Followers\"",
+      "label:\"Team\"",
+      "label:\"Insights\"",
+      "/api/pages/followers",
+      "onOpenGroups",
+      "initialTab=\"team\"",
+      "initialTab=\"analytics\""
+    ],
+    "tool/test-pages-experience.mjs": [
+      "pageSectionFromHash",
+      "/api/pages/followers",
+      "Page publication routes, follower directory and responsive experience checks"
     ]
   },
   "required_scaling_files": [
