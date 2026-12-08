@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 11**
+**Machine-readable contract version: 12**
 
 ## Purpose
 
@@ -96,3 +96,12 @@ Contract version 8 checks the community knowledge implementation across the auth
 - Initial timeline requests are bounded to thirty posts per source and fetched in parallel. Later pages append unseen post URLs.
 - The wide desktop layout adds a sticky discovery rail. At medium desktop widths it collapses to two columns before the rail can become an implicit overflowing third column; mobile remains single-column with bottom navigation.
 - Actions Rank adds read-only scheduled regression checks for these features. It does not own ranking runtime, member data, D1 writes, deployment, or production secrets.
+
+
+## Transparent For You and strict chronological Following (contract version 12)
+
+- For You cards disclose observable placement reasons: followed creator, followed topic, followed Fediverse network, recency and real engagement where present.
+- The explanation is descriptive, not a promise that every signal independently determines a position. Engagement remains capped and never becomes paid placement.
+- Following is strictly newest-first across Blogger and Fediverse sources. It does not use source interleaving or followed-network popularity priority.
+- A custom feed explicitly configured as latest-first bypasses For You re-ranking.
+- Actions Rank checks the explanation and chronological ordering functions and runs the organic-feed regression test from the authoritative repository.
