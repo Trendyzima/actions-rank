@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 18**
+**Machine-readable contract version: 19**
 
 ## Purpose
 
@@ -141,3 +141,8 @@ Contract version 8 checks the community knowledge implementation across the auth
 - Sustained visible reading contributes creator and topic signals; brief impressions do not become long-term interests. Following remains chronological.
 - Gemini enrichment batches alternate Blogger and Fediverse candidates within the request limit so either source can contribute even when the other has a larger backlog.
 - “Why this post?” explanations identify semantic matches to both followed topics and subjects the member has meaningfully spent time reading.
+
+
+## Feature-route code splitting (contract version 19)
+
+The authoritative frontend lazy-loads route and feature surfaces (Pages, member directory/profile, Marketplace, Curation, Composer discovery, Home discovery, Federation and product-experience components) behind a root React Suspense fallback. The Home discovery UI regression verifies the lazy-loading boundary. This keeps feature code out of the initial route bundle while preserving the same application-owned routes and behavior. Actions Rank checks the lazy imports, fallback and regression test; it does not own or serve the runtime.
