@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 24**
+**Machine-readable contract version: 25**
 
 ## Purpose
 
@@ -169,3 +169,11 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - The authoritative Questions & Answers surface supports answer search by response text and contributor, with featured/accepted-first recommendation, highest-score and chronological sorting. Search/sort controls reset when the viewer opens another question so one question's filter does not leak into another question's answer list.
 - Filtered and total answer counts are shown separately, with distinct empty states for questions that have no answers and searches with no matching answers. Existing server-provided vote, accepted-answer, featured-answer, comments, and revision history behavior remains authoritative.
 - The runtime CI includes a dedicated Question answer discovery regression. Actions Rank checks the implementation contract only; Main owns the question and answer data and permissions.
+
+
+## Creator transaction ledger studio (contract version 25)
+
+- Creator Studio provides searchable recent ledger records by supporter, offer and transaction ID, filters by the actual statuses returned by the authenticated creator dashboard, and sorts by date or amount.
+- CSV export includes only the currently visible recent records and contains transaction ID, supporter, offer, amount, platform fee, creator net, status and timestamp. It does not fetch or imply access to records outside the dashboard response.
+- Existing payment activation and reconciliation invariants remain unchanged: pending intents are not earned income, payment confirmation still requires the existing validated provider callback and balanced journal, and no payout capability is introduced.
+- Main owns the creator ledger and personal financial data. Actions Rank checks the UI and CI contract only.
