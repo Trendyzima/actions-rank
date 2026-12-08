@@ -136,6 +136,7 @@ jobs:
               "INTEGRATION_CONTRACT.md",
               "integration-contract.json",
               ".github/workflows/integration-contract.yml",
+              ".github/workflows/feed-ranking-evaluation.yml",
           }
           tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           unexpected = sorted(tracked - allowed)
@@ -262,8 +263,8 @@ jobs:
                   raise SystemExit(f"Publisher violates the no-production-database/no-new-API boundary: {forbidden}")
 
           source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
-          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "two-hour bucket" not in source_docs:
-              raise SystemExit("Authoritative Testagram documentation does not describe the fused two-hour community feed and Actions Rank ownership")
+          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "ten-minute bucket" not in source_docs:
+              raise SystemExit("Authoritative Testagram documentation does not describe the fused ten-minute community feed and Actions Rank ownership")
 
           federation = Path("federation-source")
           missing_federation = [path for path in contract.get("required_federation_files", []) if not (federation / path).is_file()]
@@ -304,6 +305,6 @@ jobs:
               raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
 
           print("Actions Rank contract passed.")
-          print("Verified the authoritative Testagram runtime, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-hour organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
+          print("Verified the authoritative Testagram runtime, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
