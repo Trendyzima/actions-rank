@@ -1,5 +1,5 @@
 {
-  "contract_version": 14,
+  "contract_version": 15,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -59,7 +59,9 @@
     "src/feed-session.ts",
     "tool/test_feed_session.mjs",
     "worker/feed-topic-ai.ts",
-    "tool/test_gemini_feed_topics.mjs"
+    "tool/test_gemini_feed_topics.mjs",
+    "src/member-pages.tsx",
+    "tests/profile_links_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -394,6 +396,10 @@
     "worker/feed-topic-ai.ts": [
       "sanitizeFeedTopicCandidates",
       "parseFeedTopicAnnotations"
+    ],
+    "src/member-pages.tsx": [
+      "onError={()=>setFailed(true)}",
+      "member-cover-image"
     ]
   },
   "required_scaling_files": [
@@ -457,5 +463,19 @@
   },
   "required_social_discovery_tables": [
     "user_feed_preferences"
-  ]
+  ],
+  "profile_identity_policy": {
+    "avatar_source": "member_profile_branding_then_google_identity_fallback",
+    "member_api_avatar_field": "effective_avatar_url",
+    "authenticated_identity_avatar": "effective_avatar_url",
+    "activitypub_actor_icon": "https_image",
+    "image_failure_fallback": "accessible_initials",
+    "identity_and_privacy_invariants": [
+      "google_sign_in_identity_unchanged",
+      "blogger_publishing_ownership_unchanged",
+      "stable_activitypub_actor_id",
+      "federation_remains_opt_in",
+      "private_content_never_exported"
+    ]
+  }
 }
