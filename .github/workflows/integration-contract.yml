@@ -65,6 +65,8 @@ jobs:
       - name: Run Testagram social discovery and personalized feeds regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'social_discovery_personalized_feeds_test.py' -v
+      - name: Benchmark feed relevance, exposure fatigue and creator/topic diversity
+        run: node --experimental-strip-types tool/test_feed_quality.mjs
       - name: Verify social discovery and timeline preferences explicitly
         working-directory: testagram-source
         run: python3 -m unittest tests.social_discovery_personalized_feeds_test -v
@@ -118,7 +120,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 18,
+              "contract_version": 19,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -215,6 +217,7 @@ jobs:
               "integration-contract.json",
               ".github/workflows/integration-contract.yml",
               ".github/workflows/feed-ranking-evaluation.yml",
+              "tool/test_feed_quality.mjs",
           }
           tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           unexpected = sorted(tracked - allowed)
@@ -231,6 +234,9 @@ jobs:
               raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
           source = Path("testagram-source")
+          for path in contract.get("required_companion_files", []):
+              if not Path(path).is_file():
+                  raise SystemExit("Actions Rank companion file is missing: " + path)
           missing_files = [path for path in contract.get("required_runtime_files", []) if not (source / path).is_file()]
           if missing_files:
               raise SystemExit("Authoritative Testagram runtime files are missing: " + ", ".join(missing_files))

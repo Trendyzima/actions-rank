@@ -25,7 +25,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Gemini semantic feed enrichment | Shared seven-day content-only topic cache, weak explainable AI subject affinity, and sustained-reading creator/topic signals; Testagram retains final ranking authority |
 | Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
 | Member identity photos | Effective profile-photo overrides across authenticated identity, discovery, replies, messaging, creator surfaces and HTTPS ActivityPub actor icons; Google identity fallback and privacy/actor-ID invariants remain intact |
-| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, reading/exposure fatigue controls, creator/topic diversity, emerging-topic velocity, Gemini semantic topic enrichment and trusted personalized Fediverse discovery; Following remains strictly newest-first across Blogger and Fediverse sources; For You exposes observable placement reasons |
+| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, account-scoped cross-device feedback and sustained-reading signals, Blogger + Fediverse exposure fatigue, creator/topic diversity, emerging-topic velocity, Gemini semantic topic enrichment, title/semantic mute enforcement and explainable placement; Following remains strictly newest-first across both sources |
 | Operational health and weekly report | GitHub Actions in the main repository |
 | Cross-repository integration guard | This repository's GitHub Actions workflow |
 

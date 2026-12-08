@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const source = resolve(process.cwd(), "testagram-source/src/social-feed-ranking.ts");
+const { rankSocialFeed } = await import(pathToFileURL(source).href);
+const now = Date.parse("2026-12-08T12:00:00.000Z");
+const published = new Date(now - 2 * 60 * 60 * 1000).toISOString();
+
+const candidates = Array.from({ length: 36 }, (_, index) => {
+  const author = Math.floor(index / 3);
+  const topic = Math.floor(author / 3);
+  return {
+    id: "post-" + index,
+    title: "Public discovery item " + index,
+    labels: ["Topic " + topic],
+    published,
+    authorKey: "https://creator-" + author + ".example/profile",
+  };
+});
+const diversified = rankSocialFeed(candidates, { now, maxPerAuthor: 2, maxPerTopic: 4 });
+const lead = diversified.slice(0, 10);
+const authorCounts = new Map();
+const topicCounts = new Map();
+for (const item of lead) {
+  authorCounts.set(item.authorKey, (authorCounts.get(item.authorKey) || 0) + 1);
+  const topic = item.labels[0];
+  topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+}
+assert.equal(lead.length, 10, "benchmark must produce a full ten-item lead");
+assert.ok([...authorCounts.values()].every(count => count <= 2), "no creator dominates the ten-item lead");
+assert.ok([...topicCounts.values()].every(count => count <= 4), "no topic dominates the ten-item lead");
+assert.ok(authorCounts.size >= 5, "top ten should contain at least five distinct creators");
+assert.ok(topicCounts.size >= 3, "top ten should contain at least three distinct topics");
+
+const fatigue = rankSocialFeed([
+  { id: "seen", title: "Same topic", labels: ["Technology"], published, authorKey: "creator-a" },
+  { id: "fresh", title: "Same topic", labels: ["Technology"], published, authorKey: "creator-a" },
+], { now, recentlySeenIds: ["seen"] });
+assert.equal(fatigue[0].id, "fresh", "a recent impression is downweighted against an equivalent unseen post");
+
+const muted = rankSocialFeed([
+  { id: "title-muted", title: "Artificial Intelligence in public services", labels: [], published },
+  { id: "semantic-muted", title: "A public update", labels: [], aiTopics: ["Artificial Intelligence"], published },
+  { id: "allowed", title: "A party in the city", labels: [], published },
+], { now, mutedTopics: ["artificial intelligence", "art"] });
+assert.deepEqual(muted.map(item => item.id), ["allowed"], "title and AI semantic mutes apply on whole topic boundaries");
+
+const followed = rankSocialFeed([
+  { id: "unrelated", title: "General update", labels: ["Music"], published },
+  { id: "followed", title: "Farming insight", labels: ["Agriculture"], published: new Date(now - 20 * 60 * 60 * 1000).toISOString() },
+], { now, followedTopics: ["Agriculture"] });
+assert.equal(followed[0].id, "followed", "explicitly followed topics retain a meaningful relevance boost");
+
+console.log(JSON.stringify({
+  benchmark: "Testagram For You quality",
+  leadItems: lead.length,
+  distinctCreators: authorCounts.size,
+  distinctTopics: topicCounts.size,
+  maxCreatorExposure: Math.max(...authorCounts.values()),
+  maxTopicExposure: Math.max(...topicCounts.values()),
+  recentlySeenPostDownranked: fatigue[0].id === "fresh",
+  mutedTitleAndSemanticTopicsExcluded: muted.length === 1,
+  followedTopicRankedFirst: followed[0].id === "followed",
+}, null, 2));
