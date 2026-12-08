@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 23**
+**Machine-readable contract version: 24**
 
 ## Purpose
 
@@ -162,3 +162,10 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - The vertical video feed continues to use intersection-gated playback, pauses when hidden, and respects reduced-motion preferences. The watch-history workspace supports search by title/creator, newest/oldest/most-replayed sorting, individual removal, clear-all and JSON export.
 - Repeat-play counts are recorded for native video playback. Local history parsing validates HTTP(S) post URLs and timestamps, bounds stored text and counts, and normalizes optional fields. The active account key gates history display and navigation counts to prevent cross-account display during identity transitions.
 - Watch history remains device-local and is not represented as cloud-synchronized. Actions Rank checks the runtime and regression coverage; Main remains the sole runtime and personal-data owner.
+
+
+## Question answer discovery (contract version 24)
+
+- The authoritative Questions & Answers surface supports answer search by response text and contributor, with featured/accepted-first recommendation, highest-score and chronological sorting. Search/sort controls reset when the viewer opens another question so one question's filter does not leak into another question's answer list.
+- Filtered and total answer counts are shown separately, with distinct empty states for questions that have no answers and searches with no matching answers. Existing server-provided vote, accepted-answer, featured-answer, comments, and revision history behavior remains authoritative.
+- The runtime CI includes a dedicated Question answer discovery regression. Actions Rank checks the implementation contract only; Main owns the question and answer data and permissions.
