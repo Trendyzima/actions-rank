@@ -1,5 +1,5 @@
 {
-  "contract_version": 16,
+  "contract_version": 17,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -126,7 +126,9 @@
       "Apply social action-count indexes",
       "Apply feed engagement cache-version table",
       "idx_saved_posts_post",
-      "feed_engagement_versions"
+      "feed_engagement_versions",
+      "feed_topic_annotations",
+      "idx_feed_topic_annotations_expiry"
     ]
   },
   "required_federation_files": [
@@ -237,47 +239,12 @@
       "test_requested_result_limit_is_applied"
     ],
     "worker/index.ts": [
-      "mediaType?:\"image\"|\"video\"",
-      "mediaType===\"video\"?\"video/mp4\":\"image/jpeg\"",
-      "video/webm",
-      "duration_seconds",
-      "ON CONFLICT(owner_id,blog_id,media_url) DO UPDATE SET",
-      "COALESCE(excluded.duration_seconds,media_assets.duration_seconds)",
-      "CASE WHEN excluded.alt_text<>'' THEN excluded.alt_text ELSE media_assets.alt_text END",
-      "if(p===\"/api/upload\"&&r.method===\"POST\")",
-      "storage:\"blogger\"",
-      "const COMMUNITY_PERMISSION_KEYS=",
-      "async function hasCommunityPermission",
-      "if(p===\"/api/communities/permissions\"",
-      "staff_permission_updated",
-      "hasCommunityPermission(e,id,me.id,\"review_submissions\")",
-      "hasCommunityPermission(e,id,me.id,\"moderate_content\")",
-      "hasCommunityPermission(e,id,me.id,\"review_appeals\")",
-      "hasCommunityPermission(e,c.id,me.id,\"manage_settings\")",
-      "hasCommunityPermission(e,link.community_id,me.id,\"feature_answers\")",
-      "proxyBloggerVideo",
-      "headers.set(\"Range\",range)",
-      "redirect:\"error\"",
-      "return proxyBloggerVideo(r,asset.media_url,asset.mime_type)",
-      "if(p===\"/media/proxy\"",
-      "if(p===\"/api/feed-preferences\"&&(r.method===\"GET\"||r.method===\"PUT\"))",
-      "pinned_feed_ids_json",
-      "cursorWhere",
-      "nextCursor:hasMore",
-      "u.searchParams.get(\"limit\")||24",
-      "u.searchParams.get(\"cursor\")||0",
-      "candidate multipart protocol must first pass",
-      "probeRequired:true",
-      "supported:false",
-      "if(p===\"/api/ai/creator-assist\"&&r.method===\"POST\")",
-      "GEMINI_API_KEY",
-      "gemini-assist",
-      "comments:commentCounts",
-      "bookmarks:bookmarkCounts",
-      "quotes:quoteCounts",
-      "feed_engagement_versions",
-      "invalidateFeedEngagementCounts(e,",
-      "versionMap.get(key)"
+      "feedTopicCacheKey",
+      "feed_topic_annotations",
+      "expires_at>CURRENT_TIMESTAMP",
+      "datetime('now','+7 days')",
+      "cachedCount",
+      "infer sensitive personal traits"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -314,9 +281,8 @@
       "test_staff_permission_overrides_are_scoped_and_enforced"
     ],
     "worker/schema.sql": [
-      "CREATE TABLE IF NOT EXISTS user_feed_preferences",
-      "pinned_feed_ids_json",
-      "default_feed_id"
+      "CREATE TABLE IF NOT EXISTS feed_topic_annotations",
+      "idx_feed_topic_annotations_expiry"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -329,40 +295,24 @@
       "nextStartIndex:safeStart+safeSize"
     ],
     "src/social-feed-ranking.ts": [
-      "rankSocialFeed",
-      "explainSocialFeedItem",
-      "authorAffinity",
-      "topicAffinity",
-      "realEngagement",
-      "watchedAuthors",
-      "engagedTopics",
-      "mutedAuthors",
-      "mutedTopics",
-      "notInterestedIds",
-      "preferredMedia",
-      "maxPerAuthor",
-      "maxPerTopic",
-      "interleaveResurfacedFeed",
-      "FeedResurfaceOptions",
-      "afterHours",
-      "recentlySeenIds",
-      "recentAuthorCounts",
-      "recentTopicCounts",
-      "exposurePenalty"
+      "aiTopics",
+      "aiTopicAffinity",
+      "Gemini found related subjects",
+      "readAuthors",
+      "engagedTopics"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
-      "test_user_feed_preferences_are_account_scoped_and_persisted",
-      "test_feed_preferences_are_validated_and_bounded",
-      "test_community_directory_supports_bounded_sorted_pages",
-      "test_question_directory_uses_stable_keyset_pagination_and_whitelisted_sorts",
-      "test_desktop_rail_has_discovery_and_mobile_breakpoints"
+      "feedTopicCacheKey",
+      "feed_topic_annotations",
+      "idx_feed_topic_annotations_expiry",
+      "expires_at>CURRENT_TIMESTAMP",
+      "datetime('now','+7 days')",
+      "cachedCount"
     ],
     "tool/test_social_feed_ranking.mjs": [
-      "rankSocialFeed",
-      "followedAuthors",
-      "followedTopics",
-      "engagement is capped",
-      "Ten-minute freshness and deterministic resurfacing regressions passed."
+      "aiTopics",
+      "bounded affinity across different wording",
+      "Gemini found related subjects"
     ],
     "tool/browser_acceptance.mjs": [
       "rightRailVisible",
@@ -411,11 +361,10 @@
       "ranking is deterministic"
     ],
     "src/feed-session.ts": [
-      "readFeedExposures",
-      "recordFeedExposure",
-      "summarizeFeedExposures",
-      "visibleMs",
-      "recentlySeenIds"
+      "readAuthors",
+      "engagedTopics",
+      "averageVisibleMs",
+      "visibleMs"
     ],
     "worker/feed-topic-ai.ts": [
       "sanitizeFeedTopicCandidates",
@@ -440,6 +389,16 @@
       "quoteCountState",
       "feed_engagement_versions",
       "idx_saved_posts_post"
+    ],
+    "tool/test_gemini_feed_topics.mjs": [
+      "feedTopicCacheKey",
+      "SHA-256 content fingerprints",
+      "label order does not fragment shared cache entries"
+    ],
+    "tool/test_feed_session.mjs": [
+      "readAuthors",
+      "engagedTopics",
+      "sustained visible reading"
     ]
   },
   "required_scaling_files": [
