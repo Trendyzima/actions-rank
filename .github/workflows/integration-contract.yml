@@ -184,6 +184,9 @@ jobs:
           for token in contract.get("required_authorized_fetch_tokens", []):
               if token not in federation_runtime:
                   raise SystemExit(f"Testagram runtime is missing Mastodon Authorized Fetch support: {token}")
+          for token in contract.get("required_federation_runtime_tokens", []):
+              if token not in federation_runtime:
+                  raise SystemExit(f"Testagram federation runtime is missing remote-media support: {token}")
           for token in contract.get("required_federation_ui_tokens", []):
               if token not in federation_ui:
                   raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
