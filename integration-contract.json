@@ -1,5 +1,5 @@
 {
-  "contract_version": 29,
+  "contract_version": 30,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -80,7 +80,8 @@
     "src/marketplace.css",
     "src/hashtag-discovery.tsx",
     "src/hashtag-discovery.css",
-    "tool/test_hashtag_discovery.mjs"
+    "tool/test_hashtag_discovery.mjs",
+    "tests/federation_update_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -243,7 +244,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -708,5 +709,16 @@
   },
   "required_companion_files": [
     "tool/test_feed_quality.mjs"
+  ],
+  "required_federation_activity_types": [
+    "Create",
+    "Update",
+    "Follow",
+    "Accept",
+    "Reject",
+    "Undo",
+    "Delete",
+    "Like",
+    "Announce"
   ]
 }
