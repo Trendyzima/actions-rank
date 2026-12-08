@@ -54,6 +54,11 @@ jobs:
       - name: Run Testagram cache and scaling regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'cache_scaling_test.py' -v
+      - name: Test recursive social conversation contracts
+        working-directory: testagram-source
+        run: |
+          python3 -m unittest tests.social_conversations_test -v
+          node --test tool/test_social_engagement_ui.mjs
       - name: Run federation protocol conformance tests
         working-directory: federation-source
         run: npm test
@@ -270,6 +275,24 @@ jobs:
           if forbidden_federation_paths:
               raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
 
+          # Recursive social conversations are owned by the main Worker and D1.
+          conversation_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+          conversation_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+          conversation_federation = (source / "worker/federation.ts").read_text(encoding="utf-8")
+          conversation_migration = source / "worker/migrations/20261208_recursive_social_comment_replies.sql"
+          if not conversation_migration.is_file():
+              raise SystemExit("Recursive conversation D1 migration is missing.")
+          for token in ("parent_reply_id", "idx_social_comment_replies_parent_reply"):
+              if token not in conversation_schema or token not in conversation_migration:
+                  raise SystemExit("Recursive conversation schema/migration is incomplete: " + token)
+          for token in ("beforeCreatedAt", "nextCursor", "parentReplyId", "WITH RECURSIVE reply_tree"):
+              if token not in conversation_worker:
+                  raise SystemExit("Recursive conversation Worker contract is missing: " + token)
+          for token in ("parentReplyId?: string", "inReplyTo: directParentObjectId"):
+              if token not in conversation_federation:
+                  raise SystemExit("Federated nested reply parent is not preserved: " + token)
+          if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow.read_text(encoding="utf-8"):
+              raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
           print("Actions Rank contract passed.")
           print("Verified the authoritative Testagram runtime, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-hour organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
