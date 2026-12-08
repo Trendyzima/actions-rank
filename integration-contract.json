@@ -76,6 +76,8 @@
     "tool/test_creator_ledger_studio.mjs",
     "tool/test_community_discussion_discovery.mjs",
     "src/csv-export.ts",
+    "src/marketplace.tsx",
+    "src/marketplace.css",
     "src/notification-center.tsx",
     "src/notification-center.css",
     "src/direct-messages.tsx",
