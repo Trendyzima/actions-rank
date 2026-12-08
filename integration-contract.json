@@ -1,5 +1,5 @@
 {
-  "contract_version": 18,
+  "contract_version": 19,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -66,7 +66,8 @@
     "worker/migrations/20261208_feed_engagement_versions.sql",
     "tests/social_conversations_test.py",
     "tool/test_social_engagement_ui.mjs",
-    "worker/schema.sql"
+    "worker/schema.sql",
+    "tool/test_feed_quality.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -128,7 +129,8 @@
       "Apply feed engagement cache-version table",
       "idx_saved_posts_post",
       "feed_engagement_versions",
-      "feed_topic_annotations"
+      "feed_topic_annotations",
+      "user_feed_learning"
     ]
   },
   "required_federation_files": [
@@ -207,7 +209,13 @@
       "(commentCountState[p.url]||0).toLocaleString()",
       "(bookmarkCountState[p.url]||0).toLocaleString()",
       "(quoteCountState[p.url]||0).toLocaleString()",
-      "federationCandidates"
+      "federationCandidates",
+      "feedLearningReadyUser",
+      "syncedReadAuthors",
+      "syncedEngagedTopics",
+      "/api/feed-learning",
+      "federatedDiscoveryPosts.find(item=>item.url===id)",
+      "threshold:[0,0.25,0.5,1]"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -219,7 +227,8 @@
       "FederatedDiscoveryCard",
       "Read original post",
       "feedReason",
-      "noopener noreferrer"
+      "noopener noreferrer",
+      "data-testagram-post={post.url}"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -245,7 +254,11 @@
       "expires_at>CURRENT_TIMESTAMP",
       "datetime('now','+7 days')",
       "cachedCount",
-      "infer sensitive personal traits"
+      "infer sensitive personal traits",
+      "if(p===\"/api/feed-learning\"&&(r.method===\"GET\"||r.method===\"PUT\"))",
+      "user_feed_learning",
+      "readAuthors",
+      "engagedTopics"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -283,7 +296,8 @@
     ],
     "worker/schema.sql": [
       "CREATE TABLE IF NOT EXISTS feed_topic_annotations",
-      "idx_feed_topic_annotations_expiry"
+      "idx_feed_topic_annotations_expiry",
+      "CREATE TABLE IF NOT EXISTS user_feed_learning"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -301,7 +315,10 @@
       "Gemini found related subjects",
       "readAuthors",
       "engagedTopics",
-      "matchedReadingTopics"
+      "matchedReadingTopics",
+      "normalizeTopic",
+      "matchesMutedTopic",
+      "normalizedTitle"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "feedTopicCacheKey",
@@ -309,7 +326,8 @@
       "idx_feed_topic_annotations_expiry",
       "expires_at>CURRENT_TIMESTAMP",
       "datetime('now','+7 days')",
-      "cachedCount"
+      "cachedCount",
+      "test_account_feed_learning_sync_is_scoped_bounded_and_time_limited"
     ],
     "tool/test_social_feed_ranking.mjs": [
       "aiTopics",
@@ -366,7 +384,9 @@
       "readAuthors",
       "engagedTopics",
       "averageVisibleMs",
-      "visibleMs"
+      "visibleMs",
+      "const KEY = (accountKey:string)",
+      "encodeURIComponent(accountKey || \"anonymous\")"
     ],
     "worker/feed-topic-ai.ts": [
       "sanitizeFeedTopicCandidates",
@@ -463,7 +483,8 @@
     "reject_upstream_redirects": true
   },
   "required_social_discovery_tables": [
-    "user_feed_preferences"
+    "user_feed_preferences",
+    "user_feed_learning"
   ],
   "profile_identity_policy": {
     "avatar_source": "member_profile_branding_then_google_identity_fallback",
