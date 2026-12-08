@@ -1,5 +1,5 @@
 {
-  "contract_version": 13,
+  "contract_version": 14,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -50,7 +50,9 @@
     "src/social-feed-ranking.ts",
     "tool/test_social_feed_ranking.mjs",
     "tests/social_discovery_personalized_feeds_test.py",
-    "docs/SOCIAL_DISCOVERY.md"
+    "docs/SOCIAL_DISCOVERY.md",
+    "src/trending-velocity.ts",
+    "tool/test_trending_velocity.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -78,7 +80,8 @@
       "python3 -m unittest discover -s tests -p '*_test.py' -v",
       "tool/test_social_feed_ranking.mjs",
       "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
-      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v",
+      "tool/test_trending_velocity.mjs"
     ],
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
@@ -88,7 +91,8 @@
       "node --test tool/test_internal_post_navigation.mjs",
       "tool/test_social_feed_ranking.mjs",
       "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
-      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v",
+      "tool/test_trending_velocity.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -304,6 +308,27 @@
       "social-discovery-rail",
       "@media(min-width:1360px)",
       "@media(max-width:1199px)"
+    ],
+    "src/trending-velocity.ts": [
+      "rankTrendingVelocity",
+      "windowHours",
+      "baselineDays",
+      "currentPosts",
+      "previousPosts",
+      "velocityPerHour",
+      "growthRatio",
+      "acceleration",
+      "uniqueAuthors",
+      "emerging",
+      "minimumPosts",
+      "minimumAuthors"
+    ],
+    "tool/test_trending_velocity.mjs": [
+      "rankTrendingVelocity",
+      "label phrases are ranked",
+      "distinct public posts",
+      "stale topics do not enter current trends",
+      "ranking is deterministic"
     ]
   },
   "required_scaling_files": [
