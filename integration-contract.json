@@ -1,5 +1,5 @@
 {
-  "contract_version": 11,
+  "contract_version": 12,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -135,6 +135,9 @@
       "onClick={()=>void openPostByKey(quotedPost.url)",
       "loadBloggerFeedBatch(30,1,API_BASE)",
       "rankSocialFeed",
+      "explainSocialFeedItem",
+      "sortCommunityFeedChronologically",
+      "Why this post?",
       "pinnedFeedIds",
       "movePinnedFeed",
       "chooseDefaultFeed",
@@ -148,11 +151,13 @@
     "src/organic-feed.ts": [
       "mixCommunityFeed",
       "twoHourBucket",
-      "isHttpsUrl"
+      "isHttpsUrl",
+      "sortCommunityFeedChronologically"
     ],
     "src/federated-feed-card.tsx": [
       "FederatedDiscoveryCard",
       "Read original post",
+      "feedReason",
       "noopener noreferrer"
     ],
     "worker/federation.ts": [
@@ -258,6 +263,7 @@
     ],
     "src/social-feed-ranking.ts": [
       "rankSocialFeed",
+      "explainSocialFeedItem",
       "authorAffinity",
       "topicAffinity",
       "realEngagement"

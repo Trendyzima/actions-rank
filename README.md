@@ -1,5 +1,7 @@
 # Actions Rank — Testagram integration contract
 
+> **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
+
 **Status: fused into Testagram's authoritative repository.**
 
 Actions Rank is the automation and discovery initiative for Testagram. Its production implementation is maintained in the authoritative application repository:
@@ -20,7 +22,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, Cloudflare Worker byte-range video streaming with upstream redirects rejected, no R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
-| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, freshness and trusted personalized Fediverse discovery; Following remains chronological |
+| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, freshness and trusted personalized Fediverse discovery; Following is strictly newest-first across Blogger and Fediverse sources; For You exposes the observable reasons behind personalized placement |
 | Operational health and weekly report | GitHub Actions in the main repository |
 | Cross-repository integration guard | This repository's GitHub Actions workflow |
 
