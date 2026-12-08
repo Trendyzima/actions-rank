@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 25**
+**Machine-readable contract version: 26**
 
 ## Purpose
 
@@ -177,3 +177,10 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - CSV export includes only the currently visible recent records and contains transaction ID, supporter, offer, amount, platform fee, creator net, status and timestamp. It does not fetch or imply access to records outside the dashboard response.
 - Existing payment activation and reconciliation invariants remain unchanged: pending intents are not earned income, payment confirmation still requires the existing validated provider callback and balanced journal, and no payout capability is introduced.
 - Main owns the creator ledger and personal financial data. Actions Rank checks the UI and CI contract only.
+
+
+## Community discussion discovery (contract version 26)
+
+- Community discussion feeds support local search by post text and member display name, plus newest/oldest sorting. Pinned discussions remain ahead of unpinned posts regardless of chronological sort.
+- Search and sort reset when the active community changes. The controls operate only on posts returned by the existing authorized API; private-community membership enforcement remains server-side and unchanged.
+- A dedicated community discussion discovery regression is required in Testagram CI. Main owns the community data, permissions, moderation and runtime.

@@ -91,6 +91,9 @@ jobs:
       - name: Run creator transaction ledger studio regression
         working-directory: testagram-source
         run: npm run test:creator-ledger-studio
+      - name: Run community discussion discovery regression
+        working-directory: testagram-source
+        run: npm run test:community-discussion-discovery
       - name: Run personalized social feed ranking regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_social_feed_ranking.mjs
@@ -132,7 +135,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 25,
+              "contract_version": 26,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
