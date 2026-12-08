@@ -48,6 +48,9 @@ jobs:
       - name: Run personalized social feed ranking regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_social_feed_ranking.mjs
+      - name: Run chronological Following and organic feed regression
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_organic_feed.mjs
       - name: Run Testagram cache and scaling regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'cache_scaling_test.py' -v
