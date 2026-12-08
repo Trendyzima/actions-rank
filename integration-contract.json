@@ -372,7 +372,7 @@
     "avatar_source": "member_profile_branding_then_google_identity_fallback",
     "member_api_avatar_field": "effective_avatar_url",
     "authenticated_identity_avatar": "effective_avatar_url",
-    "activitypub_actor_icon": "https_https_image",
+    "activitypub_actor_icon": "https_image",
     "image_failure_fallback": "accessible_initials",
     "identity_and_privacy_invariants": [
       "google_sign_in_identity_unchanged",
