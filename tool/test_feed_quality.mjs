@@ -107,6 +107,14 @@ assert.ok(deduped.some(item => item.id === "independent"), "independent local re
 assert.equal(deduped.filter(item => item.title === "Good morning").length, 2, "short generic titles are preserved");
 assert.equal(rankSocialFeed(duplicateInventory.slice(2), { now, deduplicateNearDuplicates: false }).length, 5, "custom-feed callers can opt out of near-duplicate suppression");
 
+
+  const crossSourceCopies = [
+    { id: "blogger-copy", title: "Community volunteers organize a nationwide digital skills programme for young creators", labels: ["Community", "Technology"], sourceKey: "blogger", authorKey: "creator-x", published },
+    { id: "fediverse-copy", title: "Community volunteers organize a nationwide digital skills programme for young creators", labels: ["Community", "Technology"], sourceKey: "federation", authorKey: "creator-y", published },
+  ];
+  assert.equal(rankSocialFeed(crossSourceCopies, { now }).length, 1, "strong cross-source copies collapse only when topics also agree");
+  assert.equal(rankSocialFeed(crossSourceCopies, { now, deduplicateNearDuplicates: false }).length, 2, "custom feeds can opt out of near-duplicate suppression");
+
 } else {
   console.log("Duplicate-suppression benchmark is waiting for the authoritative Testagram runtime upgrade.");
 }
