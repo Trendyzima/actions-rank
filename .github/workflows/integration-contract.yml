@@ -282,8 +282,9 @@ jobs:
           conversation_migration = source / "worker/migrations/20261208_recursive_social_comment_replies.sql"
           if not conversation_migration.is_file():
               raise SystemExit("Recursive conversation D1 migration is missing.")
+          conversation_migration_sql = conversation_migration.read_text(encoding="utf-8")
           for token in ("parent_reply_id", "idx_social_comment_replies_parent_reply"):
-              if token not in conversation_schema or token not in conversation_migration:
+              if token not in conversation_schema or token not in conversation_migration_sql:
                   raise SystemExit("Recursive conversation schema/migration is incomplete: " + token)
           for token in ("beforeCreatedAt", "nextCursor", "parentReplyId", "WITH RECURSIVE reply_tree"):
               if token not in conversation_worker:
