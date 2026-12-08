@@ -105,7 +105,7 @@ jobs:
         run: node --experimental-strip-types tool/test_trending_velocity.mjs
       - name: Run hashtag discovery studio regression
         working-directory: testagram-source
-        run: npm run test:hashtag-discovery
+        run: node tool/test_hashtag_discovery.mjs
       - name: Run exposure-aware feed session regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_feed_session.mjs
