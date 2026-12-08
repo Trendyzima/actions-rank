@@ -53,7 +53,8 @@
     "docs/SOCIAL_DISCOVERY.md",
     "tests/social_conversations_test.py",
     "worker/migrations/20261208_recursive_social_comment_replies.sql",
-    "tool/test_social_engagement_ui.mjs"
+    "tool/test_social_engagement_ui.mjs",
+    "tests/__init__.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
