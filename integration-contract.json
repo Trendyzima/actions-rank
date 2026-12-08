@@ -328,7 +328,7 @@
       "generateGeminiText",
       "x-goog-api-key",
       "AbortSignal.timeout(20_000)",
-      "Provider response bodies"
+      "Never expose provider response bodies"
     ],
     "docs/GEMINI_INTEGRATION.md": [
       "wrangler secret put GEMINI_API_KEY",
