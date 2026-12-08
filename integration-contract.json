@@ -207,8 +207,7 @@
       "(commentCountState[p.url]||0).toLocaleString()",
       "(bookmarkCountState[p.url]||0).toLocaleString()",
       "(quoteCountState[p.url]||0).toLocaleString()",
-      "federationCandidates",
-      "matchedReadingTopics"
+      "federationCandidates"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
