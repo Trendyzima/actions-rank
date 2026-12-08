@@ -16,28 +16,49 @@ const candidates = Array.from({ length: 36 }, (_, index) => {
     labels: ["Topic " + topic],
     published,
     authorKey: "https://creator-" + author + ".example/profile",
+    sourceKey: author < 6 ? "blogger" : "federation",
   };
 });
-const diversified = rankSocialFeed(candidates, { now, maxPerAuthor: 2, maxPerTopic: 4 });
+const diversified = rankSocialFeed(candidates, { now, maxPerAuthor: 2, maxPerTopic: 4, maxPerSource: 6 });
 const lead = diversified.slice(0, 10);
 const authorCounts = new Map();
 const topicCounts = new Map();
+const sourceCounts = new Map();
 for (const item of lead) {
   authorCounts.set(item.authorKey, (authorCounts.get(item.authorKey) || 0) + 1);
   const topic = item.labels[0];
   topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+  sourceCounts.set(item.sourceKey, (sourceCounts.get(item.sourceKey) || 0) + 1);
 }
 assert.equal(lead.length, 10, "benchmark must produce a full ten-item lead");
 assert.ok([...authorCounts.values()].every(count => count <= 2), "no creator dominates the ten-item lead");
 assert.ok([...topicCounts.values()].every(count => count <= 4), "no topic dominates the ten-item lead");
 assert.ok(authorCounts.size >= 5, "top ten should contain at least five distinct creators");
 assert.ok(topicCounts.size >= 3, "top ten should contain at least three distinct topics");
+assert.ok(sourceCounts.get("blogger") <= 6, "Blogger cannot dominate a mixed-source lead");
+assert.ok(sourceCounts.get("federation") >= 4, "Fediverse receives meaningful exposure when inventory exists");
 
 const fatigue = rankSocialFeed([
   { id: "seen", title: "Same topic", labels: ["Technology"], published, authorKey: "creator-a" },
   { id: "fresh", title: "Same topic", labels: ["Technology"], published, authorKey: "creator-a" },
 ], { now, recentlySeenIds: ["seen"] });
 assert.equal(fatigue[0].id, "fresh", "a recent impression is downweighted against an equivalent unseen post");
+
+
+const freshInventory = Array.from({ length: 8 }, (_, index) => ({
+  id: "fresh-" + index,
+  title: "New discovery " + index,
+  labels: ["New topic " + index],
+  authorKey: "fresh-author-" + index,
+  sourceKey: index % 2 ? "federation" : "blogger",
+  published,
+}));
+const repeatCooldown = rankSocialFeed([
+  { id: "seen-favourite", title: "Previously viewed favourite", labels: ["Technology"], authorKey: "favourite-creator", sourceKey: "blogger", published },
+  ...freshInventory,
+], { now, recentlySeenIds: ["seen-favourite"], followedAuthors: ["favourite-creator"], followedTopics: ["Technology"], maxPerSource: 6 });
+assert.ok(repeatCooldown.slice(0, 8).every(item => item.id !== "seen-favourite"), "eight fresh candidates outrank a strong previously seen favourite");
+assert.equal(repeatCooldown[8].id, "seen-favourite", "previously seen content remains available after fresh inventory is exhausted");
 
 const muted = rankSocialFeed([
   { id: "title-muted", title: "Artificial Intelligence in public services", labels: [], published },
@@ -57,9 +78,12 @@ console.log(JSON.stringify({
   leadItems: lead.length,
   distinctCreators: authorCounts.size,
   distinctTopics: topicCounts.size,
+  distinctSources: sourceCounts.size,
+  maxSourceExposure: Math.max(...sourceCounts.values()),
   maxCreatorExposure: Math.max(...authorCounts.values()),
   maxTopicExposure: Math.max(...topicCounts.values()),
   recentlySeenPostDownranked: fatigue[0].id === "fresh",
+  freshInventoryCooldown: repeatCooldown.slice(0, 8).every(item => item.id !== "seen-favourite"),
   mutedTitleAndSemanticTopicsExcluded: muted.length === 1,
   followedTopicRankedFirst: followed[0].id === "followed",
 }, null, 2));

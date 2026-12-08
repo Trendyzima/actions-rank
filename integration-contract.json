@@ -1,5 +1,5 @@
 {
-  "contract_version": 19,
+  "contract_version": 20,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -185,7 +185,6 @@
       "preferPostMedia",
       "testagram:not-interested",
       "testagram:preferred-media",
-      "watchedAuthors:videoHistory",
       "pendingFeedRefreshRef",
       "feedSessionActiveRef",
       "activeFeedVideosRef",
@@ -225,7 +224,16 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}"
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
+      "maxPerSource:6",
+      "sourceKey:entry.source",
+      "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
+      "geminiFeedTopics[feedAiKey(\"federation\",post.url)]",
+      "document.addEventListener(\"visibilitychange\",handleVisibility)",
+      "notInterestedIds:accountLearningReady?notInterestedIds:[]",
+      "preferredMedia:accountLearningReady?preferredMedia:[]",
+      "videoHistoryAccount===activeAccountKey?videoHistory:[]",
+      "testagram:video-history:\"+encodeURIComponent(accountKey)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -328,7 +336,12 @@
       "matchedReadingTopics",
       "normalizeTopic",
       "matchesMutedTopic",
-      "normalizedTitle"
+      "normalizedTitle",
+      "sourceKey?: string",
+      "maxPerSource?: number",
+      "prioritizeFresh",
+      "sourceCounts",
+      "excludeIds?: string[]"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "feedTopicCacheKey",
@@ -337,7 +350,9 @@
       "expires_at>CURRENT_TIMESTAMP",
       "datetime('now','+7 days')",
       "cachedCount",
-      "test_account_feed_learning_sync_is_scoped_bounded_and_time_limited"
+      "test_account_feed_learning_sync_is_scoped_bounded_and_time_limited",
+      "test_gemini_semantic_topics_feed_trending_velocity_uses_source_scoped_cache_keys",
+      "test_for_you_ranking_uses_explicit_affinity_and_keeps_following_separate"
     ],
     "tool/test_social_feed_ranking.mjs": [
       "aiTopics",
@@ -431,6 +446,10 @@
       "readAuthors",
       "engagedTopics",
       "sustained visible reading"
+    ],
+    "tests/cache_scaling_test.py": [
+      "testagram:video-history:\"+encodeURIComponent(accountKey)",
+      "videoHistoryAccount"
     ]
   },
   "required_scaling_files": [
