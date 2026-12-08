@@ -74,6 +74,15 @@ jobs:
       - name: Run secure Gemini provider regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_gemini_provider.mjs
+      - name: Run emerging topic velocity regression
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_trending_velocity.mjs
+      - name: Run exposure-aware feed session regression
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_feed_session.mjs
+      - name: Run Gemini feed topic validation regression
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_gemini_feed_topics.mjs
       - name: Run chronological Following and organic feed regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_organic_feed.mjs
@@ -100,7 +109,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 13,
+              "contract_version": 14,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
