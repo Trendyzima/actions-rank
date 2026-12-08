@@ -193,7 +193,9 @@
       "federatedDiscoveryPosts.map",
       "aiTopics:geminiFeedTopics",
       "readAuthors:exposureSignals.readAuthors",
-      "engagedTopics:exposureSignals.engagedTopics"
+      "engagedTopics:exposureSignals.engagedTopics",
+      "federationCandidates",
+      "matchedReadingTopics"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -341,7 +343,8 @@
       "exposurePenalty",
       "aiTopics",
       "aiTopicAffinity",
-      "Gemini found related subjects"
+      "Gemini found related subjects",
+      "matchedReadingTopics"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "test_user_feed_preferences_are_account_scoped_and_persisted",
