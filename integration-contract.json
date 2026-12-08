@@ -1,5 +1,5 @@
 {
-  "contract_version": 23,
+  "contract_version": 24,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -71,7 +71,8 @@
     "src/home-discovery.tsx",
     "tool/test-member-profile-studio.mjs",
     "tool/test-marketplace-discovery.mjs",
-    "tool/test_video_experience.mjs"
+    "tool/test_video_experience.mjs",
+    "tool/test_question_answer_discovery.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -122,7 +123,8 @@
       "python3 -m unittest tests.social_conversations_test -v",
       "node --experimental-strip-types tool/test_home_discovery_ui.mjs",
       "npm run test:marketplace-discovery",
-      "node --test tool/test_video_experience.mjs"
+      "node --test tool/test_video_experience.mjs",
+      "npm run test:question-answer-discovery"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -253,7 +255,17 @@
       "exportVideoHistory",
       "testagram-video-history.json",
       "Most recently watched",
-      "https?:\\/\\//i.test(x.url)"
+      "https?:\\/\\//i.test(x.url)",
+      "answerSearch",
+      "answerSort",
+      "visibleAnswers",
+      "Search answer text or contributor",
+      "Featured and accepted first",
+      "Highest score",
+      "Newest first",
+      "Oldest first",
+      "No answers match that search",
+      "setAnswerSearch(\"\");setAnswerSort(\"recommended\")"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -522,6 +534,10 @@
       "video-history-remove",
       "video-history-tools",
       "video-history-heading"
+    ],
+    "src/style.css": [
+      "answer-discovery-tools",
+      "answer-discovery-empty"
     ]
   },
   "required_scaling_files": [
