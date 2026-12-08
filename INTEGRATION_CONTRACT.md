@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 27**
+**Machine-readable contract version: 28**
 
 ## Purpose
 
@@ -191,3 +191,9 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - Creator ledger CSV serialization is implemented in the shared `src/csv-export.ts` utility and behaviorally tested. It quotes cells, doubles embedded quotes, and neutralizes spreadsheet formula triggers including equals, plus, minus and at-sign prefixes, including whitespace/control-character prefixes.
 - Exports retain UTF-8 BOM and CRLF compatibility and revoke the temporary object URL after the browser has had time to start the download.
 - The Creator Studio regression tests verify actual serializer output for malicious formula-like names, control-character prefixes, commas, embedded quotes and complete CSV output. The authenticated ledger scope and existing payment-state semantics remain unchanged.
+
+
+## Marketplace runtime-file enforcement (contract version 28)
+
+- The authoritative Testagram runtime must include both `src/marketplace.tsx` and `src/marketplace.css` alongside the existing profile publication studio and marketplace discovery regression tests.
+- Actions Rank validates these runtime paths through the machine-readable `required_runtime_files` list; it does not own or duplicate marketplace UI, product data, cart/order APIs, or payment processing.
