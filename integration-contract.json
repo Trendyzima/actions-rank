@@ -380,7 +380,7 @@
     "tool/test_trending_velocity.mjs": [
       "rankTrendingVelocity",
       "label phrases are ranked",
-      "distinct public posts",
+      "duplicate IDs count once",
       "stale topics do not enter current trends",
       "ranking is deterministic"
     ],
