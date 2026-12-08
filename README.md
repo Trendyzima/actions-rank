@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, two-hour community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -22,6 +22,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, Cloudflare Worker byte-range video streaming with upstream redirects rejected, no R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
+| Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
 | Member identity photos | Effective profile-photo overrides across authenticated identity, discovery, replies, messaging, creator surfaces and HTTPS ActivityPub actor icons; Google identity fallback and privacy/actor-ID invariants remain intact |
 | Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, reading/exposure fatigue controls, creator/topic diversity, emerging-topic velocity, Gemini semantic topic enrichment and trusted personalized Fediverse discovery; Following remains strictly newest-first across Blogger and Fediverse sources; For You exposes observable placement reasons |
 | Operational health and weekly report | GitHub Actions in the main repository |
