@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 12**
+**Machine-readable contract version: 13**
 
 ## Purpose
 
@@ -105,3 +105,12 @@ Contract version 8 checks the community knowledge implementation across the auth
 - Following is strictly newest-first across Blogger and Fediverse sources. It does not use source interleaving or followed-network popularity priority.
 - A custom feed explicitly configured as latest-first bypasses For You re-ranking.
 - Actions Rank checks the explanation and chronological ordering functions and runs the organic-feed regression test from the authoritative repository.
+
+
+## Feedback-aware and diverse For You ranking (contract version 13)
+
+- For You combines explicit follows/topics with bounded recent watch-history, reading, engaged-topic and preferred-media signals when available.
+- Explicit Not interested feedback and muted authors/topics are excluded from the candidate set. Muted accounts remain governed by the existing account-level mute/block controls.
+- A diversity pass caps the leading ranked set at two posts per creator and four per topic before deferred eligible items are appended; relevance is not replaced by a rigid source quota.
+- Following remains strictly chronological. Custom latest-first feeds bypass For You ranking.
+- The runtime persists user feedback and preferences in its existing user-controlled preference mechanism; Actions Rank only verifies the contract and owns no runtime or user data.
