@@ -50,7 +50,10 @@
     "src/social-feed-ranking.ts",
     "tool/test_social_feed_ranking.mjs",
     "tests/social_discovery_personalized_feeds_test.py",
-    "docs/SOCIAL_DISCOVERY.md"
+    "docs/SOCIAL_DISCOVERY.md",
+    "worker/gemini.ts",
+    "tool/test_gemini_provider.mjs",
+    "docs/GEMINI_INTEGRATION.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -151,11 +154,20 @@
       "preferPostMedia",
       "testagram:not-interested",
       "testagram:preferred-media",
-      "watchedAuthors:videoHistory"
+      "watchedAuthors:videoHistory",
+      "pendingFeedRefreshRef",
+      "feedSessionActiveRef",
+      "activeFeedVideosRef",
+      "Math.floor(Date.now()/600000)",
+      "interleaveResurfacedFeed",
+      "runGeminiAssist",
+      "/api/ai/creator-assist",
+      "Improve with Gemini",
+      "Suggest hashtags"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
-      "twoHourBucket",
+      "tenMinuteBucket",
       "isHttpsUrl",
       "sortCommunityFeedChronologically"
     ],
@@ -215,7 +227,10 @@
       "u.searchParams.get(\"cursor\")||0",
       "candidate multipart protocol must first pass",
       "probeRequired:true",
-      "supported:false"
+      "supported:false",
+      "if(p===\"/api/ai/creator-assist\"&&r.method===\"POST\")",
+      "GEMINI_API_KEY",
+      "gemini-assist"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -279,7 +294,10 @@
       "notInterestedIds",
       "preferredMedia",
       "maxPerAuthor",
-      "maxPerTopic"
+      "maxPerTopic",
+      "interleaveResurfacedFeed",
+      "FeedResurfaceOptions",
+      "afterHours"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "test_user_feed_preferences_are_account_scoped_and_persisted",
@@ -292,7 +310,8 @@
       "rankSocialFeed",
       "followedAuthors",
       "followedTopics",
-      "engagement is capped"
+      "engagement is capped",
+      "Ten-minute freshness and deterministic resurfacing regressions passed."
     ],
     "tool/browser_acceptance.mjs": [
       "rightRailVisible",
@@ -304,6 +323,20 @@
       "social-discovery-rail",
       "@media(min-width:1360px)",
       "@media(max-width:1199px)"
+    ],
+    "worker/gemini.ts": [
+      "generateGeminiText",
+      "x-goog-api-key",
+      "AbortSignal.timeout(20_000)",
+      "Never expose provider response bodies"
+    ],
+    "docs/GEMINI_INTEGRATION.md": [
+      "wrangler secret put GEMINI_API_KEY",
+      "browser clients never receive the Gemini API key",
+      "Feed enrichment"
+    ],
+    "tool/test_gemini_provider.mjs": [
+      "Gemini provider authentication, request contract and error privacy tests passed."
     ]
   },
   "required_scaling_files": [
