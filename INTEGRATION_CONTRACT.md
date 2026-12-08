@@ -74,6 +74,7 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 - The ActivityPub profile must validate and reconcile signed `Create`, `Update`, `Follow`, `Accept`, `Reject`, `Undo`, `Delete`, `Like`, and `Announce` activities.
 - Inbound Note updates must be attributed to the signing actor and must immediately clear public content when visibility is downgraded.
 - Outbound edits preserve the original Note ID and use `Update`; unchanged posts are not redelivered.
+- Mastodon Authorized Fetch actor GETs are signed with the actual local recipient actor key using `(request-target) host date`; POST deliveries continue to sign the SHA-256 body digest.
 - The main Worker remains the only inbox/outbox, persistence and delivery runtime.
 
 - The production runtime owns all actor routes, identity, follow state, moderation, storage and delivery queues.
