@@ -1,5 +1,5 @@
 {
-  "contract_version": 17,
+  "contract_version": 18,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -65,7 +65,8 @@
     "worker/migrations/20261208_social_action_counts.sql",
     "worker/migrations/20261208_feed_engagement_versions.sql",
     "tests/social_conversations_test.py",
-    "tool/test_social_engagement_ui.mjs"
+    "tool/test_social_engagement_ui.mjs",
+    "worker/schema.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -205,7 +206,9 @@
       "quoteCountState",
       "(commentCountState[p.url]||0).toLocaleString()",
       "(bookmarkCountState[p.url]||0).toLocaleString()",
-      "(quoteCountState[p.url]||0).toLocaleString()"
+      "(quoteCountState[p.url]||0).toLocaleString()",
+      "federationCandidates",
+      "matchedReadingTopics"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -298,7 +301,8 @@
       "aiTopicAffinity",
       "Gemini found related subjects",
       "readAuthors",
-      "engagedTopics"
+      "engagedTopics",
+      "matchedReadingTopics"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "feedTopicCacheKey",
