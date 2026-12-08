@@ -70,7 +70,9 @@
     "tool/test_home_discovery_ui.mjs",
     "src/home-discovery.tsx",
     "tool/test-member-profile-studio.mjs",
-    "tool/test-marketplace-discovery.mjs"
+    "tool/test-marketplace-discovery.mjs",
+    "src/marketplace.tsx",
+    "src/marketplace.css"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
