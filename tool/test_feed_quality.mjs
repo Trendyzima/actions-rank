@@ -87,3 +87,19 @@ console.log(JSON.stringify({
   mutedTitleAndSemanticTopicsExcluded: muted.length === 1,
   followedTopicRankedFirst: followed[0].id === "followed",
 }, null, 2));
+
+const duplicateInventory = [
+  { id: "canonical-a", title: "A detailed canonical post", labels: ["Technology"], sourceKey: "blogger", canonicalUrl: "https://www.testagram.site/posts/1?utm_campaign=home", authorKey: "creator-a", published },
+  { id: "canonical-b", title: "A different title from a duplicate delivery", labels: ["Technology"], sourceKey: "federation", canonicalUrl: "https://www.testagram.site/posts/1", authorKey: "creator-b", published },
+  { id: "rewrite-a", title: "Kenyan creators are building a stronger digital economy with local technology", labels: ["Kenya", "Technology"], authorKey: "creator-c", published },
+  { id: "rewrite-b", title: "Kenyan creators are building a stronger digital economy with local technology today", labels: ["Kenya", "Technology"], authorKey: "creator-c", published },
+  { id: "independent", title: "Kenyan farmers are using mobile tools to improve crop yields across counties", labels: ["Kenya", "Agriculture"], authorKey: "creator-d", published },
+  { id: "greeting-a", title: "Good morning", labels: [], authorKey: "creator-e", published },
+  { id: "greeting-b", title: "Good morning", labels: [], authorKey: "creator-f", published },
+];
+const deduped = rankSocialFeed(duplicateInventory, { now });
+assert.equal(deduped.filter(item => item.id === "canonical-a" || item.id === "canonical-b").length, 1, "canonical URLs are normalized before duplicate filtering");
+assert.equal(deduped.filter(item => item.id === "rewrite-a" || item.id === "rewrite-b").length, 1, "near-identical posts by one creator are collapsed");
+assert.ok(deduped.some(item => item.id === "independent"), "independent local reporting remains eligible");
+assert.equal(deduped.filter(item => item.title === "Good morning").length, 2, "short generic titles are preserved");
+assert.equal(rankSocialFeed(duplicateInventory.slice(2), { now, deduplicateNearDuplicates: false }).length, 5, "custom-feed callers can opt out of near-duplicate suppression");
