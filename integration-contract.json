@@ -127,8 +127,7 @@
       "Apply feed engagement cache-version table",
       "idx_saved_posts_post",
       "feed_engagement_versions",
-      "feed_topic_annotations",
-      "idx_feed_topic_annotations_expiry"
+      "feed_topic_annotations"
     ]
   },
   "required_federation_files": [
