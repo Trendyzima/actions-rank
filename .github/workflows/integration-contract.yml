@@ -8,16 +8,39 @@ on:
     # Reconcile all three repositories without a VPS; GitHub Actions may start a few minutes late.
     - cron: "23 */2 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [feed-impulse]
 permissions:
   contents: read
 concurrency:
-  group: actions-rank-contract-${{ github.ref }}
+  group: actions-rank-contract-${{ github.event.client_payload.signal_id || github.ref }}
   cancel-in-progress: true
 jobs:
   validate-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Validate feed impulse envelope
+        if: github.event_name == 'repository_dispatch'
+        env:
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          payload = json.loads(os.environ['PAYLOAD'])
+          required = ('signal_id', 'signal_type', 'occurred_at', 'source')
+          missing = [key for key in required if not isinstance(payload.get(key), str) or not payload[key].strip()]
+          if missing:
+              raise SystemExit('Invalid feed impulse; missing: ' + ', '.join(missing))
+          if len(payload['signal_id']) > 128 or len(payload['signal_type']) > 48 or len(payload['source']) > 48:
+              raise SystemExit('Feed impulse envelope exceeds bounds')
+          if not re.fullmatch(r'[a-zA-Z0-9._:-]+', payload['signal_id']):
+              raise SystemExit('Invalid signal_id format')
+          allowed = {'post_created', 'reply_created', 'engagement_burst', 'topic_velocity', 'scheduled_refresh'}
+          if payload['signal_type'] not in allowed:
+              raise SystemExit('Unsupported feed impulse type')
+          print('Accepted bounded feed impulse:', payload['signal_id'], payload['signal_type'], payload['source'])
+          PY
       - name: Checkout Actions Rank contract
         uses: actions/checkout@v4
         with:
