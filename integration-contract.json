@@ -1,5 +1,5 @@
 {
-  "contract_version": 20,
+  "contract_version": 21,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -67,7 +67,8 @@
     "tests/social_conversations_test.py",
     "tool/test_social_engagement_ui.mjs",
     "worker/schema.sql",
-    "tool/test_home_discovery_ui.mjs"
+    "tool/test_home_discovery_ui.mjs",
+    "src/home-discovery.tsx"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -233,7 +234,9 @@
       "notInterestedIds:accountLearningReady?notInterestedIds:[]",
       "preferredMedia:accountLearningReady?preferredMedia:[]",
       "videoHistoryAccount===activeAccountKey?videoHistory:[]",
-      "testagram:video-history:\"+encodeURIComponent(accountKey)"
+      "testagram:video-history:\"+encodeURIComponent(accountKey)",
+      "accountKey={accountUser?.id||\"anonymous\"}",
+      "followedTopics={topics.filter(topic=>topic.following).map(topic=>topic.name)}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -276,7 +279,10 @@
       "if(p===\"/api/feed-learning\"&&(r.method===\"GET\"||r.method===\"PUT\"))",
       "user_feed_learning",
       "readAuthors",
-      "engagedTopics"
+      "engagedTopics",
+      "AS is_following",
+      "ORDER BY is_following DESC,followers DESC",
+      "page_follows f WHERE f.page_id=p.id AND f.user_id=?"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -352,7 +358,8 @@
       "cachedCount",
       "test_account_feed_learning_sync_is_scoped_bounded_and_time_limited",
       "test_gemini_semantic_topics_feed_trending_velocity_uses_source_scoped_cache_keys",
-      "test_for_you_ranking_uses_explicit_affinity_and_keeps_following_separate"
+      "test_for_you_ranking_uses_explicit_affinity_and_keeps_following_separate",
+      "test_home_discovery_studio_merges_sources_and_prioritizes_member_interests"
     ],
     "tool/test_social_feed_ranking.mjs": [
       "aiTopics",
@@ -450,6 +457,16 @@
     "tests/cache_scaling_test.py": [
       "testagram:video-history:\"+encodeURIComponent(accountKey)",
       "videoHistoryAccount"
+    ],
+    "src/home-discovery.tsx": [
+      "const publicationJobs: Array<Promise<Publication[]>> = [",
+      "setPublications(allPublications)",
+      "Number(Boolean(b.is_following))",
+      "normalized.includes(\" \" + topic + \" \")",
+      "visiblePublications.map(post =>",
+      "[apiBase, signedIn, accountKey]",
+      "loadedAccountKey !== accountKey",
+      "Promise.allSettled(publicationJobs)"
     ]
   },
   "required_scaling_files": [
