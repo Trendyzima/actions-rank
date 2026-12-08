@@ -33,6 +33,8 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 - Semantic annotations are content-only, SHA-256 keyed and shared across members. D1 caches them for seven days and prunes expired entries; member preferences and reading signals are never part of the shared cache key.
 - Testagram's deterministic ranker applies only a small semantic affinity when an AI-derived subject overlaps a member's explicitly followed or engaged topics. Explicit follows, blocks, mutes, negative feedback, privacy, freshness and creator/topic diversity remain authoritative.
 - The same semantic enrichment applies to eligible Blogger and public Fediverse posts. Private, blocked, moderated and otherwise ineligible content must be filtered before ranking and must never be sent to Gemini.
+- Gemini batches alternate Blogger and Fediverse candidates within the bounded request size so a larger source cannot starve the other.
+- “Why this post?” explanations disclose when semantic subjects match either followed topics or sustained reading interests.
 - Reading affinity is based on sustained visible time (at least eight seconds per creator or five seconds per topic within the recent exposure window); brief impressions do not become preferences.
 - If Gemini is unavailable or rate-limited, existing deterministic ranking continues without semantic annotations. Following remains chronological and is never AI-ranked.
 
