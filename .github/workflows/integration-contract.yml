@@ -292,7 +292,7 @@ jobs:
           for token in ("parentReplyId?: string", "inReplyTo: directParentObjectId"):
               if token not in conversation_federation:
                   raise SystemExit("Federated nested reply parent is not preserved: " + token)
-          if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow.read_text(encoding="utf-8"):
+          if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow:
               raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
           print("Actions Rank contract passed.")
           print("Verified the authoritative Testagram runtime, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-hour organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
