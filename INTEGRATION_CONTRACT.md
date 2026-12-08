@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 22**
+**Machine-readable contract version: 23**
 
 ## Purpose
 
@@ -155,3 +155,10 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - Existing private-profile visibility checks remain authoritative: private post/media collections and derived topics are not exposed until the viewer is authorized to see the profile's content.
 - Marketplace discovery adds client-side KSh budget bounds and sorting over the real server-returned product set, product quick view, and comparison of up to three listings by price, category, stock and seller. Compare and quick-view actions continue to use the existing cart and order APIs; no payment capability or new backend endpoint is introduced.
 - The authoritative Testagram CI runs dedicated profile and marketplace regression tests. Actions Rank validates the required source files, UI contracts and CI wiring only; it owns no profile, product, cart, member or payment data.
+
+
+## Personal video watch-history studio (contract version 23)
+
+- The vertical video feed continues to use intersection-gated playback, pauses when hidden, and respects reduced-motion preferences. The watch-history workspace supports search by title/creator, newest/oldest/most-replayed sorting, individual removal, clear-all and JSON export.
+- Repeat-play counts are recorded for native video playback. Local history parsing validates HTTP(S) post URLs and timestamps, bounds stored text and counts, and normalizes optional fields. The active account key gates history display and navigation counts to prevent cross-account display during identity transitions.
+- Watch history remains device-local and is not represented as cloud-synchronized. Actions Rank checks the runtime and regression coverage; Main remains the sole runtime and personal-data owner.
