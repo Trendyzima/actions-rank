@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 27 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 28 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -24,6 +24,8 @@ The runtime is not duplicated here. The machine-readable integration contract is
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Gemini semantic feed enrichment | Shared seven-day content-only topic cache, weak explainable AI subject affinity, and sustained-reading creator/topic signals; Testagram retains final ranking authority |
 | Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
+| Notification center | Search and filter unread/social/content/commerce activity, sort by time and preserve existing mark-read actions; lazily loaded |
+| Private messaging inbox | Search conversations by member/message preview, filter unread conversations, keep thread/read-receipt/composer handlers in Main and lazy-load the inbox |
 | Community discussion discovery | Search discussions by text/member and sort by chronology while pinned posts stay first; filters reset between communities and private-community authorization remains server-side |
 | Creator transaction ledger | Authenticated recent payment records with supporter/offer/ID search, status filters, date/amount sorting and visible-record CSV export with spreadsheet-formula injection protection; pending intents remain distinct from confirmed earnings |
 | Question answer discovery | Search answers by contributor or text; sort featured/accepted, score or chronology; reset filters between questions; distinguish empty answers from no search matches |
