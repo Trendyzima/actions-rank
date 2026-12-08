@@ -466,7 +466,13 @@
       "visiblePublications.map(post =>",
       "[apiBase, signedIn, accountKey]",
       "loadedAccountKey !== accountKey",
-      "Promise.allSettled(publicationJobs)"
+      "Promise.allSettled(publicationJobs)",
+      "accountKey: string",
+      "setLoadedAccountKey(accountKey)",
+      "source_followed: Number(Boolean(page.is_following))"
+    ],
+    ".github/workflows/deploy-worker.yml": [
+      "pagesData.pages.some(page => Number(page.is_following) !== 0)"
     ]
   },
   "required_scaling_files": [
