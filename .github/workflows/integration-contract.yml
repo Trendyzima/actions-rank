@@ -118,7 +118,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 17,
+              "contract_version": 18,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -168,12 +168,15 @@ jobs:
 
 
           semantic_ranker = Path("testagram-source/src/social-feed-ranking.ts").read_text(encoding="utf-8")
+          app = Path("testagram-source/src/main.tsx").read_text(encoding="utf-8")
           feed_session = Path("testagram-source/src/feed-session.ts").read_text(encoding="utf-8")
           topic_worker = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
           for source, token, label in [
               (semantic_ranker, "aiTopics", "bounded Gemini semantic subjects"),
               (semantic_ranker, "aiTopicAffinity", "weak AI-only affinity"),
               (semantic_ranker, "Gemini found related subjects", "explainable semantic relevance"),
+              (semantic_ranker, "matchedReadingTopics", "reading-interest explanation"),
+              (app, "federationCandidates", "balanced Blogger and Fediverse AI enrichment batches"),
               (feed_session, "readAuthors", "sustained reading creator signals"),
               (feed_session, "engagedTopics", "sustained reading topic signals"),
               (topic_worker, "feedTopicCacheKey", "content-only semantic cache key"),
