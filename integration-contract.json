@@ -1,5 +1,5 @@
 {
-  "contract_version": 13,
+  "contract_version": 14,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -53,7 +53,13 @@
     "docs/SOCIAL_DISCOVERY.md",
     "worker/gemini.ts",
     "tool/test_gemini_provider.mjs",
-    "docs/GEMINI_INTEGRATION.md"
+    "docs/GEMINI_INTEGRATION.md",
+    "src/trending-velocity.ts",
+    "tool/test_trending_velocity.mjs",
+    "src/feed-session.ts",
+    "tool/test_feed_session.mjs",
+    "worker/feed-topic-ai.ts",
+    "tool/test_gemini_feed_topics.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -81,7 +87,10 @@
       "python3 -m unittest discover -s tests -p '*_test.py' -v",
       "tool/test_social_feed_ranking.mjs",
       "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
-      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v",
+      "tool/test_trending_velocity.mjs",
+      "tool/test_feed_session.mjs",
+      "tool/test_gemini_feed_topics.mjs"
     ],
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
@@ -91,7 +100,10 @@
       "node --test tool/test_internal_post_navigation.mjs",
       "tool/test_social_feed_ranking.mjs",
       "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
-      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v",
+      "tool/test_trending_velocity.mjs",
+      "tool/test_feed_session.mjs",
+      "tool/test_gemini_feed_topics.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -163,7 +175,16 @@
       "runGeminiAssist",
       "/api/ai/creator-assist",
       "Improve with Gemini",
-      "Suggest hashtags"
+      "Suggest hashtags",
+      "rankTrendingVelocity",
+      "trendingVelocity",
+      "geminiFeedTopics",
+      "readFeedExposures",
+      "recentlySeenIds",
+      "mutedAuthors:mutedUsers.map(item=>item.profile_url||\"\").filter(Boolean)",
+      "mutedTopics:mutedKeywords",
+      "[data-testagram-post]",
+      "requestAnimationFrame(()=>requestAnimationFrame"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -297,7 +318,11 @@
       "maxPerTopic",
       "interleaveResurfacedFeed",
       "FeedResurfaceOptions",
-      "afterHours"
+      "afterHours",
+      "recentlySeenIds",
+      "recentAuthorCounts",
+      "recentTopicCounts",
+      "exposurePenalty"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "test_user_feed_preferences_are_account_scoped_and_persisted",
@@ -337,6 +362,38 @@
     ],
     "tool/test_gemini_provider.mjs": [
       "Gemini provider authentication, request contract and error privacy tests passed."
+    ],
+    "src/trending-velocity.ts": [
+      "rankTrendingVelocity",
+      "windowHours",
+      "baselineDays",
+      "currentPosts",
+      "previousPosts",
+      "velocityPerHour",
+      "growthRatio",
+      "acceleration",
+      "uniqueAuthors",
+      "emerging",
+      "minimumPosts",
+      "minimumAuthors"
+    ],
+    "tool/test_trending_velocity.mjs": [
+      "rankTrendingVelocity",
+      "label phrases are ranked",
+      "distinct public posts",
+      "stale topics do not enter current trends",
+      "ranking is deterministic"
+    ],
+    "src/feed-session.ts": [
+      "readFeedExposures",
+      "recordFeedExposure",
+      "summarizeFeedExposures",
+      "visibleMs",
+      "recentlySeenIds"
+    ],
+    "worker/feed-topic-ai.ts": [
+      "sanitizeFeedTopicCandidates",
+      "parseFeedTopicAnnotations"
     ]
   },
   "required_scaling_files": [
