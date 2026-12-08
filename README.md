@@ -69,6 +69,10 @@ The two-hour integration guard now runs the community regression suite and verif
 - The companion contract verifies the Testagram navigation regression, Cloudflare media proxy, community permission schema and Worker enforcement without creating a second runtime.
 
 
+## Multi-route Testagram Pages contract
+
+The authoritative Page experience now has shareable Overview, Posts, About, Followers, Team, and Insights sections. The main application owns the Page routes and presentation; its existing Worker owns the bounded public follower directory and its existing Page Studio continues to enforce team roles and analytics access. Actions Rank verifies these exact runtime files and the new Pages regression in the two-hour contract. Federation remains an ActivityPub protocol library and does not own Page content or routes.
+
 ## Social discovery and member-controlled timelines (contract version 11)
 
 The authoritative runtime now treats Communities, Questions and timelines as first-class social destinations. Community discovery supports popular/active/newest pages; Questions supports popular/newest/unanswered/votes with bounded keyset pagination and private-community visibility guards. The Home timeline offers a transparent For You ranker, a separate chronological Following feed, and up to twelve account-persisted custom feed pins with reorder/default controls. The initial timeline reads bounded 30-item pages from Blogger and Testagram-owned posts in parallel, then appends later pages. A sticky desktop discovery rail surfaces real questions, communities and pinned feeds; medium and mobile layouts collapse before the rail can cause overflow.
