@@ -179,6 +179,8 @@ jobs:
               (app, "federatedDiscoveryPosts.map", "AI enrichment for federated posts"),
               (app, "aiTopics:geminiFeedTopics", "AI semantic topics passed into final ranking"),
               (app, "readAuthors:exposureSignals.readAuthors", "reading signal applied to personalized ranking"),
+              (app, "federationCandidates", "balanced Blogger and Fediverse Gemini batches"),
+              (ranking, "matchedReadingTopics", "transparent reading-interest explanation"),
           ]:
               if token not in source:
                   raise SystemExit(f"Gemini personalized feed integration is missing {label}.")
