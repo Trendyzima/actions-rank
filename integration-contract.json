@@ -618,13 +618,15 @@
       "Counts reflect the posts currently available",
       "Creators in this conversation",
       "Load more hashtag conversations",
-      "onOpenCreator"
+      "onOpenCreator",
+      "onSignIn"
     ],
     "tool/test_hashtag_discovery.mjs": [
       "Hashtag discovery contract passed",
       "onTopicFollowChange",
       "topic_key,topic_name FROM followed_topics",
-      "replace(/[^\\\\p{L}\\\\p{N}]+/gu"
+      "replace(/[^\\\\p{L}\\\\p{N}]+/gu",
+      "onSignIn"
     ]
   },
   "required_scaling_files": [
