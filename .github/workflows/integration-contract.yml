@@ -118,7 +118,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 16,
+              "contract_version": 17,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -165,6 +165,25 @@ jobs:
           ]:
               if token not in source:
                   raise SystemExit(f"Profile identity integration is missing {label}.")
+
+
+          semantic_ranker = Path("testagram-source/src/social-feed-ranking.ts").read_text(encoding="utf-8")
+          feed_session = Path("testagram-source/src/feed-session.ts").read_text(encoding="utf-8")
+          topic_worker = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
+          for source, token, label in [
+              (semantic_ranker, "aiTopics", "bounded Gemini semantic subjects"),
+              (semantic_ranker, "aiTopicAffinity", "weak AI-only affinity"),
+              (semantic_ranker, "Gemini found related subjects", "explainable semantic relevance"),
+              (feed_session, "readAuthors", "sustained reading creator signals"),
+              (feed_session, "engagedTopics", "sustained reading topic signals"),
+              (topic_worker, "feedTopicCacheKey", "content-only semantic cache key"),
+              (topic_worker, "feed_topic_annotations", "shared semantic topic cache"),
+              (topic_worker, "expires_at>CURRENT_TIMESTAMP", "semantic cache expiry"),
+              (topic_worker, "datetime('now','+7 days')", "bounded seven-day cache lifetime"),
+              (topic_worker, "cachedCount", "cache-hit provider-call avoidance"),
+          ]:
+              if token not in source:
+                  raise SystemExit(f"Gemini semantic feed integration is missing {label}.")
 
           navigation_policy = {
               "blogger_is_backend_only": True,
