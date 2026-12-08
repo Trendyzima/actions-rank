@@ -1,5 +1,5 @@
 {
-  "contract_version": 28,
+  "contract_version": 29,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -77,7 +77,10 @@
     "tool/test_community_discussion_discovery.mjs",
     "src/csv-export.ts",
     "src/marketplace.tsx",
-    "src/marketplace.css"
+    "src/marketplace.css",
+    "src/hashtag-discovery.tsx",
+    "src/hashtag-discovery.css",
+    "tool/test_hashtag_discovery.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -131,7 +134,8 @@
       "node --test tool/test_video_experience.mjs",
       "npm run test:question-answer-discovery",
       "npm run test:creator-ledger-studio",
-      "npm run test:community-discussion-discovery"
+      "npm run test:community-discussion-discovery",
+      "npm run test:hashtag-discovery"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -281,7 +285,11 @@
       "Sort community discussions",
       "pinned posts stay on top",
       "No discussions match your search",
-      "setCommunityPostSearch(\"\");setCommunityPostSort(\"newest\")"
+      "setCommunityPostSearch(\"\");setCommunityPostSort(\"newest\")",
+      "HashtagDiscovery",
+      "<HashtagDiscovery apiBase={API_BASE}",
+      "onTopicFollowChange",
+      "onMuteTopic={muteHashtagTopic}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -327,7 +335,10 @@
       "engagedTopics",
       "AS is_following",
       "ORDER BY is_following DESC,followers DESC",
-      "page_follows f WHERE f.page_id=p.id AND f.user_id=?"
+      "page_follows f WHERE f.page_id=p.id AND f.user_id=?",
+      "topic_key,topic_name FROM followed_topics",
+      "name.normalize(\"NFKC\")",
+      "/api/topics/follow"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -589,6 +600,28 @@
       "csvCell(\"  +SUM(1,2)\")",
       "csvCell(\"\\t=1+1\")",
       "toCsv([[\"name\",\"amount\"],[\"=1+1\",20]])"
+    ],
+    "src/hashtag-discovery.tsx": [
+      "HashtagDiscovery",
+      "extractTags",
+      "/api/topics/follow",
+      "Related topics",
+      "TOPIC OVERVIEW",
+      "Conversations in #",
+      "onTopicFollowChange",
+      "onMuteTopic",
+      "onUnmuteTopic",
+      "trending",
+      "latest",
+      "media",
+      "following",
+      "Counts reflect the posts currently available"
+    ],
+    "tool/test_hashtag_discovery.mjs": [
+      "Hashtag discovery contract passed",
+      "onTopicFollowChange",
+      "topic_key,topic_name FROM followed_topics",
+      "replace(/[^\\\\p{L}\\\\p{N}]+/gu"
     ]
   },
   "required_scaling_files": [
