@@ -106,4 +106,7 @@ assert.equal(deduped.filter(item => item.id === "rewrite-a" || item.id === "rewr
 assert.ok(deduped.some(item => item.id === "independent"), "independent local reporting remains eligible");
 assert.equal(deduped.filter(item => item.title === "Good morning").length, 2, "short generic titles are preserved");
 assert.equal(rankSocialFeed(duplicateInventory.slice(2), { now, deduplicateNearDuplicates: false }).length, 5, "custom-feed callers can opt out of near-duplicate suppression");
-\n} else {\n  console.log("Duplicate-suppression benchmark is waiting for the authoritative Testagram runtime upgrade.");\n}\n
+
+} else {
+  console.log("Duplicate-suppression benchmark is waiting for the authoritative Testagram runtime upgrade.");
+}
