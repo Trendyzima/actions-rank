@@ -731,8 +731,10 @@
     "if(previous.type===\"Update\")recipientsQueued=await deliverToFollowers(env,user.id,previous)"
   ],
   "required_federation_ui_tokens": [
-    "url:a.url,storage:\"remote-reference\"",
     "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
     "referrerPolicy=\"no-referrer\""
+  ],
+  "required_federation_runtime_tokens": [
+    "url:a.url,storage:\"remote-reference\""
   ]
 }
