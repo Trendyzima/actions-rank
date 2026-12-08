@@ -1,5 +1,5 @@
 {
-  "contract_version": 22,
+  "contract_version": 23,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -70,7 +70,8 @@
     "tool/test_home_discovery_ui.mjs",
     "src/home-discovery.tsx",
     "tool/test-member-profile-studio.mjs",
-    "tool/test-marketplace-discovery.mjs"
+    "tool/test-marketplace-discovery.mjs",
+    "tool/test_video_experience.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -120,7 +121,8 @@
       "tool/test_social_engagement_ui.mjs",
       "python3 -m unittest tests.social_conversations_test -v",
       "node --experimental-strip-types tool/test_home_discovery_ui.mjs",
-      "npm run test:marketplace-discovery"
+      "npm run test:marketplace-discovery",
+      "node --test tool/test_video_experience.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -239,7 +241,19 @@
       "videoHistoryAccount===activeAccountKey?videoHistory:[]",
       "testagram:video-history:\"+encodeURIComponent(accountKey)",
       "accountKey={accountUser?.id||\"anonymous\"}",
-      "followedTopics={topics.filter(topic=>topic.following).map(topic=>topic.name)}"
+      "followedTopics={topics.filter(topic=>topic.following).map(topic=>topic.name)}",
+      "videoHistoryQuery",
+      "videoHistorySort",
+      "Most replayed",
+      "Search video history",
+      "activeVideoHistory=videoHistoryAccount===(accountUser?.id||\"anonymous\")?videoHistory:[]",
+      "visibleVideoHistory",
+      "playCount:(previous?.playCount||0)+1",
+      "removeVideoHistoryItem",
+      "exportVideoHistory",
+      "testagram-video-history.json",
+      "Most recently watched",
+      "https?:\\/\\//i.test(x.url)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -502,6 +516,12 @@
       "market-detail-dialog",
       "market-product-actions",
       "market-search{display:grid"
+    ],
+    "src/video-experience.css": [
+      "video-history-filters",
+      "video-history-remove",
+      "video-history-tools",
+      "video-history-heading"
     ]
   },
   "required_scaling_files": [
