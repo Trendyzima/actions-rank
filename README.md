@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 22 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -24,6 +24,8 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Gemini semantic feed enrichment | Shared seven-day content-only topic cache, weak explainable AI subject affinity, and sustained-reading creator/topic signals; Testagram retains final ranking authority |
 | Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
+| Member publication studio | Public creator identity, featured/pinned stories, topics derived from published labels, searchable chronological post/media archives, searchable connections and profile sharing; private-profile visibility remains enforced by the main Worker and existing profile API |
+| Marketplace discovery | Server-backed listings with KSh budget bounds, price/stock sorting, product quick view and up-to-three-product comparison; existing cart/order APIs remain the only commerce write path |
 | Member identity photos | Effective profile-photo overrides across authenticated identity, discovery, replies, messaging, creator surfaces and HTTPS ActivityPub actor icons; Google identity fallback and privacy/actor-ID invariants remain intact |
 | Personalized discovery and timelines | Account-scoped feedback and watch history; visible reading duration; fresh-first anti-repeat and Blogger/Fediverse source balance; Gemini topic velocity; a merged Home Discovery Studio that ranks followed Pages, communities and Questions by followed-topic affinity; creator suggestions and publication cards; Following remains chronological |
 | Operational health and weekly report | GitHub Actions in the main repository |
