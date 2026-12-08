@@ -1,5 +1,5 @@
 {
-  "contract_version": 15,
+  "contract_version": 16,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -61,7 +61,8 @@
     "worker/feed-topic-ai.ts",
     "tool/test_gemini_feed_topics.mjs",
     "src/member-pages.tsx",
-    "tests/profile_links_test.py"
+    "tests/profile_links_test.py",
+    "worker/schema.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -114,7 +115,8 @@
       "user_feed_preferences",
       "/api/feed-preferences",
       "/api/communities?limit=5&sort=popular",
-      "/api/questions?limit=5&sort=popular"
+      "/api/questions?limit=5&sort=popular",
+      "feed_topic_annotations"
     ]
   },
   "required_federation_files": [
@@ -186,7 +188,12 @@
       "mutedAuthors:mutedUsers.map(item=>item.profile_url||\"\").filter(Boolean)",
       "mutedTopics:mutedKeywords",
       "[data-testagram-post]",
-      "requestAnimationFrame(()=>requestAnimationFrame"
+      "requestAnimationFrame(()=>requestAnimationFrame",
+      "feedAiKey",
+      "federatedDiscoveryPosts.map",
+      "aiTopics:geminiFeedTopics",
+      "readAuthors:exposureSignals.readAuthors",
+      "engagedTopics:exposureSignals.engagedTopics"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -253,7 +260,12 @@
       "supported:false",
       "if(p===\"/api/ai/creator-assist\"&&r.method===\"POST\")",
       "GEMINI_API_KEY",
-      "gemini-assist"
+      "gemini-assist",
+      "feedTopicCacheKey",
+      "feed_topic_annotations",
+      "expires_at>CURRENT_TIMESTAMP",
+      "cachedCount",
+      "infer sensitive personal traits"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -292,7 +304,9 @@
     "worker/schema.sql": [
       "CREATE TABLE IF NOT EXISTS user_feed_preferences",
       "pinned_feed_ids_json",
-      "default_feed_id"
+      "default_feed_id",
+      "CREATE TABLE IF NOT EXISTS feed_topic_annotations",
+      "idx_feed_topic_annotations_expiry"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -324,7 +338,10 @@
       "recentlySeenIds",
       "recentAuthorCounts",
       "recentTopicCounts",
-      "exposurePenalty"
+      "exposurePenalty",
+      "aiTopics",
+      "aiTopicAffinity",
+      "Gemini found related subjects"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "test_user_feed_preferences_are_account_scoped_and_persisted",
@@ -391,11 +408,18 @@
       "recordFeedExposure",
       "summarizeFeedExposures",
       "visibleMs",
-      "recentlySeenIds"
+      "recentlySeenIds",
+      "authorReadingMs",
+      "topicReadingMs",
+      "readAuthors",
+      "engagedTopics"
     ],
     "worker/feed-topic-ai.ts": [
       "sanitizeFeedTopicCandidates",
-      "parseFeedTopicAnnotations"
+      "parseFeedTopicAnnotations",
+      "feedTopicCacheKey",
+      "crypto.subtle.digest",
+      "SHA-256"
     ],
     "src/member-pages.tsx": [
       "onError={()=>setFailed(true)}",
