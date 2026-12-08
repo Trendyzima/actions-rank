@@ -66,8 +66,7 @@
     "worker/migrations/20261208_feed_engagement_versions.sql",
     "tests/social_conversations_test.py",
     "tool/test_social_engagement_ui.mjs",
-    "worker/schema.sql",
-    "tool/test_feed_quality.mjs"
+    "worker/schema.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -499,5 +498,8 @@
       "federation_remains_opt_in",
       "private_content_never_exported"
     ]
-  }
+  },
+  "required_companion_files": [
+    "tool/test_feed_quality.mjs"
+  ]
 }
