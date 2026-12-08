@@ -180,6 +180,9 @@ jobs:
               raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
           if 'type:"Update", actor:account.actor_url' not in federation_runtime:
               raise SystemExit("Testagram runtime is missing outbound Note Update delivery")
+          for token in contract.get("required_authorized_fetch_tokens", []):
+              if token not in federation_runtime:
+                  raise SystemExit(f"Testagram runtime is missing Mastodon Authorized Fetch support: {token}")
           for source, token, label in [
               (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
               (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
