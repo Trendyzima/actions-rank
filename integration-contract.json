@@ -728,7 +728,10 @@
     "if(signed.digest)headers.set(\"Digest\",signed.digest)",
     "resolveRemoteActor(actorId, keyId, signer)",
     "f.remote_actor_url=? AND f.direction IN ('outbound','inbound') AND f.status='accepted'",
-    "if(previous.type===\"Update\")recipientsQueued=await deliverToFollowers(env,user.id,previous)"
+    "if(previous.type===\"Update\")recipientsQueued=await deliverToFollowers(env,user.id,previous)",
+    "getSignatureKeyId(request)",
+    "signHttpMessageRequest",
+    "response.status===400||response.status===401"
   ],
   "required_federation_ui_tokens": [
     "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
@@ -736,5 +739,10 @@
   ],
   "required_federation_runtime_tokens": [
     "url:a.url,storage:\"remote-reference\""
+  ],
+  "required_federation_protocol_tokens": [
+    "export async function signHttpMessageRequest",
+    "export function getSignatureKeyId",
+    "async function verifyMessageSignature"
   ]
 }
