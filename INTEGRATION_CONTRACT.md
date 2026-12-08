@@ -131,3 +131,11 @@ Contract version 8 checks the community knowledge implementation across the auth
 - Bookmark identities remain private; only aggregate totals are exposed. Public quote totals exclude private profiles.
 - A per-post D1 revision table invalidates aggregate cache entries after successful actions so counts do not remain stale.
 - The production deployment applies the idempotent bookmark index and cache-version migrations; CI verifies the schema, API payload and UI count rendering.
+
+
+## Gemini semantic feed enrichment and reading signals (version 17)
+
+- Gemini classifies bounded metadata from public posts already eligible for the signed-in member's feed. It receives no private messages, private post bodies, member profile, location or engagement history.
+- Semantic annotations are cached by a SHA-256 fingerprint of normalized public content, shared across members, and expire after seven days. Cache hits avoid provider calls; cache reads prune expired rows.
+- Gemini subjects contribute only a small, bounded affinity when they match explicit followed or engaged topics. Testagram's deterministic ranker retains final ordering authority and continues to enforce mutes, safety and source visibility.
+- Sustained visible reading contributes creator and topic signals; brief impressions do not become long-term interests. Following remains chronological.
