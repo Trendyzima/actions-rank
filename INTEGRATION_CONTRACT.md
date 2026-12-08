@@ -193,6 +193,11 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - The Creator Studio regression tests verify actual serializer output for malicious formula-like names, control-character prefixes, commas, embedded quotes and complete CSV output. The authenticated ledger scope and existing payment-state semantics remain unchanged.
 
 
+## Marketplace runtime-file enforcement (contract version 28)
+
+- The authoritative Testagram runtime must include both `src/marketplace.tsx` and `src/marketplace.css` alongside the existing profile publication studio and marketplace discovery regression tests.
+- Actions Rank validates these runtime paths through the machine-readable `required_runtime_files` list; it does not own or duplicate marketplace UI, product data, cart/order APIs, or payment processing.
+
 ## Notification center and private messaging studios (contract version 28)
 
 - Notifications are delivered by the existing authenticated notification API and can be searched by actor/activity/entity, filtered to unread/social/content/community/commerce categories, and sorted newest/oldest. Mark-one-read and mark-all-read continue to use existing server actions.
