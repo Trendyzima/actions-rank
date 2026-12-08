@@ -68,6 +68,12 @@ jobs:
       - name: Verify social discovery and timeline preferences explicitly
         working-directory: testagram-source
         run: python3 -m unittest tests.social_discovery_personalized_feeds_test -v
+      - name: Run aggregate social engagement count regression
+        working-directory: testagram-source
+        run: node --test tool/test_social_engagement_ui.mjs
+      - name: Run engagement cache-version schema regression
+        working-directory: testagram-source
+        run: python3 -m unittest tests.social_conversations_test -v
       - name: Run member profile identity and photo consistency regression
         working-directory: testagram-source
         run: python3 -m unittest tests.profile_links_test -v
@@ -112,7 +118,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 15,
+              "contract_version": 16,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
