@@ -177,6 +177,9 @@ jobs:
           for activity_type in contract.get("required_federation_activity_types", []):
               if f'"{activity_type}"' not in federation_library:
                   raise SystemExit(f"Federation protocol library is missing required {activity_type} activity support")
+          for token in contract.get("required_federation_protocol_tokens", []):
+              if token not in federation_library:
+                  raise SystemExit(f"Federation protocol library is missing HTTP Message Signature support: {token}")
           if 'activity.type === "Update" && activity.object?.type === "Note"' not in federation_runtime:
               raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
           if 'type:"Update", actor:account.actor_url' not in federation_runtime:
