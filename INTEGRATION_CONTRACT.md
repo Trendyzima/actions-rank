@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 26**
+**Machine-readable contract version: 27**
 
 ## Purpose
 
@@ -184,3 +184,10 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - Community discussion feeds support local search by post text and member display name, plus newest/oldest sorting. Pinned discussions remain ahead of unpinned posts regardless of chronological sort.
 - Search and sort reset when the active community changes. The controls operate only on posts returned by the existing authorized API; private-community membership enforcement remains server-side and unchanged.
 - A dedicated community discussion discovery regression is required in Testagram CI. Main owns the community data, permissions, moderation and runtime.
+
+
+## Spreadsheet-safe creator ledger export (contract version 27)
+
+- Creator ledger CSV serialization is implemented in the shared `src/csv-export.ts` utility and behaviorally tested. It quotes cells, doubles embedded quotes, and neutralizes spreadsheet formula triggers including equals, plus, minus and at-sign prefixes, including whitespace/control-character prefixes.
+- Exports retain UTF-8 BOM and CRLF compatibility and revoke the temporary object URL after the browser has had time to start the download.
+- The Creator Studio regression tests verify actual serializer output for malicious formula-like names, control-character prefixes, commas, embedded quotes and complete CSV output. The authenticated ledger scope and existing payment-state semantics remain unchanged.
