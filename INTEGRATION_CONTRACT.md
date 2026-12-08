@@ -122,3 +122,12 @@ Contract version 8 checks the community knowledge implementation across the auth
 - Authenticated identity and member APIs resolve the same effective avatar. Profile and cover images use accessible initials fallbacks when an image fails to load.
 - ActivityPub actor documents publish the effective HTTPS profile photo as an actor icon through the Federation protocol library.
 - Profile photos do not change actor IDs, Google sign-in identity, Blogger publishing ownership, privacy, or federation opt-in. Private content remains excluded from federation.
+
+
+## Accurate post engagement counts and cache invalidation (version 16)
+
+- The authoritative Worker returns aggregate replies, likes, reposts, bookmarks and public quote counts for visible feed posts.
+- Reply totals include root comments, recursively nested local replies, public non-hidden federated replies and published Blogger-native comments.
+- Bookmark identities remain private; only aggregate totals are exposed. Public quote totals exclude private profiles.
+- A per-post D1 revision table invalidates aggregate cache entries after successful actions so counts do not remain stale.
+- The production deployment applies the idempotent bookmark index and cache-version migrations; CI verifies the schema, API payload and UI count rendering.
