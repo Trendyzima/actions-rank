@@ -134,9 +134,12 @@ jobs:
           for source, token, label in [
               (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
               (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
+              (runtime, "COALESCE(pb.avatar_url,other.avatar_url) AS avatar_url", "direct-message participant avatar"),
+              (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS creator_avatar", "creator marketplace avatar"),
               (federation_runtime, "iconUrl: profile.avatar_url || undefined", "federated profile icon"),
               (federation_library, 'type: "Image", url: requireHttpsUrl(iconUrl, "profile photo URL")', "HTTPS actor icon validation"),
               (member_ui, 'onError={()=>setFailed(true)}', "broken image fallback"),
+              (member_ui, "member-cover-image", "profile cover image and fallback"),
           ]:
               if token not in source:
                   raise SystemExit(f"Profile identity integration is missing {label}.")
