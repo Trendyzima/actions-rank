@@ -155,3 +155,8 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - Existing private-profile visibility checks remain authoritative: private post/media collections and derived topics are not exposed until the viewer is authorized to see the profile's content.
 - Marketplace discovery adds client-side KSh budget bounds and sorting over the real server-returned product set, product quick view, and comparison of up to three listings by price, category, stock and seller. Compare and quick-view actions continue to use the existing cart and order APIs; no payment capability or new backend endpoint is introduced.
 - The authoritative Testagram CI runs dedicated profile and marketplace regression tests. Actions Rank validates the required source files, UI contracts and CI wiring only; it owns no profile, product, cart, member or payment data.
+
+## Marketplace runtime-file enforcement (contract version 28)
+
+- The authoritative Testagram runtime must include both `src/marketplace.tsx` and `src/marketplace.css` alongside the existing profile publication studio and marketplace discovery regression tests.
+- Actions Rank validates these runtime paths through the machine-readable `required_runtime_files` list; it does not own or duplicate marketplace UI, product data, cart/order APIs, or payment processing.
