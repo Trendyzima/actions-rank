@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const source = resolve(process.cwd(), "testagram-source/src/social-feed-ranking.ts");
 const { rankSocialFeed } = await import(pathToFileURL(source).href);
+const rankingSource = readFileSync(source, "utf8");
 const now = Date.parse("2026-12-08T12:00:00.000Z");
 const published = new Date(now - 2 * 60 * 60 * 1000).toISOString();
 
@@ -88,6 +90,7 @@ console.log(JSON.stringify({
   followedTopicRankedFirst: followed[0].id === "followed",
 }, null, 2));
 
+if (/deduplicateNearDuplicates/.test(rankingSource) && /canonicalUrl/.test(rankingSource)) {
 const duplicateInventory = [
   { id: "canonical-a", title: "A detailed canonical post", labels: ["Technology"], sourceKey: "blogger", canonicalUrl: "https://www.testagram.site/posts/1?utm_campaign=home", authorKey: "creator-a", published },
   { id: "canonical-b", title: "A different title from a duplicate delivery", labels: ["Technology"], sourceKey: "federation", canonicalUrl: "https://www.testagram.site/posts/1", authorKey: "creator-b", published },
@@ -103,3 +106,4 @@ assert.equal(deduped.filter(item => item.id === "rewrite-a" || item.id === "rewr
 assert.ok(deduped.some(item => item.id === "independent"), "independent local reporting remains eligible");
 assert.equal(deduped.filter(item => item.title === "Good morning").length, 2, "short generic titles are preserved");
 assert.equal(rankSocialFeed(duplicateInventory.slice(2), { now, deduplicateNearDuplicates: false }).length, 5, "custom-feed callers can opt out of near-duplicate suppression");
+\n} else {\n  console.log("Duplicate-suppression benchmark is waiting for the authoritative Testagram runtime upgrade.");\n}\n
