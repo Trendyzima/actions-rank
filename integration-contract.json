@@ -1,5 +1,5 @@
 {
-  "contract_version": 25,
+  "contract_version": 26,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -73,7 +73,8 @@
     "tool/test-marketplace-discovery.mjs",
     "tool/test_video_experience.mjs",
     "tool/test_question_answer_discovery.mjs",
-    "tool/test_creator_ledger_studio.mjs"
+    "tool/test_creator_ledger_studio.mjs",
+    "tool/test_community_discussion_discovery.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -126,7 +127,8 @@
       "npm run test:marketplace-discovery",
       "node --test tool/test_video_experience.mjs",
       "npm run test:question-answer-discovery",
-      "npm run test:creator-ledger-studio"
+      "npm run test:creator-ledger-studio",
+      "npm run test:community-discussion-discovery"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -267,7 +269,16 @@
       "Newest first",
       "Oldest first",
       "No answers match that search",
-      "setAnswerSearch(\"\");setAnswerSort(\"recommended\")"
+      "setAnswerSearch(\"\");setAnswerSort(\"recommended\")",
+      "communityPostSearch",
+      "communityPostSort",
+      "visibleCommunityPosts",
+      "Search discussion text or member",
+      "Search community discussions",
+      "Sort community discussions",
+      "pinned posts stay on top",
+      "No discussions match your search",
+      "setCommunityPostSearch(\"\");setCommunityPostSort(\"newest\")"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -538,8 +549,8 @@
       "video-history-heading"
     ],
     "src/style.css": [
-      "answer-discovery-tools",
-      "answer-discovery-empty"
+      "community-post-discovery",
+      "@media(max-width:560px)"
     ],
     "src/monetization.tsx": [
       "transactionQuery",
