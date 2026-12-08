@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 24 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 25 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -24,6 +24,7 @@ The runtime is not duplicated here. The machine-readable integration contract is
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Gemini semantic feed enrichment | Shared seven-day content-only topic cache, weak explainable AI subject affinity, and sustained-reading creator/topic signals; Testagram retains final ranking authority |
 | Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
+| Creator transaction ledger | Authenticated recent payment records with supporter/offer/ID search, status filters, date/amount sorting and visible-record CSV export; pending intents remain distinct from confirmed earnings |
 | Question answer discovery | Search answers by contributor or text; sort featured/accepted, score or chronology; reset filters between questions; distinguish empty answers from no search matches |
 | Personal video watch history | Device-local searchable and sortable viewing history, repeat-play counts, per-item removal, clear-all and JSON export; active-account isolation is enforced and no cloud sync is claimed |
 | Member publication studio | Public creator identity, featured/pinned stories, topics derived from published labels, searchable chronological post/media archives, searchable connections and profile sharing; private-profile visibility remains enforced by the main Worker and existing profile API |
