@@ -20,7 +20,7 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, Cloudflare Worker byte-range video streaming with upstream redirects rejected, no R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
-| Personalized recommendations | Existing Testagram Worker ranking engine |
+| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, freshness and trusted personalized Fediverse discovery; Following remains chronological |
 | Operational health and weekly report | GitHub Actions in the main repository |
 | Cross-repository integration guard | This repository's GitHub Actions workflow |
 
@@ -65,3 +65,10 @@ The two-hour integration guard now runs the community regression suite and verif
 - User-facing screens do not link to Blogger Media Manager or the Blogger editor.
 - Blogger-hosted video bytes remain on Blogger and are streamed through the Testagram Cloudflare Worker with byte-range support; the Worker rejects upstream redirects.
 - The companion contract verifies the Testagram navigation regression, Cloudflare media proxy, community permission schema and Worker enforcement without creating a second runtime.
+
+
+## Social discovery and member-controlled timelines (contract version 11)
+
+The authoritative runtime now treats Communities, Questions and timelines as first-class social destinations. Community discovery supports popular/active/newest pages; Questions supports popular/newest/unanswered/votes with bounded keyset pagination and private-community visibility guards. The Home timeline offers a transparent For You ranker, a separate chronological Following feed, and up to twelve account-persisted custom feed pins with reorder/default controls. The initial timeline reads bounded 30-item pages from Blogger and Testagram-owned posts in parallel, then appends later pages. A sticky desktop discovery rail surfaces real questions, communities and pinned feeds; medium and mobile layouts collapse before the rail can cause overflow.
+
+Actions Rank remains a read-only GitHub Actions contract runner. Its two-hour schedule runs the main repository's social discovery and ranking regression tests, checks the new D1 preference table and deployment probes, and re-runs federation conformance. It does not calculate member profiles from private data, write to D1, or become a second ranking service.

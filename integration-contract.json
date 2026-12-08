@@ -1,5 +1,5 @@
 {
-  "contract_version": 10,
+  "contract_version": 11,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -46,7 +46,11 @@
     "tests/community_question_sort_test.py",
     "tool/test_internal_post_navigation.mjs",
     "src/quality-polish.css",
-    "tests/media_proxy_test.py"
+    "tests/media_proxy_test.py",
+    "src/social-feed-ranking.ts",
+    "tool/test_social_feed_ranking.mjs",
+    "tests/social_discovery_personalized_feeds_test.py",
+    "docs/SOCIAL_DISCOVERY.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -71,19 +75,29 @@
       "scripts/testagram_automation_health.py",
       "tool/test_discovery_signals.mjs",
       "tool/test_organic_feed.mjs",
-      "python3 -m unittest discover -s tests -p '*_test.py' -v"
+      "python3 -m unittest discover -s tests -p '*_test.py' -v",
+      "tool/test_social_feed_ranking.mjs",
+      "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
     ],
     ".github/workflows/testagram-ci.yml": [
       "tool/test_discovery_signals.mjs",
       "npm run build",
       "tool/test_organic_feed.mjs",
       "Prevent Blogger post redirects outside Testagram",
-      "node --test tool/test_internal_post_navigation.mjs"
+      "node --test tool/test_internal_post_navigation.mjs",
+      "tool/test_social_feed_ranking.mjs",
+      "node --experimental-strip-types tool/test_social_feed_ranking.mjs",
+      "python3 -m unittest tests.social_discovery_personalized_feeds_test -v"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
       "SELECT media_url,mime_type,duration_seconds,storage_provider FROM media_assets LIMIT 0",
-      "community_discussion_replies community_discussion_subscriptions community_discussion_reactions answer_revisions community_member_expertise community_appeals featured_answers community_submissions"
+      "community_discussion_replies community_discussion_subscriptions community_discussion_reactions answer_revisions community_member_expertise community_appeals featured_answers community_submissions",
+      "user_feed_preferences",
+      "/api/feed-preferences",
+      "/api/communities?limit=5&sort=popular",
+      "/api/questions?limit=5&sort=popular"
     ]
   },
   "required_federation_files": [
@@ -118,7 +132,18 @@
       "saveCommunityRolePermission",
       "import \"./quality-polish.css\";",
       "function isBloggerPostUrl(value:string)",
-      "onClick={()=>void openPostByKey(quotedPost.url)"
+      "onClick={()=>void openPostByKey(quotedPost.url)",
+      "loadBloggerFeedBatch(30,1,API_BASE)",
+      "rankSocialFeed",
+      "pinnedFeedIds",
+      "movePinnedFeed",
+      "chooseDefaultFeed",
+      "social-discovery-rail",
+      "loadMoreCommunities",
+      "loadMoreQuestions",
+      "Load more posts",
+      "Sort communities",
+      "Sort questions"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -157,8 +182,6 @@
       "COALESCE(excluded.duration_seconds,media_assets.duration_seconds)",
       "CASE WHEN excluded.alt_text<>'' THEN excluded.alt_text ELSE media_assets.alt_text END",
       "if(p===\"/api/upload\"&&r.method===\"POST\")",
-      "Direct binary uploads are gated pending a controlled test",
-      "Blogger's multipart media-ingestion support",
       "storage:\"blogger\"",
       "const COMMUNITY_PERMISSION_KEYS=",
       "async function hasCommunityPermission",
@@ -173,16 +196,26 @@
       "headers.set(\"Range\",range)",
       "redirect:\"error\"",
       "return proxyBloggerVideo(r,asset.media_url,asset.mime_type)",
-      "if(p===\"/media/proxy\""
+      "if(p===\"/media/proxy\"",
+      "if(p===\"/api/feed-preferences\"&&(r.method===\"GET\"||r.method===\"PUT\"))",
+      "pinned_feed_ids_json",
+      "cursorWhere",
+      "nextCursor:hasMore",
+      "u.searchParams.get(\"limit\")||24",
+      "u.searchParams.get(\"cursor\")||0",
+      "candidate multipart protocol must first pass",
+      "probeRequired:true",
+      "supported:false"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
       "Cloudflare D1 stores metadata",
-      "Direct `POST /api/upload` intentionally returns HTTP 410",
       "Audio and arbitrary document uploads:** not supported yet",
       "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
       "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
-      "byte-range support"
+      "byte-range support",
+      "Direct `POST /api/upload` therefore returns HTTP 501",
+      "delayed durability"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
@@ -209,8 +242,9 @@
       "test_staff_permission_overrides_are_scoped_and_enforced"
     ],
     "worker/schema.sql": [
-      "CREATE TABLE IF NOT EXISTS community_role_permissions",
-      "idx_community_role_permissions_role"
+      "CREATE TABLE IF NOT EXISTS user_feed_preferences",
+      "pinned_feed_ids_json",
+      "default_feed_id"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -218,7 +252,39 @@
     "src/blogger.ts": [
       "bloggerVideoProxyUrl",
       "/media/proxy?url=",
-      "parseEntry(entry,apiBase)"
+      "parseEntry(entry,apiBase)",
+      "loadBloggerFeedBatch",
+      "nextStartIndex:safeStart+safeSize"
+    ],
+    "src/social-feed-ranking.ts": [
+      "rankSocialFeed",
+      "authorAffinity",
+      "topicAffinity",
+      "realEngagement"
+    ],
+    "tests/social_discovery_personalized_feeds_test.py": [
+      "test_user_feed_preferences_are_account_scoped_and_persisted",
+      "test_feed_preferences_are_validated_and_bounded",
+      "test_community_directory_supports_bounded_sorted_pages",
+      "test_question_directory_uses_stable_keyset_pagination_and_whitelisted_sorts",
+      "test_desktop_rail_has_discovery_and_mobile_breakpoints"
+    ],
+    "tool/test_social_feed_ranking.mjs": [
+      "rankSocialFeed",
+      "followedAuthors",
+      "followedTopics",
+      "engagement is capped"
+    ],
+    "tool/browser_acceptance.mjs": [
+      "rightRailVisible",
+      "Sort communities",
+      "Sort questions",
+      "Medium desktop should collapse to a two-column layout"
+    ],
+    "src/x-social-experience.css": [
+      "social-discovery-rail",
+      "@media(min-width:1360px)",
+      "@media(max-width:1199px)"
     ]
   },
   "required_scaling_files": [
@@ -279,5 +345,8 @@
     "post_quote_notification_profile_and_answer_links": "internal-testagram-navigation",
     "video_delivery": "cloudflare-worker-byte-range-stream",
     "reject_upstream_redirects": true
-  }
+  },
+  "required_social_discovery_tables": [
+    "user_feed_preferences"
+  ]
 }

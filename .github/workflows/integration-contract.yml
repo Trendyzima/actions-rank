@@ -39,6 +39,15 @@ jobs:
       - name: Run Testagram community knowledge network regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'community_*_test.py' -v
+      - name: Run Testagram social discovery and personalized feeds regression suite
+        working-directory: testagram-source
+        run: python3 -m unittest discover -s tests -p 'social_discovery_personalized_feeds_test.py' -v
+      - name: Verify social discovery and timeline preferences explicitly
+        working-directory: testagram-source
+        run: python3 -m unittest tests.social_discovery_personalized_feeds_test -v
+      - name: Run personalized social feed ranking regression
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_social_feed_ranking.mjs
       - name: Run Testagram cache and scaling regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'cache_scaling_test.py' -v
@@ -62,7 +71,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 10,
+              "contract_version": 11,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -149,6 +158,13 @@ jobs:
                   raise SystemExit("Community Knowledge Network D1 table is missing: " + table)
               if table not in deploy_workflow:
                   raise SystemExit("Worker deployment does not verify the community table: " + table)
+          social_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+          for table in contract.get("required_social_discovery_tables", []):
+              table_pattern = r"CREATE TABLE IF NOT EXISTS\s+" + re.escape(table) + r"\b"
+              if not re.search(table_pattern, social_schema):
+                  raise SystemExit("Social discovery D1 table is missing: " + table)
+              if table not in deploy_workflow:
+                  raise SystemExit("Worker deployment does not verify the social discovery table: " + table)
           for index in contract.get("required_community_knowledge_indexes", []):
               index_pattern = r"CREATE INDEX IF NOT EXISTS\s+" + re.escape(index) + r"\b"
               if not re.search(index_pattern, knowledge_schema):

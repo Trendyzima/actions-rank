@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 10**
+**Machine-readable contract version: 11**
 
 ## Purpose
 
@@ -86,3 +86,13 @@ The checkout introduces no API endpoint, service, VPS, database connection, or p
 
 Contract version 8 checks the community knowledge implementation across the authoritative runtime: bounded keyset discussion pagination, immutable answer revision history, featured answers, membership-scoped expertise/reputation, appeals, reviewed submissions, and private-community isolation from public discovery and federation outbox delivery. The guard validates required D1 tables and indexes against `worker/schema.sql`, verifies that `deploy-worker.yml` probes the tables, and runs the community regression tests on the two-hour schedule. No runtime or database ownership moves into Actions Rank.
 \n\n## Community staff permissions\n\nVersion 9 adds per-community, owner-configurable permissions for admins and moderators. The owner retains full control, staff-role changes remain owner-only, and permission changes are audit logged.\n
+
+## Social discovery and personalized timeline contract (version 11)
+
+- Communities provide bounded, sorted discovery pages (popular, active, newest) with load-more metadata.
+- Questions provide bounded keyset pages (popular, newest, unanswered, votes); cursors are sort-bound and malformed or mismatched cursors are rejected. Private community questions remain hidden from non-members.
+- For You uses an explicit, bounded client-side score based on followed authors, followed topics, freshness, the existing personalized Fediverse signal and capped real engagement. Following remains chronological and is never silently re-ranked.
+- Custom feeds retain their own topic/keyword/media rules. Up to twelve feeds may be pinned and reordered per account; the default is persisted in D1 and only feeds the member owns or follows are accepted.
+- Initial timeline requests are bounded to thirty posts per source and fetched in parallel. Later pages append unseen post URLs.
+- The wide desktop layout adds a sticky discovery rail. At medium desktop widths it collapses to two columns before the rail can become an implicit overflowing third column; mobile remains single-column with bottom navigation.
+- Actions Rank adds read-only scheduled regression checks for these features. It does not own ranking runtime, member data, D1 writes, deployment, or production secrets.
