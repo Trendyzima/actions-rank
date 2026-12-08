@@ -1,5 +1,5 @@
 {
-  "contract_version": 24,
+  "contract_version": 25,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -72,7 +72,8 @@
     "tool/test-member-profile-studio.mjs",
     "tool/test-marketplace-discovery.mjs",
     "tool/test_video_experience.mjs",
-    "tool/test_question_answer_discovery.mjs"
+    "tool/test_question_answer_discovery.mjs",
+    "tool/test_creator_ledger_studio.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -124,7 +125,8 @@
       "node --experimental-strip-types tool/test_home_discovery_ui.mjs",
       "npm run test:marketplace-discovery",
       "node --test tool/test_video_experience.mjs",
-      "npm run test:question-answer-discovery"
+      "npm run test:question-answer-discovery",
+      "npm run test:creator-ledger-studio"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -538,6 +540,24 @@
     "src/style.css": [
       "answer-discovery-tools",
       "answer-discovery-empty"
+    ],
+    "src/monetization.tsx": [
+      "transactionQuery",
+      "transactionStatus",
+      "transactionSort",
+      "visibleTransactions",
+      "Search creator transactions",
+      "Filter creator transactions by status",
+      "Sort creator transactions",
+      "testagram-creator-transactions.csv",
+      "Platform fee KES",
+      "Creator net KES",
+      "Export CSV",
+      "recent records"
+    ],
+    "src/monetization.css": [
+      "monetization-ledger-tools",
+      "@media(max-width:680px)"
     ]
   },
   "required_scaling_files": [
