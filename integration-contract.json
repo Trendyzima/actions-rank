@@ -155,7 +155,13 @@
       "preferPostMedia",
       "testagram:not-interested",
       "testagram:preferred-media",
-      "watchedAuthors:videoHistory"
+      "watchedAuthors:videoHistory",
+      "rankTrendingVelocity",
+      "mutedAuthors:mutedUsers.map(item=>item.profile_url||\"\").filter(Boolean)",
+      "mutedTopics:mutedKeywords",
+      "videoHistory.map(item=>item.authorUrl||\"\").filter(Boolean)",
+      "setFeedCursor(current=>current+newlyInserted.length)",
+      "[data-testagram-post]"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
