@@ -1,5 +1,5 @@
 {
-  "contract_version": 22,
+  "contract_version": 28,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -71,6 +71,11 @@
     "src/home-discovery.tsx",
     "tool/test-member-profile-studio.mjs",
     "tool/test-marketplace-discovery.mjs",
+    "tool/test_video_experience.mjs",
+    "tool/test_question_answer_discovery.mjs",
+    "tool/test_creator_ledger_studio.mjs",
+    "tool/test_community_discussion_discovery.mjs",
+    "src/csv-export.ts",
     "src/marketplace.tsx",
     "src/marketplace.css"
   ],
@@ -122,7 +127,11 @@
       "tool/test_social_engagement_ui.mjs",
       "python3 -m unittest tests.social_conversations_test -v",
       "node --experimental-strip-types tool/test_home_discovery_ui.mjs",
-      "npm run test:marketplace-discovery"
+      "npm run test:marketplace-discovery",
+      "node --test tool/test_video_experience.mjs",
+      "npm run test:question-answer-discovery",
+      "npm run test:creator-ledger-studio",
+      "npm run test:community-discussion-discovery"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -241,7 +250,38 @@
       "videoHistoryAccount===activeAccountKey?videoHistory:[]",
       "testagram:video-history:\"+encodeURIComponent(accountKey)",
       "accountKey={accountUser?.id||\"anonymous\"}",
-      "followedTopics={topics.filter(topic=>topic.following).map(topic=>topic.name)}"
+      "followedTopics={topics.filter(topic=>topic.following).map(topic=>topic.name)}",
+      "videoHistoryQuery",
+      "videoHistorySort",
+      "Most replayed",
+      "Search video history",
+      "activeVideoHistory=videoHistoryAccount===(accountUser?.id||\"anonymous\")?videoHistory:[]",
+      "visibleVideoHistory",
+      "playCount:(previous?.playCount||0)+1",
+      "removeVideoHistoryItem",
+      "exportVideoHistory",
+      "testagram-video-history.json",
+      "Most recently watched",
+      "https?:\\/\\//i.test(x.url)",
+      "answerSearch",
+      "answerSort",
+      "visibleAnswers",
+      "Search answer text or contributor",
+      "Featured and accepted first",
+      "Highest score",
+      "Newest first",
+      "Oldest first",
+      "No answers match that search",
+      "setAnswerSearch(\"\");setAnswerSort(\"recommended\")",
+      "communityPostSearch",
+      "communityPostSort",
+      "visibleCommunityPosts",
+      "Search discussion text or member",
+      "Search community discussions",
+      "Sort community discussions",
+      "pinned posts stay on top",
+      "No discussions match your search",
+      "setCommunityPostSearch(\"\");setCommunityPostSort(\"newest\")"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -504,6 +544,51 @@
       "market-detail-dialog",
       "market-product-actions",
       "market-search{display:grid"
+    ],
+    "src/video-experience.css": [
+      "video-history-filters",
+      "video-history-remove",
+      "video-history-tools",
+      "video-history-heading"
+    ],
+    "src/style.css": [
+      "community-post-discovery",
+      "@media(max-width:560px)"
+    ],
+    "src/monetization.tsx": [
+      "transactionQuery",
+      "transactionStatus",
+      "transactionSort",
+      "visibleTransactions",
+      "Search creator transactions",
+      "Filter creator transactions by status",
+      "Sort creator transactions",
+      "testagram-creator-transactions.csv",
+      "Platform fee KES",
+      "Creator net KES",
+      "Export CSV",
+      "recent records",
+      "toCsv(rows)",
+      "window.setTimeout(()=>URL.revokeObjectURL(url),1000)"
+    ],
+    "src/monetization.css": [
+      "monetization-ledger-tools",
+      "@media(max-width:680px)"
+    ],
+    "src/csv-export.ts": [
+      "export function csvCell(value: unknown)",
+      "^[\\t\\r\\n]",
+      "^[\\s]*[=+\\-@]",
+      "replace(/\"/g, '\"\"')",
+      "export function toCsv",
+      "\\uFEFF",
+      "\\r\\n"
+    ],
+    "tool/test_creator_ledger_studio.mjs": [
+      "csvCell(\"=HYPERLINK",
+      "csvCell(\"  +SUM(1,2)\")",
+      "csvCell(\"\\t=1+1\")",
+      "toCsv([[\"name\",\"amount\"],[\"=1+1\",20]])"
     ]
   },
   "required_scaling_files": [
