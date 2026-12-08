@@ -18,11 +18,11 @@ The runtime is not duplicated here. This repository is an active integration gua
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
 | Hashtag suggestions | Existing frontend, computed from posts already loaded |
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
-| Community feed mixing | Authoritative frontend, stable two-hour 2:1 Blogger/Fediverse source rotation, attributed remote links |
+| Community feed mixing | Authoritative frontend, stable ten-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, Cloudflare Worker byte-range video streaming with upstream redirects rejected, no R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
-| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, freshness and trusted personalized Fediverse discovery; Following is strictly newest-first across Blogger and Fediverse sources; For You exposes the observable reasons behind personalized placement |
+| Personalized social timelines | Existing Testagram frontend ranker: explicit followed authors/topics, capped real engagement, reading/exposure fatigue controls, creator/topic diversity, emerging-topic velocity, Gemini semantic topic enrichment and trusted personalized Fediverse discovery; Following remains strictly newest-first across Blogger and Fediverse sources; For You exposes observable placement reasons |
 | Operational health and weekly report | GitHub Actions in the main repository |
 | Cross-repository integration guard | This repository's GitHub Actions workflow |
 
