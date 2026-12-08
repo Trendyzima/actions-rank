@@ -81,7 +81,8 @@
     "src/hashtag-discovery.tsx",
     "src/hashtag-discovery.css",
     "tool/test_hashtag_discovery.mjs",
-    "tests/federation_update_test.py"
+    "tests/federation_update_test.py",
+    "tool/test_federation_security.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -720,5 +721,11 @@
     "Delete",
     "Like",
     "Announce"
+  ],
+  "required_authorized_fetch_tokens": [
+    "async function remoteFetchSignerForInbound",
+    "method:\"GET\",bodyBytes:new Uint8Array(),keyId:signer.keyId",
+    "if(signed.digest)headers.set(\"Digest\",signed.digest)",
+    "resolveRemoteActor(actorId, keyId, signer)"
   ]
 }
