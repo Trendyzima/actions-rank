@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 32**
+**Machine-readable contract version: 33**
 
 ## Purpose
 
@@ -234,3 +234,11 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - The Page experience provides shareable Overview, Posts, About, Followers, Team and Insights sections. The main application owns Page routes and presentation; its existing Worker owns the bounded public follower directory, while Page Studio continues to enforce team roles and analytics access.
 - The dedicated `src/page-experience.tsx`, `src/page-experience.css` and `tool/test-pages-experience.mjs` files are required, and the Pages regression runs in both Testagram CI and the Actions Rank integration guard.
 - The social action-count and feed-engagement version migrations remain explicit deployment-contract requirements. No discussion, Page, notification or messaging data ownership moves into Actions Rank.
+
+
+## Automatic infinite Home feed (contract version 33)
+
+- The authoritative Home feed uses cursor-based pagination and an IntersectionObserver sentinel to fetch subsequent batches automatically as readers approach the end of the loaded timeline. The manual “Load more posts” control is not part of the Home feed.
+- Appends must deduplicate by canonical post URL and advance from the server-provided next cursor. The interface exposes accessible loading, retry and end-of-feed states and respects reduced-motion preferences.
+- `src/main.tsx`, `src/x-social-experience.css` and `tool/test-infinite-feed-ui.mjs` are required runtime files. The dedicated `npm run test:infinite-feed-ui` regression is executed by the authoritative Testagram CI and the Actions Rank integration guard.
+- Testagram main remains the sole owner of feed retrieval, ranking, pagination and rendering. Actions Rank only verifies that the production contract remains present; it does not create a parallel feed runtime.
