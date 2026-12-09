@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 34**
+**Machine-readable contract version: 35**
 
 ## Purpose
 
@@ -22,6 +22,9 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 ## Universal identity contract
 
 - The authoritative Testagram runtime owns the permanent `users.id` principal.
+- Every principal has a permanent public `@handle` in `testagram_profiles`, keyed by `users.id`; it is provisioned before a Google sign-in session is issued and does not depend on Blogger authorization, a Blogger profile URL, or a blog ID.
+- Handles are globally unique case-insensitively, constrained to 3–24 lowercase ASCII letters, digits or underscores, and may be changed only by the authenticated owner. Discovery and member-profile surfaces read them through `testagram_member_profiles`.
+- The public handle is a presentation identity, not the canonical principal. Changing it must not change the Testagram user ID, email identity, media identity, Blogger ownership or ActivityPub actor ID.
 - Each principal has one independently managed media identity and one verified primary email identity; secondary verified email identities may be added without changing the principal.
 - Email is private authentication, verification and recovery data. It is never a ranking key, ActivityPub actor ID, public URL or public profile identifier.
 - Blogger remains the binary media provider. Each media identity maps only to Blogger destinations authorized by that same Testagram user.
