@@ -94,3 +94,6 @@ Actions Rank remains a read-only GitHub Actions contract runner. Its two-hour sc
 
 
 The v16 engagement contract treats reply counts as a cross-source total: visible root comments, arbitrarily nested local replies, public non-hidden federated replies, and published Blogger-native comments. Bookmark counts are aggregate-only, public quote totals exclude private profiles, and every successful action advances the per-post cache revision.
+
+
+The Testagram Home feed uses automatic, cursor-based infinite scrolling: 30-post batches, an `IntersectionObserver` sentinel, stable append/deduplication, and an explicit retry state. The contract verifies these behaviors rather than requiring a manual pagination button.
