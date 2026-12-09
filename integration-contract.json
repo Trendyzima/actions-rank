@@ -88,7 +88,12 @@
     "src/direct-messages.tsx",
     "src/direct-messages.css",
     "tool/test_notification_center_discovery.mjs",
-    "tool/test_direct_message_center.mjs"
+    "tool/test_direct_message_center.mjs",
+    "worker/migrations/20261208_recursive_social_comment_replies.sql",
+    "tests/__init__.py",
+    "src/page-experience.tsx",
+    "src/page-experience.css",
+    "tool/test-pages-experience.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -145,7 +150,8 @@
       "npm run test:community-discussion-discovery",
       "npm run test:hashtag-discovery",
       "npm run test:notification-center-discovery",
-      "npm run test:direct-message-center"
+      "npm run test:direct-message-center",
+      "npm run test:pages-ui"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -167,7 +173,11 @@
       "idx_saved_posts_post",
       "feed_engagement_versions",
       "feed_topic_annotations",
-      "user_feed_learning"
+      "user_feed_learning",
+      "20261208_recursive_social_comment_replies.sql",
+      "parent_reply_id",
+      "20261208_social_action_counts.sql",
+      "20261208_feed_engagement_versions.sql"
     ]
   },
   "required_federation_files": [
