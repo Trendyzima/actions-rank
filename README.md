@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 32 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 33 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -20,6 +20,7 @@ The runtime is not duplicated here. The machine-readable integration contract is
 | Notification center | Search and filter unread/social/content/community/commerce activity, sort by time, and preserve existing mark-read actions in the lazy-loaded authenticated notification studio |
 | Private messaging inbox | Search conversations by member/message preview, filter unread conversations, and retain existing thread, read-receipt and composer handlers in the lazy-loaded inbox |
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
+| Automatic Home feed continuation | Cursor-based infinite scrolling with viewport prefetch, canonical URL deduplication, accessible loading/retry/end states and reduced-motion support; Testagram main owns feed pagination and rendering |
 | Community feed mixing | Authoritative frontend, stable ten-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, Cloudflare Worker byte-range video streaming with upstream redirects rejected, no R2 or public direct-upload endpoint |
