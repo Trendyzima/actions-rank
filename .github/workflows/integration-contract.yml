@@ -140,6 +140,9 @@ jobs:
       - name: Run Testagram internal navigation regression
         working-directory: testagram-source
         run: node --test tool/test_internal_post_navigation.mjs
+      - name: Test automatic infinite Home feed regression
+        working-directory: testagram-source
+        run: node tool/test-infinite-feed-ui.mjs
       - name: Run Blogger media delivery regression
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'media_proxy_test.py' -v
