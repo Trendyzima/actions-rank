@@ -113,6 +113,10 @@ jobs:
       - name: Run hashtag discovery studio regression
         working-directory: testagram-source
         run: node tool/test_hashtag_discovery.mjs
+      - name: Run notification center discovery regression
+        run: npm run test:notification-center-discovery
+      - name: Run lazy direct-message center regression
+        run: npm run test:direct-message-center
       - name: Run exposure-aware feed session regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_feed_session.mjs
