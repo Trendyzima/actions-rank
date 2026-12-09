@@ -396,8 +396,11 @@
       "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
       "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
       "byte-range support",
-      "Direct `POST /api/upload` therefore returns HTTP 501",
-      "delayed durability"
+      "POST /api/media/upload",
+      "multipart request",
+      "Only a verified media URL is registered in D1",
+      "live behavior is not yet proven against a connected Blogger account",
+      "Users without a connected Blogger destination cannot yet upload"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
