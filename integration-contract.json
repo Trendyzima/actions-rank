@@ -394,7 +394,7 @@
       "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
       "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
       "byte-range support",
-      "Direct `POST /api/upload` therefore returns HTTP 501",
+      "The older generic `POST /api/upload` route remains disabled (HTTP 501)",
       "delayed durability"
     ],
     "tool/test_repository_fusion.mjs": [
