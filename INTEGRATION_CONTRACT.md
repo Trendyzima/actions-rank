@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 29**
+**Machine-readable contract version: 30**
 
 ## Purpose
 

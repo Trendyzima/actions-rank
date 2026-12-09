@@ -151,6 +151,10 @@ jobs:
               if contract.get(key) != value:
                   raise SystemExit(f"Invalid integration contract field: {key}")
 
+          contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
+          if f"**Machine-readable contract version: {contract['contract_version']}**" not in contract_doc:
+              raise SystemExit("INTEGRATION_CONTRACT.md version does not match integration-contract.json")
+
 
           profile_policy = contract.get("profile_identity_policy", {})
           expected_profile_policy = {
