@@ -272,7 +272,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -325,7 +325,12 @@
       "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
       "setFeedCursor(r.nextStartIndex)",
       "feed-infinite-retry",
-      "feed-infinite-end"
+      "feed-infinite-end",
+      "feed-infinite-sentinel",
+      "Keep scrolling · more stories are on the way",
+      "Retry loading stories",
+      "IntersectionObserver",
+      "feedLoadError"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -787,5 +792,5 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "c7fc9b140be962543696e496e57a6a3d990c60c5"
+  "federation_commit": "86e0a0e183042ebe530797fac5f345dbb044d3bc"
 }
