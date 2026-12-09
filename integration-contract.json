@@ -1,5 +1,5 @@
 {
-  "contract_version": 32,
+  "contract_version": 33,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -93,7 +93,10 @@
     "tests/__init__.py",
     "src/page-experience.tsx",
     "src/page-experience.css",
-    "tool/test-pages-experience.mjs"
+    "tool/test-pages-experience.mjs",
+    "src/main.tsx",
+    "src/x-social-experience.css",
+    "tool/test-infinite-feed-ui.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -151,7 +154,8 @@
       "npm run test:hashtag-discovery",
       "npm run test:notification-center-discovery",
       "npm run test:direct-message-center",
-      "npm run test:pages-ui"
+      "npm run test:pages-ui",
+      "npm run test:infinite-feed-ui"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
