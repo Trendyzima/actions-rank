@@ -4,7 +4,7 @@
 
 ## Purpose
 
-The federation protocol checkout is immutable and must match `c7fc9b140be962543696e496e57a6a3d990c60c5`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
+The federation protocol checkout is immutable and must match `86e0a0e183042ebe530797fac5f345dbb044d3bc`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
 
 Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
 
@@ -234,3 +234,10 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - The Page experience provides shareable Overview, Posts, About, Followers, Team and Insights sections. The main application owns Page routes and presentation; its existing Worker owns the bounded public follower directory, while Page Studio continues to enforce team roles and analytics access.
 - The dedicated `src/page-experience.tsx`, `src/page-experience.css` and `tool/test-pages-experience.mjs` files are required, and the Pages regression runs in both Testagram CI and the Actions Rank integration guard.
 - The social action-count and feed-engagement version migrations remain explicit deployment-contract requirements. No discussion, Page, notification or messaging data ownership moves into Actions Rank.
+
+## Automatic Home feed pagination
+
+- The Home feed fetches cursor-based batches of 30 posts and appends them without duplicating already-loaded posts.
+- An IntersectionObserver sentinel requests the next batch before the member reaches the end of the feed.
+- Loading failures expose an explicit retry state; exhausted feeds expose a clear end state.
+- The frontend remains the presentation and pagination owner; the authoritative Worker remains the authenticated feed source.
