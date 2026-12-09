@@ -226,3 +226,11 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - The notification center is a lazy-loaded route component with its own CSS chunk. It does not change notification persistence, push delivery, aggregation or account authorization.
 - Direct messages are presented by a separate lazy-loaded inbox/thread component. Conversation search checks participant display names and last-message previews; unread-only filtering uses the server-returned unread count. Member search, message sending, read receipts and internal hashtag/mention navigation remain wired to existing authenticated runtime handlers.
 - The six notification and direct-message runtime/component/test files are required by the machine-readable contract, and dedicated regression tests run in both the authoritative Testagram CI and the Actions Rank integration guard. Main remains the only runtime and owner of messaging/notification data and permissions.
+
+
+## Recursive social conversations and multi-route Pages (contract version 32)
+
+- Public and authorized community discussions support nested replies through the existing `parent_reply_id` relationship and the `20261208_recursive_social_comment_replies.sql` migration. The Worker remains responsible for parent validation, membership/visibility enforcement, moderation and persistence; Actions Rank only verifies the migration and deployment contract.
+- The Page experience provides shareable Overview, Posts, About, Followers, Team and Insights sections. The main application owns Page routes and presentation; its existing Worker owns the bounded public follower directory, while Page Studio continues to enforce team roles and analytics access.
+- The dedicated `src/page-experience.tsx`, `src/page-experience.css` and `tool/test-pages-experience.mjs` files are required, and the Pages regression runs in both Testagram CI and the Actions Rank integration guard.
+- The social action-count and feed-engagement version migrations remain explicit deployment-contract requirements. No discussion, Page, notification or messaging data ownership moves into Actions Rank.
