@@ -89,6 +89,9 @@ jobs:
       - name: Run member publication studio and marketplace discovery regressions
         working-directory: testagram-source
         run: npm run test:marketplace-discovery
+      - name: Run multi-route Pages experience regression
+        working-directory: testagram-source
+        run: npm run test:pages-ui
       - name: Run vertical video feed and watch-history regression
         working-directory: testagram-source
         run: node --test tool/test_video_experience.mjs
@@ -113,6 +116,12 @@ jobs:
       - name: Run hashtag discovery studio regression
         working-directory: testagram-source
         run: node tool/test_hashtag_discovery.mjs
+      - name: Run notification center discovery regression
+        working-directory: testagram-source
+        run: npm run test:notification-center-discovery
+      - name: Run lazy direct-message center regression
+        working-directory: testagram-source
+        run: npm run test:direct-message-center
       - name: Run exposure-aware feed session regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_feed_session.mjs
@@ -145,7 +154,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 31,
+              "contract_version": 32,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -437,6 +446,26 @@ jobs:
           )]
           if forbidden_federation_paths:
               raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
+
+          # Recursive social conversations remain owned by the main Worker and D1.
+          conversation_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+          conversation_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+          conversation_federation = (source / "worker/federation.ts").read_text(encoding="utf-8")
+          conversation_migration = source / "worker/migrations/20261208_recursive_social_comment_replies.sql"
+          if not conversation_migration.is_file():
+              raise SystemExit("Recursive conversation D1 migration is missing.")
+          conversation_migration_sql = conversation_migration.read_text(encoding="utf-8")
+          for token in ("parent_reply_id", "idx_social_comment_replies_parent_reply"):
+              if token not in conversation_schema or token not in conversation_migration_sql:
+                  raise SystemExit("Recursive conversation schema/migration is incomplete: " + token)
+          for token in ("beforeCreatedAt", "nextCursor", "parentReplyId", "WITH RECURSIVE reply_tree"):
+              if token not in conversation_worker:
+                  raise SystemExit("Recursive conversation Worker contract is missing: " + token)
+          for token in ("parentReplyId?: string", "inReplyTo: directParentObjectId"):
+              if token not in conversation_federation:
+                  raise SystemExit("Federated nested reply parent is not preserved: " + token)
+          if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow:
+              raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
 
           print("Actions Rank contract passed.")
           print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")

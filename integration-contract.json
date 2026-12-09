@@ -1,5 +1,5 @@
 {
-  "contract_version": 31,
+  "contract_version": 32,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -82,7 +82,18 @@
     "src/hashtag-discovery.css",
     "tool/test_hashtag_discovery.mjs",
     "tests/federation_update_test.py",
-    "tool/test_federation_security.mjs"
+    "tool/test_federation_security.mjs",
+    "src/notification-center.tsx",
+    "src/notification-center.css",
+    "src/direct-messages.tsx",
+    "src/direct-messages.css",
+    "tool/test_notification_center_discovery.mjs",
+    "tool/test_direct_message_center.mjs",
+    "worker/migrations/20261208_recursive_social_comment_replies.sql",
+    "tests/__init__.py",
+    "src/page-experience.tsx",
+    "src/page-experience.css",
+    "tool/test-pages-experience.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -137,7 +148,10 @@
       "npm run test:question-answer-discovery",
       "npm run test:creator-ledger-studio",
       "npm run test:community-discussion-discovery",
-      "npm run test:hashtag-discovery"
+      "npm run test:hashtag-discovery",
+      "npm run test:notification-center-discovery",
+      "npm run test:direct-message-center",
+      "npm run test:pages-ui"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -159,7 +173,11 @@
       "idx_saved_posts_post",
       "feed_engagement_versions",
       "feed_topic_annotations",
-      "user_feed_learning"
+      "user_feed_learning",
+      "20261208_recursive_social_comment_replies.sql",
+      "parent_reply_id",
+      "20261208_social_action_counts.sql",
+      "20261208_feed_engagement_versions.sql"
     ]
   },
   "required_federation_files": [
@@ -324,7 +342,9 @@
       "domain_rank<=20",
       "duplicate_rank=1",
       "safeRemoteUrl",
-      "private, no-store"
+      "private, no-store",
+      "parentReplyId?: string",
+      "inReplyTo: directParentObjectId"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -347,7 +367,11 @@
       "page_follows f WHERE f.page_id=p.id AND f.user_id=?",
       "topic_key,topic_name FROM followed_topics",
       "name.normalize(\"NFKC\")",
-      "/api/topics/follow"
+      "/api/topics/follow",
+      "beforeCreatedAt",
+      "nextCursor",
+      "parentReplyId",
+      "WITH RECURSIVE reply_tree"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -386,7 +410,9 @@
     "worker/schema.sql": [
       "CREATE TABLE IF NOT EXISTS feed_topic_annotations",
       "idx_feed_topic_annotations_expiry",
-      "CREATE TABLE IF NOT EXISTS user_feed_learning"
+      "CREATE TABLE IF NOT EXISTS user_feed_learning",
+      "parent_reply_id",
+      "idx_social_comment_replies_parent_reply"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"

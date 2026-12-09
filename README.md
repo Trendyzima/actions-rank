@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 31 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 32 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -17,6 +17,8 @@ The runtime is not duplicated here. The machine-readable integration contract is
 | Scheduled editorial publishing | GitHub Actions in the main Testagram repository, reusing Blogger OAuth |
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
 | Hashtag discovery | Dedicated responsive Hashtag Discovery Studio with Trending, Latest, Media and Following views, scoped conversations, related topics, Unicode tags and persistent account-level follows/mutes |
+| Notification center | Search and filter unread/social/content/community/commerce activity, sort by time, and preserve existing mark-read actions in the lazy-loaded authenticated notification studio |
+| Private messaging inbox | Search conversations by member/message preview, filter unread conversations, and retain existing thread, read-receipt and composer handlers in the lazy-loaded inbox |
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Community feed mixing | Authoritative frontend, stable ten-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
@@ -29,6 +31,8 @@ The runtime is not duplicated here. The machine-readable integration contract is
 | Question answer discovery | Search answers by contributor or text; sort featured/accepted, score or chronology; reset filters between questions; distinguish empty answers from no search matches |
 | Personal video watch history | Device-local searchable and sortable viewing history, repeat-play counts, per-item removal, clear-all and JSON export; active-account isolation is enforced and no cloud sync is claimed |
 | Member publication studio | Public creator identity, featured/pinned stories, topics derived from published labels, searchable chronological post/media archives, searchable connections and profile sharing; private-profile visibility remains enforced by the main Worker and existing profile API |
+| Multi-route Pages experience | Shareable Overview, Posts, About, Followers, Team and Insights sections, backed by the existing Page API and team-role authorization; Main owns Page routes and data |
+| Recursive social conversations | Nested replies use validated parent IDs, bounded chronological pagination and federation `inReplyTo` linkage; the existing Worker owns authorization, moderation and persistence |
 | Marketplace discovery | Server-backed listings with KSh budget bounds, price/stock sorting, product quick view and up-to-three-product comparison; existing cart/order APIs remain the only commerce write path |
 | Member identity photos | Effective profile-photo overrides across authenticated identity, discovery, replies, messaging, creator surfaces and HTTPS ActivityPub actor icons; Google identity fallback and privacy/actor-ID invariants remain intact |
 | Personalized discovery and timelines | Account-scoped feedback and watch history; visible reading duration; fresh-first anti-repeat and Blogger/Fediverse source balance; Gemini topic velocity; a merged Home Discovery Studio that ranks followed Pages, communities and Questions by followed-topic affinity; creator suggestions and publication cards; Following remains chronological |
