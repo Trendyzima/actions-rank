@@ -13,8 +13,8 @@ The runtime is not duplicated here. The machine-readable integration contract is
 ## What runs where
 
 | Capability | Authoritative implementation |
-| Permanent public member identity | Every Google-authenticated Testagram user receives an owner-managed, globally unique `@handle` before Blogger is connected; `users.id` remains the stable principal and Blogger authorization remains optional |
 |---|---|
+| Permanent public member identity | Every Google-authenticated Testagram user receives an owner-managed, globally unique `@handle` before Blogger is connected; `users.id` remains the stable principal and Blogger authorization remains optional |
 | Scheduled editorial publishing | GitHub Actions in the main Testagram repository, reusing Blogger OAuth |
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
 | Hashtag discovery | Dedicated responsive Hashtag Discovery Studio with Trending, Latest, Media and Following views, scoped conversations, related topics, Unicode tags and persistent account-level follows/mutes |
