@@ -160,7 +160,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 34,
+              "contract_version": 35,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -215,7 +215,33 @@ jobs:
           }
           if identity_policy != expected_identity_policy:
               raise SystemExit("Universal Testagram identity contract is missing or changed.")
+          handle_policy = contract.get("public_handle_policy", {})
+          expected_handle_policy = {
+              "table": "testagram_profiles",
+              "read_model": "testagram_member_profiles",
+              "principal": "users.id",
+              "public_identifier": "@handle",
+              "format": "3_to_24_lowercase_ascii_letters_digits_underscores",
+              "uniqueness": "global_case_insensitive",
+              "provisioning": "before_google_sign_in_session_is_issued",
+              "blogger_dependency": "none",
+              "mutability": "authenticated_owner_only",
+              "activitypub_actor_id": "stable_and_independent_of_handle",
+          }
+          if handle_policy != expected_handle_policy:
+              raise SystemExit("Permanent Blogger-independent Testagram handle policy is missing or changed.")
           identity_schema = Path("testagram-source/worker/schema.sql").read_text(encoding="utf-8")
+          handle_migration = Path("testagram-source/worker/migrations/20261210_testagram_permanent_handles.sql")
+          handle_tests = Path("testagram-source/tests/testagram_permanent_handles_test.py")
+          if not handle_migration.is_file() or not handle_tests.is_file():
+              raise SystemExit("Permanent Testagram handle migration or regression tests are missing.")
+          if "CREATE TABLE IF NOT EXISTS testagram_profiles" not in identity_schema:
+              raise SystemExit("Permanent Testagram profile table is missing from the D1 schema.")
+          if "CREATE VIEW IF NOT EXISTS testagram_member_profiles" not in identity_schema:
+              raise SystemExit("Handle-first member profile read model is missing from the D1 schema.")
+          for token in ("async function ensureTestagramProfile", "await ensureTestagramProfile(e,id)", "await ensureTestagramProfile(e,me.id)", "testagram_member_profiles"):
+              if token not in runtime:
+                  raise SystemExit(f"Permanent Testagram handle provisioning/discovery is missing: {token}")
           identity_migration = Path("testagram-source/worker/migrations/20261209_testagram_universal_identity.sql")
           if not identity_migration.is_file():
               raise SystemExit("Universal Testagram identity migration is missing.")
