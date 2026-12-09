@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 33**
+**Machine-readable contract version: 34**
 
 ## Purpose
 
@@ -18,6 +18,15 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 | GitHub Actions in Testagram | Scheduled editorial execution, read-only health, weekly report, CI | Run a VPS, access D1/PostgreSQL, or create a new API |
 | `actions-rank` repository | Cross-repository contract and CI verification | Host duplicate application, publisher, API, database, or deployment runtime |
 | `federation` repository | ActivityPub protocol primitives, profile contract and conformance tests | Host a second production Worker, database, member identity, or delivery service |
+
+## Universal identity contract
+
+- The authoritative Testagram runtime owns the permanent `users.id` principal.
+- Each principal has one independently managed media identity and one verified primary email identity; secondary verified email identities may be added without changing the principal.
+- Email is private authentication, verification and recovery data. It is never a ranking key, ActivityPub actor ID, public URL or public profile identifier.
+- Blogger remains the binary media provider. Each media identity maps only to Blogger destinations authorized by that same Testagram user.
+- Ranking, trending, recommendation and feed-impulse payloads use the permanent Testagram user ID or an approved pseudonymous key, never a login email.
+- Federation actor IDs remain stable when a member changes their email address or username.
 
 ## Discovery signal contract
 
