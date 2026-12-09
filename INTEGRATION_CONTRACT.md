@@ -66,8 +66,9 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 
 - Blogger is the canonical binary store for images and videos.
 - Cloudflare D1 stores ownership, Blogger URLs, MIME type, captions/alt text, optional dimensions and duration; no R2 media origin is introduced.
-- Blogger remains the canonical image/video binary store. Existing Blogger-hosted media is registered through Testagram's in-app media flow; the browser is not sent to Blogger. Direct binary transfer remains gated until a supported Blogger upload contract is verified.
-- Direct binary upload through the public Blogger API is not assumed; `POST /api/upload` remains disabled until Blogger exposes a supported upload contract.
+- Blogger remains the canonical image/video binary store. Testagram's experimental authenticated `POST /api/media/upload` transfers a selected file through the bounded Worker to the connected Blogger destination using multipart `posts.insert`; the Worker reads the resulting draft back and verifies the Blogger media origin, MIME type, binary signature and video byte-range behavior before registering the asset.
+- Only verified media becomes selectable in the Testagram composer. Cloudflare D1 stores the member/media identity mapping, Blogger reference, MIME/size/caption metadata and idempotent upload lifecycle; it never stores media bytes. Per-file idempotency keys and owner-scoped upload status prevent duplicate Blogger drafts and allow recovery after interrupted requests.
+- The direct route remains experimental until dedicated non-production Blogger image and video probes prove URL readback, delayed durability after draft cleanup and video range playback. The unrelated legacy generic `POST /api/upload` remains disabled with HTTP 501; do not confuse it with `POST /api/media/upload`.
 - Video bytes are streamed through the Testagram Cloudflare Worker with byte-range support; upstream redirects are rejected. Registered image previews are streamed with `no-store`; Cloudflare Cache API writes and CDN caching are disabled for media binaries.
 - Audio and arbitrary document uploads remain unsupported until a supported Blogger-native storage path is verified.
 
