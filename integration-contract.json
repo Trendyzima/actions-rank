@@ -1,5 +1,5 @@
 {
-  "contract_version": 32,
+  "contract_version": 33,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -778,5 +778,5 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "c7fc9b140be962543696e496e57a6a3d990c60c5"
+  "federation_commit": "a4fc8aa95bd11f17610ec4efd4d3e7920b82c1fc"
 }
