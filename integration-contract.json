@@ -1,5 +1,5 @@
 {
-  "contract_version": 33,
+  "contract_version": 34,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -272,7 +272,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -325,7 +325,12 @@
       "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
       "setFeedCursor(r.nextStartIndex)",
       "feed-infinite-retry",
-      "feed-infinite-end"
+      "feed-infinite-end",
+      "feed-infinite-sentinel",
+      "Keep scrolling · more stories are on the way",
+      "Retry loading stories",
+      "IntersectionObserver",
+      "feedLoadError"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -389,7 +394,7 @@
       "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
       "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
       "byte-range support",
-      "Direct `POST /api/upload` therefore returns HTTP 501",
+      "The older generic `POST /api/upload` route remains disabled (HTTP 501)",
       "delayed durability"
     ],
     "tool/test_repository_fusion.mjs": [
@@ -787,5 +792,16 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "c7fc9b140be962543696e496e57a6a3d990c60c5"
+  "federation_commit": "86e0a0e183042ebe530797fac5f345dbb044d3bc",
+  "universal_identity_policy": {
+    "canonical_principal": "users.id",
+    "email_identity_table": "testagram_email_identities",
+    "media_identity_table": "testagram_media_identities",
+    "blogger_destination_table": "testagram_media_storage_destinations",
+    "identity_cardinality": "one_media_identity_per_testagram_user",
+    "email_privacy": "private_authentication_verification_and_recovery_attribute",
+    "media_provider": "blogger",
+    "media_authorization": "authenticated_connected_blog_owner",
+    "federation_actor_id": "stable_across_email_and_username_changes"
+  }
 }

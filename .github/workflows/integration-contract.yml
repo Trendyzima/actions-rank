@@ -56,14 +56,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: c7fc9b140be962543696e496e57a6a3d990c60c5
+          ref: 86e0a0e183042ebe530797fac5f345dbb044d3bc
           path: federation-source
           persist-credentials: false
       - name: Verify immutable federation protocol pin
         shell: bash
         run: |
           set -euo pipefail
-          expected="c7fc9b140be962543696e496e57a6a3d990c60c5"
+          expected="86e0a0e183042ebe530797fac5f345dbb044d3bc"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
       - name: Run Testagram community knowledge network regression suite
@@ -160,14 +160,14 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 33,
+              "contract_version": 34,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
               "companion_role": "cross-repository-contract-and-ci",
               "runtime_owned_by_source": True,
               "federation_repository": "Trendyzima/federation",
-              "federation_commit": "c7fc9b140be962543696e496e57a6a3d990c60c5",
+              "federation_commit": "86e0a0e183042ebe530797fac5f345dbb044d3bc",
               "federation_role": "activitypub-protocol-library-and-conformance-tests",
           }
           for key, value in expected.items():
@@ -201,6 +201,33 @@ jobs:
           federation_library = Path("federation-source/src/index.js").read_text(encoding="utf-8")
           member_ui = Path("testagram-source/src/member-pages.tsx").read_text(encoding="utf-8")
           federation_ui = Path("testagram-source/src/federation.tsx").read_text(encoding="utf-8")
+          identity_policy = contract.get("universal_identity_policy", {})
+          expected_identity_policy = {
+              "canonical_principal": "users.id",
+              "email_identity_table": "testagram_email_identities",
+              "media_identity_table": "testagram_media_identities",
+              "blogger_destination_table": "testagram_media_storage_destinations",
+              "identity_cardinality": "one_media_identity_per_testagram_user",
+              "email_privacy": "private_authentication_verification_and_recovery_attribute",
+              "media_provider": "blogger",
+              "media_authorization": "authenticated_connected_blog_owner",
+              "federation_actor_id": "stable_across_email_and_username_changes",
+          }
+          if identity_policy != expected_identity_policy:
+              raise SystemExit("Universal Testagram identity contract is missing or changed.")
+          identity_schema = Path("testagram-source/worker/schema.sql").read_text(encoding="utf-8")
+          identity_migration = Path("testagram-source/worker/migrations/20261209_testagram_universal_identity.sql")
+          if not identity_migration.is_file():
+              raise SystemExit("Universal Testagram identity migration is missing.")
+          for table in ("testagram_email_identities", "testagram_media_identities", "testagram_media_storage_destinations"):
+              if f"CREATE TABLE IF NOT EXISTS {table}" not in identity_schema:
+                  raise SystemExit(f"Universal identity schema is missing {table}.")
+          if "emailOwner" not in runtime or "mediaIdentity:mediaIdentity||null" not in runtime:
+              raise SystemExit("Universal email/media identity provisioning is missing from the Worker.")
+          federation_contract = Path("federation-source/INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
+          if "Email is a private authentication" not in federation_contract or "stable actor URL" not in federation_contract:
+              raise SystemExit("Federation identity privacy contract is missing.")
+
           for activity_type in contract.get("required_federation_activity_types", []):
               if f'"{activity_type}"' not in federation_library:
                   raise SystemExit(f"Federation protocol library is missing required {activity_type} activity support")
