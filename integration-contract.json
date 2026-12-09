@@ -94,7 +94,8 @@
     "src/page-experience.tsx",
     "src/page-experience.css",
     "tool/test-pages-experience.mjs",
-    "tool/test-federation-storage-contract.mjs"
+    "tool/test-federation-storage-contract.mjs",
+    "tests/federation_inbox_auth_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
