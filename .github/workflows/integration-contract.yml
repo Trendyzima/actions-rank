@@ -89,6 +89,9 @@ jobs:
       - name: Run member publication studio and marketplace discovery regressions
         working-directory: testagram-source
         run: npm run test:marketplace-discovery
+      - name: Run multi-route Pages experience regression
+        working-directory: testagram-source
+        run: npm run test:pages-ui
       - name: Run vertical video feed and watch-history regression
         working-directory: testagram-source
         run: node --test tool/test_video_experience.mjs
