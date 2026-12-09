@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 32 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 33 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
@@ -22,7 +22,7 @@ The runtime is not duplicated here. The machine-readable integration contract is
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Community feed mixing | Authoritative frontend, stable ten-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
-| Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, Cloudflare Worker byte-range video streaming with upstream redirects rejected, no R2 or public direct-upload endpoint |
+| Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, no-store Worker streaming with byte-range video support, no Cloudflare media cache/R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Gemini semantic feed enrichment | Shared seven-day content-only topic cache, weak explainable AI subject affinity, and sustained-reading creator/topic signals; Testagram retains final ranking authority |
 | Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
@@ -66,7 +66,7 @@ One source of truth prevents duplicate posts, divergent algorithms, and competin
 
 ## Cache-first capacity strategy
 
-The main Worker enables Cloudflare Workers Caching for cacheable GET/HEAD responses. Public Blogger feed responses and immutable Blogger media are cache candidates; personalized, authenticated, private, and write responses must remain non-cacheable. Cloudflare Workers Caching supplies lower- and upper-tier cache plus request collapsing for cacheable Worker responses. The Worker's explicit Cache API fresh/stale entries are a separate per-data-center fallback and are not treated as globally replicated or tiered. The two-hour integration workflow runs the main repository's cache/scaling regression suite and checks that the cache configuration, stale fallback, batched engagement reads, and D1 indexes remain wired together.
+The main Worker enables Cloudflare Workers Caching for cacheable GET/HEAD responses. Public Blogger feed responses remain cache candidates; registered Blogger media binaries are explicitly `no-store` and bypass Cache API/CDN storage. Personalized, authenticated, private, and write responses must remain non-cacheable. Cloudflare Workers Caching supplies lower- and upper-tier cache plus request collapsing for cacheable Worker responses. The Worker's explicit Cache API fresh/stale entries are a separate per-data-center fallback and are not treated as globally replicated or tiered. The two-hour integration workflow runs the main repository's cache/scaling regression suite and checks that the cache configuration, stale fallback, batched engagement reads, and D1 indexes remain wired together.
 
 
 ## Community Knowledge Network contract (version 9)

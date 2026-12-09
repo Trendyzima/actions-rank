@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 32**
+**Machine-readable contract version: 33**
 
 ## Purpose
 
@@ -58,7 +58,7 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 - Cloudflare D1 stores ownership, Blogger URLs, MIME type, captions/alt text, optional dimensions and duration; no R2 media origin is introduced.
 - Blogger remains the canonical image/video binary store. Existing Blogger-hosted media is registered through Testagram's in-app media flow; the browser is not sent to Blogger. Direct binary transfer remains gated until a supported Blogger upload contract is verified.
 - Direct binary upload through the public Blogger API is not assumed; `POST /api/upload` remains disabled until Blogger exposes a supported upload contract.
-- Video bytes are streamed through the Testagram Cloudflare Worker with byte-range support; upstream redirects are rejected. Image previews may use Cloudflare edge caching.
+- Video bytes are streamed through the Testagram Cloudflare Worker with byte-range support; upstream redirects are rejected. Registered image previews are streamed with `no-store`; Cloudflare Cache API writes and CDN caching are disabled for media binaries.
 - Audio and arbitrary document uploads remain unsupported until a supported Blogger-native storage path is verified.
 
 - Re-registering the same Blogger URL for the same member and blog updates supplied metadata without changing the stable media asset ID; omitted optional values do not erase existing metadata. The exact Worker upsert SQL is exercised by SQLite regression tests.
@@ -68,7 +68,7 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 - Blogger is a backend and canonical content/media store, never a user-facing navigation destination.
 - Post cards, images, quotes, notifications, member-profile posts and Blogger URLs embedded in answers must resolve inside Testagram.
 - User-facing media screens must not link to Blogger Media Manager or the Blogger editor.
-- Video delivery is proxied through Cloudflare with byte-range support; upstream redirects are rejected.
+- Video delivery is streamed through the Worker with byte-range support; registered image delivery is streamed with `no-store`; neither media path persists binary data in Cloudflare cache or R2.
 - If an internal Blogger post cannot be resolved, Testagram displays an in-app unavailable state instead of opening Blogger.
 
 ## Federation safety contract

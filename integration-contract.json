@@ -1,5 +1,5 @@
 {
-  "contract_version": 32,
+  "contract_version": 33,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -93,7 +93,10 @@
     "tests/__init__.py",
     "src/page-experience.tsx",
     "src/page-experience.css",
-    "tool/test-pages-experience.mjs"
+    "tool/test-pages-experience.mjs",
+    "tool/test-federation-storage-contract.mjs",
+    "tests/federation_inbox_auth_test.py",
+    "tool/test-infinite-feed-ui.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -224,7 +227,6 @@
       "social-discovery-rail",
       "loadMoreCommunities",
       "loadMoreQuestions",
-      "Load more posts",
       "Sort communities",
       "Sort questions",
       "markNotInterested",
@@ -270,7 +272,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -316,7 +318,14 @@
       "HashtagDiscovery",
       "<HashtagDiscovery apiBase={API_BASE}",
       "onTopicFollowChange",
-      "onMuteTopic={muteHashtagTopic}"
+      "onMuteTopic={muteHashtagTopic}",
+      "feedSentinelRef=React.useRef",
+      "new IntersectionObserver",
+      "rootMargin:\"900px 0px\"",
+      "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
+      "setFeedCursor(r.nextStartIndex)",
+      "feed-infinite-retry",
+      "feed-infinite-end"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
