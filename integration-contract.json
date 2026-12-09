@@ -1,5 +1,5 @@
 {
-  "contract_version": 33,
+  "contract_version": 34,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -792,5 +792,16 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "86e0a0e183042ebe530797fac5f345dbb044d3bc"
+  "federation_commit": "86e0a0e183042ebe530797fac5f345dbb044d3bc",
+  "universal_identity_policy": {
+    "canonical_principal": "users.id",
+    "email_identity_table": "testagram_email_identities",
+    "media_identity_table": "testagram_media_identities",
+    "blogger_destination_table": "testagram_media_storage_destinations",
+    "identity_cardinality": "one_media_identity_per_testagram_user",
+    "email_privacy": "private_authentication_verification_and_recovery_attribute",
+    "media_provider": "blogger",
+    "media_authorization": "authenticated_connected_blog_owner",
+    "federation_actor_id": "stable_across_email_and_username_changes"
+  }
 }
