@@ -96,7 +96,11 @@
     "tool/test-pages-experience.mjs",
     "tool/test-federation-storage-contract.mjs",
     "tests/federation_inbox_auth_test.py",
-    "tool/test-infinite-feed-ui.mjs"
+    "tool/test-infinite-feed-ui.mjs",
+    "docs/UNIVERSAL_IDENTITY.md",
+    "worker/migrations/20261209_testagram_universal_identity.sql",
+    "worker/migrations/20261209_blogger_media_upload_jobs.sql",
+    "tests/media_upload_jobs_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -154,7 +158,9 @@
       "npm run test:hashtag-discovery",
       "npm run test:notification-center-discovery",
       "npm run test:direct-message-center",
-      "npm run test:pages-ui"
+      "npm run test:pages-ui",
+      "npm run test:blogger-media-security",
+      "npm run test:blogger-media-bridge"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -180,7 +186,11 @@
       "20261208_recursive_social_comment_replies.sql",
       "parent_reply_id",
       "20261208_social_action_counts.sql",
-      "20261208_feed_engagement_versions.sql"
+      "20261208_feed_engagement_versions.sql",
+      "20261209_testagram_universal_identity.sql",
+      "20261209_blogger_media_upload_jobs.sql",
+      "media_upload_jobs",
+      "SELECT owner_id,idempotency_key,request_fingerprint,status,provider_post_id,media_asset_id FROM media_upload_jobs LIMIT 0"
     ]
   },
   "required_federation_files": [
@@ -228,7 +238,7 @@
       "loadMoreCommunities",
       "loadMoreQuestions",
       "feed-infinite-sentinel",
-      "Keep scrolling · more stories are on the way",
+      "Keep scrolling \u00b7 more stories are on the way",
       "Retry loading stories",
       "IntersectionObserver",
       "rootMargin:\"900px 0px\"",
@@ -331,7 +341,11 @@
       "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
       "setFeedCursor(r.nextStartIndex)",
       "feed-infinite-retry",
-      "feed-infinite-end"
+      "feed-infinite-end",
+      "uploadLocalMediaToBlogger",
+      "/api/media/upload-status?key=",
+      "uploadStatus!==\"verified\"",
+      "idempotency-key"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -386,7 +400,11 @@
       "beforeCreatedAt",
       "nextCursor",
       "parentReplyId",
-      "WITH RECURSIVE reply_tree"
+      "WITH RECURSIVE reply_tree",
+      "if(p===\"/api/media/upload\"&&r.method===\"POST\"){",
+      "if(p===\"/api/media/upload-status\"&&r.method===\"GET\")",
+      "media_upload_jobs",
+      "r.headers.get(\"idempotency-key\")"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -396,7 +414,9 @@
       "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
       "byte-range support",
       "Direct `POST /api/upload` therefore returns HTTP 501",
-      "delayed durability"
+      "delayed durability",
+      "POST /api/media/upload",
+      "D1 never stores media bytes"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
@@ -586,7 +606,10 @@
       "source_followed: Number(Boolean(page.is_following))"
     ],
     ".github/workflows/deploy-worker.yml": [
-      "pagesData.pages.some(page => Number(page.is_following) !== 0)"
+      "pagesData.pages.some(page => Number(page.is_following) !== 0)",
+      "20261209_testagram_universal_identity.sql",
+      "20261209_blogger_media_upload_jobs.sql",
+      "media_upload_jobs"
     ],
     "src/marketplace.tsx": [
       "Minimum price in Kenyan shillings",
@@ -677,6 +700,10 @@
       "topic_key,topic_name FROM followed_topics",
       "replace(/[^\\\\p{L}\\\\p{N}]+/gu",
       "onSignIn"
+    ],
+    ".github/workflows/testagram-ci.yml": [
+      "npm run test:blogger-media-security",
+      "npm run test:blogger-media-bridge"
     ]
   },
   "required_scaling_files": [
