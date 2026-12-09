@@ -8,7 +8,7 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 30 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
+The runtime is not duplicated here. The machine-readable integration contract is version 31 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `c7fc9b140be962543696e496e57a6a3d990c60c5`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together.
 
 ## What runs where
 
