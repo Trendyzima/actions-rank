@@ -8,11 +8,12 @@ Actions Rank is the automation and discovery initiative for Testagram. Its produ
 
 **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-)**
 
-The runtime is not duplicated here. The machine-readable integration contract is version 34 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `86e0a0e183042ebe530797fac5f345dbb044d3bc`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together. The v34 contract also verifies Testagram's experimental direct Blogger upload path, per-user media identity, D1 idempotency ledger and no-binary-in-D1 storage boundary; live Blogger image/video probes remain a separate production acceptance requirement.
+The runtime is not duplicated here. The machine-readable integration contract is version 35 and includes the profile publication studio and marketplace discovery checks. This repository is an active integration guard: on every pull request and push, its GitHub Actions workflow checks out the authoritative Testagram repository and the federation protocol at immutable commit `86e0a0e183042ebe530797fac5f345dbb044d3bc`, then verifies that the promised runtime files, ten-minute community feed mixer, authenticated federation discovery API, Mastodon-compatible Create/Update handling, Authorized Fetch and RFC9421 signatures, Blogger-only media metadata, and scheduled workflows actually exist and remain wired together. The v35 contract verifies permanent Blogger-independent public handles as well as Testagram's experimental direct Blogger upload path, per-user media identity, D1 idempotency ledger and no-binary-in-D1 storage boundary; live Blogger image/video probes remain a separate production acceptance requirement.
 
 ## What runs where
 
 | Capability | Authoritative implementation |
+| Permanent public member identity | Every Google-authenticated Testagram user receives an owner-managed, globally unique `@handle` before Blogger is connected; `users.id` remains the stable principal and Blogger authorization remains optional |
 |---|---|
 | Scheduled editorial publishing | GitHub Actions in the main Testagram repository, reusing Blogger OAuth |
 | Publishing safety and idempotency | Editorial JSON library and Git-versioned ledger in the main repository |
