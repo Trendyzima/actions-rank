@@ -347,7 +347,7 @@
       "IntersectionObserver",
       "feedLoadError",
       "uploadLocalMediaToBlogger",
-      "/api/media/upload-status?key=",
+      "/api/media/upload-status?fingerprint=",
       "uploadStatus!==\"verified\"",
       "idempotency-key",
       "Permanent Testagram handle",
