@@ -227,6 +227,12 @@
       "social-discovery-rail",
       "loadMoreCommunities",
       "loadMoreQuestions",
+      "feed-infinite-sentinel",
+      "Keep scrolling · more stories are on the way",
+      "Retry loading stories",
+      "IntersectionObserver",
+      "rootMargin:\"900px 0px\"",
+      "feedLoadError",
       "Sort communities",
       "Sort questions",
       "markNotInterested",
@@ -787,5 +793,5 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "c7fc9b140be962543696e496e57a6a3d990c60c5"
+  "federation_commit": "86e0a0e183042ebe530797fac5f345dbb044d3bc"
 }
