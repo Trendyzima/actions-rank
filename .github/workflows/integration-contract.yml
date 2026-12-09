@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: integrate/federation-pin-a4fc
+          ref: main
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
@@ -425,7 +425,6 @@ jobs:
           ).strip()
           runtime_package = json.loads((source / "package.json").read_text(encoding="utf-8"))
           expected_tarball = f"https://github.com/Trendyzima/federation/archive/{federation_commit}.tar.gz"
-          print("Federation pin diagnostic:", {"source_head": subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip(), "dependency": runtime_package.get("dependencies", {}).get("@testagram/federation"), "expected": expected_tarball})
           if runtime_package.get("dependencies", {}).get("@testagram/federation") != expected_tarball:
               raise SystemExit(
                   "Testagram package.json does not pin the exact Federation main commit: "
