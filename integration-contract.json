@@ -1,5 +1,5 @@
 {
-  "contract_version": 34,
+  "contract_version": 35,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -100,7 +100,9 @@
     "docs/UNIVERSAL_IDENTITY.md",
     "worker/migrations/20261209_testagram_universal_identity.sql",
     "worker/migrations/20261209_blogger_media_upload_jobs.sql",
-    "tests/media_upload_jobs_test.py"
+    "tests/media_upload_jobs_test.py",
+    "worker/migrations/20261210_testagram_permanent_handles.sql",
+    "tests/testagram_permanent_handles_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -190,7 +192,10 @@
       "20261209_testagram_universal_identity.sql",
       "20261209_blogger_media_upload_jobs.sql",
       "media_upload_jobs",
-      "SELECT owner_id,idempotency_key,request_fingerprint,status,provider_post_id,media_asset_id FROM media_upload_jobs LIMIT 0"
+      "SELECT owner_id,idempotency_key,request_fingerprint,status,provider_post_id,media_asset_id FROM media_upload_jobs LIMIT 0",
+      "20261210_testagram_permanent_handles.sql",
+      "testagram_profiles",
+      "missing_testagram_handles"
     ]
   },
   "required_federation_files": [
@@ -282,7 +287,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -337,14 +342,17 @@
       "feed-infinite-retry",
       "feed-infinite-end",
       "feed-infinite-sentinel",
-      "Keep scrolling \u00b7 more stories are on the way",
+      "Keep scrolling · more stories are on the way",
       "Retry loading stories",
       "IntersectionObserver",
       "feedLoadError",
       "uploadLocalMediaToBlogger",
-      "/api/media/upload-status?key=",
+      "/api/media/upload-status?fingerprint=",
       "uploadStatus!==\"verified\"",
-      "idempotency-key"
+      "idempotency-key",
+      "Permanent Testagram handle",
+      "Optional. Connect Blogger separately",
+      "disabled={profileBusy||profileUsername.trim().length<3}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -403,7 +411,14 @@
       "if(p===\"/api/media/upload\"&&r.method===\"POST\"){",
       "if(p===\"/api/media/upload-status\"&&r.method===\"GET\")",
       "media_upload_jobs",
-      "r.headers.get(\"idempotency-key\")"
+      "r.headers.get(\"idempotency-key\")",
+      "async function ensureTestagramProfile",
+      "await ensureTestagramProfile(e,id)",
+      "await ensureTestagramProfile(e,me.id)",
+      "FROM testagram_profiles WHERE handle=? COLLATE NOCASE",
+      "testagram_member_profiles",
+      "INSERT INTO testagram_profiles(user_id,handle,bio)",
+      "if(b.bloggerProfileUrl?.trim())"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -831,5 +846,17 @@
     "media_provider": "blogger",
     "media_authorization": "authenticated_connected_blog_owner",
     "federation_actor_id": "stable_across_email_and_username_changes"
+  },
+  "public_handle_policy": {
+    "table": "testagram_profiles",
+    "read_model": "testagram_member_profiles",
+    "principal": "users.id",
+    "public_identifier": "@handle",
+    "format": "3_to_24_lowercase_ascii_letters_digits_underscores",
+    "uniqueness": "global_case_insensitive",
+    "provisioning": "before_google_sign_in_session_is_issued",
+    "blogger_dependency": "none",
+    "mutability": "authenticated_owner_only",
+    "activitypub_actor_id": "stable_and_independent_of_handle"
   }
 }
