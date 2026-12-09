@@ -342,7 +342,9 @@
       "domain_rank<=20",
       "duplicate_rank=1",
       "safeRemoteUrl",
-      "private, no-store"
+      "private, no-store",
+      "parentReplyId?: string",
+      "inReplyTo: directParentObjectId"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -365,7 +367,11 @@
       "page_follows f WHERE f.page_id=p.id AND f.user_id=?",
       "topic_key,topic_name FROM followed_topics",
       "name.normalize(\"NFKC\")",
-      "/api/topics/follow"
+      "/api/topics/follow",
+      "beforeCreatedAt",
+      "nextCursor",
+      "parentReplyId",
+      "WITH RECURSIVE reply_tree"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -404,7 +410,9 @@
     "worker/schema.sql": [
       "CREATE TABLE IF NOT EXISTS feed_topic_annotations",
       "idx_feed_topic_annotations_expiry",
-      "CREATE TABLE IF NOT EXISTS user_feed_learning"
+      "CREATE TABLE IF NOT EXISTS user_feed_learning",
+      "parent_reply_id",
+      "idx_social_comment_replies_parent_reply"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
