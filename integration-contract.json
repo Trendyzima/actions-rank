@@ -742,7 +742,7 @@
       "Testagram-side binary transfer remains disabled",
       "upload the actual file through Blogger's editor",
       "media-upload-stream",
-      "stale overlapping syncs"
+      "older overlapping synchronization cannot roll back newer media links"
     ],
     "tool/test_blogger_media_bridge.mjs": [
       "interrupted Blogger draft creation is reconciled after a bounded stale-upload lease",
