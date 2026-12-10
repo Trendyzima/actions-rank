@@ -1,5 +1,5 @@
 {
-  "contract_version": 35,
+  "contract_version": 36,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -102,7 +102,12 @@
     "worker/migrations/20261209_blogger_media_upload_jobs.sql",
     "tests/media_upload_jobs_test.py",
     "worker/migrations/20261210_testagram_permanent_handles.sql",
-    "tests/testagram_permanent_handles_test.py"
+    "tests/testagram_permanent_handles_test.py",
+    "docs/BLOGGER_MEDIA_BRIDGE.md",
+    "tool/test_blogger_media_bridge.mjs",
+    "tool/test_repository_fusion.mjs",
+    "worker/migrations/20261209_blogger_media_upload_reconciliation.sql",
+    "worker/migrations/20261209_blogger_media_upload_fingerprint_guard.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -224,7 +229,6 @@
       "bloggerVideoHost",
       "Your registered Blogger media",
       "duration_seconds",
-      "Audio and document uploads are not supported yet",
       "Staff permission controls",
       "community-role-permissions",
       "saveCommunityRolePermission",
@@ -346,13 +350,17 @@
       "Retry loading stories",
       "IntersectionObserver",
       "feedLoadError",
-      "uploadLocalMediaToBlogger",
-      "/api/media/upload-status?fingerprint=",
-      "uploadStatus!==\"verified\"",
       "idempotency-key",
       "Permanent Testagram handle",
       "Optional. Connect Blogger separately",
-      "disabled={profileBusy||profileUsername.trim().length<3}"
+      "disabled={profileBusy||profileUsername.trim().length<3}",
+      "Prepare Blogger upload draft",
+      "/api/media/upload-session",
+      "/api/media/upload-status?key=",
+      "bloggerUploadKeys",
+      "Local preview only — not uploaded",
+      "Blogger’s editor performs the actual file upload.",
+      "Synchronize selected scheduled post"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -411,27 +419,35 @@
       "if(p===\"/api/media/upload\"&&r.method===\"POST\"){",
       "if(p===\"/api/media/upload-status\"&&r.method===\"GET\")",
       "media_upload_jobs",
-      "r.headers.get(\"idempotency-key\")",
       "async function ensureTestagramProfile",
       "await ensureTestagramProfile(e,id)",
       "await ensureTestagramProfile(e,me.id)",
       "FROM testagram_profiles WHERE handle=? COLLATE NOCASE",
       "testagram_member_profiles",
       "INSERT INTO testagram_profiles(user_id,handle,bio)",
-      "if(b.bloggerProfileUrl?.trim())"
+      "if(b.bloggerProfileUrl?.trim())",
+      "if(p===\"/api/media/upload-session\"&&r.method===\"POST\"){",
+      "if(p===\"/api/media/draft-sync\"&&r.method===\"POST\"){",
+      "async function reconcileMediaUploadJob(",
+      "provider_blog_identity_mismatch",
+      "provider_post_identity_mismatch",
+      "awaiting_blogger_editor_upload",
+      "const uploadAge=Date.parse(String(row.updated_at||\"\"))",
+      "readBoundedResponseBytes(draftListResponse,2*1024*1024)",
+      "source_updated_at<=?"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
-      "Cloudflare D1 stores metadata",
-      "Audio and arbitrary document uploads:** not supported yet",
-      "Re-registering the same URL for the same owner/blog updates supplied metadata without changing the stable asset ID",
-      "Video bytes remain on Blogger and playback is streamed through the Testagram Cloudflare Worker",
-      "byte-range support",
-      "The older generic `POST /api/upload` route remains disabled (HTTP 501)",
-      "delayed durability",
-      "POST /api/media/upload",
-      "D1 never stores media bytes",
-      "Direct `POST /api/upload` therefore returns HTTP 501"
+      "Testagram does not claim that Blogger API v3 is a general-purpose binary object-storage API",
+      "D1 stores metadata and stable references only",
+      "does not store image or video bytes",
+      "Blogger's editor is the only binary-ingestion surface",
+      "POST /api/media/upload-session",
+      "GET /api/media/upload-status?key=",
+      "The upload-session job is a preparation and reconciliation record",
+      "The legacy `POST /api/media/upload` route remains disabled (HTTP 410)",
+      "byte-range requests",
+      "The member selects the exact draft, published post, or scheduled post to synchronize"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
@@ -719,6 +735,21 @@
     ".github/workflows/testagram-ci.yml": [
       "npm run test:blogger-media-security",
       "npm run test:blogger-media-bridge"
+    ],
+    "docs/BLOGGER_MEDIA_BRIDGE.md": [
+      "Prepare Blogger upload draft",
+      "The upload-session route sends only draft metadata",
+      "Testagram-side binary transfer remains disabled",
+      "upload the actual file through Blogger's editor",
+      "media-upload-stream",
+      "older overlapping synchronization cannot roll back newer media links"
+    ],
+    "tool/test_blogger_media_bridge.mjs": [
+      "interrupted Blogger draft creation is reconciled after a bounded stale-upload lease",
+      "Blogger post discovery and synchronization bound provider JSON while streaming",
+      "composer uses Blogger native upload for local files",
+      "provider_blog_identity_mismatch",
+      "source_updated_at<=?"
     ]
   },
   "required_scaling_files": [

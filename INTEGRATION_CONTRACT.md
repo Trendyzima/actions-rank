@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 35**
+**Machine-readable contract version: 36**
 
 ## Purpose
 
@@ -18,6 +18,17 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 | GitHub Actions in Testagram | Scheduled editorial execution, read-only health, weekly report, CI | Run a VPS, access D1/PostgreSQL, or create a new API |
 | `actions-rank` repository | Cross-repository contract and CI verification | Host duplicate application, publisher, API, database, or deployment runtime |
 | `federation` repository | ActivityPub protocol primitives, profile contract and conformance tests | Host a second production Worker, database, member identity, or delivery service |
+
+## Blogger-native media synchronization contract (version 36)
+
+- Blogger API v3 `posts.insert` is used only with its documented JSON `Post` resource and `isDraft=true`; generic client-library upload helpers are not evidence of binary-upload support.
+- Testagram's authenticated `POST /api/media/upload-session` accepts bounded file metadata and an owner-scoped idempotency key, creates a labelled Blogger draft, and records a D1 lifecycle job. It never sends the selected file bytes.
+- The member completes binary ingestion through Blogger's own editor. The composer labels local files as preview-only and never publishes them as verified media.
+- `GET /api/media/upload-status?key=…` reconciles uncertain or stale draft creation by the stored Blogger post ID or unique marker. A job becomes verified only after a reference from the matching connected blog and post passes media verification.
+- Draft discovery uses Blogger's documented lowercase `draft`, `live`, and `scheduled` status values, author view, bounded pagination, and metadata-only listing. Synchronization rechecks the selected post on the exact returned page before fetching its body.
+- Media synchronization validates the exact blog/post identity, verifies Blogger-hosted image URLs, direct video references and native Blogger video embeds, and maintains idempotent `blogger_media_sources` relationships. Source timestamps are monotonic; failed, truncated or stale syncs cannot remove newer valid links.
+- D1 stores upload lifecycle, ownership and media metadata only. It never stores media bytes. The legacy `POST /api/media/upload` endpoint remains disabled (HTTP 410); do not reintroduce guessed multipart upload or private Blogger editor endpoints.
+- `tool/test_blogger_media_bridge.mjs`, `tests/media_upload_jobs_test.py`, and the Blogger media CI workflows guard the upload-session, interrupted-session recovery, bounded provider reads and synchronization contracts. Real authenticated Blogger image/video acceptance remains separate from deterministic CI.
 
 ## Universal identity contract
 
@@ -69,10 +80,10 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 
 - Blogger is the canonical binary store for images and videos.
 - Cloudflare D1 stores ownership, Blogger URLs, MIME type, captions/alt text, optional dimensions and duration; no R2 media origin is introduced.
-- Blogger remains the canonical image/video binary store. Testagram's experimental authenticated `POST /api/media/upload` transfers a selected file through the bounded Worker to the connected Blogger destination using multipart `posts.insert`; the Worker reads the resulting draft back and verifies the Blogger media origin, MIME type, binary signature and video byte-range behavior before registering the asset.
-- Only verified media becomes selectable in the Testagram composer. Cloudflare D1 stores the member/media identity mapping, Blogger reference, MIME/size/caption metadata and idempotent upload lifecycle; it never stores media bytes. Per-file idempotency keys and owner-scoped upload status prevent duplicate Blogger drafts and allow recovery after interrupted requests.
-- The direct route remains experimental until dedicated non-production Blogger image and video probes prove URL readback, delayed durability after draft cleanup and video range playback. The unrelated legacy generic `POST /api/upload` remains disabled with HTTP 501; do not confuse it with `POST /api/media/upload`.
-- Video bytes are streamed through the Testagram Cloudflare Worker with byte-range support; upstream redirects are rejected. Registered image previews are streamed with `no-store`; Cloudflare Cache API writes and CDN caching are disabled for media binaries.
+- Blogger remains the canonical image/video binary store. The authenticated `POST /api/media/upload-session` route accepts bounded file metadata and an owner-scoped idempotency key, creates a labelled Blogger draft, and records a D1 lifecycle job; it does not transfer selected file bytes.
+- Members complete binary ingestion with Blogger's own Insert image / Insert video editor controls. Testagram reconciles the resulting Blogger post and registers media only after provider-hosted references pass blog/post ownership, media-kind, MIME/signature and URL validation. The composer must not present a local preview as verified uploaded media.
+- The legacy `POST /api/media/upload` route remains disabled (HTTP 410). Do not reintroduce guessed multipart `posts.insert`, generic client-library upload helpers, private Blogger editor endpoints or a competing binary store. Real authenticated Blogger image/video acceptance remains a separate non-production release gate.
+- The Worker streams already-registered Blogger-hosted media with byte-range support for video and `no-store` image delivery; upstream redirects are rejected and media binaries are not persisted in Cloudflare Cache API or R2.
 - Audio and arbitrary document uploads remain unsupported until a supported Blogger-native storage path is verified.
 
 - Re-registering the same Blogger URL for the same member and blog updates supplied metadata without changing the stable media asset ID; omitted optional values do not erase existing metadata. The exact Worker upsert SQL is exercised by SQLite regression tests.
