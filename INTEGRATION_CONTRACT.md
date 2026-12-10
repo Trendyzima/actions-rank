@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 35**
+**Machine-readable contract version: 36**
 
 ## Purpose
 
@@ -18,6 +18,17 @@ Actions Rank is Testagram's cross-repository integration contract and CI guard; 
 | GitHub Actions in Testagram | Scheduled editorial execution, read-only health, weekly report, CI | Run a VPS, access D1/PostgreSQL, or create a new API |
 | `actions-rank` repository | Cross-repository contract and CI verification | Host duplicate application, publisher, API, database, or deployment runtime |
 | `federation` repository | ActivityPub protocol primitives, profile contract and conformance tests | Host a second production Worker, database, member identity, or delivery service |
+
+## Blogger-native media synchronization contract (version 36)
+
+- Blogger API v3 `posts.insert` is used only with its documented JSON `Post` resource and `isDraft=true`; generic client-library upload helpers are not evidence of binary-upload support.
+- Testagram's authenticated `POST /api/media/upload-session` accepts bounded file metadata and an owner-scoped idempotency key, creates a labelled Blogger draft, and records a D1 lifecycle job. It never sends the selected file bytes.
+- The member completes binary ingestion through Blogger's own editor. The composer labels local files as preview-only and never publishes them as verified media.
+- `GET /api/media/upload-status?key=…` reconciles uncertain or stale draft creation by the stored Blogger post ID or unique marker. A job becomes verified only after a reference from the matching connected blog and post passes media verification.
+- Draft discovery uses Blogger's documented lowercase `draft`, `live`, and `scheduled` status values, author view, bounded pagination, and metadata-only listing. Synchronization rechecks the selected post on the exact returned page before fetching its body.
+- Media synchronization validates the exact blog/post identity, verifies Blogger-hosted image URLs, direct video references and native Blogger video embeds, and maintains idempotent `blogger_media_sources` relationships. Source timestamps are monotonic; failed, truncated or stale syncs cannot remove newer valid links.
+- D1 stores upload lifecycle, ownership and media metadata only. It never stores media bytes. The legacy `POST /api/media/upload` endpoint remains disabled (HTTP 410); do not reintroduce guessed multipart upload or private Blogger editor endpoints.
+- `tool/test_blogger_media_bridge.mjs`, `tests/media_upload_jobs_test.py`, and the Blogger media CI workflows guard the upload-session, interrupted-session recovery, bounded provider reads and synchronization contracts. Real authenticated Blogger image/video acceptance remains separate from deterministic CI.
 
 ## Universal identity contract
 
