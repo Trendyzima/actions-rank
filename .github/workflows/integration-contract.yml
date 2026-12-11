@@ -201,6 +201,30 @@ jobs:
                   raise SystemExit(f"Unified all-user feature contract missing {path}: {missing}")
           if "node --experimental-strip-types tool/test_social_feed_ranking.mjs" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
               raise SystemExit("Public visitor feed-ranking regression is not required in authoritative Testagram CI.")
+          # One discovery experience spans three routes but remains one frontend runtime.
+          mosaic_files = {
+              "src/unified-discovery-mosaic.css",
+              "tool/test-unified-discovery-mosaic.mjs",
+              "tool/browser_acceptance.mjs",
+          }
+          missing_mosaic_files = sorted(mosaic_files - set(contract.get("required_runtime_files", [])))
+          if missing_mosaic_files:
+              raise SystemExit("Unified discovery mosaic files are not pinned by the contract: " + ", ".join(missing_mosaic_files))
+          mosaic_workflow = contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", [])
+          if "npm run test:unified-discovery-mosaic" not in mosaic_workflow:
+              raise SystemExit("Unified discovery mosaic regression is not mandatory in frontend CI.")
+          mosaic_features = contract.get("required_runtime_features", {})
+          for path, tokens in {
+              "src/main.tsx": ['import "./unified-discovery-mosaic.css";', 'className="search-result-groups"', 'onClick={()=>openHashtag(tag)}'],
+              "src/unified-discovery-mosaic.css": [".trending-topic-list", ".hashtag-topic-grid", ".search-result-groups", "prefers-reduced-motion:reduce"],
+              "tool/test-unified-discovery-mosaic.mjs": ["Trending, Hashtags and Search share one responsive theme layer"],
+              "tool/browser_acceptance.mjs": ["exerciseDiscoveryMosaics", 'search.fill("mosaic-qa")'],
+          }.items():
+              missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
+              if missing:
+                  raise SystemExit(f"Unified discovery mosaic contract missing {path}: {missing}")
+          if "Run real Chromium desktop and mobile acceptance" not in mosaic_workflow:
+              raise SystemExit("Desktop/mobile Chromium acceptance is not required by the shared frontend CI contract.")
           print("Verified one feature directory for all ordinary users, moderator-only controls, and anonymous public discovery ranking.")
           
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
@@ -555,7 +579,7 @@ jobs:
           if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow:
               raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
 
-          print("Actions Rank v39 contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
+          print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
           print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
