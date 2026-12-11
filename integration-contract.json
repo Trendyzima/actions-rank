@@ -819,7 +819,8 @@
     ],
     "src/action-hub.css": [
       "@media(max-width:720px)",
-      "prefers-reduced-motion"
+      "prefers-reduced-motion",
+      "bottom:146px"
     ],
     "public/sw.js": [
       "request.mode !== 'navigate'",
