@@ -565,12 +565,9 @@
     ],
     "tool/browser_acceptance.mjs": [
       "exerciseDiscoveryMosaics",
-      "desktop-trending-mosaic.png",
-      "desktop-hashtag-detail.png",
-      "desktop-unified-search-mosaic.png",
-      "mobile-trending-mosaic.png",
-      "mobile-hashtag-detail.png",
-      "mobile-unified-search-mosaic.png",
+      "trending-mosaic.png",
+      "hashtag-detail.png",
+      "unified-search-mosaic.png",
       "search.fill(\"mosaic-qa\")"
     ],
     "src/x-social-experience.css": [
@@ -880,11 +877,8 @@
     ],
     "tool/test-unified-discovery-mosaic.mjs": [
       "Unified discovery mosaic contract passed",
-      "Trending",
-      "Hashtags",
-      "Search",
-      "responsive",
-      "search hashtag selection must keep its existing interactive route"
+      "Trending, Hashtags and Search share one responsive theme layer",
+      "search hashtag result must keep its existing interactive route"
     ]
   },
   "required_scaling_files": [
