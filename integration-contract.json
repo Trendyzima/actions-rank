@@ -878,7 +878,7 @@
     "tool/test-unified-discovery-mosaic.mjs": [
       "Unified discovery mosaic contract passed",
       "Trending, Hashtags and Search share one responsive theme layer",
-      "search hashtag result must keep its existing interactive route"
+      "Search hashtag result must keep its existing interactive route"
     ]
   },
   "required_scaling_files": [
