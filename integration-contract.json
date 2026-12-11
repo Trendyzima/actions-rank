@@ -1,5 +1,5 @@
 {
-  "contract_version": 36,
+  "contract_version": 37,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -107,7 +107,9 @@
     "tool/test_blogger_media_bridge.mjs",
     "tool/test_repository_fusion.mjs",
     "worker/migrations/20261209_blogger_media_upload_reconciliation.sql",
-    "worker/migrations/20261209_blogger_media_upload_fingerprint_guard.sql"
+    "worker/migrations/20261209_blogger_media_upload_fingerprint_guard.sql",
+    "src/app-navigation.ts",
+    "tool/test-unified-navigation.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -167,7 +169,8 @@
       "npm run test:direct-message-center",
       "npm run test:pages-ui",
       "npm run test:blogger-media-security",
-      "npm run test:blogger-media-bridge"
+      "npm run test:blogger-media-bridge",
+      "npm run test:ui"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -360,7 +363,11 @@
       "bloggerUploadKeys",
       "Local preview only — not uploaded",
       "Blogger’s editor performs the actual file upload.",
-      "Synchronize selected scheduled post"
+      "Synchronize selected scheduled post",
+      "PRIMARY_NAV_ITEMS.map(",
+      "MOBILE_NAV_ITEMS.map(",
+      "page===\"federation\"",
+      "<FederationPanel"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -750,6 +757,19 @@
       "composer uses Blogger native upload for local files",
       "provider_blog_identity_mismatch",
       "source_updated_at<=?"
+    ],
+    "src/app-navigation.ts": [
+      "export type AppPage",
+      "APP_ROUTES",
+      "PRIMARY_NAV_ITEMS",
+      "MOBILE_NAV_ITEMS",
+      "federation"
+    ],
+    "tool/test-unified-navigation.mjs": [
+      "PRIMARY_NAV_ITEMS",
+      "MOBILE_NAV_ITEMS",
+      "federation",
+      "Fediverse"
     ]
   },
   "required_scaling_files": [
