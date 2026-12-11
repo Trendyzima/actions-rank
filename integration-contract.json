@@ -1,5 +1,5 @@
 {
-  "contract_version": 41,
+  "contract_version": 42,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -402,7 +402,12 @@
       "lastRefresh=Date.now()",
       "75_000",
       "refreshing={refreshing}",
-      "onRefresh={()=>void refresh()}"
+      "onRefresh={()=>void refresh()}",
+      "searchRefreshKey",
+      "setSearchRefreshKey",
+      "search-refresh-button",
+      "↻ Refresh results",
+      "[page,query,accountUser?.id,searchRefreshKey]"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -573,7 +578,9 @@
       "trending-mosaic.png",
       "hashtag-detail.png",
       "unified-search-mosaic.png",
-      "search.fill(\"mosaic-qa\")"
+      "search.fill(\"mosaic-qa\")",
+      "search-refresh-button",
+      "Live results across Testagram"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
@@ -874,7 +881,9 @@
       ".trending-topic-media",
       ".hashtag-topic-signal",
       ".hashtag-remote-post",
-      "@keyframes discovery-pulse"
+      "@keyframes discovery-pulse",
+      ".search-summary-actions",
+      ".search-refresh-button"
     ],
     "tool/test-unified-discovery-mosaic.mjs": [
       "Unified discovery mosaic contract passed",
@@ -882,7 +891,10 @@
       "Search hashtag result must keep its existing interactive route",
       "Hashtag tiles should show an honest recent-activity pulse",
       "Hashtag conversations should preview eligible public Fediverse media",
-      "Discovery pages should refresh periodically while active"
+      "Discovery pages should refresh periodically while active",
+      "Unified Search must refresh its own API results, not only the shared feed",
+      "Search should offer a visible manual refresh action",
+      "Search refreshes must rerun the active query"
     ],
     "src/trending-discovery.tsx": [
       "Trends for you. What’s moving right now?",
