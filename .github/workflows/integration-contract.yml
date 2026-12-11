@@ -163,7 +163,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 41,
+              "contract_version": 42,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -237,6 +237,16 @@ jobs:
               missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
               if missing:
                   raise SystemExit(f"Lively discovery contract missing {path}: {missing}")
+          search_refresh_features = {
+              "src/main.tsx": ["searchRefreshKey", "setSearchRefreshKey", "search-refresh-button", "↻ Refresh results", "[page,query,accountUser?.id,searchRefreshKey]"],
+              "src/unified-discovery-mosaic.css": [".search-summary-actions", ".search-refresh-button"],
+              "tool/test-unified-discovery-mosaic.mjs": ["Unified Search must refresh its own API results, not only the shared feed", "Search should offer a visible manual refresh action", "Search refreshes must rerun the active query"],
+              "tool/browser_acceptance.mjs": ["search-refresh-button", "Live results across Testagram"],
+          }
+          for path, tokens in search_refresh_features.items():
+              missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
+              if missing:
+                  raise SystemExit(f"Unified Search refresh contract missing {path}: {missing}")
           print("Verified one feature directory for all ordinary users, moderator-only controls, and anonymous public discovery ranking.")
           
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
