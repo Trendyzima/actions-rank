@@ -116,6 +116,9 @@ jobs:
       - name: Run hashtag discovery studio regression
         working-directory: testagram-source
         run: node tool/test_hashtag_discovery.mjs
+      - name: Run unified Trending, Hashtags and Search mosaic regression
+        working-directory: testagram-source
+        run: npm run test:unified-discovery-mosaic
       - name: Run notification center discovery regression
         working-directory: testagram-source
         run: npm run test:notification-center-discovery
@@ -160,7 +163,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 39,
+              "contract_version": 40,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
