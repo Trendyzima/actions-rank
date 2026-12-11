@@ -1,5 +1,5 @@
 {
-  "contract_version": 38,
+  "contract_version": 39,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -109,7 +109,16 @@
     "worker/migrations/20261209_blogger_media_upload_reconciliation.sql",
     "worker/migrations/20261209_blogger_media_upload_fingerprint_guard.sql",
     "src/app-navigation.ts",
-    "tool/test-unified-navigation.mjs"
+    "tool/test-unified-navigation.mjs",
+    "src/action-hub.tsx",
+    "src/action-hub.css",
+    "src/deep-links.ts",
+    "public/manifest.webmanifest",
+    "public/sw.js",
+    "public/testagram-icon.svg",
+    "tool/test_action_hub.mjs",
+    "tool/test_deep_links.mjs",
+    "docs/TESTAGRAM_ACTION_NETWORK.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -171,7 +180,8 @@
       "npm run test:blogger-media-security",
       "npm run test:blogger-media-bridge",
       "npm run test:ui",
-      "node --experimental-strip-types tool/test_social_feed_ranking.mjs"
+      "npm run test:deep-links",
+      "Run real Chromium desktop and mobile acceptance"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -205,6 +215,9 @@
       "20261210_testagram_permanent_handles.sql",
       "testagram_profiles",
       "missing_testagram_handles"
+    ],
+    ".github/workflows/deploy.yml": [
+      "npm run test:deep-links"
     ]
   },
   "required_federation_files": [
@@ -371,7 +384,12 @@
       "<FederationPanel",
       "APP_NAV_ITEMS.map(",
       "const navigateFeature=",
-      "APP_NAV_ITEMS[index-1]?.section"
+      "APP_NAV_ITEMS[index-1]?.section",
+      "<ActionHub",
+      "buildTestagramDeepLink",
+      "buildTestagramHash",
+      "parseTestagramHash",
+      "setMobileNavHidden(false)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -782,6 +800,59 @@
       "APP_NAV_ITEMS",
       "same complete feature registry",
       "const navigateFeature="
+    ],
+    "src/action-hub.tsx": [
+      "function ActionHub",
+      "handleDialogKeyDown",
+      "aria-modal=\"true\"",
+      "aria-activedescendant",
+      "onCreate()",
+      "onRefresh()",
+      "onToggleTheme()",
+      "action.id !== \"moderation\" || isModerator"
+    ],
+    "src/deep-links.ts": [
+      "buildTestagramDeepLink",
+      "buildTestagramHash",
+      "parseTestagramHash",
+      "isInternalTestagramDeepLink"
+    ],
+    "src/action-hub.css": [
+      "@media(max-width:720px)",
+      "prefers-reduced-motion",
+      "bottom:146px"
+    ],
+    "public/sw.js": [
+      "request.mode !== 'navigate'",
+      "request.method !== 'GET'",
+      "candidate.origin === self.location.origin",
+      "testagram-shell-"
+    ],
+    "public/manifest.webmanifest": [
+      "\"start_url\"",
+      "\"display\"",
+      "\"standalone\"",
+      "\"icons\""
+    ],
+    "tool/test_action_hub.mjs": [
+      "global action hub exposes the unified product surfaces",
+      "route changes reveal the mobile navigation after deep-link navigation",
+      "action hub is keyboard reachable, searchable and responsive"
+    ],
+    "tool/test_deep_links.mjs": [
+      "Testagram deep-link contract passed.",
+      "isInternalTestagramDeepLink",
+      "buildTestagramDeepLink"
+    ],
+    "docs/TESTAGRAM_ACTION_NETWORK.md": [
+      "one React application",
+      "no VPS",
+      "Action Hub"
+    ],
+    "package.json": [
+      "\"test:deep-links\"",
+      "tool/test_deep_links.mjs",
+      "tool/test_action_hub.mjs"
     ]
   },
   "required_scaling_files": [
@@ -921,5 +992,31 @@
     "blogger_dependency": "none",
     "mutability": "authenticated_owner_only",
     "activitypub_actor_id": "stable_and_independent_of_handle"
+  },
+  "frontend_product_direction": {
+    "primary_reference": "X.com",
+    "primary_experience": "conversation-first public social network",
+    "core_surfaces": [
+      "Home timeline",
+      "Following timeline",
+      "prominent composer",
+      "compact post cards",
+      "replies",
+      "reposts",
+      "likes",
+      "bookmarks",
+      "quote posts",
+      "search",
+      "notifications",
+      "profiles",
+      "mentions",
+      "trending",
+      "creator discovery",
+      "public video discovery"
+    ],
+    "secondary_reference": "Bluesky",
+    "secondary_scope": "user-directed custom feeds and open social-web/federation affordances only",
+    "brand_identity": "Testagram",
+    "ownership_invariant": "Testagram retains its own identity, backend, Blogger publishing ownership, privacy and moderation rules"
   }
 }

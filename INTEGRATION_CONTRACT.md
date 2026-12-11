@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 38**
+**Machine-readable contract version: 39**
 
 ## Purpose
 
@@ -276,3 +276,13 @@ The authoritative Testagram frontend now owns one typed route registry and share
 ## Unified all-user feature access (contract version 38)
 
 The authoritative Testagram frontend owns a complete sectioned `APP_NAV_ITEMS` registry. The desktop navigation rail and navigation drawer render from that same registry through one route handler, so feature destinations do not drift across desktop and mobile layouts. The compact mobile bottom bar remains a quick-access surface and opens the same full feature directory. Ordinary users share public discovery, posts, videos, communities, pages, questions, custom feeds, curation, Fediverse, marketplace and account destinations. Moderation remains explicitly role-gated. Public For You ranking is available to anonymous visitors; account-level follows, saves, watch history and feedback enrich the ranker but are not prerequisites for viewing public content. The authoritative UI test suite exercises anonymous ranking and shared navigation.
+
+## X.com-first frontend and action-link contract
+
+- X.com is the primary product and interaction reference: a conversation-first public network centered on Home and Following timelines, a prominent composer, compact posts, replies, reposts, likes, bookmarks, quote posts, search, notifications, profiles, mentions, trends, creator discovery and public video discovery.
+- Bluesky is a secondary reference only for user-directed custom feeds and open social-web/federation affordances. It does not define the primary navigation or Home information hierarchy.
+- Testagram retains its own brand, identity, Blogger publishing ownership, privacy rules, moderation policy, Worker and D1 runtime.
+- The authoritative frontend exposes one global keyboard-accessible Action Hub, safe canonical deep links, route parsing and an installable PWA shell. The Action Hub may navigate to product surfaces and invoke existing frontend actions; authenticated mutations remain Worker-authorized.
+- Deep-link parsing must preserve legacy hash routes, reject unknown destinations safely, and never trust an external origin as an internal Testagram route.
+- The offline service worker may cache only the same-origin navigation shell. It must not cache authenticated API responses, private feeds, messages or other user-specific data.
+- Desktop and mobile Chromium acceptance, Action Hub keyboard/focus behavior, deep-link safety, typechecking and production builds are release gates.

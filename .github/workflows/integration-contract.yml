@@ -160,7 +160,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 38,
+              "contract_version": 39,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -173,6 +173,18 @@ jobs:
           for key, value in expected.items():
               if contract.get(key) != value:
                   raise SystemExit(f"Invalid integration contract field: {key}")
+
+          expected_frontend_direction = {
+              "primary_reference": "X.com",
+              "primary_experience": "conversation-first public social network",
+              "core_surfaces": ["Home timeline", "Following timeline", "prominent composer", "compact post cards", "replies", "reposts", "likes", "bookmarks", "quote posts", "search", "notifications", "profiles", "mentions", "trending", "creator discovery", "public video discovery"],
+              "secondary_reference": "Bluesky",
+              "secondary_scope": "user-directed custom feeds and open social-web/federation affordances only",
+              "brand_identity": "Testagram",
+              "ownership_invariant": "Testagram retains its own identity, backend, Blogger publishing ownership, privacy and moderation rules",
+          }
+          if contract.get("frontend_product_direction") != expected_frontend_direction:
+              raise SystemExit("Testagram frontend must remain X.com-first; Bluesky is a secondary custom-feed/federation reference.")
 
           navigation = contract.get("required_runtime_features", {})
           for path, tokens in {
@@ -540,7 +552,7 @@ jobs:
           if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow:
               raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
 
-          print("Actions Rank contract passed.")
+          print("Actions Rank v39 contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
           print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
