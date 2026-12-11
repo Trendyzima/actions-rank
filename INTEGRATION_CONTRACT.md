@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 43**
+**Machine-readable contract version: 44**
 
 ## Purpose
 
@@ -8,7 +8,7 @@ The federation protocol checkout is immutable and must match `86e0a0e183042ebe53
 
 Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
 
-Version 43 aligns the contract with the two-minute shared discovery freshness clock and retains the Search freshness gap closure: the active authenticated /api/search query is re-requested on the shared visible-page refresh cadence, and Search exposes a manual Refresh results action. Desktop/mobile Chromium acceptance must exercise that action. Trending and Hashtags continue to share the same visible-page feed refresh, real topic media previews and honest loaded-window activity pulses. The authoritative frontend continues to own all discovery data, ranking, privacy decisions, API behavior and navigation.
+Version 44 aligns the X-style Explore category navigation and category-aware content filters with the existing two-minute shared discovery freshness clock. Explore now exposes Explore, Trending, News, Sports and Entertainment tabs; Trending routes to the authoritative Trending surface, while the editorial categories filter real loaded public posts and never synthesize headlines or activity. The compact mobile hierarchy, creator follow actions, mixed Blogger/Fediverse feed, media-first cards and infinite pagination remain owned by the main frontend. Its dedicated Explore regression is mandatory in frontend CI. Version 43 aligned the contract with the two-minute shared discovery freshness clock and retains the Search freshness gap closure: the active authenticated /api/search query is re-requested on the shared visible-page refresh cadence, and Search exposes a manual Refresh results action. Desktop/mobile Chromium acceptance must exercise that action. Trending and Hashtags continue to share the same visible-page feed refresh, real topic media previews and honest loaded-window activity pulses. The authoritative frontend continues to own all discovery data, ranking, privacy decisions, API behavior and navigation.
 
 ## Component boundaries
 
