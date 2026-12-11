@@ -163,7 +163,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 43,
+              "contract_version": 44,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -180,7 +180,7 @@ jobs:
           expected_frontend_direction = {
               "primary_reference": "X.com",
               "primary_experience": "conversation-first public social network",
-              "core_surfaces": ["Home timeline", "Following timeline", "prominent composer", "compact post cards", "replies", "reposts", "likes", "bookmarks", "quote posts", "search", "notifications", "profiles", "mentions", "trending", "creator discovery", "public video discovery"],
+              "core_surfaces": ["Home timeline", "Following timeline", "prominent composer", "compact post cards", "replies", "reposts", "likes", "bookmarks", "quote posts", "search", "notifications", "profiles", "mentions", "Explore", "News", "Sports", "Entertainment", "trending", "creator discovery", "public video discovery"],
               "secondary_reference": "Bluesky",
               "secondary_scope": "user-directed custom feeds and open social-web/federation affordances only",
               "brand_identity": "Testagram",
