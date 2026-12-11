@@ -163,7 +163,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 40,
+              "contract_version": 41,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -225,6 +225,18 @@ jobs:
                   raise SystemExit(f"Unified discovery mosaic contract missing {path}: {missing}")
           if "Run real Chromium desktop and mobile acceptance" not in mosaic_workflow:
               raise SystemExit("Desktop/mobile Chromium acceptance is not required by the shared frontend CI contract.")
+          lively_features = {
+              "src/main.tsx": ["lastRefresh=Date.now()", "75_000", "refreshing={refreshing}", "onRefresh={()=>void refresh()}"],
+              "src/trending-discovery.tsx": ["Trends for you. What’s moving right now?", "mediaPreviews", "trending-topic-media", "Catching up with the community"],
+              "src/hashtag-discovery.tsx": ["Find your next rabbit hole.", "hashtag-topic-signal", "hashtag-remote-post", 'mediaType.startsWith("image/")', "previous: number"],
+              "src/unified-discovery-mosaic.css": [".trending-live-dot", ".hashtag-live-dot", ".trending-topic-media", ".hashtag-topic-signal", ".hashtag-remote-post", "@keyframes discovery-pulse"],
+              "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should refresh periodically while active"],
+              ".github/workflows/testagram-ci.yml": ["npx playwright install chromium"],
+          }
+          for path, tokens in lively_features.items():
+              missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
+              if missing:
+                  raise SystemExit(f"Lively discovery contract missing {path}: {missing}")
           print("Verified one feature directory for all ordinary users, moderator-only controls, and anonymous public discovery ranking.")
           
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
