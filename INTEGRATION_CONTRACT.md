@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 37**
+**Machine-readable contract version: 38**
 
 ## Purpose
 
@@ -271,3 +271,8 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 ## Unified frontend navigation and Fediverse workspace (contract version 37)
 
 The authoritative Testagram frontend now owns one typed route registry and shared desktop/mobile navigation registries. The Fediverse management and sharing panel is exposed as a first-class `#/federation` workspace rather than being hidden inside Account & Privacy settings. The same application shell continues to surface the shared Blogger/Fediverse feed, discovery and ranking features; no second frontend, API, or service is introduced. Actions Rank verifies the route registry, primary/mobile navigation use, first-class FederationPanel route, and that the unified navigation regression runs in the authoritative CI pipeline. Federation remains the pinned ActivityPub protocol package, while the main Testagram Worker owns identity, opt-in, moderation, persistence and delivery.
+
+
+## Unified all-user feature access (contract version 38)
+
+The authoritative Testagram frontend owns a complete sectioned `APP_NAV_ITEMS` registry. The desktop navigation rail and navigation drawer render from that same registry through one route handler, so feature destinations do not drift across desktop and mobile layouts. The compact mobile bottom bar remains a quick-access surface and opens the same full feature directory. Ordinary users share public discovery, posts, videos, communities, pages, questions, custom feeds, curation, Fediverse, marketplace and account destinations. Moderation remains explicitly role-gated. Public For You ranking is available to anonymous visitors; account-level follows, saves, watch history and feedback enrich the ranker but are not prerequisites for viewing public content. The authoritative UI test suite exercises anonymous ranking and shared navigation.

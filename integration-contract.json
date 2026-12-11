@@ -1,5 +1,5 @@
 {
-  "contract_version": 37,
+  "contract_version": 38,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -170,7 +170,8 @@
       "npm run test:pages-ui",
       "npm run test:blogger-media-security",
       "npm run test:blogger-media-bridge",
-      "npm run test:ui"
+      "npm run test:ui",
+      "node --experimental-strip-types tool/test_social_feed_ranking.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -367,7 +368,10 @@
       "PRIMARY_NAV_ITEMS.map(",
       "MOBILE_NAV_ITEMS.map(",
       "page===\"federation\"",
-      "<FederationPanel"
+      "<FederationPanel",
+      "APP_NAV_ITEMS.map(",
+      "const navigateFeature=",
+      "APP_NAV_ITEMS[index-1]?.section"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -511,7 +515,8 @@
       "maxPerSource?: number",
       "prioritizeFresh",
       "sourceCounts",
-      "excludeIds?: string[]"
+      "excludeIds?: string[]",
+      "public For You timeline"
     ],
     "tests/social_discovery_personalized_feeds_test.py": [
       "feedTopicCacheKey",
@@ -528,7 +533,9 @@
     "tool/test_social_feed_ranking.mjs": [
       "aiTopics",
       "bounded affinity across different wording",
-      "Gemini found related subjects"
+      "Gemini found related subjects",
+      "anonymous visitors receive the public discovery inventory",
+      "public ranking has no sign-in prerequisite"
     ],
     "tool/browser_acceptance.mjs": [
       "rightRailVisible",
@@ -763,13 +770,18 @@
       "APP_ROUTES",
       "PRIMARY_NAV_ITEMS",
       "MOBILE_NAV_ITEMS",
-      "federation"
+      "federation",
+      "APP_NAV_ITEMS",
+      "moderatorOnly: true"
     ],
     "tool/test-unified-navigation.mjs": [
       "PRIMARY_NAV_ITEMS",
       "MOBILE_NAV_ITEMS",
       "federation",
-      "Fediverse"
+      "Fediverse",
+      "APP_NAV_ITEMS",
+      "same complete feature registry",
+      "const navigateFeature="
     ]
   },
   "required_scaling_files": [

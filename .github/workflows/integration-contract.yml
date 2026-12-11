@@ -160,7 +160,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 37,
+              "contract_version": 38,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -174,6 +174,20 @@ jobs:
               if contract.get(key) != value:
                   raise SystemExit(f"Invalid integration contract field: {key}")
 
+          navigation = contract.get("required_runtime_features", {})
+          for path, tokens in {
+              "src/app-navigation.ts": ["APP_NAV_ITEMS", "moderatorOnly: true"],
+              "src/main.tsx": ["APP_NAV_ITEMS.map(", "const navigateFeature="],
+              "tool/test-unified-navigation.mjs": ["same complete feature registry"],
+              "tool/test_social_feed_ranking.mjs": ["anonymous visitors receive the public discovery inventory", "public ranking has no sign-in prerequisite"],
+          }.items():
+              missing = [token for token in tokens if token not in navigation.get(path, [])]
+              if missing:
+                  raise SystemExit(f"Unified all-user feature contract missing {path}: {missing}")
+          if "node --experimental-strip-types tool/test_social_feed_ranking.mjs" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
+              raise SystemExit("Public visitor feed-ranking regression is not required in authoritative Testagram CI.")
+          print("Verified one feature directory for all ordinary users, moderator-only controls, and anonymous public discovery ranking.")
+          
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
           if f"**Machine-readable contract version: {contract['contract_version']}**" not in contract_doc:
               raise SystemExit("INTEGRATION_CONTRACT.md version does not match integration-contract.json")
