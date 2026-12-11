@@ -119,7 +119,9 @@
     "tool/test_action_hub.mjs",
     "tool/test_deep_links.mjs",
     "docs/TESTAGRAM_ACTION_NETWORK.md",
-    "src/unified-discovery-mosaic.css"
+    "src/unified-discovery-mosaic.css",
+    "tool/test-unified-discovery-mosaic.mjs",
+    "tool/browser_acceptance.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -182,7 +184,8 @@
       "npm run test:blogger-media-bridge",
       "npm run test:ui",
       "npm run test:deep-links",
-      "Run real Chromium desktop and mobile acceptance"
+      "Run real Chromium desktop and mobile acceptance",
+      "npm run test:unified-discovery-mosaic"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -391,7 +394,10 @@
       "buildTestagramHash",
       "parseTestagramHash",
       "setMobileNavHidden(false)",
-      "import \"./unified-discovery-mosaic.css\";"
+      "import \"./unified-discovery-mosaic.css\";",
+      "className=\"search-result-groups\"",
+      "className=\"search-media-results\"",
+      "onClick={()=>openHashtag(tag)}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -558,10 +564,14 @@
       "public ranking has no sign-in prerequisite"
     ],
     "tool/browser_acceptance.mjs": [
-      "rightRailVisible",
-      "Sort communities",
-      "Sort questions",
-      "Medium desktop should collapse to a two-column layout"
+      "exerciseDiscoveryMosaics",
+      "desktop-trending-mosaic.png",
+      "desktop-hashtag-detail.png",
+      "desktop-unified-search-mosaic.png",
+      "mobile-trending-mosaic.png",
+      "mobile-hashtag-detail.png",
+      "mobile-unified-search-mosaic.png",
+      "search.fill(\"mosaic-qa\")"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
@@ -857,11 +867,24 @@
       "tool/test_action_hub.mjs"
     ],
     "src/unified-discovery-mosaic.css": [
+      ".trending-topic-list",
       ".trending-topic-card:nth-child(5n+1)",
+      ".hashtag-topic-grid",
       ".hashtag-topic-card:nth-child(7n+1)",
       ".search-result-groups",
-      "prefers-reduced-motion",
-      "grid-auto-flow:dense"
+      ".search-media-results>.media-grid",
+      ".search-quick-topics",
+      ":focus-visible",
+      "prefers-reduced-motion:reduce",
+      "data-theme=dark"
+    ],
+    "tool/test-unified-discovery-mosaic.mjs": [
+      "Unified discovery mosaic contract passed",
+      "Trending",
+      "Hashtags",
+      "Search",
+      "responsive",
+      "search hashtag selection must keep its existing interactive route"
     ]
   },
   "required_scaling_files": [
