@@ -1,5 +1,5 @@
 {
-  "contract_version": 42,
+  "contract_version": 43,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -277,7 +277,6 @@
       "pendingFeedRefreshRef",
       "feedSessionActiveRef",
       "activeFeedVideosRef",
-      "Math.floor(Date.now()/600000)",
       "interleaveResurfacedFeed",
       "runGeminiAssist",
       "/api/ai/creator-assist",
@@ -400,20 +399,21 @@
       "className=\"search-media-results\"",
       "onClick={()=>openHashtag(tag)}",
       "lastRefresh=Date.now()",
-      "75_000",
       "refreshing={refreshing}",
       "onRefresh={()=>void refresh()}",
       "searchRefreshKey",
       "setSearchRefreshKey",
       "search-refresh-button",
       "↻ Refresh results",
-      "[page,query,accountUser?.id,searchRefreshKey]"
+      "[page,query,accountUser?.id,searchRefreshKey]",
+      "Math.floor(Date.now()/120000)",
+      "syncVisibleMixWindow"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
-      "tenMinuteBucket",
-      "isHttpsUrl",
-      "sortCommunityFeedChronologically"
+      "mixWindow: number",
+      "2:1 source pattern rotates on each two-minute active refresh window",
+      "isHttpsUrl"
     ],
     "src/federated-feed-card.tsx": [
       "FederatedDiscoveryCard",
@@ -678,16 +678,16 @@
     ],
     "src/home-discovery.tsx": [
       "const publicationJobs: Array<Promise<Publication[]>> = [",
-      "setPublications(allPublications)",
       "Number(Boolean(b.is_following))",
       "normalized.includes(\" \" + topic + \" \")",
       "visiblePublications.map(post =>",
-      "[apiBase, signedIn, accountKey]",
       "loadedAccountKey !== accountKey",
       "Promise.allSettled(publicationJobs)",
       "accountKey: string",
       "setLoadedAccountKey(accountKey)",
-      "source_followed: Number(Boolean(page.is_following))"
+      "source_followed: Number(Boolean(page.is_following))",
+      "setPublications(current => allPublications.length ? allPublications : current)",
+      "[apiBase, loaded, publicationsNear, publicationsLoaded, pages, communities, accountKey, refreshKey]"
     ],
     ".github/workflows/deploy-worker.yml": [
       "pagesData.pages.some(page => Number(page.is_following) !== 0)",
@@ -891,7 +891,7 @@
       "Search hashtag result must keep its existing interactive route",
       "Hashtag tiles should show an honest recent-activity pulse",
       "Hashtag conversations should preview eligible public Fediverse media",
-      "Discovery pages should refresh periodically while active",
+      "Discovery pages should share the visible two-minute refresh clock",
       "Unified Search must refresh its own API results, not only the shared feed",
       "Search should offer a visible manual refresh action",
       "Search refreshes must rerun the active query"

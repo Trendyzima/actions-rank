@@ -163,7 +163,7 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 42,
+              "contract_version": 43,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -226,11 +226,11 @@ jobs:
           if "Run real Chromium desktop and mobile acceptance" not in mosaic_workflow:
               raise SystemExit("Desktop/mobile Chromium acceptance is not required by the shared frontend CI contract.")
           lively_features = {
-              "src/main.tsx": ["lastRefresh=Date.now()", "75_000", "refreshing={refreshing}", "onRefresh={()=>void refresh()}"],
+              "src/main.tsx": ["lastRefresh=Date.now()", "refreshing={refreshing}", "onRefresh={()=>void refresh()}"],
               "src/trending-discovery.tsx": ["Trends for you. What’s moving right now?", "mediaPreviews", "trending-topic-media", "Catching up with the community"],
               "src/hashtag-discovery.tsx": ["Find your next rabbit hole.", "hashtag-topic-signal", "hashtag-remote-post", 'mediaType.startsWith("image/")', "previous: number"],
               "src/unified-discovery-mosaic.css": [".trending-live-dot", ".hashtag-live-dot", ".trending-topic-media", ".hashtag-topic-signal", ".hashtag-remote-post", "@keyframes discovery-pulse"],
-              "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should refresh periodically while active"],
+              "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the visible two-minute refresh clock"],
               ".github/workflows/testagram-ci.yml": ["npx playwright install chromium"],
           }
           for path, tokens in lively_features.items():
@@ -540,8 +540,8 @@ jobs:
                   raise SystemExit(f"Publisher violates the no-production-database/no-new-API boundary: {forbidden}")
 
           source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
-          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "ten-minute bucket" not in source_docs or "Gemini integration" not in source_docs:
-              raise SystemExit("Authoritative Testagram documentation does not describe the fused ten-minute community feed and Actions Rank ownership")
+          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "two-minute active refresh window" not in source_docs or "Gemini integration" not in source_docs:
+              raise SystemExit("Authoritative Testagram documentation does not describe the fused two-minute community feed and Actions Rank ownership")
 
           federation = Path("federation-source")
           missing_federation = [path for path in contract.get("required_federation_files", []) if not (federation / path).is_file()]
@@ -602,6 +602,6 @@ jobs:
               raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
 
           print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
-          print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
+          print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
