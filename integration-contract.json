@@ -1,5 +1,5 @@
 {
-  "contract_version": 39,
+  "contract_version": 40,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -118,7 +118,8 @@
     "public/testagram-icon.svg",
     "tool/test_action_hub.mjs",
     "tool/test_deep_links.mjs",
-    "docs/TESTAGRAM_ACTION_NETWORK.md"
+    "docs/TESTAGRAM_ACTION_NETWORK.md",
+    "src/unified-discovery-mosaic.css"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -389,7 +390,8 @@
       "buildTestagramDeepLink",
       "buildTestagramHash",
       "parseTestagramHash",
-      "setMobileNavHidden(false)"
+      "setMobileNavHidden(false)",
+      "import \"./unified-discovery-mosaic.css\";"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -853,6 +855,13 @@
       "\"test:deep-links\"",
       "tool/test_deep_links.mjs",
       "tool/test_action_hub.mjs"
+    ],
+    "src/unified-discovery-mosaic.css": [
+      ".trending-topic-card:nth-child(5n+1)",
+      ".hashtag-topic-card:nth-child(7n+1)",
+      ".search-result-groups",
+      "prefers-reduced-motion",
+      "grid-auto-flow:dense"
     ]
   },
   "required_scaling_files": [
