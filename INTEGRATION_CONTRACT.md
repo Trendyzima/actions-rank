@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 36**
+**Machine-readable contract version: 37**
 
 ## Purpose
 
@@ -266,3 +266,8 @@ The authoritative frontend lazy-loads route and feature surfaces (Pages, member 
 - An IntersectionObserver sentinel requests the next batch before the member reaches the end of the feed.
 - Loading failures expose an explicit retry state; exhausted feeds expose a clear end state.
 - The frontend remains the presentation and pagination owner; the authoritative Worker remains the authenticated feed source.
+
+
+## Unified frontend navigation and Fediverse workspace (contract version 37)
+
+The authoritative Testagram frontend now owns one typed route registry and shared desktop/mobile navigation registries. The Fediverse management and sharing panel is exposed as a first-class `#/federation` workspace rather than being hidden inside Account & Privacy settings. The same application shell continues to surface the shared Blogger/Fediverse feed, discovery and ranking features; no second frontend, API, or service is introduced. Actions Rank verifies the route registry, primary/mobile navigation use, first-class FederationPanel route, and that the unified navigation regression runs in the authoritative CI pipeline. Federation remains the pinned ActivityPub protocol package, while the main Testagram Worker owns identity, opt-in, moderation, persistence and delivery.
