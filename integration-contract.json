@@ -1,5 +1,5 @@
 {
-  "contract_version": 40,
+  "contract_version": 41,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -121,7 +121,8 @@
     "docs/TESTAGRAM_ACTION_NETWORK.md",
     "src/unified-discovery-mosaic.css",
     "tool/test-unified-discovery-mosaic.mjs",
-    "tool/browser_acceptance.mjs"
+    "tool/browser_acceptance.mjs",
+    "src/trending-discovery.tsx"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -397,7 +398,11 @@
       "import \"./unified-discovery-mosaic.css\";",
       "className=\"search-result-groups\"",
       "className=\"search-media-results\"",
-      "onClick={()=>openHashtag(tag)}"
+      "onClick={()=>openHashtag(tag)}",
+      "lastRefresh=Date.now()",
+      "75_000",
+      "refreshing={refreshing}",
+      "onRefresh={()=>void refresh()}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -747,24 +752,13 @@
       "toCsv([[\"name\",\"amount\"],[\"=1+1\",20]])"
     ],
     "src/hashtag-discovery.tsx": [
-      "HashtagDiscovery",
-      "extractTags",
-      "/api/topics/follow",
-      "Related topics",
-      "TOPIC OVERVIEW",
-      "Conversations in #",
-      "onTopicFollowChange",
-      "onMuteTopic",
-      "onUnmuteTopic",
-      "trending",
-      "latest",
-      "media",
-      "following",
-      "Counts reflect the posts currently available",
-      "Creators in this conversation",
-      "Load more hashtag conversations",
-      "onOpenCreator",
-      "onSignIn"
+      "Find your next rabbit hole.",
+      "hashtag-topic-signal",
+      "hashtag-remote-post",
+      "mediaType.startsWith(\"image/\")",
+      "previous: number",
+      "onRefresh",
+      "refreshing"
     ],
     "tool/test_hashtag_discovery.mjs": [
       "Hashtag discovery contract passed",
@@ -775,7 +769,8 @@
     ],
     ".github/workflows/testagram-ci.yml": [
       "npm run test:blogger-media-security",
-      "npm run test:blogger-media-bridge"
+      "npm run test:blogger-media-bridge",
+      "npx playwright install chromium"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Prepare Blogger upload draft",
@@ -873,12 +868,29 @@
       ".search-quick-topics",
       ":focus-visible",
       "prefers-reduced-motion:reduce",
-      "data-theme=dark"
+      "data-theme=dark",
+      ".trending-live-dot",
+      ".hashtag-live-dot",
+      ".trending-topic-media",
+      ".hashtag-topic-signal",
+      ".hashtag-remote-post",
+      "@keyframes discovery-pulse"
     ],
     "tool/test-unified-discovery-mosaic.mjs": [
       "Unified discovery mosaic contract passed",
       "Trending, Hashtags and Search share one responsive theme layer",
-      "Search hashtag result must keep its existing interactive route"
+      "Search hashtag result must keep its existing interactive route",
+      "Hashtag tiles should show an honest recent-activity pulse",
+      "Hashtag conversations should preview eligible public Fediverse media",
+      "Discovery pages should refresh periodically while active"
+    ],
+    "src/trending-discovery.tsx": [
+      "Trends for you. What’s moving right now?",
+      "mediaPreviews",
+      "trending-topic-media",
+      "Catching up with the community",
+      "onRefresh",
+      "refreshing"
     ]
   },
   "required_scaling_files": [
