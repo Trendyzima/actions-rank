@@ -1,5 +1,5 @@
 {
-  "contract_version": 44,
+  "contract_version": 45,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -915,12 +915,27 @@
       "categoryTerms",
       "matchesCategory",
       "data-category={category}",
-      "explore-studio-primary-tabs"
+      "explore-studio-primary-tabs",
+      "COMMUNITY NEWS DESK",
+      "The latest stories and public conversations",
+      "not an independently verified newswire",
+      "LEAD STORY",
+      "LATEST DISCUSSIONS",
+      "discoveryEntrySource",
+      "discoveryEntryImage",
+      "discoveryEntryHasVideo",
+      "gridEntries = category === \"news\" ? visibleEntries.slice(5) : visibleEntries"
     ],
     "src/explore-studio.css": [
       ".explore-studio-primary-tabs",
       "grid-template-columns:repeat(2,minmax(0,1fr))",
-      "prefers-reduced-motion:reduce"
+      "prefers-reduced-motion:reduce",
+      ".explore-studio-category-intro",
+      ".explore-studio-news-lead",
+      ".explore-studio-news-row",
+      ".explore-studio-post-grid[data-category=\"sports\"]",
+      ".explore-studio-post-grid[data-category=\"entertainment\"]",
+      "@media(max-width:600px)"
     ],
     "tool/test_explore_studio.mjs": [
       "Explore category navigation contract passed",
@@ -928,7 +943,12 @@
       "Trending",
       "News",
       "Sports",
-      "Entertainment"
+      "Entertainment",
+      "Explore editorial category contract passed",
+      "not an independently verified newswire",
+      "discoveryEntryHasVideo",
+      "explore-studio-news-lead",
+      "explore-studio-news-row"
     ]
   },
   "required_scaling_files": [
