@@ -1,5 +1,5 @@
 {
-  "contract_version": 43,
+  "contract_version": 44,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -122,7 +122,10 @@
     "src/unified-discovery-mosaic.css",
     "tool/test-unified-discovery-mosaic.mjs",
     "tool/browser_acceptance.mjs",
-    "src/trending-discovery.tsx"
+    "src/trending-discovery.tsx",
+    "src/explore-studio.tsx",
+    "src/explore-studio.css",
+    "tool/test_explore_studio.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -186,7 +189,8 @@
       "npm run test:ui",
       "npm run test:deep-links",
       "Run real Chromium desktop and mobile acceptance",
-      "npm run test:unified-discovery-mosaic"
+      "npm run test:unified-discovery-mosaic",
+      "npm run test:explore-studio"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -312,7 +316,7 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
+      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram\u2026</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -367,7 +371,7 @@
       "feed-infinite-retry",
       "feed-infinite-end",
       "feed-infinite-sentinel",
-      "Keep scrolling · more stories are on the way",
+      "Keep scrolling \u00b7 more stories are on the way",
       "Retry loading stories",
       "IntersectionObserver",
       "feedLoadError",
@@ -379,8 +383,8 @@
       "/api/media/upload-session",
       "/api/media/upload-status?key=",
       "bloggerUploadKeys",
-      "Local preview only — not uploaded",
-      "Blogger’s editor performs the actual file upload.",
+      "Local preview only \u2014 not uploaded",
+      "Blogger\u2019s editor performs the actual file upload.",
       "Synchronize selected scheduled post",
       "PRIMARY_NAV_ITEMS.map(",
       "MOBILE_NAV_ITEMS.map(",
@@ -404,7 +408,7 @@
       "searchRefreshKey",
       "setSearchRefreshKey",
       "search-refresh-button",
-      "↻ Refresh results",
+      "\u21bb Refresh results",
       "[page,query,accountUser?.id,searchRefreshKey]",
       "Math.floor(Date.now()/120000)",
       "syncVisibleMixWindow"
@@ -897,12 +901,34 @@
       "Search refreshes must rerun the active query"
     ],
     "src/trending-discovery.tsx": [
-      "Trends for you. What’s moving right now?",
+      "Trends for you. What\u2019s moving right now?",
       "mediaPreviews",
       "trending-topic-media",
       "Catching up with the community",
       "onRefresh",
       "refreshing"
+    ],
+    "src/explore-studio.tsx": [
+      "Explore categories",
+      "aria-label=\"Explore categories\"",
+      "onNavigate(\"trending\")",
+      "categoryTerms",
+      "matchesCategory",
+      "data-category={category}",
+      "explore-studio-primary-tabs"
+    ],
+    "src/explore-studio.css": [
+      ".explore-studio-primary-tabs",
+      "grid-template-columns:repeat(2,minmax(0,1fr))",
+      "prefers-reduced-motion:reduce"
+    ],
+    "tool/test_explore_studio.mjs": [
+      "Explore category navigation contract passed",
+      "Explore",
+      "Trending",
+      "News",
+      "Sports",
+      "Entertainment"
     ]
   },
   "required_scaling_files": [
