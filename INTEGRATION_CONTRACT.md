@@ -1,12 +1,14 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 39**
+**Machine-readable contract version: 40**
 
 ## Purpose
 
 The federation protocol checkout is immutable and must match `86e0a0e183042ebe530797fac5f345dbb044d3bc`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
 
 Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
+
+Version 40 adds one shared responsive mosaic presentation contract for Trending, Hashtags and Unified Search, plus desktop/mobile Chromium coverage of those routes and their hashtag deep links. The authoritative frontend continues to own all discovery data, ranking, privacy decisions, API behavior and navigation.
 
 ## Component boundaries
 
