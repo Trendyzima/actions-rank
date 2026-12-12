@@ -138,9 +138,6 @@
     "tool/test_media_upload_orchestrator.mjs",
     "src/ProfileAvatarUpload.tsx",
     "tool/test-profile-avatar-upload.mjs",
-    "src/BloggerMediaPicker.tsx",
-    "src/blogger-media-picker.css",
-    "tool/test-blogger-media-picker.mjs",
     "tool/test-marketplace-social-commerce.mjs",
     "tool/test-pages-branding.mjs",
     "docs/REPOSITORY_FUSION.md",
@@ -156,7 +153,8 @@
     "src/style.css",
     "package.json",
     "README.md",
-    "tool/test_marketplace_blogger_media.mjs"
+    "tool/test_marketplace_blogger_media.mjs",
+    "src/BloggerMediaLibraryUploader.tsx"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -229,7 +227,6 @@
       "npm run test:pages-branding",
       "npm run test:marketplace-social-commerce",
       "npm run test:mail2blogger",
-      "npm run test:blogger-media-picker",
       "npm run test:composer-media-studio"
     ],
     ".github/workflows/deploy-worker.yml": [
@@ -473,7 +470,6 @@
       "assetId:asset.id",
       "profileAvatarMediaAssetId",
       "profileCoverMediaAssetId",
-      "BloggerMediaPicker",
       "purpose={draftType===\"video\"?\"Testagram post video\":\"Testagram post photo\"}",
       "Verified Blogger media selected. It is ready to attach to this post.",
       "setMediaAssets(current=>[{id:asset.id,blog_id:asset.blog_id,media_url:asset.media_url",
@@ -488,7 +484,8 @@
       "purpose=\"Community discussion photo\"",
       "purpose=\"Page square logo\"",
       "p.mediaUnavailable",
-      "blogId={draftBlogId||validConnectedBlogs[0]?.blog_id||\"\"}"
+      "blogId={draftBlogId||validConnectedBlogs[0]?.blog_id||\"\"}",
+      "BloggerMediaLibraryUploader"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1207,6 +1204,12 @@
       "Post using email",
       "does not use this permission to read your inbox",
       "encrypted and is not shown again"
+    ],
+    "src/BloggerMediaLibraryUploader.tsx": [
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "onAssets",
+      "Blogger media library uploader"
     ]
   },
   "required_scaling_files": [
@@ -1421,7 +1424,6 @@
     "d1_role": "encrypted Gmail refresh token and Mail2Blogger address plus upload lifecycle, ownership and media-reference metadata only; never binary storage",
     "cloudflare_role": "authenticated bounded ingestion transport, API routing and bounded verified-media delivery only",
     "private_media": "must-not-be-published-to-public-blogger-media-or-federated",
-    "shared_picker": "src/BloggerMediaPicker.tsx",
     "gmail_scope": "https://www.googleapis.com/auth/gmail.send",
     "draft_mode": "member must explicitly attest Blogger Post using email is set to Save emails as draft posts; unexpected live posts fail closed"
   },
