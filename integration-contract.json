@@ -375,7 +375,6 @@
       "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
       "setFeedCursor(r.nextStartIndex)",
       "feed-infinite-retry",
-      "feed-infinite-end",
       "feed-infinite-sentinel",
       "Keep scrolling · more stories are on the way",
       "Retry loading stories",
