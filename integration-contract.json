@@ -1399,7 +1399,8 @@
       "threaded_replies",
       "marketplace_product_photos",
       "page_branding",
-      "media_library"
+      "media_library",
+      "public_community_discussions"
     ],
     "storage_provider": "blogger",
     "binary_ingestion": "Mail2Blogger-images; Blogger-native-editor-videos",
@@ -1443,7 +1444,8 @@
       "threaded_replies",
       "marketplace_product_photos",
       "page_branding",
-      "media_library"
+      "media_library",
+      "public_community_discussions"
     ],
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
     "video_upload_boundary": "metadata-only-session-then-member-completes-binary-ingestion-in-Blogger-editor",
