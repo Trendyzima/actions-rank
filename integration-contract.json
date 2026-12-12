@@ -1,5 +1,5 @@
 {
-  "contract_version": 52,
+  "contract_version": 53,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -154,7 +154,12 @@
     "package.json",
     "README.md",
     "tool/test_marketplace_blogger_media.mjs",
-    "src/BloggerMediaLibraryUploader.tsx"
+    "src/BloggerMediaLibraryUploader.tsx",
+    "src/BloggerMediaPicker.tsx",
+    "src/blogger-media-picker.css",
+    "tool/test-blogger-media-picker.mjs",
+    "tool/test_private_message_media_security.mjs",
+    "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -228,7 +233,9 @@
       "npm run test:marketplace-social-commerce",
       "npm run test:media-upload-orchestrator",
       "npm run test:composer-media-studio",
-      "npm run test:mail2blogger"
+      "npm run test:mail2blogger",
+      "npm run test:blogger-media-picker",
+      "npm run test:private-message-media-security"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -266,7 +273,8 @@
       "social_comment_reply_media",
       "20261212_blogger_mail2blogger.sql",
       "20261212_blogger_mail2blogger_job_columns.sql",
-      "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0"
+      "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0",
+      "npm run test:blogger-media-picker"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -462,7 +470,6 @@
       "blogs={connectedBlogs}",
       "BloggerMail2BloggerSettings",
       "blogId={draftBlogId||validConnectedBlogs[0]?.blog_id||\"\"}",
-      "BloggerMediaLibraryUploader",
       "ProfileAvatarUpload",
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
@@ -479,7 +486,25 @@
       "pageCoverUrl",
       "mediaAssetIds:communitySelectedMediaIds",
       "avatarMediaAssetId:pageAvatarMediaAssetId",
-      "coverMediaAssetId:pageCoverMediaAssetId"
+      "coverMediaAssetId:pageCoverMediaAssetId",
+      "BloggerMediaPicker",
+      "purpose=\"Page square logo\"",
+      "purpose=\"Page cover image\"",
+      "purpose=\"Profile cover image\"",
+      "purpose=\"Community discussion photo\"",
+      "purpose=\"Community discussion video\"",
+      "purpose=\"Threaded reply attachment\"",
+      "purpose=\"Threaded reply video\"",
+      "purpose=\"Media library photo\"",
+      "purpose=\"Media library video\"",
+      "purpose={draftType===\"video\"?\"Testagram post video\":\"Testagram post photo\"}",
+      "assetId:asset.id",
+      "Only verified Blogger assets can be published",
+      "profileAvatarMediaAssetId",
+      "profileCoverMediaAssetId",
+      "pageAvatarMediaAssetId",
+      "pageCoverMediaAssetId",
+      "selectCommunityMediaAsset"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -596,7 +621,8 @@
       "Pages",
       "Community discussions",
       "Private-message attachments must not use public Blogger media",
-      "Video ingestion remains through Blogger's editor"
+      "Video ingestion remains through Blogger's editor",
+      "Audio and arbitrary document uploads are not supported yet"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store with Mail2Blogger images and editor videos",
@@ -887,7 +913,9 @@
     ".github/workflows/testagram-ci.yml": [
       "npm run test:blogger-media-security",
       "npm run test:blogger-media-bridge",
-      "npx playwright install chromium"
+      "npx playwright install chromium",
+      "npm run test:blogger-media-picker",
+      "npm run test:private-message-media-security"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
@@ -973,7 +1001,9 @@
     "package.json": [
       "\"test:deep-links\"",
       "tool/test_deep_links.mjs",
-      "tool/test_action_hub.mjs"
+      "tool/test_action_hub.mjs",
+      "test:blogger-media-picker",
+      "test:private-message-media-security"
     ],
     "src/unified-discovery-mosaic.css": [
       ".trending-topic-list",
@@ -1166,6 +1196,39 @@
       "Upload a photo directly to Blogger",
       "Verified Blogger-hosted image added to your media library",
       "Direct in-app upload supports images only."
+    ],
+    "src/BloggerMediaPicker.tsx": [
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "Upload image to Blogger",
+      "Prepare Blogger video draft",
+      "Check upload status",
+      "deliveryMode===\"mail2blogger\"",
+      "deliveryMode===\"blogger_editor\"",
+      "image/jpeg,image/png,image/gif",
+      "12*1024*1024",
+      "onSelect(asset)"
+    ],
+    "tool/test-blogger-media-picker.mjs": [
+      "shared picker uses the common Blogger preparation and verification contract",
+      "shared picker keeps Blogger-native media instructions and responsive controls"
+    ],
+    "tool/test_private_message_media_security.mjs": [
+      "direct-message UI remains text-only until private attachment delivery is implemented",
+      "direct-message Worker accepts and stores text only, with server-side encryption at rest",
+      "public Blogger upload is owner-scoped and never a private-message attachment path",
+      "device and encryption primitives are not mistaken for a complete DM attachment protocol",
+      "schema does not expose a partial private-message attachment table without the required protocol",
+      "security design documents the storage, key-binding and release blockers"
+    ],
+    "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md": [
+      "byte-preserving ciphertext object store",
+      "conversation ID, message ID, attachment ID",
+      "Blogger image optimization",
+      "No alternate permanent object store",
+      "copied link",
+      "text-only direct messaging",
+      "The public `POST /api/media/upload` route is the authenticated Mail2Blogger image-ingestion path for public surfaces only"
     ]
   },
   "required_scaling_files": [
