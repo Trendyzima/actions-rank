@@ -1,5 +1,5 @@
 {
-  "contract_version": 46,
+  "contract_version": 47,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -126,7 +126,10 @@
     "src/explore-studio.tsx",
     "src/explore-studio.css",
     "tool/test_explore_studio.mjs",
-    "worker/publishing.ts"
+    "worker/publishing.ts",
+    "src/moderation-center.tsx",
+    "src/moderation-center.css",
+    "tool/test-moderation-center.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -191,7 +194,9 @@
       "npm run test:deep-links",
       "Run real Chromium desktop and mobile acceptance",
       "npm run test:unified-discovery-mosaic",
-      "npm run test:explore-studio"
+      "npm run test:explore-studio",
+      "npm run test:moderation-center",
+      "node tool/test-infinite-feed-ui.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -370,7 +375,6 @@
       "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
       "setFeedCursor(r.nextStartIndex)",
       "feed-infinite-retry",
-      "feed-infinite-end",
       "feed-infinite-sentinel",
       "Keep scrolling · more stories are on the way",
       "Retry loading stories",
@@ -410,9 +414,15 @@
       "setSearchRefreshKey",
       "search-refresh-button",
       "↻ Refresh results",
-      "[page,query,accountUser?.id,searchRefreshKey]",
+      "[page,query,accountUser?.id,searchRefreshKey,routeRevision]",
       "Math.floor(Date.now()/120000)",
-      "syncVisibleMixWindow"
+      "syncVisibleMixWindow",
+      "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
+      "import \"./moderation-center.css\";",
+      "page===\"moderation\"&&<ModerationCenter",
+      "page!==\"moderation\"",
+      "if(route.page===\"saved\")setView(\"saved\")",
+      "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -422,7 +432,7 @@
     ],
     "src/federated-feed-card.tsx": [
       "FederatedDiscoveryCard",
-      "Read original post",
+      "Original",
       "feedReason",
       "noopener noreferrer",
       "data-testagram-post={post.url}"
@@ -583,9 +593,20 @@
       "trending-mosaic.png",
       "hashtag-detail.png",
       "unified-search-mosaic.png",
-      "search.fill(\"mosaic-qa\")",
+      ".search-suggestion",
       "search-refresh-button",
-      "Live results across Testagram"
+      "Live results across Testagram",
+      "async function exerciseModerationCenter(browser, prefix)",
+      "Sign in to continue",
+      "Reporter QA",
+      "Test Shop",
+      "getByRole(\"button\", { name: \"Mark reviewed\" })",
+      "getByRole(\"button\", { name: \"Approve\" })",
+      "moderation queues must not overflow",
+      "No saved posts yet.",
+      "Direct Home navigation must leave the Saved view behind",
+      "goto(base + \"#/saved\"",
+      "await desktop.reload({ waitUntil: \"domcontentloaded\", timeout: 60000 })"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
@@ -818,20 +839,19 @@
       "const navigateFeature="
     ],
     "src/action-hub.tsx": [
-      "function ActionHub",
-      "handleDialogKeyDown",
+      "const ACTIONS: Action[]",
       "aria-modal=\"true\"",
-      "aria-activedescendant",
-      "onCreate()",
-      "onRefresh()",
-      "onToggleTheme()",
-      "action.id !== \"moderation\" || isModerator"
+      "role=\"combobox\"",
+      "handleDialogKeyDown",
+      "event.key !== \"Tab\""
     ],
     "src/deep-links.ts": [
       "buildTestagramDeepLink",
       "buildTestagramHash",
       "parseTestagramHash",
-      "isInternalTestagramDeepLink"
+      "isInternalTestagramDeepLink",
+      "import { APP_ROUTES, type AppPage } from \"./app-navigation.ts\";",
+      "new Set(APP_ROUTES)"
     ],
     "src/action-hub.css": [
       "@media(max-width:720px)",
@@ -851,14 +871,17 @@
       "\"icons\""
     ],
     "tool/test_action_hub.mjs": [
-      "global action hub exposes the unified product surfaces",
+      "discovery stays on Home while community, personal and creator destinations move to Explore",
       "route changes reveal the mobile navigation after deep-link navigation",
       "action hub is keyboard reachable, searchable and responsive"
     ],
     "tool/test_deep_links.mjs": [
       "Testagram deep-link contract passed.",
       "isInternalTestagramDeepLink",
-      "buildTestagramDeepLink"
+      "buildTestagramDeepLink",
+      "import { APP_ROUTES } from \"../src/app-navigation.ts\";",
+      "for (const route of APP_ROUTES)",
+      "Registered route must parse"
     ],
     "docs/TESTAGRAM_ACTION_NETWORK.md": [
       "one React application",
@@ -899,7 +922,7 @@
       "Discovery pages should share the visible two-minute refresh clock",
       "Unified Search must refresh its own API results, not only the shared feed",
       "Search should offer a visible manual refresh action",
-      "Search refreshes must rerun the active query"
+      "Search refreshes, query changes and browser history restoration must rerun the active query"
     ],
     "src/trending-discovery.tsx": [
       "Trends for you. What’s moving right now?",
@@ -925,7 +948,7 @@
       "discoveryEntrySource",
       "discoveryEntryImage",
       "discoveryEntryHasVideo",
-      "gridEntries = category === \"news\" ? visibleEntries.slice(5) : visibleEntries"
+      "const gridEntries = categorySpotlight"
     ],
     "src/explore-studio.css": [
       ".explore-studio-primary-tabs",
@@ -950,6 +973,32 @@
       "discoveryEntryHasVideo",
       "explore-studio-news-lead",
       "explore-studio-news-row"
+    ],
+    "src/moderation-center.tsx": [
+      "/api/moderation/reports",
+      "/api/moderation/sellers",
+      "/api/moderation/sellers/review",
+      "credentials: \"include\"",
+      "cache: \"no-store\"",
+      "!isModerator",
+      "reviewReport(report, \"reviewed\")",
+      "reviewReport(report, \"resolved\")",
+      "reviewReport(report, \"dismissed\")",
+      "reviewSeller(seller, \"approved\")",
+      "reviewSeller(seller, \"rejected\")",
+      "Content visibility changes are applied only to target types supported"
+    ],
+    "src/moderation-center.css": [
+      ".moderation-center",
+      ".moderation-scope-note",
+      "@media(max-width:560px)"
+    ],
+    "tool/test-moderation-center.mjs": [
+      "Moderation must be lazy-loaded as its own route",
+      "The registered moderation route must render a dedicated moderation screen",
+      "The moderation route must not also render the generic feed",
+      "The moderation UI must receive the authenticated moderator capability",
+      "The moderation route regression must run in CI"
     ]
   },
   "required_scaling_files": [
