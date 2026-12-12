@@ -2,7 +2,7 @@
 
 **Machine-readable contract version: 47**
 
-Version 47 adds the dedicated Testagram moderation workspace to the authoritative runtime contract. The report and seller-verification queues use the existing moderator-protected Worker endpoints, uncached authenticated reads, explicit decision notes and responsive route UI. The contract also requires the moderation route regression in Testagram CI, an explicit end-of-feed state, and the complete search-refresh dependency signature including route revision. Moderation remains owned by the main Worker; Actions Rank remains a read-only validator.
+Version 47 adds the dedicated Testagram moderation workspace to the authoritative runtime contract. The report and seller-verification queues use the existing moderator-protected Worker endpoints, uncached authenticated reads, explicit decision notes and responsive route UI. The contract also requires the moderation route regression in Testagram CI, an explicit end-of-feed state, the complete search-refresh dependency signature including route revision, and a single authoritative route registry shared by navigation and deep-link parsing with round-trip coverage for every registered page. Moderation remains owned by the main Worker; Actions Rank remains a read-only validator.
 
 Version 46 adds `worker/publishing.ts` to the required authoritative runtime inventory and keeps its Blogger publishing contract covered by the cross-repository validator. It also aligns the contract's exact source tokens with the UTF-8 runtime text so punctuation and loading-state assertions cannot drift through escaped-versus-literal representations.
 
