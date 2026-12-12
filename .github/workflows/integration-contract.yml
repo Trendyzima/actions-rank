@@ -461,15 +461,31 @@ jobs:
               raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
           source = Path("testagram-source")
+          pending = contract.get("pending_source_integration", {})
+          candidate = Path(pending.get("candidate_checkout", "testagram-candidate"))
+          candidate_paths = set(pending.get("runtime_paths", []))
+          if pending:
+              if pending.get("source_repository") != "Trendyzima/blogger-and-GitHub-" or pending.get("source_pull_request") != 365:
+                  raise SystemExit("Pending Testagram candidate must identify the reviewed authoritative source PR.")
+              workflow_text = Path(".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+              if f"ref: {pending.get('source_branch')}" not in workflow_text:
+                  raise SystemExit("Pending Testagram candidate checkout does not match its declared source branch.")
+              missing_candidate = [path for path in candidate_paths if not (candidate / path).is_file()]
+              if missing_candidate:
+                  raise SystemExit("Pending Testagram candidate is missing declared integration files: " + ", ".join(missing_candidate))
           for path in contract.get("required_companion_files", []):
               if not Path(path).is_file():
                   raise SystemExit("Actions Rank companion file is missing: " + path)
-          missing_files = [path for path in contract.get("required_runtime_files", []) if not (source / path).is_file()]
+          missing_files = [
+              path for path in contract.get("required_runtime_files", [])
+              if not (source / path).is_file() and not (path in candidate_paths and (candidate / path).is_file())
+          ]
           if missing_files:
-              raise SystemExit("Authoritative Testagram runtime files are missing: " + ", ".join(missing_files))
+              raise SystemExit("Authoritative Testagram runtime files are missing from main and the declared candidate: " + ", ".join(missing_files))
 
           for path, required_tokens in contract.get("required_runtime_workflows", {}).items():
-              workflow_path = source / path
+              root = candidate if path in candidate_paths else source
+              workflow_path = root / path
               if not workflow_path.is_file():
                   raise SystemExit(f"Required Testagram workflow is missing: {path}")
               content = workflow_path.read_text(encoding="utf-8")
@@ -478,7 +494,8 @@ jobs:
                   raise SystemExit(f"{path} is missing required integration wiring: {absent}")
 
           for path, required_tokens in contract.get("required_runtime_features", {}).items():
-              feature_path = source / path
+              root = candidate if path in candidate_paths else source
+              feature_path = root / path
               if not feature_path.is_file():
                   raise SystemExit(f"Required Testagram feature file is missing: {path}")
               content = feature_path.read_text(encoding="utf-8")
