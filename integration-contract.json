@@ -1,5 +1,5 @@
 {
-  "contract_version": 49,
+  "contract_version": 50,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -135,7 +135,9 @@
     "worker/migrations/20261212_social_comment_reply_media.sql",
     "tests/comment_threads_test.py",
     "src/media-upload-orchestrator.ts",
-    "tool/test_media_upload_orchestrator.mjs"
+    "tool/test_media_upload_orchestrator.mjs",
+    "src/ProfileAvatarUpload.tsx",
+    "tool/test-profile-avatar-upload.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -203,7 +205,8 @@
       "npm run test:explore-studio",
       "npm run test:moderation-center",
       "node tool/test-infinite-feed-ui.mjs",
-      "npm run test:media-upload-orchestrator"
+      "npm run test:media-upload-orchestrator",
+      "npm run test:profile-avatar-upload"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1038,6 +1041,17 @@
       "/api/media/upload-status?key=",
       "metadata only",
       "owned, verified"
+    ],
+    "src/ProfileAvatarUpload.tsx": [
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "onSelect(asset.media_url)",
+      "URL.revokeObjectURL(url)"
+    ],
+    "tool/test-profile-avatar-upload.mjs": [
+      "profile avatar delegates to the shared Blogger media orchestrator",
+      "profile avatar can only select a verified, owned Blogger image",
+      "statusData.uploadStatus !== \"verified\""
     ]
   },
   "required_scaling_files": [
@@ -1154,7 +1168,7 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "ad2fa04d94897084be670b368a9fe9d1d58b6120",
+  "federation_commit": "845a0148a90252cfb4e792d5593f121640371142",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
