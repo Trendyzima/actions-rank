@@ -51,7 +51,7 @@ jobs:
           repository: Trendyzima/blogger-and-GitHub-
           # Validate PR #355's merge ref so the candidate includes the latest production base.
           # All other events continue to verify the authoritative production main branch.
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 83 && 'refs/pull/355/merge' || 'main' }}
+          ref: main
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
