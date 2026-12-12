@@ -782,7 +782,8 @@
       "BloggerMediaPicker",
       "purpose=\"Marketplace product photo\"",
       "imageAssetId:imageAsset?.id||undefined",
-      "onSelect={setImageAsset}"
+      "onSelect={setImageAsset}",
+      "Compare up to three products at a time"
     ],
     "src/marketplace.css": [
       "market-compare-grid",
@@ -1070,8 +1071,8 @@
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
       "purpose=\"Profile avatar\"",
-      "onSelect={asset=>onSelect(asset.media_url)}",
-      "onSelect={onSelect}"
+      "onSelect={onSelect}",
+      "BloggerMediaAsset"
     ],
     "tool/test-profile-avatar-upload.mjs": [
       "profile avatar delegates to the shared Blogger media picker",
@@ -1305,8 +1306,12 @@
     "client_orchestrator": "src/media-upload-orchestrator.ts",
     "feature_surfaces": [
       "profile_avatars",
+      "profile_covers",
       "post_composer",
-      "threaded_replies"
+      "threaded_replies",
+      "marketplace_product_photos",
+      "page_branding",
+      "media_library"
     ],
     "storage_provider": "blogger",
     "binary_ingestion": "Blogger-native-editor",
@@ -1316,7 +1321,8 @@
     "idempotency": "owner-scoped-upload-session-key",
     "d1_role": "upload-lifecycle-ownership-and-media-reference-metadata-only",
     "cloudflare_role": "api-routing-and-bounded-media-delivery-only",
-    "private_media": "must-not-be-published-to-public-blogger-media-or-federated"
+    "private_media": "must-not-be-published-to-public-blogger-media-or-federated",
+    "shared_picker": "src/BloggerMediaPicker.tsx"
   },
   "profile_avatar_media_policy": {
     "local_file_selection": true,
@@ -1325,5 +1331,21 @@
     "testagram_file_byte_transfer": false,
     "verification": "exact-connected-blog-draft-and-owned-image-asset",
     "profile_mutation": "only-after-verified-asset-and-member-save"
+  },
+  "shared_media_picker_policy": {
+    "component": "src/BloggerMediaPicker.tsx",
+    "styling": "src/blogger-media-picker.css",
+    "regression_test": "tool/test-blogger-media-picker.mjs",
+    "surfaces": [
+      "profile_avatars",
+      "profile_covers",
+      "marketplace_product_photos",
+      "page_branding",
+      "media_library"
+    ],
+    "upload_boundary": "metadata-only-session-then-user-completes-binary-ingestion-in-supported-blogger-interface",
+    "selection_gate": "exact-connected-blog-owned-verified-asset-id",
+    "local_preview": "device-only-and-object-url-revoked",
+    "private_direct_messages": "excluded-from-public-blogger-storage"
   }
 }
