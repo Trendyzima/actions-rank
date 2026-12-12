@@ -1,6 +1,8 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 45**
+**Machine-readable contract version: 46**
+
+Version 46 adds `worker/publishing.ts` to the required authoritative runtime inventory and keeps its Blogger publishing contract covered by the cross-repository validator. It also aligns the contract's exact source tokens with the UTF-8 runtime text so punctuation and loading-state assertions cannot drift through escaped-versus-literal representations.
 
 ## Purpose
 
