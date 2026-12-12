@@ -1491,5 +1491,21 @@
     "page_branding": "Page creation selects owner-scoped verified Blogger library assets by ID; local file upload is performed through the shared media library uploader.",
     "orchestrator": "src/media-upload-orchestrator.ts",
     "media_library_uploader": "src/BloggerMediaLibraryUploader.tsx"
+  },
+  "shared_media_picker_policy": {
+    "component": "src/BloggerMediaPicker.tsx",
+    "stylesheet": "src/blogger-media-picker.css",
+    "regression_test": "tool/test-blogger-media-picker.mjs",
+    "selection_contract": "feature UI selects an owner-scoped verified Blogger media asset; Worker revalidates connected-blog ownership and media type",
+    "surfaces": [
+      "profile_avatars",
+      "profile_covers",
+      "post_composer",
+      "threaded_replies",
+      "marketplace_product_photos",
+      "media_library",
+      "public_community_discussions",
+      "page_branding"
+    ]
   }
 }
