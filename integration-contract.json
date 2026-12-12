@@ -711,7 +711,7 @@
       "idx_saved_posts_post",
       "thread replies provide an integrated Blogger-native upload, verification and attachment flow",
       "file selected here is not transferred to Blogger",
-      "select the same file again with Blogger"
+      "Select the same file in Blogger"
     ],
     "tool/test_gemini_feed_topics.mjs": [
       "feedTopicCacheKey",
