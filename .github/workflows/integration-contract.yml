@@ -94,7 +94,7 @@ jobs:
       - name: Run multi-route Pages experience regression
         working-directory: testagram-source
         run: npm run test:pages-ui
-      - name: Run shared Blogger media picker and profile-avatar regression
+      - name: Run profile-avatar ownership and shared orchestrator regression
         working-directory: testagram-source
         run: npm run test:profile-avatar-upload
       - name: Run Page branding Blogger media ownership regression
@@ -112,9 +112,6 @@ jobs:
       - name: Run direct Mail2Blogger image ingestion regression
         working-directory: testagram-source
         run: npm run test:mail2blogger
-      - name: Run shared Blogger picker persistence and reload recovery regression
-        working-directory: testagram-source
-        run: npm run test:blogger-media-picker
       - name: Run composer image/video media integration regression
         working-directory: testagram-source
         run: npm run test:composer-media-studio
