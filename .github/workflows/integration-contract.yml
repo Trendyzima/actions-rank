@@ -239,7 +239,7 @@ jobs:
               if missing:
                   raise SystemExit(f"Lively discovery contract missing {path}: {missing}")
           search_refresh_features = {
-              "src/main.tsx": ["searchRefreshKey", "setSearchRefreshKey", "search-refresh-button", "↻ Refresh results", "[page,query,accountUser?.id,searchRefreshKey]"],
+              "src/main.tsx": ["searchRefreshKey", "setSearchRefreshKey", "search-refresh-button", "↻ Refresh results", "[page,query,accountUser?.id,searchRefreshKey,routeRevision]"],
               "src/unified-discovery-mosaic.css": [".search-summary-actions", ".search-refresh-button"],
               "tool/test-unified-discovery-mosaic.mjs": ["Unified Search must refresh its own API results, not only the shared feed", "Search should offer a visible manual refresh action", "Search refreshes must rerun the active query"],
               "tool/browser_acceptance.mjs": ["search-refresh-button", "Live results across Testagram"],
