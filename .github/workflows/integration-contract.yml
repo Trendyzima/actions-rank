@@ -219,7 +219,7 @@ jobs:
               "src/main.tsx": ['import "./unified-discovery-mosaic.css";', 'className="search-result-groups"', 'onClick={()=>openHashtag(tag)}'],
               "src/unified-discovery-mosaic.css": [".trending-topic-list", ".hashtag-topic-grid", ".search-result-groups", "prefers-reduced-motion:reduce"],
               "tool/test-unified-discovery-mosaic.mjs": ["Trending, Hashtags and Search share one responsive theme layer"],
-              "tool/browser_acceptance.mjs": ["exerciseDiscoveryMosaics", 'search.fill("mosaic-qa")'],
+              "tool/browser_acceptance.mjs": ["exerciseDiscoveryMosaics", '.search-suggestion'],
           }.items():
               missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
               if missing:
