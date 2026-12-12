@@ -1037,7 +1037,7 @@
       "/api/media/draft-sync",
       "/api/media/upload-status?key=",
       "metadata only",
-      "owner-verified Blogger media library"
+      "owned, verified Blogger-hosted asset"
     ]
   },
   "required_scaling_files": [
