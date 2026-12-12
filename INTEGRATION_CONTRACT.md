@@ -1,10 +1,13 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 47**
+**Machine-readable contract version: 48**
 
 Version 47 adds the dedicated Testagram moderation workspace to the authoritative runtime contract. The report and seller-verification queues use the existing moderator-protected Worker endpoints, uncached authenticated reads, explicit decision notes and responsive route UI. The contract also requires the moderation route regression in Testagram CI, the open-ended infinite Home feed, direct/hash navigation to restore the correct Saved/Home feed mode, the complete search-refresh dependency signature including route revision, and a single authoritative route registry shared by navigation and deep-link parsing with round-trip coverage for every registered page. Desktop Chromium acceptance now exercises the anonymous restriction, authenticated moderator report queue, seller verification queue, decision mutations and responsive overflow. Moderation remains owned by the main Worker; Actions Rank remains a read-only validator.
 
 Version 46 adds `worker/publishing.ts` to the required authoritative runtime inventory and keeps its Blogger publishing contract covered by the cross-repository validator. It also aligns the contract's exact source tokens with the UTF-8 runtime text so punctuation and loading-state assertions cannot drift through escaped-versus-literal representations.
+
+
+Version 48 adds the persisted per-member reaction model for recursive social replies. The authoritative Worker exposes the authenticated reply-reaction mutation, D1 stores one selected emoji per member and reply, recursive reply reads return per-emoji counts and the viewer's selection, and the frontend renders accessible reaction controls at every nesting depth. It also requires the Blogger reply-media migration and regression coverage plus a uniform 16px conversation body/composer type scale. Runtime ownership remains exclusively in the main Testagram repository.
 
 ## Purpose
 
