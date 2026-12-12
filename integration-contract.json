@@ -887,15 +887,12 @@
       "npx playwright install chromium"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
-      "Blogger-native media ingestion is the supported public-media path",
-      "shared Testagram media orchestrator",
-      "BloggerMediaPicker",
-      "Testagram-side binary transfer remains disabled",
-      "The upload-session route sends only draft metadata",
-      "media-upload-stream",
-      "profile avatars and covers",
-      "Marketplace product photos",
-      "Page branding"
+      "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
+      "The Worker builds an RFC 822 MIME email with the image attachment",
+      "D1 stores metadata and ownership, never the image bytes.",
+      "The member must explicitly confirm that Blogger is set to **Save emails as draft posts**",
+      "Video ingestion remains on Blogger's native editor",
+      "Private-message attachments must not use public Blogger media"
     ],
     "tool/test_blogger_media_bridge.mjs": [
       "item.assetId",
@@ -1111,9 +1108,9 @@
       "Blogger’s official email-post feature"
     ],
     "tool/test-profile-avatar-upload.mjs": [
-      "profile avatar delegates to the shared Blogger media picker",
-      "profile avatar only receives verified owned Blogger media",
-      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string)"
+      "profile avatar delegates to the shared Blogger media orchestrator",
+      "profile avatar only receives a verified, owned Blogger image",
+      "onSelect(asset.media_url)"
     ],
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
@@ -1385,15 +1382,13 @@
   "profile_avatar_media_policy": {
     "local_file_selection": true,
     "storage_provider": "blogger",
-    "binary_ingestion": "Blogger-native-editor",
-    "testagram_file_byte_transfer": false,
+    "binary_ingestion": "Mail2Blogger-images; Blogger-native-editor-videos",
+    "testagram_file_byte_transfer": true,
     "verification": "exact-connected-blog-draft-and-owned-image-asset",
     "profile_mutation": "only-after-verified-asset-and-member-save"
   },
-  "shared_media_picker_policy": {
-    "component": "src/BloggerMediaLibraryUploader.tsx",
-    "styling": "src/style.css",
-    "regression_test": "tool/test_blogger_media_bridge.mjs",
+  "shared_media_ingestion_policy": {
+    "regression_test": "tool/test_media_upload_orchestrator.mjs",
     "surfaces": [
       "profile_avatars",
       "profile_covers",
@@ -1406,7 +1401,7 @@
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
     "video_upload_boundary": "metadata-only-session-then-member-completes-binary-ingestion-in-Blogger-editor",
     "selection_gate": "feature-specific UI selects owner-scoped verified Blogger media IDs; Worker validates connected-blog ownership",
-    "local_preview": "device-only object URL for avatar preview; revoke on file change or unmount; no local preview URL is persisted as media",
+    "local_preview": "device-only object URL for composer/avatar preview; revoke on file change or unmount; no local preview URL is persisted as media",
     "pending_recovery": "owner-scoped D1 idempotency key and request fingerprint; reconcile unknown Gmail sends against Blogger draft markers before retry",
     "image_formats": [
       "image/jpeg",
@@ -1420,6 +1415,8 @@
     ],
     "private_direct_messages": "excluded-from-public-blogger-storage",
     "private_community_media": "rejected-until-private-media-storage-exists",
-    "page_branding": "URL-based only; not yet integrated with the shared local-file ingestion flow"
+    "page_branding": "URL-based only; not yet integrated with the shared local-file ingestion flow",
+    "orchestrator": "src/media-upload-orchestrator.ts",
+    "media_library_uploader": "src/BloggerMediaLibraryUploader.tsx"
   }
 }
