@@ -1,5 +1,5 @@
 {
-  "contract_version": 46,
+  "contract_version": 47,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -126,7 +126,10 @@
     "src/explore-studio.tsx",
     "src/explore-studio.css",
     "tool/test_explore_studio.mjs",
-    "worker/publishing.ts"
+    "worker/publishing.ts",
+    "src/moderation-center.tsx",
+    "src/moderation-center.css",
+    "tool/test-moderation-center.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -191,7 +194,8 @@
       "npm run test:deep-links",
       "Run real Chromium desktop and mobile acceptance",
       "npm run test:unified-discovery-mosaic",
-      "npm run test:explore-studio"
+      "npm run test:explore-studio",
+      "npm run test:moderation-center"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -410,9 +414,14 @@
       "setSearchRefreshKey",
       "search-refresh-button",
       "↻ Refresh results",
-      "[page,query,accountUser?.id,searchRefreshKey]",
+      "[page,query,accountUser?.id,searchRefreshKey,routeRevision]",
       "Math.floor(Date.now()/120000)",
-      "syncVisibleMixWindow"
+      "syncVisibleMixWindow",
+      "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
+      "import \"./moderation-center.css\";",
+      "page===\"moderation\"&&<ModerationCenter",
+      "page!==\"moderation\"",
+      "className=\"feed-infinite-end\""
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -950,6 +959,35 @@
       "discoveryEntryHasVideo",
       "explore-studio-news-lead",
       "explore-studio-news-row"
+    ],
+    "src/moderation-center.tsx": [
+      "/api/moderation/reports",
+      "/api/moderation/sellers",
+      "/api/moderation/sellers/review",
+      "credentials: \"include\"",
+      "cache: \"no-store\"",
+      "!isModerator",
+      "reviewReport(report, \"reviewed\")",
+      "reviewReport(report, \"resolved\")",
+      "reviewReport(report, \"dismissed\")",
+      "reviewSeller(seller, \"approved\")",
+      "reviewSeller(seller, \"rejected\")",
+      "Content visibility changes are applied only to target types supported"
+    ],
+    "src/moderation-center.css": [
+      ".moderation-center",
+      ".moderation-scope-note",
+      "@media(max-width:560px)"
+    ],
+    "tool/test-moderation-center.mjs": [
+      "Moderation must be lazy-loaded as its own route",
+      "The registered moderation route must render a dedicated moderation screen",
+      "The moderation route must not also render the generic feed",
+      "The moderation UI must receive the authenticated moderator capability",
+      "The moderation route regression must run in CI"
+    ],
+    "src/progressive-loading.css": [
+      ".feed-infinite-end"
     ]
   },
   "required_scaling_files": [
