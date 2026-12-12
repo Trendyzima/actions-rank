@@ -394,7 +394,6 @@
       "Optional. Connect Blogger separately",
       "disabled={profileBusy||profileUsername.trim().length<3}",
       "Prepare Blogger upload draft",
-      "/api/media/upload-session",
       "/api/media/upload-status?key=",
       "bloggerUploadKeys",
       "Local preview only — not uploaded",
@@ -437,8 +436,10 @@
       "Prepare Blogger draft for file",
       "Verify & attach Blogger media",
       "file selected here is not transferred to Blogger",
-      "select the same file again with Blogger",
-      "onMediaAssetsRefresh"
+      "onMediaAssetsRefresh",
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "insert the same file using Insert image/video"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
