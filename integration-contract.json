@@ -834,7 +834,7 @@
       "Prepare Blogger upload draft",
       "The upload-session route sends only draft metadata",
       "Testagram-side binary transfer remains disabled",
-      "upload the actual file through Blogger's editor",
+      "uploads the actual file through Blogger's editor",
       "media-upload-stream",
       "older overlapping synchronization cannot roll back newer media links"
     ],
