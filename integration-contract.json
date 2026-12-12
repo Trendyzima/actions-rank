@@ -1109,7 +1109,8 @@
       "DIRECT_BLOGGER_IMAGE_LIMIT",
       "rotateBloggerMediaIdempotencyKeyFromMetadata",
       "fileMetadata",
-      "owned, verified Blogger-hosted asset"
+      "owned, verified Blogger-hosted asset",
+      "Choose a non-empty video file."
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
@@ -1138,8 +1139,7 @@
       "Blogger's web editor",
       "onSelect(asset)",
       "image/jpeg,image/png,image/gif",
-      "12*1024*1024",
-      "25*1024*1024"
+      "12*1024*1024"
     ],
     "src/blogger-media-picker.css": [
       ".blogger-media-picker",
