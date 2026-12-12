@@ -1037,7 +1037,7 @@
       "/api/media/draft-sync",
       "/api/media/upload-status?key=",
       "metadata only",
-      "owned, verified Blogger-hosted asset"
+      "owned, verified"
     ]
   },
   "required_scaling_files": [
