@@ -486,7 +486,8 @@
       "BloggerMail2BloggerSettings",
       "ownerId={accountUser?.id||\"\"}",
       "purpose=\"Community discussion photo\"",
-      "purpose=\"Page square logo\""
+      "purpose=\"Page square logo\"",
+      "p.mediaUnavailable"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -585,7 +586,9 @@
       "encrypted_refresh_token",
       "Direct Blogger URL registration is disabled",
       "Public Blogger media cannot be attached to private community discussions",
-      "message/rfc822"
+      "message/rfc822",
+      "media:c.privacy===\"private\"?[]:storedMedia",
+      "mediaUnavailable"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1139,7 +1142,8 @@
       "Blogger's web editor",
       "onSelect(asset)",
       "image/jpeg,image/png,image/gif",
-      "12*1024*1024"
+      "12*1024*1024",
+      "Open Blogger separately"
     ],
     "src/blogger-media-picker.css": [
       ".blogger-media-picker",
