@@ -483,7 +483,6 @@
       "Only verified Blogger assets can be published.",
       "purpose=\"Threaded reply attachment\"",
       "purpose=\"Threaded reply video\"",
-      "Synchronize saved draft",
       "BloggerMail2BloggerSettings",
       "ownerId={accountUser?.id||\"\"}",
       "purpose=\"Community discussion photo\"",
@@ -593,22 +592,23 @@
       "mediaUnavailable"
     ],
     "docs/MEDIA_STORAGE.md": [
-      "Blogger is the canonical binary store",
-      "Testagram does not claim that Blogger API v3 is a general-purpose binary object-storage API",
-      "D1 stores metadata and stable references only",
-      "does not store image or video bytes",
-      "Blogger's supported interfaces perform binary ingestion",
+      "Blogger remains the canonical binary host",
+      "Blogger's documented **Post using email (Mail2Blogger)** product feature",
+      "D1 stores ownership, upload state, provider IDs, metadata and stable references only",
+      "It does not store image/video bytes",
+      "The Cloudflare Worker remains the bounded delivery gateway",
+      "POST /api/media/upload",
       "POST /api/media/upload-session",
       "GET /api/media/upload-status?key=",
-      "The upload-session job is a preparation and reconciliation record",
-      "The legacy `POST /api/media/upload` route remains disabled (HTTP 410)",
-      "byte-range requests",
-      "The member selects the exact draft, published post, or scheduled post to synchronize",
-      "Direct Blogger URL registration is disabled",
-      "asset IDs against the authenticated owner's registered Blogger image assets"
+      "POST /api/media: disabled (HTTP 410)",
+      "Marketplace",
+      "Pages",
+      "Community discussions",
+      "Private-message attachments must not use public Blogger media",
+      "Video ingestion remains through Blogger's editor"
     ],
     "tool/test_repository_fusion.mjs": [
-      "Blogger remains the binary media store for registered images and videos",
+      "Blogger remains the binary media store with Mail2Blogger images and editor videos",
       "test_existing_media_metadata_is_updated_without_replacing_asset_identity"
     ],
     "tests/media_metadata_test.py": [
