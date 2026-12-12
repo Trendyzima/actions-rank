@@ -588,13 +588,13 @@
       "public ranking has no sign-in prerequisite"
     ],
     "tool/browser_acceptance.mjs": [
-      "exerciseDiscoveryMosaics",
-      "trending-mosaic.png",
-      "hashtag-detail.png",
-      "unified-search-mosaic.png",
-      "search.fill(\"mosaic-qa\")",
-      "search-refresh-button",
-      "Live results across Testagram"
+      "async function exerciseModerationCenter(browser, prefix)",
+      "Sign in to continue",
+      "Reporter QA",
+      "Test Shop",
+      "getByRole(\"button\", { name: \"Mark reviewed\" })",
+      "getByRole(\"button\", { name: \"Approve\" })",
+      "moderation queues must not overflow"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
