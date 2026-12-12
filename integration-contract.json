@@ -577,7 +577,6 @@
       "mediaUnavailable",
       "resolveOwnedBloggerImageAsset(db:any,ownerId:string,assetId?:string,legacyUrl?:string)",
       "avatarMediaAssetId?:string;coverMediaAssetId?:string",
-      "mediaUnavailable=true",
       "mediaUnavailable:true",
       "media:mediaUnavailable?[]:parsed",
       "connected_blogs cb WHERE cb.user_id=a.owner_id AND cb.blog_id=a.blog_id",
