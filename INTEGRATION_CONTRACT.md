@@ -1,6 +1,8 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 47**
+**Machine-readable contract version: 48**
+
+Version 48 aligns the recursive text-reply composer with the authenticated Blogger media lifecycle: replies retain the existing recursive Worker/D1 model, support up to four owner-verified Blogger references, refresh the media library only after verification, and expose the metadata-only upload-session → Blogger-native editor → draft-sync/status flow without claiming that Testagram transfers file bytes. The responsive composer preserves parent context, readable text sizing and keyboard submission; the cross-repository contract guards the UI, route ownership, Blogger-only binary storage and explicit native-editor handoff. Real account-level Blogger upload remains a provider acceptance check, not something CI can simulate.
 
 Version 47 adds the dedicated Testagram moderation workspace to the authoritative runtime contract. The report and seller-verification queues use the existing moderator-protected Worker endpoints, uncached authenticated reads, explicit decision notes and responsive route UI. The contract also requires the moderation route regression in Testagram CI, the open-ended infinite Home feed, direct/hash navigation to restore the correct Saved/Home feed mode, the complete search-refresh dependency signature including route revision, and a single authoritative route registry shared by navigation and deep-link parsing with round-trip coverage for every registered page. Desktop Chromium acceptance now exercises the anonymous restriction, authenticated moderator report queue, seller verification queue, decision mutations and responsive overflow. Moderation remains owned by the main Worker; Actions Rank remains a read-only validator.
 
@@ -35,6 +37,16 @@ Version 45 upgrades the News, Sports and Entertainment discovery desks without c
 - Media synchronization validates the exact blog/post identity, verifies Blogger-hosted image URLs, direct video references and native Blogger video embeds, and maintains idempotent `blogger_media_sources` relationships. Source timestamps are monotonic; failed, truncated or stale syncs cannot remove newer valid links.
 - D1 stores upload lifecycle, ownership and media metadata only. It never stores media bytes. The legacy `POST /api/media/upload` endpoint remains disabled (HTTP 410); do not reintroduce guessed multipart upload or private Blogger editor endpoints.
 - `tool/test_blogger_media_bridge.mjs`, `tests/media_upload_jobs_test.py`, and the Blogger media CI workflows guard the upload-session, interrupted-session recovery, bounded provider reads and synchronization contracts. Real authenticated Blogger image/video acceptance remains separate from deterministic CI.
+
+## Threaded text replies and Blogger media handoff (version 48)
+
+- Replies are recursive, text-first conversations using the authoritative Testagram Worker and D1 tables. Reply text is required; media-only replies remain unsupported until the schema and validation contract explicitly change.
+- The composer displays the parent author/context, uses consistent readable typography, expands for longer text, enforces the existing text limit and supports Ctrl/⌘+Enter without bypassing server validation.
+- A reply can attach up to four ordered media references from the authenticated member’s connected Blogger library. The Worker verifies ownership, blog association and Blogger-hosted media before the reply is stored.
+- `POST /api/media/upload-session` creates an owner-scoped, idempotent Blogger draft from bounded metadata only. It does not transmit selected file bytes. The member must select the same file in Blogger’s native editor and save the draft.
+- Draft discovery, exact post re-check, `/api/media/draft-sync` and `/api/media/upload-status` are required before the verified media reference is attached. An unverified or mismatched draft must never be presented as a successful upload.
+- Blogger stores image/video binaries. D1 stores reply text, ownership, metadata and references only; Cloudflare handles API routing and bounded delivery, not permanent binary storage.
+- `tool/test_social_engagement_ui.mjs` must guard the composer handoff, explicit no-byte-transfer disclosure, draft verification, library refresh and Blogger-only storage invariant. Desktop/mobile Chromium acceptance remains required.
 
 ## Universal identity contract
 
@@ -137,7 +149,12 @@ The checkout introduces no API endpoint, service, VPS, database connection, or p
 ## Community Knowledge Network enforcement
 
 Contract version 8 checks the community knowledge implementation across the authoritative runtime: bounded keyset discussion pagination, immutable answer revision history, featured answers, membership-scoped expertise/reputation, appeals, reviewed submissions, and private-community isolation from public discovery and federation outbox delivery. The guard validates required D1 tables and indexes against `worker/schema.sql`, verifies that `deploy-worker.yml` probes the tables, and runs the community regression tests on the two-hour schedule. No runtime or database ownership moves into Actions Rank.
-\n\n## Community staff permissions\n\nVersion 9 adds per-community, owner-configurable permissions for admins and moderators. The owner retains full control, staff-role changes remain owner-only, and permission changes are audit logged.\n
+
+
+## Community staff permissions
+
+Version 9 adds per-community, owner-configurable permissions for admins and moderators. The owner retains full control, staff-role changes remain owner-only, and permission changes are audit logged.
+
 
 ## Social discovery and personalized timeline contract (version 11)
 
