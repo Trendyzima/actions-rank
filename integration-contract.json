@@ -460,7 +460,6 @@
       "parentAuthorName",
       "onMediaAssetsRefresh",
       "blogs={connectedBlogs}",
-      "assetId:asset.id",
       "BloggerMail2BloggerSettings",
       "blogId={draftBlogId||validConnectedBlogs[0]?.blog_id||\"\"}",
       "BloggerMediaLibraryUploader",
