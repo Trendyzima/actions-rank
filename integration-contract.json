@@ -1,5 +1,5 @@
 {
-  "contract_version": 47,
+  "contract_version": 48,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -129,7 +129,8 @@
     "worker/publishing.ts",
     "src/moderation-center.tsx",
     "src/moderation-center.css",
-    "tool/test-moderation-center.mjs"
+    "tool/test-moderation-center.mjs",
+    "worker/migrations/20261212_social_comment_reply_media.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -196,7 +197,8 @@
       "npm run test:unified-discovery-mosaic",
       "npm run test:explore-studio",
       "npm run test:moderation-center",
-      "node tool/test-infinite-feed-ui.mjs"
+      "node tool/test-infinite-feed-ui.mjs",
+      "20261212_social_comment_reply_media.sql"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -422,7 +424,18 @@
       "page===\"moderation\"&&<ModerationCenter",
       "page!==\"moderation\"",
       "if(route.page===\"saved\")setView(\"saved\")",
-      "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})"
+      "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})",
+      "/api/media/upload-session",
+      "/api/media/blogger-drafts?blogId=",
+      "/api/media/draft-sync",
+      "/api/media/upload-status?key=",
+      "thread-blogger-upload",
+      "Prepare Blogger draft for file",
+      "Verify & attach Blogger media",
+      "file selected here is not transferred to Blogger",
+      "select the same file again with Blogger",
+      "onMediaAssetsRefresh",
+      "maxLength={2000}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -496,7 +509,16 @@
       "awaiting_blogger_editor_upload",
       "const uploadAge=Date.parse(String(row.updated_at||\"\"))",
       "readBoundedResponseBytes(draftListResponse,2*1024*1024)",
-      "source_updated_at<=?"
+      "source_updated_at<=?",
+      "binaryUploaded:false",
+      "binaryTransfer:\"native-editor\",binaryCopied:false",
+      "Plaintext media uploads are disabled",
+      "storage_provider='blogger'",
+      "INSERT INTO social_comment_reply_media(reply_id,media_asset_id,position)",
+      "WHERE owner_id=? AND storage_provider='blogger'",
+      "One or more selected media items are unavailable or are not yours",
+      "api/comment-reply-reactions",
+      "ON CONFLICT(reply_id,user_id) DO UPDATE"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -540,7 +562,9 @@
       "idx_feed_topic_annotations_expiry",
       "CREATE TABLE IF NOT EXISTS user_feed_learning",
       "parent_reply_id",
-      "idx_social_comment_replies_parent_reply"
+      "idx_social_comment_replies_parent_reply",
+      "CREATE TABLE IF NOT EXISTS social_comment_reply_media",
+      "CREATE TABLE IF NOT EXISTS social_comment_reply_reactions"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -999,6 +1023,12 @@
       "The moderation route must not also render the generic feed",
       "The moderation UI must receive the authenticated moderator capability",
       "The moderation route regression must run in CI"
+    ],
+    "src/quality-polish.css": [
+      ".thread-compose-context",
+      ".thread-blogger-upload",
+      ".thread-blogger-upload-status",
+      ".thread-blogger-storage-note"
     ]
   },
   "required_scaling_files": [
