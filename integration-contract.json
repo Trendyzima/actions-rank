@@ -1,5 +1,5 @@
 {
-  "contract_version": 50,
+  "contract_version": 51,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -137,7 +137,10 @@
     "src/media-upload-orchestrator.ts",
     "tool/test_media_upload_orchestrator.mjs",
     "src/ProfileAvatarUpload.tsx",
-    "tool/test-profile-avatar-upload.mjs"
+    "tool/test-profile-avatar-upload.mjs",
+    "src/BloggerMediaPicker.tsx",
+    "src/blogger-media-picker.css",
+    "tool/test-blogger-media-picker.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -442,7 +445,14 @@
       "onMediaAssetsRefresh",
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
-      "insert the same file using Insert image/video"
+      "insert the same file using Insert image/video",
+      "purpose=\"Page square logo\"",
+      "purpose=\"Page cover image\"",
+      "avatarMediaAssetId:pageAvatarMediaAssetId",
+      "coverMediaAssetId:pageCoverMediaAssetId",
+      "blogs={connectedBlogs}",
+      "setProfileAvatarMediaAssetId(asset.id)",
+      "setProfileCoverMediaAssetId(asset.id)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -521,7 +531,11 @@
       "if(p===\"/api/media/blogger-drafts\"&&r.method===\"GET\")",
       "if(p===\"/api/media/draft-sync\"&&r.method===\"POST\")",
       "storage_provider='blogger'",
-      "binaryTransfer:\"native-editor\",binaryCopied:false"
+      "binaryTransfer:\"native-editor\",binaryCopied:false",
+      "avatarMediaAssetId?:string;coverMediaAssetId?:string",
+      "imageAssetId?:string",
+      "Profile photos and covers must be selected from your verified Blogger image library.",
+      "Page branding images must be verified Blogger-hosted images owned by your connected account."
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -758,7 +772,10 @@
       "market-detail-dialog",
       "aria-modal=\"true\"",
       "Quick view",
-      "Compare up to three products at a time"
+      "Compare up to three products at a time",
+      "BloggerMediaPicker",
+      "purpose=\"Marketplace product photo\"",
+      "imageAssetId:imageAsset?.id"
     ],
     "src/marketplace.css": [
       "market-compare-grid",
@@ -1046,12 +1063,32 @@
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
       "onSelect(asset.media_url)",
-      "URL.revokeObjectURL(url)"
+      "URL.revokeObjectURL(url)",
+      "BloggerMediaPicker",
+      "onSelect={onSelect}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
       "profile avatar delegates to the shared Blogger media orchestrator",
       "profile avatar can only select a verified, owned Blogger image",
       "statusData.uploadStatus !== \"verified\""
+    ],
+    "src/BloggerMediaPicker.tsx": [
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "URL.createObjectURL",
+      "URL.revokeObjectURL",
+      "Draft prepared · not uploaded",
+      "onSelect(asset)",
+      "video/mp4",
+      "image/jpeg"
+    ],
+    "src/blogger-media-picker.css": [
+      ".blogger-media-picker",
+      "@media(max-width:520px)"
+    ],
+    "tool/test-blogger-media-picker.mjs": [
+      "Marketplace product images use verified Blogger media asset IDs",
+      "Page logo and cover use verified Blogger media asset IDs"
     ]
   },
   "required_scaling_files": [
@@ -1239,8 +1276,12 @@
     "client_orchestrator": "src/media-upload-orchestrator.ts",
     "feature_surfaces": [
       "profile_avatars",
+      "profile_covers",
       "post_composer",
-      "threaded_replies"
+      "threaded_replies",
+      "marketplace_product_photos",
+      "page_branding",
+      "media_library"
     ],
     "storage_provider": "blogger",
     "binary_ingestion": "Blogger-native-editor",
@@ -1250,7 +1291,8 @@
     "idempotency": "owner-scoped-upload-session-key",
     "d1_role": "upload-lifecycle-ownership-and-media-reference-metadata-only",
     "cloudflare_role": "api-routing-and-bounded-media-delivery-only",
-    "private_media": "must-not-be-published-to-public-blogger-media-or-federated"
+    "private_media": "must-not-be-published-to-public-blogger-media-or-federated",
+    "shared_picker": "src/BloggerMediaPicker.tsx"
   },
   "profile_avatar_media_policy": {
     "local_file_selection": true,
@@ -1259,5 +1301,21 @@
     "testagram_file_byte_transfer": false,
     "verification": "exact-connected-blog-draft-and-owned-image-asset",
     "profile_mutation": "only-after-verified-asset-and-member-save"
+  },
+  "shared_media_picker_policy": {
+    "component": "src/BloggerMediaPicker.tsx",
+    "styling": "src/blogger-media-picker.css",
+    "regression_test": "tool/test-blogger-media-picker.mjs",
+    "surfaces": [
+      "profile_avatars",
+      "profile_covers",
+      "marketplace_product_photos",
+      "page_branding",
+      "media_library"
+    ],
+    "upload_boundary": "metadata-only-session-then-user-completes-binary-ingestion-in-supported-blogger-interface",
+    "selection_gate": "exact-connected-blog-owned-verified-asset-id",
+    "local_preview": "device-only-and-object-url-revoked",
+    "private_direct_messages": "excluded-from-public-blogger-storage"
   }
 }
