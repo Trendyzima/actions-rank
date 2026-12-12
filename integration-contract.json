@@ -1,5 +1,5 @@
 {
-  "contract_version": 48,
+  "contract_version": 49,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -133,7 +133,9 @@
     "src/main.tsx",
     "worker/index.ts",
     "worker/migrations/20261212_social_comment_reply_media.sql",
-    "tests/comment_threads_test.py"
+    "tests/comment_threads_test.py",
+    "src/media-upload-orchestrator.ts",
+    "tool/test_media_upload_orchestrator.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -200,7 +202,8 @@
       "npm run test:unified-discovery-mosaic",
       "npm run test:explore-studio",
       "npm run test:moderation-center",
-      "node tool/test-infinite-feed-ui.mjs"
+      "node tool/test-infinite-feed-ui.mjs",
+      "npm run test:media-upload-orchestrator"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -391,7 +394,6 @@
       "Optional. Connect Blogger separately",
       "disabled={profileBusy||profileUsername.trim().length<3}",
       "Prepare Blogger upload draft",
-      "/api/media/upload-session",
       "/api/media/upload-status?key=",
       "bloggerUploadKeys",
       "Local preview only — not uploaded",
@@ -434,8 +436,10 @@
       "Prepare Blogger draft for file",
       "Verify & attach Blogger media",
       "file selected here is not transferred to Blogger",
-      "select the same file again with Blogger",
-      "onMediaAssetsRefresh"
+      "onMediaAssetsRefresh",
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "insert the same file using Insert image/video"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -707,7 +711,7 @@
       "idx_saved_posts_post",
       "thread replies provide an integrated Blogger-native upload, verification and attachment flow",
       "file selected here is not transferred to Blogger",
-      "select the same file again with Blogger"
+      "Select the same file in Blogger"
     ],
     "tool/test_gemini_feed_topics.mjs": [
       "feedTopicCacheKey",
@@ -830,7 +834,7 @@
       "Prepare Blogger upload draft",
       "The upload-session route sends only draft metadata",
       "Testagram-side binary transfer remains disabled",
-      "upload the actual file through Blogger's editor",
+      "uploads the actual file through Blogger's editor",
       "media-upload-stream",
       "older overlapping synchronization cannot roll back newer media links"
     ],
@@ -1025,6 +1029,15 @@
       ".thread-compose-context",
       ".thread-blogger-upload",
       ".thread-blogger-storage-note"
+    ],
+    "src/media-upload-orchestrator.ts": [
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "/api/media/upload-session",
+      "/api/media/draft-sync",
+      "/api/media/upload-status?key=",
+      "metadata only",
+      "owned, verified"
     ]
   },
   "required_scaling_files": [
@@ -1207,5 +1220,30 @@
     "media_only_replies": false,
     "d1_role": "reply-content-ownership-and-media-reference-metadata-only",
     "cloudflare_role": "api-routing-and-bounded-media-delivery-only"
+  },
+  "universal_media_orchestration_policy": {
+    "client_orchestrator": "src/media-upload-orchestrator.ts",
+    "feature_surfaces": [
+      "profile_avatars",
+      "post_composer",
+      "threaded_replies"
+    ],
+    "storage_provider": "blogger",
+    "binary_ingestion": "Blogger-native-editor",
+    "testagram_file_byte_transfer": false,
+    "worker_binary_upload_endpoint": "/api/media/upload returns HTTP 410",
+    "verification": "connected-blog-post-draft-sync-upload-status-and-owner-scoped-media-library",
+    "idempotency": "owner-scoped-upload-session-key",
+    "d1_role": "upload-lifecycle-ownership-and-media-reference-metadata-only",
+    "cloudflare_role": "api-routing-and-bounded-media-delivery-only",
+    "private_media": "must-not-be-published-to-public-blogger-media-or-federated"
+  },
+  "profile_avatar_media_policy": {
+    "local_file_selection": true,
+    "storage_provider": "blogger",
+    "binary_ingestion": "Blogger-native-editor",
+    "testagram_file_byte_transfer": false,
+    "verification": "exact-connected-blog-draft-and-owned-image-asset",
+    "profile_mutation": "only-after-verified-asset-and-member-save"
   }
 }
