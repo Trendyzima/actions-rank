@@ -1139,9 +1139,12 @@
       "onSelect={onSelect}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
-      "profile avatar delegates to the shared Blogger media orchestrator",
-      "profile avatar only receives a verified, owned Blogger image",
-      "onSelect(asset.media_url)"
+      "profile avatar delegates to the shared Blogger media picker",
+      "profile avatar only receives verified owned Blogger media",
+      "BloggerMediaPicker",
+      "purpose=\"Profile avatar\"",
+      "onSelect={onSelect}",
+      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string,previousUrl?:string)"
     ],
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
