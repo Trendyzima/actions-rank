@@ -1206,10 +1206,11 @@
       "encrypted and is not shown again"
     ],
     "src/BloggerMediaLibraryUploader.tsx": [
+      "BloggerMediaLibraryUploader",
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
       "onAssets",
-      "Blogger media library uploader"
+      "blogger-media-uploader"
     ]
   },
   "required_scaling_files": [
