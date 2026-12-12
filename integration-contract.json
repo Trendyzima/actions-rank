@@ -477,7 +477,9 @@
       "profile-media-manager-label",
       "pageAvatarUrl",
       "pageCoverUrl",
-      "mediaAssetIds:communitySelectedMediaIds"
+      "mediaAssetIds:communitySelectedMediaIds",
+      "avatarMediaAssetId:pageAvatarMediaAssetId",
+      "coverMediaAssetId:pageCoverMediaAssetId"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -559,13 +561,9 @@
       "binaryTransfer:\"native-editor\",binaryCopied:false",
       "resolveOwnedPageImage=async(assetId?:string,legacyUrl?:string)",
       "storage_provider='blogger'",
-      "Select a verified Blogger-hosted product photo from your media library.",
       "imageAssetId?:string",
-      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string)",
-      "Direct Blogger URL registration is disabled",
-      "item.assetId",
+      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string,previousUrl?:string)",
       "A selected media asset is not owned by this account or Blogger blog",
-      "return json({registered:assetIds.length,assetIds},200)",
       "if(c.privacy===\"private\"&&mediaAssetIds.length)",
       "Public Blogger media cannot be attached to private community discussions",
       "bytes<1",
@@ -574,11 +572,16 @@
       "gmail.send",
       "encrypted_email_address",
       "encrypted_refresh_token",
-      "Direct Blogger URL registration is disabled",
       "Public Blogger media cannot be attached to private community discussions",
       "message/rfc822",
-      "media:c.privacy===\"private\"?[]:storedMedia",
-      "mediaUnavailable"
+      "mediaUnavailable",
+      "resolveOwnedBloggerImageAsset(db:any,ownerId:string,assetId?:string,legacyUrl?:string)",
+      "avatarMediaAssetId?:string;coverMediaAssetId?:string",
+      "mediaUnavailable=true",
+      "mediaUnavailable:true",
+      "media:mediaUnavailable?[]:parsed",
+      "connected_blogs cb WHERE cb.user_id=a.owner_id AND cb.blog_id=a.blog_id",
+      "Page branding images must be selected from your own verified Blogger media library."
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -813,7 +816,8 @@
       "market-media-picker",
       "Product photo from your Blogger library",
       "Only verified media owned by your connected Blogger blog can be selected.",
-      "/api/media?blogId="
+      "/api/media?blogId=",
+      "imageAssetId:bloggerMedia.find(asset=>asset.media_url===imageUrl)?.id"
     ],
     "src/marketplace.css": [
       ".market-media-picker-grid",
@@ -1355,7 +1359,8 @@
       "threaded_replies",
       "marketplace_product_photos",
       "media_library",
-      "public_community_discussions"
+      "public_community_discussions",
+      "page_branding"
     ],
     "storage_provider": "blogger",
     "binary_ingestion": "Mail2Blogger-images; Blogger-native-editor-videos",
@@ -1396,7 +1401,8 @@
       "threaded_replies",
       "marketplace_product_photos",
       "media_library",
-      "public_community_discussions"
+      "public_community_discussions",
+      "page_branding"
     ],
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
     "video_upload_boundary": "metadata-only-session-then-member-completes-binary-ingestion-in-Blogger-editor",
@@ -1415,7 +1421,7 @@
     ],
     "private_direct_messages": "excluded-from-public-blogger-storage",
     "private_community_media": "rejected-until-private-media-storage-exists",
-    "page_branding": "URL-based only; not yet integrated with the shared local-file ingestion flow",
+    "page_branding": "Page creation selects owner-scoped verified Blogger library assets by ID; local file upload is performed through the shared media library uploader.",
     "orchestrator": "src/media-upload-orchestrator.ts",
     "media_library_uploader": "src/BloggerMediaLibraryUploader.tsx"
   }
