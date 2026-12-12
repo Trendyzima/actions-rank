@@ -1161,7 +1161,7 @@
       "purpose=\"Page cover image\"",
       "avatarMediaAssetId:pageAvatarMediaAssetId",
       "coverMediaAssetId:pageCoverMediaAssetId",
-      "Page branding images must be verified Blogger-hosted images owned by your connected account"
+      "Page branding images must be selected from your own verified Blogger media library."
     ],
     "tool/test_media_upload_orchestrator.mjs": [
       "assetId:asset.id",
