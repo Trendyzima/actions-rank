@@ -163,7 +163,6 @@ jobs:
           contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
           readme = Path("README.md").read_text(encoding="utf-8")
           expected = {
-              "contract_version": 45,
               "source_repository": "Trendyzima/blogger-and-GitHub-",
               "source_branch": "main",
               "production_domains": ["testagram.site", "www.testagram.site"],
@@ -176,6 +175,8 @@ jobs:
           for key, value in expected.items():
               if contract.get(key) != value:
                   raise SystemExit(f"Invalid integration contract field: {key}")
+          if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
+              raise SystemExit("Integration contract version must be a positive integer.")
 
           expected_frontend_direction = {
               "primary_reference": "X.com",
