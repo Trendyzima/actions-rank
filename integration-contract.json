@@ -1144,7 +1144,7 @@
       "BloggerMediaPicker",
       "purpose=\"Profile avatar\"",
       "onSelect={onSelect}",
-      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string,previousUrl?:string)"
+      "resolveOwnedProfileImage=async\\(assetId\\?:string,legacyUrl\\?:string,previousUrl\\?:string\\)"
     ],
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
@@ -1163,7 +1163,7 @@
       "assetId:asset.id",
       "A selected media asset is not owned by this account or Blogger blog",
       "Direct Blogger URL registration is disabled",
-      "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
+      "purpose=\\{mediaKind===\"image\"\\?\"Media library photo\":\"Media library video\"\\}",
       "Only verified Blogger assets can be published"
     ],
     "tests/community_discussions_test.py": [
