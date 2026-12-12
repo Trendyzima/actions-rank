@@ -551,7 +551,7 @@
       "A selected media asset is not owned by this account or Blogger blog",
       "return json({registered:assetIds.length,assetIds},200)",
       "if(c.privacy===\"private\"&&mediaAssetIds.length)",
-      "Private community attachments cannot use public Blogger media."
+      "Public Blogger media cannot be attached to private community discussions"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1125,7 +1125,7 @@
     ],
     "tests/community_discussions_test.py": [
       "if(c.privacy==\"private\"&&mediaAssetIds.length)",
-      "Private community attachments cannot use public Blogger media."
+      "Public Blogger media cannot be attached to private community discussions"
     ]
   },
   "required_scaling_files": [
