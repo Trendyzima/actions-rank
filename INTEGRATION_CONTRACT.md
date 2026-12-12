@@ -40,7 +40,13 @@ Version 45 upgrades the News, Sports and Entertainment discovery desks without c
 
 ## Threaded text replies and Blogger media handoff (version 48)
 
-- Replies are recursive, text-first conversations using the authoritative Testagram Worker and D1 tables. Reply text is required; media-only replies remain unsupported until the schema and validation contract explicitly change.\n- The composer displays the parent author/context, uses consistent readable typography, expands for longer text, enforces the existing text limit and supports Ctrl/⌘+Enter without bypassing server validation.\n- A reply can attach up to four ordered media references from the authenticated member’s connected Blogger library. The Worker verifies ownership, blog association and Blogger-hosted media before the reply is stored.\n- `POST /api/media/upload-session` creates an owner-scoped, idempotent Blogger draft from bounded metadata only. It does not transmit selected file bytes. The member must select the same file in Blogger’s native editor and save the draft.\n- Draft discovery, exact post re-check, `/api/media/draft-sync` and `/api/media/upload-status` are required before the verified media reference is attached. An unverified or mismatched draft must never be presented as a successful upload.\n- Blogger stores image/video binaries. D1 stores reply text, ownership, metadata and references only; Cloudflare handles API routing and bounded delivery, not permanent binary storage.\n- `tool/test_social_engagement_ui.mjs` must guard the composer handoff, explicit no-byte-transfer disclosure, draft verification, library refresh and Blogger-only storage invariant. Desktop/mobile Chromium acceptance remains required.
+- Replies are recursive, text-first conversations using the authoritative Testagram Worker and D1 tables. Reply text is required; media-only replies remain unsupported until the schema and validation contract explicitly change.
+- The composer displays the parent author/context, uses consistent readable typography, expands for longer text, enforces the existing text limit and supports Ctrl/⌘+Enter without bypassing server validation.
+- A reply can attach up to four ordered media references from the authenticated member’s connected Blogger library. The Worker verifies ownership, blog association and Blogger-hosted media before the reply is stored.
+- `POST /api/media/upload-session` creates an owner-scoped, idempotent Blogger draft from bounded metadata only. It does not transmit selected file bytes. The member must select the same file in Blogger’s native editor and save the draft.
+- Draft discovery, exact post re-check, `/api/media/draft-sync` and `/api/media/upload-status` are required before the verified media reference is attached. An unverified or mismatched draft must never be presented as a successful upload.
+- Blogger stores image/video binaries. D1 stores reply text, ownership, metadata and references only; Cloudflare handles API routing and bounded delivery, not permanent binary storage.
+- `tool/test_social_engagement_ui.mjs` must guard the composer handoff, explicit no-byte-transfer disclosure, draft verification, library refresh and Blogger-only storage invariant. Desktop/mobile Chromium acceptance remains required.
 
 ## Universal identity contract
 
@@ -147,7 +153,8 @@ Contract version 8 checks the community knowledge implementation across the auth
 
 ## Community staff permissions
 
-Version 9 adds per-community, owner-configurable permissions for admins and moderators. The owner retains full control, staff-role changes remain owner-only, and permission changes are audit logged.\n
+Version 9 adds per-community, owner-configurable permissions for admins and moderators. The owner retains full control, staff-role changes remain owner-only, and permission changes are audit logged.
+
 
 ## Social discovery and personalized timeline contract (version 11)
 
