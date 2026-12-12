@@ -1,5 +1,5 @@
 {
-  "contract_version": 51,
+  "contract_version": 52,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -143,7 +143,19 @@
     "tool/test-blogger-media-picker.mjs",
     "tool/test-marketplace-social-commerce.mjs",
     "tool/test-pages-branding.mjs",
-    "docs/REPOSITORY_FUSION.md"
+    "docs/REPOSITORY_FUSION.md",
+    "src/BloggerMail2BloggerSettings.tsx",
+    "worker/blogger-mail2blogger.ts",
+    "worker/migrations/20261212_blogger_mail2blogger.sql",
+    "worker/migrations/20261212_blogger_mail2blogger_job_columns.sql",
+    "tool/test_blogger_mail2blogger.mjs",
+    "tool/test_blogger_media_security.mjs",
+    "tool/test_composer_media_studio.mjs",
+    "tests/testagram_universal_identity_test.py",
+    "public/privacy/index.html",
+    "src/style.css",
+    "package.json",
+    "README.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -214,7 +226,10 @@
       "npm run test:media-upload-orchestrator",
       "npm run test:profile-avatar-upload",
       "npm run test:pages-branding",
-      "npm run test:marketplace-social-commerce"
+      "npm run test:marketplace-social-commerce",
+      "npm run test:mail2blogger",
+      "npm run test:blogger-media-picker",
+      "npm run test:composer-media-studio"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -249,7 +264,12 @@
       "testagram_profiles",
       "missing_testagram_handles",
       "20261212_social_comment_reply_media.sql",
-      "social_comment_reply_media"
+      "social_comment_reply_media",
+      "20261212_blogger_mail2blogger.sql",
+      "20261212_blogger_mail2blogger_job_columns.sql",
+      "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0",
+      "encrypted_email_address",
+      "encrypted_refresh_token"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -442,7 +462,6 @@
       "function ConversationReplyBranch",
       "parentAuthorName",
       "onMediaAssetsRefresh",
-      "insert the same file using Insert image/video",
       "purpose=\"Page square logo\"",
       "purpose=\"Page cover image\"",
       "avatarMediaAssetId:pageAvatarMediaAssetId",
@@ -463,7 +482,11 @@
       "Only verified Blogger assets can be published.",
       "purpose=\"Threaded reply attachment\"",
       "purpose=\"Threaded reply video\"",
-      "Synchronize saved draft"
+      "Synchronize saved draft",
+      "BloggerMail2BloggerSettings",
+      "ownerId={accountUser?.id||\"\"}",
+      "purpose=\"Community discussion photo\"",
+      "purpose=\"Page square logo\""
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -554,7 +577,14 @@
       "return json({registered:assetIds.length,assetIds},200)",
       "if(c.privacy===\"private\"&&mediaAssetIds.length)",
       "Public Blogger media cannot be attached to private community discussions",
-      "bytes<1"
+      "bytes<1",
+      "buildMail2BloggerMimeMessage",
+      "gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media",
+      "gmail.send",
+      "encrypted_email_address",
+      "encrypted_refresh_token",
+      "Direct Blogger URL registration is disabled",
+      "Public Blogger media cannot be attached to private community discussions"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1068,12 +1098,17 @@
     "src/media-upload-orchestrator.ts": [
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
+      "/api/media/upload",
       "/api/media/upload-session",
       "/api/media/draft-sync",
       "/api/media/upload-status?key=",
-      "metadata only",
-      "owned, verified",
-      "file.size < 1"
+      "deliveryMode: \"mail2blogger\"",
+      "deliveryMode: \"blogger_editor\"",
+      "normalizeBloggerImageFile",
+      "DIRECT_BLOGGER_IMAGE_LIMIT",
+      "rotateBloggerMediaIdempotencyKeyFromMetadata",
+      "fileMetadata",
+      "owned, verified Blogger-hosted asset"
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
@@ -1091,16 +1126,19 @@
       "verifyBloggerMediaUpload",
       "URL.createObjectURL",
       "URL.revokeObjectURL",
-      "Draft ID:",
-      "Verify and select media",
-      "local preview",
-      "onSelect(asset)",
+      "writePending",
+      "readPending",
+      "localStorage",
+      "autoVerifyKey",
+      "ownerId",
+      "Upload image to Blogger",
+      "Check upload status",
+      "Prepare Blogger video draft",
       "Blogger's web editor",
-      "official Android app",
-      "mediaType=\"image\"",
-      "mediaType=\"video\"",
       "onSelect(asset)",
-      "Blogger applies its own current upload limits in the native editor."
+      "image/jpeg,image/png,image/gif",
+      "12*1024*1024",
+      "25*1024*1024"
     ],
     "src/blogger-media-picker.css": [
       ".blogger-media-picker",
@@ -1131,6 +1169,30 @@
     "tests/community_discussions_test.py": [
       "if(c.privacy==\"private\"&&mediaAssetIds.length)",
       "Public Blogger media cannot be attached to private community discussions"
+    ],
+    "src/BloggerMail2BloggerSettings.tsx": [
+      "gmail.send",
+      "Save emails as draft posts",
+      "mail2blogger-settings",
+      "encrypted",
+      "Connect Gmail",
+      "Disconnect Gmail",
+      "@blogger.com"
+    ],
+    "worker/blogger-mail2blogger.ts": [
+      "buildMail2BloggerMimeMessage",
+      "normalizeMail2BloggerAddress",
+      "safeMailAttachmentFilename",
+      "Content-Type: message/rfc822",
+      "#end",
+      "image/jpeg",
+      "image/png",
+      "image/gif"
+    ],
+    "public/privacy/index.html": [
+      "gmail.send",
+      "Blogger",
+      "media upload"
     ]
   },
   "required_scaling_files": [
@@ -1247,7 +1309,7 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "845a0148a90252cfb4e792d5593f121640371142",
+  "federation_commit": "59bc9480c21627077bac28d77a8ea5eee66a6db3",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
@@ -1326,15 +1388,27 @@
       "media_library"
     ],
     "storage_provider": "blogger",
-    "binary_ingestion": "Blogger-native-editor",
-    "testagram_file_byte_transfer": false,
-    "worker_binary_upload_endpoint": "/api/media/upload returns HTTP 410",
-    "verification": "connected-blog-post-draft-sync-upload-status-and-owner-scoped-media-library",
-    "idempotency": "owner-scoped-upload-session-key",
-    "d1_role": "upload-lifecycle-ownership-and-media-reference-metadata-only",
-    "cloudflare_role": "api-routing-and-bounded-media-delivery-only",
+    "binary_ingestion": "Mail2Blogger-images; Blogger-native-editor-videos",
+    "testagram_file_byte_transfer": true,
+    "worker_binary_upload_endpoint": "/api/media/upload accepts bounded multipart image bytes and sends via Gmail API Mail2Blogger; /api/media/upload-session is metadata-only for videos",
+    "image_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/gif"
+    ],
+    "source_image_limit_bytes": 12582912,
+    "delivered_image_limit_bytes": 3145728,
+    "jpeg_normalization": "client-side resize/compress to 3 MB",
+    "png_gif_policy": "preserve original transparency/animation; reject above 3 MB",
+    "video_ingestion": "metadata-only Blogger draft followed by member upload in Blogger editor",
+    "verification": "Gmail receipt is not success; exact unique Blogger draft marker reconciliation; provider-hosted image verification; connected-blog owner check; upload-status and owner-scoped media-library verification",
+    "idempotency": "owner-scoped upload job, server byte fingerprint, persisted client key and unknown-outcome reconciliation before retry",
+    "d1_role": "encrypted Gmail refresh token and Mail2Blogger address plus upload lifecycle, ownership and media-reference metadata only; never binary storage",
+    "cloudflare_role": "authenticated bounded ingestion transport, API routing and bounded verified-media delivery only",
     "private_media": "must-not-be-published-to-public-blogger-media-or-federated",
-    "shared_picker": "src/BloggerMediaPicker.tsx"
+    "shared_picker": "src/BloggerMediaPicker.tsx",
+    "gmail_scope": "https://www.googleapis.com/auth/gmail.send",
+    "draft_mode": "member must explicitly attest Blogger Post using email is set to Save emails as draft posts; unexpected live posts fail closed"
   },
   "profile_avatar_media_policy": {
     "local_file_selection": true,
@@ -1351,13 +1425,28 @@
     "surfaces": [
       "profile_avatars",
       "profile_covers",
+      "post_composer",
+      "threaded_replies",
       "marketplace_product_photos",
       "page_branding",
       "media_library"
     ],
-    "upload_boundary": "metadata-only-session-then-user-completes-binary-ingestion-in-supported-blogger-interface",
+    "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
+    "video_upload_boundary": "metadata-only-session-then-member-completes-binary-ingestion-in-Blogger-editor",
     "selection_gate": "exact-connected-blog-owned-verified-asset-id",
     "local_preview": "device-only-and-object-url-revoked",
-    "private_direct_messages": "excluded-from-public-blogger-storage"
+    "pending_recovery": "owner-and-purpose-scoped-localStorage-job-record; auto-reconcile pending images after reload; do not resend ambiguous email sends",
+    "image_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/gif"
+    ],
+    "video_formats": [
+      "video/mp4",
+      "video/webm",
+      "video/ogg"
+    ],
+    "private_direct_messages": "excluded-from-public-blogger-storage",
+    "private_community_media": "rejected until private media storage exists"
   }
 }
