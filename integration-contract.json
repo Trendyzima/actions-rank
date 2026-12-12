@@ -1,5 +1,5 @@
 {
-  "contract_version": 47,
+  "contract_version": 48,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -129,7 +129,10 @@
     "worker/publishing.ts",
     "src/moderation-center.tsx",
     "src/moderation-center.css",
-    "tool/test-moderation-center.mjs"
+    "tool/test-moderation-center.mjs",
+    "worker/migrations/20261212_social_comment_reply_media.sql",
+    "worker/index.ts",
+    "src/main.tsx"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1168,5 +1171,25 @@
     "secondary_scope": "user-directed custom feeds and open social-web/federation affordances only",
     "brand_identity": "Testagram",
     "ownership_invariant": "Testagram retains its own identity, backend, Blogger publishing ownership, privacy and moderation rules"
+  },
+  "required_runtime_tokens": {
+    "worker/index.ts": [
+      "api/comment-reply-reactions",
+      "social_comment_reply_reactions",
+      "ON CONFLICT(reply_id,user_id) DO UPDATE"
+    ],
+    "worker/schema.sql": [
+      "CREATE TABLE IF NOT EXISTS social_comment_reply_reactions",
+      "PRIMARY KEY(reply_id,user_id)"
+    ],
+    "src/main.tsx": [
+      "thread-reply-reaction-picker",
+      "setReplyReaction",
+      "REPLY_REACTIONS"
+    ],
+    "src/quality-polish.css": [
+      "thread-reply-reaction-picker",
+      "font-size:16px!important"
+    ]
   }
 }
