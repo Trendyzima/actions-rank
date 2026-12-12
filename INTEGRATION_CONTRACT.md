@@ -8,7 +8,7 @@ Version 46 adds `worker/publishing.ts` to the required authoritative runtime inv
 
 ## Purpose
 
-The federation protocol checkout is immutable and must match `86e0a0e183042ebe530797fac5f345dbb044d3bc`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
+The federation protocol checkout is immutable and must match `ad2fa04d94897084be670b368a9fe9d1d58b6120`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
 
 Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
 
