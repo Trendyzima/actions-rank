@@ -49,9 +49,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          # Validate the pending Testagram Mail2Blogger candidate for PR #83.
+          # Validate PR #355's merge ref so the candidate includes the latest production base.
           # All other events continue to verify the authoritative production main branch.
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 83 && '70b59fd7d35d705b650622c281a44f5c50177a18' || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 83 && 'refs/pull/355/merge' || 'main' }}
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
