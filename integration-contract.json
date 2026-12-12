@@ -142,7 +142,8 @@
     "src/blogger-media-picker.css",
     "tool/test-blogger-media-picker.mjs",
     "tool/test-marketplace-social-commerce.mjs",
-    "tool/test-pages-branding.mjs"
+    "tool/test-pages-branding.mjs",
+    "docs/REPOSITORY_FUSION.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -454,7 +455,12 @@
       "purpose=\"Page cover image\"",
       "avatarMediaAssetId:pageAvatarMediaAssetId",
       "coverMediaAssetId:pageCoverMediaAssetId",
-      "blogs={connectedBlogs}"
+      "blogs={connectedBlogs}",
+      "purpose=\"Profile cover image\"",
+      "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
+      "assetId:asset.id",
+      "profileAvatarMediaAssetId",
+      "profileCoverMediaAssetId"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -537,7 +543,12 @@
       "resolveOwnedPageImage=async(assetId?:string,legacyUrl?:string)",
       "storage_provider='blogger'",
       "Select a verified Blogger-hosted product photo from your media library.",
-      "imageAssetId?:string"
+      "imageAssetId?:string",
+      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string)",
+      "Direct Blogger URL registration is disabled",
+      "item.assetId",
+      "A selected media asset is not owned by this account or Blogger blog",
+      "return json({registered:assetIds.length,assetIds},200)"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -853,11 +864,9 @@
       "older overlapping synchronization cannot roll back newer media links"
     ],
     "tool/test_blogger_media_bridge.mjs": [
-      "interrupted Blogger draft creation is reconciled after a bounded stale-upload lease",
-      "Blogger post discovery and synchronization bound provider JSON while streaming",
-      "composer uses Blogger native upload for local files",
-      "provider_blog_identity_mismatch",
-      "source_updated_at<=?"
+      "item.assetId",
+      "assetIds.push(asset.id)",
+      "A selected media asset is not owned by this account or Blogger blog"
     ],
     "src/app-navigation.ts": [
       "export type AppPage",
@@ -1056,11 +1065,13 @@
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
       "purpose=\"Profile avatar\"",
-      "onSelect={asset=>onSelect(asset.media_url)}"
+      "onSelect={asset=>onSelect(asset.media_url)}",
+      "onSelect={onSelect}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
       "profile avatar delegates to the shared Blogger media picker",
-      "profile avatar only receives verified owned Blogger media"
+      "profile avatar only receives verified owned Blogger media",
+      "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string)"
     ],
     "src/BloggerMediaPicker.tsx": [
       "prepareBloggerMediaUpload",
@@ -1072,7 +1083,10 @@
       "local preview",
       "onSelect(asset)",
       "Blogger's web editor",
-      "official Android app"
+      "official Android app",
+      "mediaType=\"image\"",
+      "mediaType=\"video\"",
+      "onSelect(asset)"
     ],
     "src/blogger-media-picker.css": [
       ".blogger-media-picker",
@@ -1085,13 +1099,20 @@
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
       "imageAssetId:imageAsset?.id",
+      "Select a verified Blogger-hosted product photo from your media library",
       "Select a verified Blogger-hosted product photo from your media library"
     ],
     "tool/test-pages-branding.mjs": [
       "purpose=\"Page square logo\"",
       "purpose=\"Page cover image\"",
       "avatarMediaAssetId:pageAvatarMediaAssetId",
-      "coverMediaAssetId:pageCoverMediaAssetId"
+      "coverMediaAssetId:pageCoverMediaAssetId",
+      "Page branding images must be verified Blogger-hosted images owned by your connected account"
+    ],
+    "tool/test_media_upload_orchestrator.mjs": [
+      "assetId:asset.id",
+      "A selected media asset is not owned by this account or Blogger blog",
+      "Direct Blogger URL registration is disabled"
     ]
   },
   "required_scaling_files": [
