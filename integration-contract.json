@@ -422,7 +422,8 @@
       "page===\"moderation\"&&<ModerationCenter",
       "page!==\"moderation\"",
       "className=\"feed-infinite-end\"",
-      "if(route.page===\"saved\")setView(\"saved\")"
+      "if(route.page===\"saved\")setView(\"saved\")",
+      "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -597,7 +598,8 @@
       "getByRole(\"button\", { name: \"Approve\" })",
       "moderation queues must not overflow",
       "Nothing saved yet",
-      "Direct Home navigation must leave the Saved view behind"
+      "Direct Home navigation must leave the Saved view behind",
+      "goto(base + \"#/saved\""
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
