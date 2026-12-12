@@ -1522,6 +1522,7 @@
       "docs/BLOGGER_MEDIA_BRIDGE.md",
       "docs/MEDIA_STORAGE.md",
       "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md",
+      "package.json",
       "src/BloggerMediaPicker.tsx",
       "src/ProfileAvatarUpload.tsx",
       "src/blogger-media-picker.css",
