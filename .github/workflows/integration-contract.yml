@@ -51,7 +51,7 @@ jobs:
           repository: Trendyzima/blogger-and-GitHub-
           # Validate the pending Testagram Mail2Blogger candidate for PR #83.
           # All other events continue to verify the authoritative production main branch.
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 83 && 'de4939ee74f9d4a01d80fe1601bf693eb7d8cb76' || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 83 && 'ebdc9b4d08f8b9ec95a707790c60ac4319c6d4b3' || 'main' }}
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
