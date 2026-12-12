@@ -495,8 +495,6 @@
       "purpose=\"Community discussion video\"",
       "purpose=\"Threaded reply attachment\"",
       "purpose=\"Threaded reply video\"",
-      "purpose=\"Media library photo\"",
-      "purpose=\"Media library video\"",
       "purpose={draftType===\"video\"?\"Testagram post video\":\"Testagram post photo\"}",
       "assetId:asset.id",
       "Only verified Blogger assets can be published",
@@ -504,7 +502,8 @@
       "profileCoverMediaAssetId",
       "pageAvatarMediaAssetId",
       "pageCoverMediaAssetId",
-      "selectCommunityMediaAsset"
+      "selectCommunityMediaAsset",
+      "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -839,10 +838,10 @@
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
-      "Product photo from your Blogger library",
-      "Only verified media owned by your connected Blogger blog can be selected.",
       "/api/media?blogId=",
-      "imageAssetId:bloggerMedia.find(asset=>asset.media_url===imageUrl)?.id"
+      "BloggerMediaPicker",
+      "imageAssetId:imageAsset?.id||undefined",
+      "Choose an existing Blogger photo"
     ],
     "src/marketplace.css": [
       ".market-media-picker-grid",
@@ -1134,11 +1133,10 @@
       "Choose a non-empty video file."
     ],
     "src/ProfileAvatarUpload.tsx": [
-      "prepareBloggerMediaUpload",
-      "verifyBloggerMediaUpload",
-      "Upload from your device",
-      "Save your profile changes to publish it.",
-      "Blogger’s official email-post feature"
+      "BloggerMediaPicker",
+      "ownerId:string",
+      "purpose=\"Profile avatar\"",
+      "onSelect(asset)"
     ],
     "tool/test-profile-avatar-upload.mjs": [
       "profile avatar delegates to the shared Blogger media orchestrator",
