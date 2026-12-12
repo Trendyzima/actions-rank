@@ -585,7 +585,7 @@
       "encrypted_refresh_token",
       "Direct Blogger URL registration is disabled",
       "Public Blogger media cannot be attached to private community discussions",
-      "Content-Type: message/rfc822"
+      "message/rfc822"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1194,7 +1194,7 @@
     "public/privacy/index.html": [
       "gmail.send",
       "Post using email",
-      "does not read your inbox",
+      "does not use this permission to read your inbox",
       "encrypted and is not shown again"
     ]
   },
