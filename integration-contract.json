@@ -553,7 +553,8 @@
       "A selected media asset is not owned by this account or Blogger blog",
       "return json({registered:assetIds.length,assetIds},200)",
       "if(c.privacy===\"private\"&&mediaAssetIds.length)",
-      "Public Blogger media cannot be attached to private community discussions"
+      "Public Blogger media cannot be attached to private community discussions",
+      "bytes<1"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1071,7 +1072,8 @@
       "/api/media/draft-sync",
       "/api/media/upload-status?key=",
       "metadata only",
-      "owned, verified"
+      "owned, verified",
+      "file.size < 1"
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
@@ -1097,7 +1099,8 @@
       "official Android app",
       "mediaType=\"image\"",
       "mediaType=\"video\"",
-      "onSelect(asset)"
+      "onSelect(asset)",
+      "Blogger applies its own current upload limits in the native editor."
     ],
     "src/blogger-media-picker.css": [
       ".blogger-media-picker",
