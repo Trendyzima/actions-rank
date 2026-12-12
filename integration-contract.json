@@ -844,12 +844,14 @@
       "/api/media?blogId=",
       "BloggerMediaPicker",
       "imageAssetId:imageAsset?.id||undefined",
-      "Choose an existing Blogger photo"
+      "Choose an existing Blogger photo",
+      "Compare up to three products at a time"
     ],
     "src/marketplace.css": [
       ".market-media-picker-grid",
       ".market-media-picker-item.selected",
-      ".market-media-selection"
+      ".market-media-selection",
+      "market-compare-grid"
     ],
     "src/video-experience.css": [
       "video-history-filters",
