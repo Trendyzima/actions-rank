@@ -49,17 +49,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          # Always validate the authoritative production main branch; candidate PRs are validated by Testagram CI.
-          # All other events continue to verify the authoritative production main branch.
+          # The authoritative production main branch is the only Testagram runtime source of truth.
           ref: main
           path: testagram-source
-          persist-credentials: false
-      - name: Checkout pending Testagram integration candidate (read-only)
-        uses: actions/checkout@v4
-        with:
-          repository: Trendyzima/blogger-and-GitHub-
-          ref: reconcile/blogger-media-orchestration-20261212
-          path: testagram-candidate
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
         uses: actions/checkout@v4
@@ -102,28 +94,28 @@ jobs:
         working-directory: testagram-source
         run: npm run test:pages-ui
       - name: Run profile-avatar ownership and shared orchestrator regression
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:profile-avatar-upload
       - name: Run Page branding Blogger media ownership regression
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:pages-branding
       - name: Run Marketplace Blogger product-photo ownership regression
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:marketplace-social-commerce
       - name: Run shared Blogger upload-session, synchronization, owner-only attachment and picker reload-recovery regressions
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:media-upload-orchestrator
       - name: Run Blogger native media bridge and reconciliation regressions
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:blogger-media-bridge
       - name: Run direct Mail2Blogger image ingestion regression
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:mail2blogger
       - name: Run composer image/video media integration regression
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:composer-media-studio
       - name: Run Blogger media security and encrypted credential regression
-        working-directory: testagram-candidate
+        working-directory: testagram-source
         run: npm run test:blogger-media-security
       - name: Run vertical video feed and watch-history regression
         working-directory: testagram-source
@@ -461,31 +453,15 @@ jobs:
               raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
           source = Path("testagram-source")
-          pending = contract.get("pending_source_integration", {})
-          candidate = Path(pending.get("candidate_checkout", "testagram-candidate"))
-          candidate_paths = set(pending.get("runtime_paths", []))
-          if pending:
-              if pending.get("source_repository") != "Trendyzima/blogger-and-GitHub-" or pending.get("source_pull_request") != 365:
-                  raise SystemExit("Pending Testagram candidate must identify the reviewed authoritative source PR.")
-              workflow_text = Path(".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
-              if f"ref: {pending.get('source_branch')}" not in workflow_text:
-                  raise SystemExit("Pending Testagram candidate checkout does not match its declared source branch.")
-              missing_candidate = [path for path in candidate_paths if not (candidate / path).is_file()]
-              if missing_candidate:
-                  raise SystemExit("Pending Testagram candidate is missing declared integration files: " + ", ".join(missing_candidate))
           for path in contract.get("required_companion_files", []):
               if not Path(path).is_file():
                   raise SystemExit("Actions Rank companion file is missing: " + path)
-          missing_files = [
-              path for path in contract.get("required_runtime_files", [])
-              if not (source / path).is_file() and not (path in candidate_paths and (candidate / path).is_file())
-          ]
+          missing_files = [path for path in contract.get("required_runtime_files", []) if not (source / path).is_file()]
           if missing_files:
-              raise SystemExit("Authoritative Testagram runtime files are missing from main and the declared candidate: " + ", ".join(missing_files))
+              raise SystemExit("Authoritative Testagram main is missing required runtime files: " + ", ".join(missing_files))
 
           for path, required_tokens in contract.get("required_runtime_workflows", {}).items():
-              root = candidate if path in candidate_paths else source
-              workflow_path = root / path
+              workflow_path = source / path
               if not workflow_path.is_file():
                   raise SystemExit(f"Required Testagram workflow is missing: {path}")
               content = workflow_path.read_text(encoding="utf-8")
@@ -494,8 +470,7 @@ jobs:
                   raise SystemExit(f"{path} is missing required integration wiring: {absent}")
 
           for path, required_tokens in contract.get("required_runtime_features", {}).items():
-              root = candidate if path in candidate_paths else source
-              feature_path = root / path
+              feature_path = source / path
               if not feature_path.is_file():
                   raise SystemExit(f"Required Testagram feature file is missing: {path}")
               content = feature_path.read_text(encoding="utf-8")
