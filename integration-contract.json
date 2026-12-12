@@ -441,12 +441,7 @@
       "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})",
       "function ConversationReplyBranch",
       "parentAuthorName",
-      "Prepare Blogger draft for file",
-      "Verify & attach Blogger media",
-      "file selected here is not transferred to Blogger",
       "onMediaAssetsRefresh",
-      "prepareBloggerMediaUpload",
-      "verifyBloggerMediaUpload",
       "insert the same file using Insert image/video",
       "purpose=\"Page square logo\"",
       "purpose=\"Page cover image\"",
@@ -465,7 +460,10 @@
       "purpose=\"Community discussion photo\"",
       "purpose=\"Community discussion video\"",
       "selectCommunityMediaAsset",
-      "Only verified Blogger assets can be published."
+      "Only verified Blogger assets can be published.",
+      "purpose=\"Threaded reply attachment\"",
+      "purpose=\"Threaded reply video\"",
+      "Synchronize saved draft"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
