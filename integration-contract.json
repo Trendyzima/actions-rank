@@ -837,10 +837,8 @@
       "action.id !== \"moderation\" || isModerator"
     ],
     "src/deep-links.ts": [
-      "buildTestagramDeepLink",
-      "buildTestagramHash",
-      "parseTestagramHash",
-      "isInternalTestagramDeepLink"
+      "import { APP_ROUTES, type AppPage } from \"./app-navigation.ts\";",
+      "new Set(APP_ROUTES)"
     ],
     "src/action-hub.css": [
       "@media(max-width:720px)",
@@ -865,9 +863,9 @@
       "action hub is keyboard reachable, searchable and responsive"
     ],
     "tool/test_deep_links.mjs": [
-      "Testagram deep-link contract passed.",
-      "isInternalTestagramDeepLink",
-      "buildTestagramDeepLink"
+      "import { APP_ROUTES } from \"../src/app-navigation.ts\";",
+      "for (const route of APP_ROUTES)",
+      "Registered route must parse"
     ],
     "docs/TESTAGRAM_ACTION_NETWORK.md": [
       "one React application",
