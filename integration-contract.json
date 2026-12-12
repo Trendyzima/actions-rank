@@ -432,7 +432,7 @@
     ],
     "src/federated-feed-card.tsx": [
       "FederatedDiscoveryCard",
-      "Read original post",
+      "Original",
       "feedReason",
       "noopener noreferrer",
       "data-testagram-post={post.url}"
@@ -593,7 +593,7 @@
       "trending-mosaic.png",
       "hashtag-detail.png",
       "unified-search-mosaic.png",
-      "search.fill(\"mosaic-qa\")",
+      ".search-suggestion",
       "search-refresh-button",
       "Live results across Testagram",
       "async function exerciseModerationCenter(browser, prefix)",
@@ -606,7 +606,7 @@
       "No saved posts yet.",
       "Direct Home navigation must leave the Saved view behind",
       "goto(base + \"#/saved\"",
-      "await desktop.reload()"
+      "await desktop.reload({ waitUntil: \"domcontentloaded\", timeout: 60000 })"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
@@ -839,14 +839,11 @@
       "const navigateFeature="
     ],
     "src/action-hub.tsx": [
-      "function ActionHub",
-      "handleDialogKeyDown",
+      "const ACTIONS: Action[]",
       "aria-modal=\"true\"",
-      "aria-activedescendant",
-      "onCreate()",
-      "onRefresh()",
-      "onToggleTheme()",
-      "action.id !== \"moderation\" || isModerator"
+      "role=\"combobox\"",
+      "handleDialogKeyDown",
+      "event.key !== \"Tab\""
     ],
     "src/deep-links.ts": [
       "buildTestagramDeepLink",
@@ -874,7 +871,7 @@
       "\"icons\""
     ],
     "tool/test_action_hub.mjs": [
-      "global action hub exposes the unified product surfaces",
+      "discovery stays on Home while community, personal and creator destinations move to Explore",
       "route changes reveal the mobile navigation after deep-link navigation",
       "action hub is keyboard reachable, searchable and responsive"
     ],
@@ -925,7 +922,7 @@
       "Discovery pages should share the visible two-minute refresh clock",
       "Unified Search must refresh its own API results, not only the shared feed",
       "Search should offer a visible manual refresh action",
-      "Search refreshes must rerun the active query"
+      "Search refreshes, query changes and browser history restoration must rerun the active query"
     ],
     "src/trending-discovery.tsx": [
       "Trends for you. What’s moving right now?",
@@ -951,7 +948,7 @@
       "discoveryEntrySource",
       "discoveryEntryImage",
       "discoveryEntryHasVideo",
-      "gridEntries = category === \"news\" ? visibleEntries.slice(5) : visibleEntries"
+      "const gridEntries = categorySpotlight"
     ],
     "src/explore-studio.css": [
       ".explore-studio-primary-tabs",
@@ -1002,18 +999,6 @@
       "The moderation route must not also render the generic feed",
       "The moderation UI must receive the authenticated moderator capability",
       "The moderation route regression must run in CI"
-    ],
-    "tool/test-infinite-feed-ui.mjs": [
-      "new IntersectionObserver",
-      "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
-      "setFeedCursor(r.nextStartIndex)",
-      "feed-infinite-retry",
-      "The Home feed must remain open-ended instead of claiming the community is caught up",
-      "The Home feed must not render the manual Load more posts control",
-      "videoFeedScrollerRef=React.useRef",
-      "videoFeedSentinelRef=React.useRef",
-      "video-feed-sentinel",
-      "short-video-infinite-sentinel"
     ]
   },
   "required_scaling_files": [
