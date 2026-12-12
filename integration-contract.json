@@ -155,7 +155,8 @@
     "public/privacy/index.html",
     "src/style.css",
     "package.json",
-    "README.md"
+    "README.md",
+    "tool/test_marketplace_blogger_media.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -487,7 +488,8 @@
       "ownerId={accountUser?.id||\"\"}",
       "purpose=\"Community discussion photo\"",
       "purpose=\"Page square logo\"",
-      "p.mediaUnavailable"
+      "p.mediaUnavailable",
+      "blogId={draftBlogId||validConnectedBlogs[0]?.blog_id||\"\"}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -823,14 +825,19 @@
       "purpose=\"Marketplace product photo\"",
       "imageAssetId:imageAsset?.id||undefined",
       "onSelect={setImageAsset}",
-      "Compare up to three products at a time"
+      "Compare up to three products at a time",
+      "fetch(apiBase+\"/api/media?blogId=\"+encodeURIComponent(blogId))",
+      "item.blog_id===blogId&&item.mime_type?.startsWith(\"image/\")",
+      "cache:\"no-store\"",
+      "imageAssetId:imageAsset?.id||undefined",
+      "Choose an existing Blogger photo",
+      "aria-pressed={imageAsset?.id===asset.id}",
+      "purpose=\"Marketplace product photo\""
     ],
     "src/marketplace.css": [
-      "market-compare-grid",
-      "market-detail-backdrop",
-      "market-detail-dialog",
-      "market-product-actions",
-      "market-search{display:grid"
+      ".market-media-picker-grid",
+      ".market-media-picker-item.selected",
+      ".market-media-selection"
     ],
     "src/video-experience.css": [
       "video-history-filters",
