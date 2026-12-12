@@ -549,7 +549,9 @@
       "Direct Blogger URL registration is disabled",
       "item.assetId",
       "A selected media asset is not owned by this account or Blogger blog",
-      "return json({registered:assetIds.length,assetIds},200)"
+      "return json({registered:assetIds.length,assetIds},200)",
+      "if(c.privacy===\"private\"&&mediaAssetIds.length)",
+      "Private community attachments cannot use public Blogger media."
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1120,6 +1122,10 @@
       "assetId:asset.id",
       "A selected media asset is not owned by this account or Blogger blog",
       "Direct Blogger URL registration is disabled"
+    ],
+    "tests/community_discussions_test.py": [
+      "if(c.privacy==\"private\"&&mediaAssetIds.length)",
+      "Private community attachments cannot use public Blogger media."
     ]
   },
   "required_scaling_files": [
