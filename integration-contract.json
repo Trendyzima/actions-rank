@@ -606,7 +606,8 @@
       "moderation queues must not overflow",
       "Nothing saved yet",
       "Direct Home navigation must leave the Saved view behind",
-      "goto(base + \"#/saved\""
+      "goto(base + \"#/saved\"",
+      "await desktop.reload()"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
