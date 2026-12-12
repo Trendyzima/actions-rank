@@ -1420,7 +1420,7 @@
       "video/ogg"
     ],
     "private_direct_messages": "excluded-from-public-blogger-storage",
-    "private_community_media": "rejected until private media storage exists",
-    "page_branding": "URL-based only; not yet part of the shared local-file ingestion flow"
+    "private_community_media": "rejected-until-private-media-storage-exists",
+    "page_branding": "URL-based only; not yet integrated with the shared local-file ingestion flow"
   }
 }
