@@ -404,11 +404,8 @@
       "Permanent Testagram handle",
       "Optional. Connect Blogger separately",
       "disabled={profileBusy||profileUsername.trim().length<3}",
-      "Prepare Blogger upload draft",
       "/api/media/upload-status?key=",
       "bloggerUploadKeys",
-      "Local preview only — not uploaded",
-      "Blogger’s editor performs the actual file upload.",
       "Synchronize selected scheduled post",
       "PRIMARY_NAV_ITEMS.map(",
       "MOBILE_NAV_ITEMS.map(",
@@ -460,7 +457,11 @@
       "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
       "assetId:asset.id",
       "profileAvatarMediaAssetId",
-      "profileCoverMediaAssetId"
+      "profileCoverMediaAssetId",
+      "BloggerMediaPicker",
+      "purpose={draftType===\"video\"?\"Testagram post video\":\"Testagram post photo\"}",
+      "Verified Blogger media selected. It is ready to attach to this post.",
+      "setMediaAssets(current=>[asset,...current.filter(item=>item.id!==asset.id)])"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
