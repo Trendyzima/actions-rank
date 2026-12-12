@@ -472,7 +472,6 @@
       "blogId={draftBlogId||validConnectedBlogs[0]?.blog_id||\"\"}",
       "ProfileAvatarUpload",
       "prepareBloggerMediaUpload",
-      "verifyBloggerMediaUpload",
       "communityMediaPickerOpen",
       "communitySelectedMediaIds",
       "openCommunityMediaPicker",
