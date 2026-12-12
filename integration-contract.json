@@ -503,7 +503,8 @@
       "pageAvatarMediaAssetId",
       "pageCoverMediaAssetId",
       "selectCommunityMediaAsset",
-      "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}"
+      "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
+      "Verified Blogger media selected. It is ready to attach to this post."
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
