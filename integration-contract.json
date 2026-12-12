@@ -1162,11 +1162,15 @@
     "tool/test_media_upload_orchestrator.mjs": [
       "assetId:asset.id",
       "A selected media asset is not owned by this account or Blogger blog",
-      "Direct Blogger URL registration is disabled"
+      "Direct Blogger URL registration is disabled",
+      "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
+      "Only verified Blogger assets can be published"
     ],
     "tests/community_discussions_test.py": [
-      "if(c.privacy==\"private\"&&mediaAssetIds.length)",
-      "Public Blogger media cannot be attached to private community discussions"
+      "Public Blogger media cannot be attached to private community discussions",
+      "if(c.privacy===\"private\"&&mediaAssetIds.length)",
+      "mediaUnavailable:true",
+      "media:mediaUnavailable?[]:parsed"
     ],
     "src/BloggerMail2BloggerSettings.tsx": [
       "gmail.send",
