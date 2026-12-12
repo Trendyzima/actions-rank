@@ -1225,7 +1225,7 @@
     "tool/test_private_message_media_security.mjs": [
       "direct-message UI remains text-only until private attachment delivery is implemented",
       "direct-message Worker accepts and stores text only, with server-side encryption at rest",
-      "public Blogger upload is owner-scoped and never a private-message attachment path",
+      "public image upload uses bounded, owner-authorized Mail2Blogger delivery rather than an undocumented Blogger upload API",
       "device and encryption primitives are not mistaken for a complete DM attachment protocol",
       "schema does not expose a partial private-message attachment table without the required protocol",
       "security design documents the storage, key-binding and release blockers"
