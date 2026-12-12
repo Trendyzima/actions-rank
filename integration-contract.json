@@ -1518,14 +1518,15 @@
     "source_branch": "reconcile/blogger-media-orchestration-20261212",
     "candidate_checkout": "testagram-candidate",
     "runtime_paths": [
+      ".github/workflows/deploy-worker.yml",
       ".github/workflows/testagram-ci.yml",
       "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md",
       "src/BloggerMediaPicker.tsx",
+      "src/ProfileAvatarUpload.tsx",
       "src/blogger-media-picker.css",
       "src/main.tsx",
       "src/marketplace.tsx",
       "src/media-upload-orchestrator.ts",
-      "src/ProfileAvatarUpload.tsx",
       "src/quality-polish.css",
       "tests/cache_scaling_test.py",
       "tests/community_discussions_test.py",
@@ -1543,8 +1544,7 @@
       "tool/test_repository_fusion.mjs",
       "tool/test_social_engagement_ui.mjs",
       "tool/test_video_experience.mjs",
-      "worker/index.ts",
-      ".github/workflows/deploy-worker.yml"
+      "worker/index.ts"
     ],
     "policy": "Candidate-only validation for the open Testagram PR; production runtime ownership and deployment remain on Testagram main. Once PR #365 merges, remove this staging exception and validate main only.",
     "source_repository": "Trendyzima/blogger-and-GitHub-"
