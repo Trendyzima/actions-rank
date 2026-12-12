@@ -461,7 +461,11 @@
       "BloggerMediaPicker",
       "purpose={draftType===\"video\"?\"Testagram post video\":\"Testagram post photo\"}",
       "Verified Blogger media selected. It is ready to attach to this post.",
-      "setMediaAssets(current=>[{id:asset.id,blog_id:asset.blog_id,media_url:asset.media_url"
+      "setMediaAssets(current=>[{id:asset.id,blog_id:asset.blog_id,media_url:asset.media_url",
+      "purpose=\"Community discussion photo\"",
+      "purpose=\"Community discussion video\"",
+      "selectCommunityMediaAsset",
+      "Only verified Blogger assets can be published."
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
