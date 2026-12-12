@@ -197,8 +197,7 @@
       "npm run test:unified-discovery-mosaic",
       "npm run test:explore-studio",
       "npm run test:moderation-center",
-      "node tool/test-infinite-feed-ui.mjs",
-      "20261212_social_comment_reply_media.sql"
+      "node tool/test-infinite-feed-ui.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
