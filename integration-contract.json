@@ -227,7 +227,8 @@
       "npm run test:pages-branding",
       "npm run test:marketplace-social-commerce",
       "npm run test:media-upload-orchestrator",
-      "node --test tool/test_composer_media_studio.mjs"
+      "npm run test:composer-media-studio",
+      "npm run test:mail2blogger"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
