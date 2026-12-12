@@ -101,6 +101,12 @@ jobs:
       - name: Run Marketplace Blogger product-photo ownership regression
         working-directory: testagram-source
         run: npm run test:marketplace-social-commerce
+      - name: Run shared Blogger upload-session, synchronization and owner-only attachment regressions
+        working-directory: testagram-source
+        run: npm run test:media-upload-orchestrator
+      - name: Run Blogger native media bridge and reconciliation regressions
+        working-directory: testagram-source
+        run: npm run test:blogger-media-bridge
       - name: Run vertical video feed and watch-history regression
         working-directory: testagram-source
         run: node --test tool/test_video_experience.mjs
