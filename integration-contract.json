@@ -421,7 +421,8 @@
       "import \"./moderation-center.css\";",
       "page===\"moderation\"&&<ModerationCenter",
       "page!==\"moderation\"",
-      "className=\"feed-infinite-end\""
+      "className=\"feed-infinite-end\"",
+      "if(route.page===\"saved\")setView(\"saved\")"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -594,7 +595,9 @@
       "Test Shop",
       "getByRole(\"button\", { name: \"Mark reviewed\" })",
       "getByRole(\"button\", { name: \"Approve\" })",
-      "moderation queues must not overflow"
+      "moderation queues must not overflow",
+      "Nothing saved yet",
+      "Direct Home navigation must leave the Saved view behind"
     ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
