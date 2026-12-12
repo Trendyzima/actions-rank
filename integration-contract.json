@@ -266,9 +266,7 @@
       "social_comment_reply_media",
       "20261212_blogger_mail2blogger.sql",
       "20261212_blogger_mail2blogger_job_columns.sql",
-      "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0",
-      "encrypted_email_address",
-      "encrypted_refresh_token"
+      "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
