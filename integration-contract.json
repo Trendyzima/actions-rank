@@ -604,7 +604,7 @@
       "getByRole(\"button\", { name: \"Mark reviewed\" })",
       "getByRole(\"button\", { name: \"Approve\" })",
       "moderation queues must not overflow",
-      "Nothing saved yet",
+      "No saved posts yet.",
       "Direct Home navigation must leave the Saved view behind",
       "goto(base + \"#/saved\"",
       "await desktop.reload()"
