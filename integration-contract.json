@@ -1543,7 +1543,8 @@
       "tool/test_repository_fusion.mjs",
       "tool/test_social_engagement_ui.mjs",
       "tool/test_video_experience.mjs",
-      "worker/index.ts"
+      "worker/index.ts",
+      ".github/workflows/deploy-worker.yml"
     ],
     "policy": "Candidate-only validation for the open Testagram PR; production runtime ownership and deployment remain on Testagram main. Once PR #365 merges, remove this staging exception and validate main only.",
     "source_repository": "Trendyzima/blogger-and-GitHub-"
