@@ -1540,6 +1540,7 @@
       "tool/test_video_experience.mjs",
       "worker/index.ts"
     ],
-    "policy": "Candidate-only validation for the open Testagram PR; production runtime ownership and deployment remain on Testagram main. Once PR #365 merges, remove this staging exception and validate main only."
+    "policy": "Candidate-only validation for the open Testagram PR; production runtime ownership and deployment remain on Testagram main. Once PR #365 merges, remove this staging exception and validate main only.",
+    "source_repository": "Trendyzima/blogger-and-GitHub-"
   }
 }
