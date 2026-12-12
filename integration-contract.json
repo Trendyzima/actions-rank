@@ -1136,7 +1136,7 @@
       "BloggerMediaPicker",
       "ownerId:string",
       "purpose=\"Profile avatar\"",
-      "onSelect(asset)"
+      "onSelect={onSelect}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
       "profile avatar delegates to the shared Blogger media orchestrator",
