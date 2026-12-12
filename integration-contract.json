@@ -590,6 +590,13 @@
       "public ranking has no sign-in prerequisite"
     ],
     "tool/browser_acceptance.mjs": [
+      "exerciseDiscoveryMosaics",
+      "trending-mosaic.png",
+      "hashtag-detail.png",
+      "unified-search-mosaic.png",
+      "search.fill(\"mosaic-qa\")",
+      "search-refresh-button",
+      "Live results across Testagram",
       "async function exerciseModerationCenter(browser, prefix)",
       "Sign in to continue",
       "Reporter QA",
@@ -842,6 +849,10 @@
       "action.id !== \"moderation\" || isModerator"
     ],
     "src/deep-links.ts": [
+      "buildTestagramDeepLink",
+      "buildTestagramHash",
+      "parseTestagramHash",
+      "isInternalTestagramDeepLink",
       "import { APP_ROUTES, type AppPage } from \"./app-navigation.ts\";",
       "new Set(APP_ROUTES)"
     ],
@@ -868,6 +879,9 @@
       "action hub is keyboard reachable, searchable and responsive"
     ],
     "tool/test_deep_links.mjs": [
+      "Testagram deep-link contract passed.",
+      "isInternalTestagramDeepLink",
+      "buildTestagramDeepLink",
       "import { APP_ROUTES } from \"../src/app-navigation.ts\";",
       "for (const route of APP_ROUTES)",
       "Registered route must parse"
