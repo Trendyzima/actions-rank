@@ -504,7 +504,8 @@
       "pageCoverMediaAssetId",
       "selectCommunityMediaAsset",
       "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
-      "Verified Blogger media selected. It is ready to attach to this post."
+      "Verified Blogger media selected. It is ready to attach to this post.",
+      "setMediaAssets(current=>[{id:asset.id,blog_id:asset.blog_id,media_url:asset.media_url"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
