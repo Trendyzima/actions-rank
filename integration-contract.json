@@ -555,13 +555,15 @@
       "Testagram does not claim that Blogger API v3 is a general-purpose binary object-storage API",
       "D1 stores metadata and stable references only",
       "does not store image or video bytes",
-      "Blogger's editor is the only binary-ingestion surface",
+      "Blogger's supported interfaces perform binary ingestion",
       "POST /api/media/upload-session",
       "GET /api/media/upload-status?key=",
       "The upload-session job is a preparation and reconciliation record",
       "The legacy `POST /api/media/upload` route remains disabled (HTTP 410)",
       "byte-range requests",
-      "The member selects the exact draft, published post, or scheduled post to synchronize"
+      "The member selects the exact draft, published post, or scheduled post to synchronize",
+      "Direct Blogger URL registration is disabled",
+      "asset IDs against the authenticated owner's registered Blogger image assets"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store for registered images and videos",
@@ -856,12 +858,15 @@
       "npx playwright install chromium"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
-      "Prepare Blogger upload draft",
-      "The upload-session route sends only draft metadata",
+      "Blogger-native media ingestion is the supported public-media path",
+      "shared Testagram media orchestrator",
+      "BloggerMediaPicker",
       "Testagram-side binary transfer remains disabled",
-      "uploads the actual file through Blogger's editor",
+      "The upload-session route sends only draft metadata",
       "media-upload-stream",
-      "older overlapping synchronization cannot roll back newer media links"
+      "profile avatars and covers",
+      "Marketplace product photos",
+      "Page branding"
     ],
     "tool/test_blogger_media_bridge.mjs": [
       "item.assetId",
