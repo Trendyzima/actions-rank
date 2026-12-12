@@ -231,7 +231,8 @@
       "SELECT owner_id,idempotency_key,request_fingerprint,status,provider_post_id,media_asset_id FROM media_upload_jobs LIMIT 0",
       "20261210_testagram_permanent_handles.sql",
       "testagram_profiles",
-      "missing_testagram_handles"
+      "missing_testagram_handles",
+      "20261212_social_comment_reply_media.sql"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
