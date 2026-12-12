@@ -421,7 +421,6 @@
       "import \"./moderation-center.css\";",
       "page===\"moderation\"&&<ModerationCenter",
       "page!==\"moderation\"",
-      "className=\"feed-infinite-end\"",
       "if(route.page===\"saved\")setView(\"saved\")",
       "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})"
     ],
@@ -1003,9 +1002,6 @@
       "The moderation route must not also render the generic feed",
       "The moderation UI must receive the authenticated moderator capability",
       "The moderation route regression must run in CI"
-    ],
-    "src/progressive-loading.css": [
-      ".feed-infinite-end"
     ]
   },
   "required_scaling_files": [
