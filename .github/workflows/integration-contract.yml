@@ -54,6 +54,13 @@ jobs:
           ref: main
           path: testagram-source
           persist-credentials: false
+      - name: Checkout pending Testagram integration candidate (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/blogger-and-GitHub-
+          ref: reconcile/blogger-media-orchestration-20261212
+          path: testagram-candidate
+          persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
         uses: actions/checkout@v4
         with:
@@ -95,28 +102,28 @@ jobs:
         working-directory: testagram-source
         run: npm run test:pages-ui
       - name: Run profile-avatar ownership and shared orchestrator regression
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:profile-avatar-upload
       - name: Run Page branding Blogger media ownership regression
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:pages-branding
       - name: Run Marketplace Blogger product-photo ownership regression
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:marketplace-social-commerce
       - name: Run shared Blogger upload-session, synchronization, owner-only attachment and picker reload-recovery regressions
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:media-upload-orchestrator
       - name: Run Blogger native media bridge and reconciliation regressions
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:blogger-media-bridge
       - name: Run direct Mail2Blogger image ingestion regression
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:mail2blogger
       - name: Run composer image/video media integration regression
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:composer-media-studio
       - name: Run Blogger media security and encrypted credential regression
-        working-directory: testagram-source
+        working-directory: testagram-candidate
         run: npm run test:blogger-media-security
       - name: Run vertical video feed and watch-history regression
         working-directory: testagram-source
