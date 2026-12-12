@@ -1,5 +1,5 @@
 {
-  "contract_version": 50,
+  "contract_version": 51,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -137,7 +137,12 @@
     "src/media-upload-orchestrator.ts",
     "tool/test_media_upload_orchestrator.mjs",
     "src/ProfileAvatarUpload.tsx",
-    "tool/test-profile-avatar-upload.mjs"
+    "tool/test-profile-avatar-upload.mjs",
+    "src/BloggerMediaPicker.tsx",
+    "src/blogger-media-picker.css",
+    "tool/test-blogger-media-picker.mjs",
+    "tool/test-marketplace-social-commerce.mjs",
+    "tool/test-pages-branding.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -206,7 +211,9 @@
       "npm run test:moderation-center",
       "node tool/test-infinite-feed-ui.mjs",
       "npm run test:media-upload-orchestrator",
-      "npm run test:profile-avatar-upload"
+      "npm run test:profile-avatar-upload",
+      "npm run test:pages-branding",
+      "npm run test:marketplace-social-commerce"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -442,7 +449,12 @@
       "onMediaAssetsRefresh",
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
-      "insert the same file using Insert image/video"
+      "insert the same file using Insert image/video",
+      "purpose=\"Page square logo\"",
+      "purpose=\"Page cover image\"",
+      "avatarMediaAssetId:pageAvatarMediaAssetId",
+      "coverMediaAssetId:pageCoverMediaAssetId",
+      "blogs={connectedBlogs}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -521,7 +533,11 @@
       "if(p===\"/api/media/blogger-drafts\"&&r.method===\"GET\")",
       "if(p===\"/api/media/draft-sync\"&&r.method===\"POST\")",
       "storage_provider='blogger'",
-      "binaryTransfer:\"native-editor\",binaryCopied:false"
+      "binaryTransfer:\"native-editor\",binaryCopied:false",
+      "resolveOwnedPageImage=async(assetId?:string,legacyUrl?:string)",
+      "storage_provider='blogger'",
+      "Select a verified Blogger-hosted product photo from your media library.",
+      "imageAssetId?:string"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -750,15 +766,10 @@
       "media_upload_jobs"
     ],
     "src/marketplace.tsx": [
-      "Minimum price in Kenyan shillings",
-      "Maximum price in Kenyan shillings",
-      "price_low",
-      "price_high",
-      "market-compare-grid",
-      "market-detail-dialog",
-      "aria-modal=\"true\"",
-      "Quick view",
-      "Compare up to three products at a time"
+      "BloggerMediaPicker",
+      "purpose=\"Marketplace product photo\"",
+      "imageAssetId:imageAsset?.id||undefined",
+      "onSelect={setImageAsset}"
     ],
     "src/marketplace.css": [
       "market-compare-grid",
@@ -1043,15 +1054,44 @@
       "owned, verified"
     ],
     "src/ProfileAvatarUpload.tsx": [
-      "prepareBloggerMediaUpload",
-      "verifyBloggerMediaUpload",
-      "onSelect(asset.media_url)",
-      "URL.revokeObjectURL(url)"
+      "BloggerMediaPicker",
+      "purpose=\"Profile avatar\"",
+      "onSelect={asset=>onSelect(asset.media_url)}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
-      "profile avatar delegates to the shared Blogger media orchestrator",
-      "profile avatar can only select a verified, owned Blogger image",
-      "statusData.uploadStatus !== \"verified\""
+      "profile avatar delegates to the shared Blogger media picker",
+      "profile avatar only receives verified owned Blogger media"
+    ],
+    "src/BloggerMediaPicker.tsx": [
+      "prepareBloggerMediaUpload",
+      "verifyBloggerMediaUpload",
+      "URL.createObjectURL",
+      "URL.revokeObjectURL",
+      "Draft ID:",
+      "Verify and select media",
+      "local preview",
+      "onSelect(asset)",
+      "Blogger's web editor",
+      "official Android app"
+    ],
+    "src/blogger-media-picker.css": [
+      ".blogger-media-picker",
+      "@media(max-width:520px)"
+    ],
+    "tool/test-blogger-media-picker.mjs": [
+      "shared picker uses the common Blogger preparation and verification contract",
+      "shared picker keeps Blogger-native media instructions and responsive controls"
+    ],
+    "tool/test-marketplace-social-commerce.mjs": [
+      "purpose=\"Marketplace product photo\"",
+      "imageAssetId:imageAsset?.id",
+      "Select a verified Blogger-hosted product photo from your media library"
+    ],
+    "tool/test-pages-branding.mjs": [
+      "purpose=\"Page square logo\"",
+      "purpose=\"Page cover image\"",
+      "avatarMediaAssetId:pageAvatarMediaAssetId",
+      "coverMediaAssetId:pageCoverMediaAssetId"
     ]
   },
   "required_scaling_files": [
