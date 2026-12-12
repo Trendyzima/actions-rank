@@ -195,7 +195,8 @@
       "Run real Chromium desktop and mobile acceptance",
       "npm run test:unified-discovery-mosaic",
       "npm run test:explore-studio",
-      "npm run test:moderation-center"
+      "npm run test:moderation-center",
+      "node tool/test-infinite-feed-ui.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1002,6 +1003,18 @@
       "The moderation route must not also render the generic feed",
       "The moderation UI must receive the authenticated moderator capability",
       "The moderation route regression must run in CI"
+    ],
+    "tool/test-infinite-feed-ui.mjs": [
+      "new IntersectionObserver",
+      "loadBloggerFeedBatch(30,feedCursor,API_BASE)",
+      "setFeedCursor(r.nextStartIndex)",
+      "feed-infinite-retry",
+      "The Home feed must remain open-ended instead of claiming the community is caught up",
+      "The Home feed must not render the manual Load more posts control",
+      "videoFeedScrollerRef=React.useRef",
+      "videoFeedSentinelRef=React.useRef",
+      "video-feed-sentinel",
+      "short-video-infinite-sentinel"
     ]
   },
   "required_scaling_files": [
