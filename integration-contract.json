@@ -584,7 +584,8 @@
       "encrypted_email_address",
       "encrypted_refresh_token",
       "Direct Blogger URL registration is disabled",
-      "Public Blogger media cannot be attached to private community discussions"
+      "Public Blogger media cannot be attached to private community discussions",
+      "Content-Type: message/rfc822"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger is the canonical binary store",
@@ -1171,28 +1172,30 @@
       "Public Blogger media cannot be attached to private community discussions"
     ],
     "src/BloggerMail2BloggerSettings.tsx": [
-      "gmail.send",
+      "/api/media/mail2blogger-settings",
+      "/auth/blogger/mail2blogger/start",
+      "Authorize Gmail for Blogger image uploads",
       "Save emails as draft posts",
-      "mail2blogger-settings",
-      "encrypted",
-      "Connect Gmail",
-      "Disconnect Gmail",
+      "encrypted at rest",
+      "gmail.send",
+      "Disconnect Gmail and remove all Mail2Blogger settings",
       "@blogger.com"
     ],
     "worker/blogger-mail2blogger.ts": [
       "buildMail2BloggerMimeMessage",
       "normalizeMail2BloggerAddress",
       "safeMailAttachmentFilename",
-      "Content-Type: message/rfc822",
-      "#end",
+      "MIME-Version: 1.0",
+      "Content-Transfer-Encoding: base64",
       "image/jpeg",
       "image/png",
       "image/gif"
     ],
     "public/privacy/index.html": [
       "gmail.send",
-      "Blogger",
-      "media upload"
+      "Post using email",
+      "does not read your inbox",
+      "encrypted and is not shown again"
     ]
   },
   "required_scaling_files": [
