@@ -1,5 +1,5 @@
 {
-  "contract_version": 67,
+  "contract_version": 68,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1481,7 +1481,7 @@
     "async function verifyMessageSignature",
     "if(component===\"@query\")return url.search;"
   ],
-  "federation_commit": "8725f8bfa88a6b551ad595ae9f8c98059cf14f34",
+  "federation_commit": "fc34e3d6751487a4a0d79d95281b00aa6504e7f6",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
@@ -1670,7 +1670,8 @@
     "privacy": "private-messages-private-communities-and-restricted-attachments-never-enter-public-Blogger"
   },
   "required_federation_test_tokens": [
-    "RFC9421 @query is the empty string when the target URI has no query component"
+    "RFC9421 @query is the empty string when the target URI has no query component",
+    "ActivityPub actor identity remains independent of Blogger publishing destinations"
   ],
   "required_federated_media_privacy_tokens": [
     "function safeBloggerMediaUrl",
