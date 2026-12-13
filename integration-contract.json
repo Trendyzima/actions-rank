@@ -1,5 +1,5 @@
 {
-  "contract_version": 54,
+  "contract_version": 55,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -160,7 +160,13 @@
     "tool/test-blogger-media-picker.mjs",
     "tool/test_private_message_media_security.mjs",
     "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md",
-    "tool/test_native_post_publishing.mjs"
+    "tool/test_native_post_publishing.mjs",
+    "worker/federated-media-ingestion.ts",
+    "worker/migrations/20261213_federated_media_import_jobs.sql",
+    "tool/test_federated_media_ingestion.mjs",
+    "docs/FEDIVERSE_MEDIA_INGESTION.md",
+    "tool/test_federated_media_import_ui.mjs",
+    "tests/federated_media_import_jobs_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -237,7 +243,9 @@
       "npm run test:mail2blogger",
       "npm run test:blogger-media-picker",
       "npm run test:private-message-media-security",
-      "npm run test:native-post-publishing"
+      "npm run test:native-post-publishing",
+      "npm run test:federated-media-ingestion",
+      "npm run test:federated-media-import-ui"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1356,7 +1364,8 @@
     "referrerPolicy=\"no-referrer\""
   ],
   "required_federation_runtime_tokens": [
-    "url:a.url,storage:\"remote-reference\""
+    "storage:\"remote-reference\",importRequired:true",
+    "applyVerifiedImportedMedia"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
@@ -1520,5 +1529,35 @@
       "public_community_discussions",
       "page_branding"
     ]
+  },
+  "fediverse_media_import_policy": {
+    "owner": "authoritative Testagram Worker",
+    "import_scope": "all eligible attachments on an explicitly imported public Fediverse post",
+    "destination": "importing member's connected Blogger blog",
+    "rights_gate": "explicit member confirmation before any remote binary fetch",
+    "eligibility": [
+      "public",
+      "not-deleted",
+      "not-blocked",
+      "not-moderated",
+      "not-private",
+      "not-followers-only"
+    ],
+    "image_binary_path": "bounded-remote-fetch-to-signature-validation-to-existing-Mail2Blogger-upload-to-exact-draft-reconciliation",
+    "automated_image_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/gif"
+    ],
+    "image_max_bytes": 3145728,
+    "video_path": "Blogger-native-editor-until-an-automated-provider-path-is-verified",
+    "audio_path": "Google-hosted-provider-pending; Blogger embed only",
+    "document_path": "approved-Google-hosted-provider-pending; Blogger reference only",
+    "unsupported_media": "pending-or-unsupported; never-fallback-to-Cloudflare-storage",
+    "deduplication": "owner-blog-object-attachment-fingerprint",
+    "d1_role": "metadata-only-import-lifecycle-and-verified-provider-references",
+    "cloudflare_role": "bounded-authenticated-control-plane-only; no-permanent-binary-storage-cache-or-media-proxy",
+    "completion_gate": "exact-provider-asset-and-connected-blog-ownership-verification",
+    "privacy": "private-messages-private-communities-and-restricted-attachments-never-enter-public-Blogger"
   }
 }
