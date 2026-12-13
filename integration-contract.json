@@ -586,7 +586,8 @@
       "\"application/jrd+json, application/json\"",
       "path === \"/.well-known/nodeinfo\"",
       "path === \"/nodeinfo/2.0\"",
-      "version: \"2.0\""
+      "version: \"2.0\"",
+      "Remote WebFinger subject does not match the requested account"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
