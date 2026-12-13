@@ -185,7 +185,8 @@
     "src/blogger.ts",
     "src/advanced-search.ts",
     "tool/test_advanced_search.mjs",
-    "tool/test_federation_hashtags.mjs"
+    "tool/test_federation_hashtags.mjs",
+    "docs/COMPETITIVE_SOCIAL_CAPABILITIES.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
