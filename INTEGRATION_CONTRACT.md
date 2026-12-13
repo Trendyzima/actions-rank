@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 57**
+**Machine-readable contract version: 58**
 
 Version 57 adds end-to-end feedback for rights-gated Fediverse media imports. The authoritative federated feed card polls the authenticated, owner-scoped `/api/federation/media/import-status` endpoint with bounded retries and distinguishes verified Blogger-hosted copies from pending reconciliation, Blogger-native-editor video steps, unsupported external-host items and terminal failures. Actions Rank runs the UI/runtime regression against the authoritative main repository; Gmail acceptance alone is never reported as completed Blogger media storage.
 
@@ -331,3 +331,8 @@ The authoritative Testagram frontend owns a complete sectioned `APP_NAV_ITEMS` r
 - Deep-link parsing must preserve legacy hash routes, reject unknown destinations safely, and never trust an external origin as an internal Testagram route.
 - The offline service worker may cache only the same-origin navigation shell. It must not cache authenticated API responses, private feeds, messages or other user-specific data.
 - Desktop and mobile Chromium acceptance, Action Hub keyboard/focus behavior, deep-link safety, typechecking and production builds are release gates.
+
+
+## Federation protocol origin and RFC9421 canonicalization (contract version 58)
+
+The protocol profile must match the authoritative Worker configuration: immutable ActivityPub actors and WebFinger handles use `api.flixnet.testagram.site`, while human-facing profiles remain on `testagram.site`. The pinned protocol verifier must canonicalize an absent RFC9421 `@query` component as the empty string, with a cryptographic regression vector in `test/activitypub.test.js`. The protocol package remains a library and conformance suite; it is not a production runtime.
