@@ -1462,11 +1462,15 @@
       "crawl_started_at"
     ],
     "tool/test_federated_media_import_ui.mjs": [
-      "/api/federation/media/complete",
-      "Blogger-native video verification UI",
-      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?",
-      "isNativeBloggerVideoUrl",
-      "www.blogger.com/video.g?token"
+      "assert.match(card, /Blogger's native editor/);",
+      "assert.match(card, /onVerifyNativeMedia\\(job.id/);",
+      "assert.match(card, /Verify Blogger upload/);",
+      "assert.match(runtime, /path === \"\\/api\\/federation\\/media\\/complete\"/);",
+      "assert.match(runtime, /media_assets WHERE owner_id=\\? AND blog_id=\\? AND media_url=\\?/);",
+      "assert.match(runtime, /status='verified',provider_media_url=\\?/);",
+      "assert.match(runtime, /job.status!==\"awaiting_native_editor\"/);",
+      "assert.match(card, /isNativeBloggerVideoUrl/);",
+      "assert.match(card, /www\\.blogger\\.com\\/video\\.g\\?token/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
