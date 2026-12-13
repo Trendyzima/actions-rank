@@ -1,5 +1,5 @@
 {
-  "contract_version": 60,
+  "contract_version": 61,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -169,7 +169,9 @@
     "tests/federated_media_import_jobs_test.py",
     "docs/FEDERATION_INSTANCE_DISCOVERY.md",
     "src/federation.tsx",
-    "tool/test_federation_media.mjs"
+    "tool/test_federation_media.mjs",
+    "tool/test_federation_live.mjs",
+    ".github/workflows/federation-live-smoke.yml"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -294,6 +296,11 @@
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
+    ],
+    ".github/workflows/federation-live-smoke.yml": [
+      "workflow_dispatch:",
+      "node tool/test_federation_live.mjs",
+      "read-only"
     ]
   },
   "required_federation_files": [
@@ -570,7 +577,18 @@
       "isPublicFederationDomain",
       "federation-instance-discovery:",
       "/api/federation/media/import-status",
-      "WHERE owner_id=? AND object_id=?"
+      "WHERE owner_id=? AND object_id=?",
+      "parseLocalWebFingerTarget",
+      "const handle = profile.username + \"@\" + target.host",
+      "headers.set(\"vary\", \"rel\")",
+      "headers.set(\"vary\", \"Accept\")",
+      "headers.set(\"allow\", \"POST\")",
+      "\"application/jrd+json, application/json\"",
+      "path === \"/.well-known/nodeinfo\"",
+      "path === \"/nodeinfo/2.0\"",
+      "version: \"2.0\"",
+      "Remote WebFinger subject does not match the requested account",
+      "openRegistrations: true"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1283,6 +1301,16 @@
       "federation-instance-discovery",
       "Discover Mastodon & Fediverse instances",
       "Discover instance"
+    ],
+    "tool/test_federation_live.mjs": [
+      "Gargron@mastodon.social",
+      "syuilo@misskey.io",
+      "application/jrd+json",
+      "unsigned ActivityPub POST",
+      "redirect: \"manual\"",
+      "NodeInfo 2.0 document",
+      "http://nodeinfo.diaspora.software/ns/schema/2.0",
+      "Google OAuth self-registration is open"
     ]
   },
   "required_scaling_files": [

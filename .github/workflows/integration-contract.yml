@@ -212,6 +212,20 @@ jobs:
           # CI must execute the regression that prevents automatic remote media loads.
           if contract["contract_version"] < 60:
               raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
+          if contract["contract_version"] < 61:
+              raise SystemExit("Actions Rank contract v61 is required for live federation interoperability.")
+          live_smoke = Path("testagram-source/tool/test_federation_live.mjs").read_text(encoding="utf-8")
+          live_workflow = Path("testagram-source/.github/workflows/federation-live-smoke.yml").read_text(encoding="utf-8")
+          wrangler_config = Path("testagram-source/wrangler.toml").read_text(encoding="utf-8")
+          for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST"):
+              if token not in live_smoke:
+                  raise SystemExit("Live federation smoke is missing acceptance probe: " + token)
+          if "workflow_dispatch:" not in live_workflow or "node tool/test_federation_live.mjs" not in live_workflow:
+              raise SystemExit("Read-only live federation smoke must remain manually triggered.")
+          if "CLOUDFLARE_API_TOKEN" in live_workflow or "wrangler deploy" in live_workflow or "apply_d1_migrations" in live_workflow:
+              raise SystemExit("Live federation smoke must not mutate production or access Cloudflare credentials.")
+          if "testagram.site/.well-known/webfinger" in wrangler_config:
+              raise SystemExit("Public WebFinger route ownership must remain gated until separate protocol acceptance.")
           privacy_tokens = {
               "function safeBloggerMediaUrl",
               "safeBloggerMediaUrl(post.avatarUrl",
