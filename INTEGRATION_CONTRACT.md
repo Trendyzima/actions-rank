@@ -375,7 +375,7 @@ Version 70 also requires an explicit public-feed release flag for YouTube API da
 Version 70 also pins Mastodon interoperability: remote public posts and their bounded, HTTPS-validated media references are imported through signed ActivityPub activities; Testagram posts explicitly shared by members are exported to accepted Mastodon followers. The protocol package validates attachment type/MIME agreement and bounded metadata but never downloads media. Rights-confirmed binary import remains owned by the production Worker and the member's own Blogger destination.
 
 
-## Competitive social capabilities (version 71)
+## Competitive social capabilities (version 72)
 
 - The authoritative Testagram application adds structured X-style search operators in Explore: `from:`, `to:`, hashtags, `topic:`, inclusive `since:`/`until:` dates, `has:media|image|video|link`, and `source:blogger|federation`. The current client-side filter explicitly applies to the loaded discovery window and must not be advertised as full-archive search.
 - Mastodon interoperability exports Blogger labels and authored hashtags as ActivityStreams Hashtag tags. The Federation package bounds, normalizes and validates these tags on outbound serialization and inbound Create/Note Update parsing.
