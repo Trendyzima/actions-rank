@@ -138,7 +138,7 @@ The cross-repository contract now verifies the current rights-gated Blogger-nati
 The latest coordinated Testagram feature revision also binds the YouTube OAuth state to the initiating Testagram member and reports authorization outcomes in the existing account panel.
 
 
-The version 71 contract adds structured X-style search operators to the unified Explore surface and verifies Mastodon-compatible ActivityStreams hashtag export/import validation. The Worker remains the owner of topic follows, mutes and ranking; Federation remains protocol-only; Actions Rank validates the integration without becoming a runtime.
+The version 72 contract adds structured X-style search operators to the unified Explore surface and verifies Mastodon-compatible ActivityStreams hashtag export/import validation. The Worker remains the owner of topic follows, mutes and ranking; Federation remains protocol-only; Actions Rank validates the integration without becoming a runtime.
 
 
 Contract version 72 adds owner-scoped saved search persistence and Explore controls, with D1 uniqueness/cascade tests, a gated migration and cross-repository API/UI wiring validation.
