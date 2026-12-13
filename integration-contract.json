@@ -172,7 +172,8 @@
     "tool/test_federation_media.mjs",
     "tool/test_federation_live.mjs",
     ".github/workflows/federation-live-smoke.yml",
-    "tool/test_federation_identity.mjs"
+    "tool/test_federation_identity.mjs",
+    "worker/federation.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
