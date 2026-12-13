@@ -770,7 +770,7 @@ jobs:
               if token not in advanced_search:
                   raise SystemExit("Testagram advanced search operator is missing: " + token)
           explore = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
-          for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"'):
+          for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
               if token not in explore:
                   raise SystemExit("Explore advanced search UI/validation is incomplete: " + token)
           explore_tests = (source / "tool/test_advanced_search.mjs").read_text(encoding="utf-8")
@@ -778,7 +778,7 @@ jobs:
           for token in ("from:", "since:", "until:", "has:video", "source:federation"):
               if token not in explore_tests:
                   raise SystemExit("Advanced search regression coverage is missing: " + token)
-          for token in ("parsedSearch.invalid.length > 0", 'role="alert"'):
+          for token in ("parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
               if token not in explore_ui_tests:
                   raise SystemExit("Explore UI regression coverage is missing: " + token)
           # Saved searches are member-owned D1 data, never shared across accounts.
