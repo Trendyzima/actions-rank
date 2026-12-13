@@ -22,6 +22,7 @@ assert.ok(worker.includes("rawContent.matchAll"));
 const packageManifest = JSON.parse(runtime("package.json"));
 assert.ok(packageManifest.dependencies["@testagram/federation"].includes(contract.federation_commit));
 const mainCi = runtime(".github/workflows/testagram-ci.yml");
+const workflowContract = contract.required_runtime_workflows[".github/workflows/testagram-ci.yml"];
 for (const step of ["npm run test:advanced-search", "npm run test:explore-studio", "node --test tool/test_federation_hashtags.mjs"]) assert.ok(mainCi.includes(step), "Testagram CI missing " + step);
 const protocol = federation("src/index.js");
 for (const symbol of ["normalizeHashtags", "validateActivityPubTags", 'type: "Hashtag"']) assert.ok(protocol.includes(symbol), "Federation protocol missing " + symbol);
