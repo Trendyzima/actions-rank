@@ -31,3 +31,18 @@ const protocol = federation("src/index.js");
 for (const symbol of ["normalizeHashtags", "validateActivityPubTags", 'type: "Hashtag"']) assert.ok(protocol.includes(symbol), "Federation protocol missing " + symbol);
 for (const token of ["normalizeHashtags", "validateActivityPubTags"]) assert.ok(contract.required_federation_protocol_tokens.includes(token));
 console.log("Competitive feature integration contract passed: X-style advanced search and Mastodon hashtag protocol are pinned across all three repositories.");
+
+const main = runtime("src/main.tsx");
+for (const token of [
+  'const ExploreStudio=React.lazy(()=>import("./explore-studio")',
+  'const FeedDirectory=React.lazy(()=>import("./feed-directory")',
+  'const TrendingDiscovery=React.lazy(()=>import("./trending-discovery")',
+  'page==="moderation"&&<DeferredSectionBoundary><React.Suspense',
+  'className="sidebar-community-card"',
+]) assert.ok(main.includes(token), "authoritative frontend startup/layout contract missing " + token);
+assert.ok(runtime("src/theme-balance.css").includes(".app-shell .sidebar-community-card{"));
+assert.ok(runtime("tool/test-startup-rendering.mjs").includes("secondary discovery destinations are split from the initial Home bundle"));
+const mediaContract = read("../INTEGRATION_CONTRACT.md");
+assert.ok(mediaContract.includes("bounded Worker delivery gateway"));
+assert.ok(mediaContract.includes("no-store image delivery"));
+assert.ok(!mediaContract.includes("must not proxy media delivery"), "contract must distinguish registered Blogger streaming from untrusted remote proxying");
