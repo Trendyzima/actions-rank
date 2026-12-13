@@ -172,7 +172,8 @@
     "tool/test_federation_media.mjs",
     "tool/test_federation_live.mjs",
     ".github/workflows/federation-live-smoke.yml",
-    "tool/test_federation_runtime_integration.mjs"
+    "tool/test_federation_runtime_integration.mjs",
+    ".github/workflows/deploy-worker.yml"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1068,7 +1069,8 @@
       "tool/test_deep_links.mjs",
       "tool/test_action_hub.mjs",
       "test:blogger-media-picker",
-      "test:private-message-media-security"
+      "test:private-message-media-security",
+      "test:federation-runtime"
     ],
     "src/unified-discovery-mosaic.css": [
       ".trending-topic-list",
