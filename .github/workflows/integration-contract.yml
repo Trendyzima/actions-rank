@@ -794,6 +794,30 @@ jobs:
               if token not in federation_protocol:
                   raise SystemExit("Federation hashtag protocol support is missing: " + token)
 
+          # X-style saved searches: owner-scoped persistence, privacy and release-gated schema.
+          saved_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+          for token in ('p==="/api/saved-searches"&&r.method==="GET"', 'p==="/api/saved-searches"&&r.method==="POST"', 'p.startsWith("/api/saved-searches/")&&r.method==="DELETE"', "DELETE FROM user_saved_searches WHERE id=? AND user_id=?", "ON CONFLICT(user_id,query_key) DO UPDATE"):
+              if token not in saved_worker:
+                  raise SystemExit("Saved search Worker route or owner boundary is missing: " + token)
+          saved_migration = (source / "worker/migrations/20261214_saved_searches.sql").read_text(encoding="utf-8")
+          saved_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+          for token in ("UNIQUE(user_id, query_key)", "ON DELETE CASCADE", "idx_user_saved_searches_user_updated"):
+              if token not in saved_migration or token not in saved_schema:
+                  raise SystemExit("Saved search D1 schema is incomplete: " + token)
+          saved_ui = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
+          for token in ("Save current search", 'method: "POST"', 'method: "DELETE"', "setQuery(item.query)"):
+              if token not in saved_ui:
+                  raise SystemExit("Explore saved search controls are incomplete: " + token)
+          saved_tests = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
+          saved_db_tests = (source / "tests/saved_searches_test.py").read_text(encoding="utf-8")
+          for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
+              if token not in saved_tests + saved_db_tests:
+                  raise SystemExit("Saved search ownership regression coverage is missing: " + token)
+          if "Apply saved searches schema" not in deploy_workflow or "inputs.apply_d1_migrations && !inputs.audit_only" not in deploy_workflow:
+              raise SystemExit("Saved search migration is not gated behind explicit release approval.")
+          if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
+              raise SystemExit("Testagram CI does not run saved search integration tests.")
+
           print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
           print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
