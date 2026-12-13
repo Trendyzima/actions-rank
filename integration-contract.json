@@ -1,5 +1,5 @@
 {
-  "contract_version": 65,
+  "contract_version": 66,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1721,5 +1721,28 @@
     "scheduler": "incremental-per-blog-sync-with-per-creator-fairness-and-platform-blog-exclusion",
     "frontend_constraint": "preserve-existing-feed-rendering-and-central-blogger-management-composer",
     "account_read_endpoint": "read-only: expose only owned blogs, derive stale onboarding status without mutating connected_blogs or onboarding rows on every account refresh"
+  },
+  "blogger_first_login_onboarding_policy": {
+    "first_login": "After Google sign-in, Testagram immediately prompts any member without a verified member-owned Blogger destination to connect Blogger before media publishing.",
+    "discovery": "Only after the member authorizes Blogger, the authoritative Worker lists blogs through that member's OAuth grant and stores only blog IDs and metadata owned by that Testagram user.",
+    "no_existing_blog": "When the authorized Google identity has no Blogger blog, Testagram directs the member to Blogger's own setup experience and rechecks the member's blog list after return; Testagram does not pretend it can create a blog through the Blogger API.",
+    "creation_api_limit": "Blogger API v3 exposes Blogs get, getByUrl and listByUser, but no Blogs.insert method; blog creation is completed by the member in Blogger.",
+    "ownership": "Every publishing, media, draft synchronization and creator-ingestion operation remains bound to the authenticated member's connected blog; the platform Blogger account is never a member destination.",
+    "federation_identity": "ActivityPub actor identity remains Testagram-owned and derived from the Testagram origin and handle, independent of the member's Blogger blog ID.",
+    "frontend_scope": "Onboarding may be polished without changing existing feed rendering, feed ranking, post-card layout or unified-feed source behavior."
+  },
+  "required_first_login_onboarding_files": {
+    "runtime": [
+      "src/main.tsx",
+      "worker/index.ts",
+      "tool/test-shared-public-ingestion.mjs"
+    ],
+    "federation": [
+      "src/index.js",
+      "test/ownership-boundary.test.js"
+    ],
+    "companion": [
+      "integration-contract.json"
+    ]
   }
 }
