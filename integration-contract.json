@@ -1,5 +1,5 @@
 {
-  "contract_version": 70,
+  "contract_version": 71,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -182,7 +182,10 @@
     "docs/YOUTUBE_SOURCE_SYNC.md",
     "src/video-feed-ranking.ts",
     "tool/test_video_feed_ranking.mjs",
-    "src/blogger.ts"
+    "src/blogger.ts",
+    "src/advanced-search.ts",
+    "tool/test_advanced_search.mjs",
+    "tool/test_federation_hashtags.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1114,7 +1117,10 @@
       "npm run test:blogger-media-bridge",
       "npx playwright install chromium",
       "npm run test:blogger-media-picker",
-      "npm run test:private-message-media-security"
+      "npm run test:private-message-media-security",
+      "npm run test:advanced-search",
+      "npm run test:explore-studio",
+      "node --test tool/test_federation_hashtags.mjs"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
@@ -1671,9 +1677,13 @@
     "normalizeMastodonMediaAttachment",
     "normalizeMastodonMediaAttachments",
     "validateActivityPubAttachments",
-    "attachment: normalizeMastodonMediaAttachments(attachments)"
+    "attachment: normalizeMastodonMediaAttachments(attachments)",
+    "normalizeHashtags",
+    "validateActivityPubTags",
+    "type: \"Hashtag\"",
+    "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "2da40b6909e7a4260a7bd11ff822acddf2bbb33f",
+  "federation_commit": "d126c1cbdbe16b1e0d2d82ebe53f4bd06e8e507d",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
