@@ -724,7 +724,11 @@
       "DELETE FROM youtube_public_videos WHERE owner_id=? AND video_id=?",
       "YOUTUBE_PUBLIC_FEED_ENABLED===\"true\"",
       "metadata_refreshed_at>=datetime('now','-30 days') AND ?='true'",
-      "invalidateBloggerPublicPostsCache"
+      "invalidateBloggerPublicPostsCache",
+      "crawl_started_at",
+      "datetime(metadata_refreshed_at)<datetime(?)",
+      "last_synced_at<datetime('now','-1 hour')",
+      "discoverMyYouTubeVideos(token.access_token,fetch,3"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1430,6 +1434,9 @@
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
       "provider diversity caps prevent either video source from monopolizing the ranked batch"
+    ],
+    "worker/migrations/20261213_youtube_source_sync.sql": [
+      "crawl_started_at"
     ]
   },
   "required_scaling_files": [
