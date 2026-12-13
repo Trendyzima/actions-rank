@@ -1719,7 +1719,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "d126c1cbdbe16b1e0d2d82ebe53f4bd06e8e507d",
+  "federation_commit": "6e85d07783a17efc3ca58505f5aea3c36b1e7515",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
