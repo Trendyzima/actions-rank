@@ -587,7 +587,8 @@
       "path === \"/.well-known/nodeinfo\"",
       "path === \"/nodeinfo/2.0\"",
       "version: \"2.0\"",
-      "Remote WebFinger subject does not match the requested account"
+      "Remote WebFinger subject does not match the requested account",
+      "openRegistrations: true"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1308,7 +1309,8 @@
       "unsigned ActivityPub POST",
       "redirect: \"manual\"",
       "NodeInfo 2.0 document",
-      "http://nodeinfo.diaspora.software/ns/schema/2.0"
+      "http://nodeinfo.diaspora.software/ns/schema/2.0",
+      "Google OAuth self-registration is open"
     ]
   },
   "required_scaling_files": [
