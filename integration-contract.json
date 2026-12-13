@@ -1,5 +1,5 @@
 {
-  "contract_version": 69,
+  "contract_version": 70,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -14,7 +14,8 @@
     "architecture documentation",
     "integration contract",
     "cross-repository runtime contract validation",
-    "federation protocol library and conformance tests"
+    "federation protocol library and conformance tests",
+    "source-aware indexing and ranking policy for externally hosted YouTube videos"
   ],
   "prohibited_capabilities": [
     "production frontend",
@@ -175,7 +176,11 @@
     "tool/test_federation_runtime_integration.mjs",
     ".github/workflows/deploy-worker.yml",
     "tool/test_federation_identity.mjs",
-    "worker/federation.ts"
+    "worker/federation.ts",
+    "worker/youtube.ts",
+    "worker/migrations/20261213_youtube_source_sync.sql",
+    "tool/test_youtube_source_sync.mjs",
+    "docs/YOUTUBE_SOURCE_SYNC.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1745,5 +1750,32 @@
     "companion": [
       "integration-contract.json"
     ]
+  },
+  "youtube_source_contract": {
+    "provider": "YouTube Data API v3",
+    "authorization_scope": "https://www.googleapis.com/auth/youtube.readonly",
+    "discovery": [
+      "channels.list(mine=true)",
+      "playlistItems.list(uploads playlist)",
+      "videos.list"
+    ],
+    "eligibility": [
+      "member-authorized channel ownership",
+      "public visibility",
+      "embeddable video",
+      "current provider metadata"
+    ],
+    "playback": "official YouTube embedded player and canonical watch URL",
+    "storage": "metadata and encrypted OAuth refresh token only; never audiovisual bytes or copied thumbnails",
+    "retention": "refresh or delete API data within 30 calendar days; revoke and disconnect promptly",
+    "member_controls": [
+      "pause synchronization",
+      "exclude individual videos",
+      "disconnect channel"
+    ],
+    "deduplication": "canonical YouTube video URL and stable provider video ID",
+    "privacy": "never import private or unlisted videos into public feeds",
+    "feed_compatibility": "add source-aware entries to existing video-feed contract; do not redesign feed renderer",
+    "ranking": "rank only eligible, attributed source metadata; apply canonical URL deduplication and source diversity caps"
   }
 }
