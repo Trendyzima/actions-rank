@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 63**
+**Machine-readable contract version: 64**
 
 Version 57 adds end-to-end feedback for rights-gated Fediverse media imports. The authoritative federated feed card polls the authenticated, owner-scoped `/api/federation/media/import-status` endpoint with bounded retries and distinguishes verified Blogger-hosted copies from pending reconciliation, Blogger-native-editor video steps, unsupported external-host items and terminal failures. Actions Rank runs the UI/runtime regression against the authoritative main repository; Gmail acceptance alone is never reported as completed Blogger media storage.
 
@@ -355,3 +355,8 @@ Version 62 requires the full signed federation lifecycle regression to run in ma
 
 
 Version 63 is additive: all pre-existing Worker deployment, ownership, D1 migration and media-upload checks remain mandatory, with the signed federation runtime lifecycle regression added as another pre-deployment requirement.
+
+
+## Immediate verified Blogger media promotion and NodeInfo privacy (contract version 64)
+
+The current federated card must match owner-scoped import jobs by the original `source_media_url`, validate the verified `provider_media_url` against the Blogger allowlist, and immediately render the Blogger-hosted copy without requiring a feed refresh. Original remote URLs remain attribution-only; pending, failed or unmatched imports must never become embed sources. The contract requires regression coverage for owner scope, same-card promotion and media privacy. It also runs the NodeInfo 2.0 identity and aggregate-privacy regression in the Actions Rank integration workflow, while retaining the existing signed federation lifecycle and Worker deployment gates from version 63.
