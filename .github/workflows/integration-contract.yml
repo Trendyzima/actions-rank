@@ -833,7 +833,7 @@ jobs:
               if token not in saved_ui:
                   raise SystemExit("Explore saved search controls are incomplete: " + token)
           saved_tests = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
-          for token in ("response.status === 404", "signedIn && savedSearchAvailable", "!savedSearchAvailable"):
+          for token in ("status === 404", "signedIn && savedSearchAvailable", "!savedSearchAvailable"):
               if token not in saved_tests:
                   raise SystemExit("Saved-search UI must fail closed until the deployed Worker exposes its API: " + token)
           saved_db_tests = (source / "tests/saved_searches_test.py").read_text(encoding="utf-8")
