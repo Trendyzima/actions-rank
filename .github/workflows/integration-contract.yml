@@ -188,6 +188,8 @@ jobs:
         run: npm ci
       - name: Verify competitive search and federation feature integration
         run: node tool/test_competitive_capabilities.mjs
+      - name: Verify competitive search and federation feature integration
+        run: node tool/test_competitive_capabilities.mjs
       - name: Verify NodeInfo 2.0 and public aggregate privacy
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
