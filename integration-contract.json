@@ -320,6 +320,18 @@
       "workflow_dispatch:",
       "node tool/test_federation_live.mjs",
       "read-only"
+    ],
+    ".github/workflows/service-network.yml": [
+      "schedule:",
+      "workflow_dispatch:",
+      "feed-ranking",
+      "suggestions",
+      "federation",
+      "media-integrity",
+      "youtube-sources",
+      "automation-health",
+      "persist-credentials: false",
+      "does not impersonate a member"
     ]
   },
   "required_federation_files": [
