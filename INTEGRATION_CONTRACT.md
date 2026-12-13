@@ -388,5 +388,5 @@ Version 70 also pins Mastodon interoperability: remote public posts and their bo
 
 - The authoritative Worker provides authenticated, rate-limited GET/POST/DELETE routes for saved searches. Every query belongs to its signed-in owner; IDs cannot be used to read or delete another member's search.
 - D1 enforces per-owner query uniqueness, bounded names and query lengths, user-delete cascading and an indexed recent-update list. Duplicate normalized queries update the saved name instead of creating duplicate rows.
-- Explore exposes save, load/run and delete controls. The search parser validates filters before a query can be saved. The UI reports errors and loading states; saved searches are not public or shared by default.
+- Explore exposes save, load/run and delete controls only after the authenticated Worker route responds successfully. A 404 is treated as an unavailable capability and the UI stays hidden until the Worker release is complete; other API errors retain visible feedback. The search parser validates filters before a query can be saved. Saved searches are not public or shared by default.
 - The D1 migration is included in the canonical schema and is gated behind the explicit Worker release migration input. CI validates the migration, owner scoping and frontend/API wiring; no production migration is run by this contract.
