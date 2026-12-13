@@ -807,9 +807,9 @@
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
     ],
     "src/blogger.ts": [
-      "\"/api/public/posts\"",
+      "api/public/posts?maxResults=",
       "loadTestagramPostsPage",
-      "\"/api/public/videos\"",
+      "api/public/videos?maxResults=",
       "iframe[src*=\"youtube.com\"]",
       "youtube-nocookie.com",
       "parseFeedEntries"
