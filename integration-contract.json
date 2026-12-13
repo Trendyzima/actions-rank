@@ -1484,6 +1484,10 @@
       "https://www.blogger.com/video.g?token=public-video-token",
       "video/x-blogger-embed",
       "text/html"
+    ],
+    "docs/FEDERATION_RUNTIME.md": [
+      "Existing Mastodon instance media lifecycle",
+      "Blogger-native video player URLs are exported as HTML links"
     ]
   },
   "required_scaling_files": [
