@@ -698,6 +698,13 @@ jobs:
           if package.get("name") != "@testagram/federation" or "test" not in package.get("scripts", {}):
               raise SystemExit("Federation repository is not the expected testable protocol package")
 
+          federation_video = (federation / "src/index.js").read_text(encoding="utf-8")
+          for token in contract.get("required_external_video_federation_tokens", []):
+              if token not in federation_video:
+                  raise SystemExit("Federation external video attribution contract is incomplete: " + token)
+          if "buildExternalVideo" not in (federation / "src/index.d.ts").read_text(encoding="utf-8"):
+              raise SystemExit("Federation external video serializer is missing its TypeScript declaration")
+
           # The application dependency, its CI conformance checkout, and the
           # federation source checked out above must all identify one immutable commit.
           federation_commit = subprocess.check_output(
