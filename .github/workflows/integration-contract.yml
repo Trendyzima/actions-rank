@@ -790,6 +790,13 @@ jobs:
           for token in ('p==="/api/saved-searches"&&r.method==="GET"', 'p==="/api/saved-searches"&&r.method==="POST"', "DELETE FROM user_saved_searches WHERE id=? AND user_id=?"):
               if token not in saved_search_worker:
                   raise SystemExit("Saved-search Worker ownership/API guard is missing: " + token)
+          saved_search_test = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
+          saved_search_migration = (source / "worker/migrations/20261214_saved_searches.sql").read_text(encoding="utf-8")
+          for token in ("owner-scoped Worker routes", "UNIQUE\\(user_id, query_key\\)", "D1 migration is gated", "SELECT user_id,name,query,query_key FROM user_saved_searches LIMIT 0"):
+              if token not in saved_search_test:
+                  raise SystemExit("Saved-search ownership/migration regression is missing: " + token)
+          if "CREATE TABLE IF NOT EXISTS user_saved_searches" not in saved_search_migration:
+              raise SystemExit("Saved-search forward migration is missing its owner-scoped table.")
           saved_search_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
           for token in ("UNIQUE(user_id, query_key)", "idx_user_saved_searches_user_updated"):
               if token not in saved_search_schema:
