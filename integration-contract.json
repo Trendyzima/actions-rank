@@ -1,5 +1,5 @@
 {
-  "contract_version": 62,
+  "contract_version": 63,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -899,6 +899,10 @@
       "[apiBase, loaded, publicationsNear, publicationsLoaded, pages, communities, accountKey, refreshKey]"
     ],
     ".github/workflows/deploy-worker.yml": [
+      "pagesData.pages.some(page => Number(page.is_following) !== 0)",
+      "20261209_testagram_universal_identity.sql",
+      "20261209_blogger_media_upload_jobs.sql",
+      "media_upload_jobs",
       "npm run test:federation-runtime"
     ],
     "src/marketplace.tsx": [

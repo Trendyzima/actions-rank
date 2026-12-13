@@ -216,6 +216,19 @@ jobs:
               raise SystemExit("Actions Rank contract v61 is required for live federation interoperability.")
           if contract["contract_version"] < 62:
               raise SystemExit("Actions Rank contract v62 is required for the signed federation lifecycle regression.")
+          if contract["contract_version"] < 63:
+              raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
+          required_deploy_tokens = (
+              "pagesData.pages.some(page => Number(page.is_following) !== 0)",
+              "20261209_testagram_universal_identity.sql",
+              "20261209_blogger_media_upload_jobs.sql",
+              "media_upload_jobs",
+              "npm run test:federation-runtime",
+          )
+          deploy_contract = set(contract.get("required_runtime_features", {}).get(".github/workflows/deploy-worker.yml", []))
+          missing_deploy_tokens = [token for token in required_deploy_tokens if token not in deploy_contract]
+          if missing_deploy_tokens:
+              raise SystemExit("Deployment contract lost required gates: " + ", ".join(missing_deploy_tokens))
           lifecycle_test = Path("testagram-source/tool/test_federation_runtime_integration.mjs").read_text(encoding="utf-8")
           ci_workflow = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
           deploy_workflow = Path("testagram-source/.github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
