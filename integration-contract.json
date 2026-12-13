@@ -311,7 +311,12 @@
       "node --experimental-strip-types tool/test_federation_identity.mjs",
       "nodeInfoDiscovery = await request",
       "nodeInfo = await request",
-      "20261213_youtube_source_sync.sql"
+      "20261213_youtube_source_sync.sql",
+      "YOUTUBE_REDIRECT_URI",
+      "auth/youtube/callback",
+      "YOUTUBE_CLIENT_ID",
+      "YOUTUBE_CLIENT_SECRET",
+      "Google Cloud OAuth consent-screen scope"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -320,6 +325,35 @@
       "workflow_dispatch:",
       "node tool/test_federation_live.mjs",
       "read-only"
+    ],
+    ".github/workflows/service-network.yml": [
+      "schedule:",
+      "workflow_dispatch:",
+      "feed-ranking",
+      "suggestions",
+      "federation",
+      "media-integrity",
+      "youtube-sources",
+      "automation-health",
+      "pull_request:",
+      "push:",
+      "repository_dispatch:",
+      "uses: ./.github/workflows/service-lane.yml",
+      "inputs.service == 'feed-ranking'",
+      "github.event.action == 'suggestions'",
+      "github.event.action == 'feed-ranking'",
+      "notifications",
+      "search-discovery",
+      "community-commerce",
+      "github.event.action == 'notifications'",
+      "github.event.action == 'search-discovery'",
+      "github.event.action == 'community-commerce'"
+    ],
+    ".github/workflows/service-lane.yml": [
+      "workflow_call:",
+      "feed-ranking|suggestions|federation|media-integrity|youtube-sources|automation-health|notifications|search-discovery|community-commerce",
+      "persist-credentials: false",
+      "does not impersonate a member"
     ]
   },
   "required_federation_files": [
