@@ -186,7 +186,10 @@
     "src/advanced-search.ts",
     "tool/test_advanced_search.mjs",
     "tool/test_federation_hashtags.mjs",
-    "docs/COMPETITIVE_SOCIAL_CAPABILITIES.md"
+    "docs/COMPETITIVE_SOCIAL_CAPABILITIES.md",
+    "src/theme-balance.css",
+    "tool/test-startup-rendering.mjs",
+    "tool/test_social_home_priority.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -272,7 +275,8 @@
       "npm run test:youtube-source",
       "node --experimental-strip-types tool/test_video_feed_ranking.mjs",
       "npm run test:advanced-search",
-      "node --test tool/test_federation_hashtags.mjs"
+      "node --test tool/test_federation_hashtags.mjs",
+      "npm run test:startup-rendering"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -450,7 +454,6 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -543,7 +546,6 @@
       "syncVisibleMixWindow",
       "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
       "import \"./moderation-center.css\";",
-      "page===\"moderation\"&&<ModerationCenter",
       "page!==\"moderation\"",
       "if(route.page===\"saved\")setView(\"saved\")",
       "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})",
@@ -608,7 +610,17 @@
       "account_changed:",
       "channel_already_linked:",
       "Your YouTube channel is connected.",
-      "window.history.replaceState"
+      "window.history.replaceState",
+      "class DeferredSectionBoundary extends React.Component",
+      "createRoot(rootElement).render(<React.StrictMode><App/></React.StrictMode>);",
+      "page===\"moderation\"&&<DeferredSectionBoundary><React.Suspense",
+      "const ExploreStudio=React.lazy(()=>import(\"./explore-studio\")",
+      "const FeedDirectory=React.lazy(()=>import(\"./feed-directory\")",
+      "const TrendingDiscovery=React.lazy(()=>import(\"./trending-discovery\")",
+      "import \"./trending-discovery.css\";",
+      "page===\"explore\"&&<DeferredSectionBoundary><React.Suspense",
+      "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
+      "className=\"sidebar-community-card\""
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1560,6 +1572,22 @@
     "docs/FEDERATION_RUNTIME.md": [
       "Existing Mastodon instance media lifecycle",
       "Blogger-native video player URLs are exported as HTML links"
+    ],
+    "src/theme-balance.css": [
+      ".app-shell .sidebar-community-card{",
+      ".app-shell .sidebar-community-card .community-stats{"
+    ],
+    "tool/test-startup-rendering.mjs": [
+      "secondary discovery destinations are split from the initial Home bundle",
+      "Opening Explore…",
+      "Opening your feeds…",
+      "Opening Trending…",
+      "import \"./trending-discovery.css\";"
+    ],
+    "tool/test_social_home_priority.mjs": [
+      "className=\"sidebar-community-card\"",
+      "theme-balance.css",
+      "sidebar-community-card"
     ]
   },
   "required_scaling_files": [
