@@ -183,6 +183,9 @@ jobs:
       - name: Verify no automatic remote Fediverse media loads
         working-directory: testagram-source
         run: node tool/test_federation_media.mjs
+      - name: Install authoritative Testagram runtime dependencies
+        working-directory: testagram-source
+        run: npm ci
       - name: Verify NodeInfo 2.0 and public aggregate privacy
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
