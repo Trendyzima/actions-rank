@@ -1,5 +1,5 @@
 {
-  "contract_version": 64,
+  "contract_version": 65,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -686,7 +686,13 @@
       "Page branding images must be selected from your own verified Blogger media library.",
       "if(p===\"/api/capabilities\"&&r.method===\"GET\")",
       "nativeTextPublishing:true",
-      "nativeMediaPublishing:false"
+      "nativeMediaPublishing:false",
+      "function platformBloggerBlogId(e:Env)",
+      "blog_id<>? ORDER BY name,blog_id",
+      "cb.blog_id<>?",
+      "creator_rank=1",
+      "blog.id!==platformBlogId",
+      "const preferredBlogId=String((blogs.results||[])[0]?.blog_id||\"\")"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1350,6 +1356,13 @@
       "deliveryStatuses.push(503)",
       "application/jrd+json",
       "globalThis.fetch = async"
+    ],
+    "tool/test-shared-public-ingestion.mjs": [
+      "the platform Blogger blog must never become a user's implicit publishing destination",
+      "the account panel must expose only the user's own non-platform blogs",
+      "OAuth callback, legacy grant refresh and explicit blog refresh must exclude the platform Blogger blog",
+      "scheduled shared ingestion must preserve per-creator fair scheduling while excluding the platform Blogger account",
+      "interactive video synchronization must never scan the platform Blogger account as a creator blog"
     ]
   },
   "required_scaling_files": [
@@ -1698,5 +1711,15 @@
     "NodeInfo discovery exposes the API-host schema endpoint",
     "NodeInfo 2.0 reports ActivityPub and aggregate counts",
     "assert.equal(body.openRegistrations, true)"
-  ]
+  ],
+  "decentralized_blogger_ownership_policy": {
+    "canonical_content_source": "each-member-owned-connected-blogger-blog",
+    "platform_blog_role": "legacy-public-feed-only-never-a-member-publishing-destination",
+    "account_resolution": "only-blog-ids-discovered-under-the-authenticated-members-own-oauth-grant",
+    "publishing_invariant": "every-publish-and-media-operation-revalidates-owner-and-rejects-platform-blog-id",
+    "shared_feed": "aggregate-public-posts-from-all-eligible-member-registered-blogs-through-the-shared-index",
+    "scheduler": "incremental-per-blog-sync-with-per-creator-fairness-and-platform-blog-exclusion",
+    "frontend_constraint": "preserve-existing-feed-rendering-and-central-blogger-management-composer",
+    "account_read_endpoint": "read-only: expose only owned blogs, derive stale onboarding status without mutating connected_blogs or onboarding rows on every account refresh"
+  }
 }
