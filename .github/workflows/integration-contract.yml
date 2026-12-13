@@ -219,7 +219,7 @@ jobs:
               "Remote media is not loaded automatically for privacy",
               "Remote avatar not loaded for privacy",
           }
-          declared_privacy = set(contract.get("required_federation_media_privacy_tokens", []))
+          declared_privacy = set(contract.get("required_federated_media_privacy_tokens", []))
           missing_privacy = sorted(privacy_tokens - declared_privacy)
           if missing_privacy:
               raise SystemExit("Federated media privacy contract is incomplete: " + ", ".join(missing_privacy))
