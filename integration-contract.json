@@ -1480,7 +1480,7 @@
       "nativeBloggerVideo",
       "url.pathname === \"/video.g\"",
       "for (const match of html.matchAll(/<iframe",
-      "videoMime(url, knownMimeByUrl[url] || \"\", knownMimeByUrl)",
+      "videoMime(url, declaredMime, knownMimeByUrl)",
       "declaredMime === \"video/x-blogger-embed\" ? \"text/html\"",
       "url.searchParams.get(\"token\")"
     ],
