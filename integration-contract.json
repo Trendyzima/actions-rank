@@ -641,7 +641,9 @@
       "/api/federation/media/complete",
       "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?",
       "status='verified',provider_media_url=?",
-      "JOIN media_assets a ON a.owner_id=j.owner_id AND a.blog_id=j.blog_id AND a.media_url=j.provider_media_url"
+      "JOIN media_assets a ON a.owner_id=j.owner_id AND a.blog_id=j.blog_id AND a.media_url=j.provider_media_url",
+      "assetMime===\"video/x-blogger-embed\"",
+      "sourceMime.startsWith(\"video/\")"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1481,7 +1483,9 @@
     ],
     "tool/test_federation_media.mjs": [
       "outbound ActivityPub export recognizes only verified Blogger native video player embeds",
-      "https://www.blogger.com/video.g?token=public-video-token"
+      "https://www.blogger.com/video.g?token=public-video-token",
+      "video/x-blogger-embed",
+      "text/html"
     ]
   },
   "required_scaling_files": [
