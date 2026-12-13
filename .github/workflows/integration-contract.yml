@@ -180,6 +180,9 @@ jobs:
       - name: Verify Fediverse media import status polling and ownership feedback
         working-directory: testagram-source
         run: node tool/test_federated_media_import_ui.mjs
+      - name: Verify no automatic remote Fediverse media loads
+        working-directory: testagram-source
+        run: node tool/test_federation_media.mjs
       - name: Validate three-repository ownership and integration
         run: |
           python3 - <<'PY'
@@ -368,6 +371,19 @@ jobs:
           for token in contract.get("required_federation_test_tokens", []):
               if token not in federation_tests:
                   raise SystemExit(f"Federation conformance suite is missing required regression coverage: {token}")
+          testagram_runtime = Path("testagram-source")
+          federated_card = (testagram_runtime / "src/federated-feed-card.tsx").read_text(encoding="utf-8")
+          for token in contract.get("required_federated_media_privacy_tokens", []):
+              if token not in federated_card:
+                  raise SystemExit(f"Federated feed media privacy contract is missing: {token}")
+          media_ui_tests = (testagram_runtime / "tool/test_federated_media_import_ui.mjs").read_text(encoding="utf-8")
+          for token in contract.get("required_federated_media_ui_test_tokens", []):
+              if token not in media_ui_tests:
+                  raise SystemExit(f"Federated media UI regression suite is missing: {token}")
+          federation_media_tests = (testagram_runtime / "tool/test_federation_media.mjs").read_text(encoding="utf-8")
+          for token in contract.get("required_federation_media_test_tokens", []):
+              if token not in federation_media_tests:
+                  raise SystemExit(f"Federation media privacy regression suite is missing: {token}")
           if 'activity.type === "Update" && activity.object?.type === "Note"' not in federation_runtime:
               raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
           if 'type:"Update", actor:account.actor_url' not in federation_runtime:
