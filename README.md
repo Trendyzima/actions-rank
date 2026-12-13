@@ -133,3 +133,6 @@ The source-ranker contract checks that the first page contains a balanced 35/35 
 
 
 The cross-repository contract now verifies the current rights-gated Blogger-native video handoff and its owner-scoped media completion regression, alongside the YouTube/Blogger source ranking tests.
+
+
+The latest coordinated Testagram feature revision also binds the YouTube OAuth state to the initiating Testagram member and reports authorization outcomes in the existing account panel.
