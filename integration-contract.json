@@ -756,7 +756,8 @@
       "youtube=channel_already_linked",
       "initiatingUserId",
       "youtube=account_changed",
-      "flixnet_youtube_oauth=${state}.${verifier}.${me.id}"
+      "flixnet_youtube_oauth=${state}.${verifier}.${me.id}",
+      "initiatingUserId!==me.id"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1453,7 +1454,8 @@
       "existing unified Blogger/Testagram feed parser renders source-linked YouTube videos without a new renderer",
       "\"initiatingUserId\"",
       "\"youtube=account_changed\"",
-      "\"flixnet_youtube_oauth=${state}.${verifier}.${me.id}\""
+      "\"flixnet_youtube_oauth=${state}.${verifier}.${me.id}\"",
+      "\"initiatingUserId!==me.id\""
     ],
     "wrangler.toml": [
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
