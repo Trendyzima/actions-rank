@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 61**
+**Machine-readable contract version: 62**
 
 Version 57 adds end-to-end feedback for rights-gated Fediverse media imports. The authoritative federated feed card polls the authenticated, owner-scoped `/api/federation/media/import-status` endpoint with bounded retries and distinguishes verified Blogger-hosted copies from pending reconciliation, Blogger-native-editor video steps, unsupported external-host items and terminal failures. Actions Rank runs the UI/runtime regression against the authoritative main repository; Gmail acceptance alone is never reported as completed Blogger media storage.
 
@@ -349,3 +349,6 @@ The main Testagram CI must run `npm run test:federation-media` as a required reg
 
 
 Version 61 adds a manually triggered, read-only production federation acceptance workflow. It verifies the public WebFinger and actor documents of one Mastodon and one Misskey account, compares Testagram's resolver output with the canonical remote actor ID, enforces exact WebFinger subject binding and explicit JRD negotiation, verifies NodeInfo 2.0 registration metadata and checks that invalid inbox content types and unsigned ActivityPub requests are rejected before persistence. The workflow has no Cloudflare credentials, performs no follow/publish action, and does not alter D1, DNS or Worker routes. The public apex WebFinger route remains behind its separately reviewed ownership handoff gate.
+
+
+Version 62 requires the full signed federation lifecycle regression to run in main Testagram CI and before any manual Worker deployment. The acceptance covers signed inbound Follow, duplicate suppression, signed Accept delivery, outbound Follow, retry after remote HTTP 503, inbound Accept, remote Undo and local unfollow/Undo delivery using the real Worker handler and dispatcher with an in-memory SQLite D1 adapter. Mocked remotes are cryptographically verified; production D1, credentials, routes and endpoints are excluded.
