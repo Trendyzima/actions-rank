@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 70**
+**Machine-readable contract version: 71**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -373,3 +373,12 @@ YouTube is an external source, not a media-storage destination. The production r
 Version 70 also requires an explicit public-feed release flag for YouTube API data. The flag must remain disabled until the cross-member aggregation/ranking model is reviewed against current YouTube API Services policies and any required approval is obtained. Scanned playlist IDs must be used to remove videos that become private, unlisted, deleted or non-embeddable; the runtime must invalidate feed caches after changes and reject metadata older than 30 days.
 
 Version 70 also pins Mastodon interoperability: remote public posts and their bounded, HTTPS-validated media references are imported through signed ActivityPub activities; Testagram posts explicitly shared by members are exported to accepted Mastodon followers. The protocol package validates attachment type/MIME agreement and bounded metadata but never downloads media. Rights-confirmed binary import remains owned by the production Worker and the member's own Blogger destination.
+
+
+## Competitive social capabilities (version 71)
+
+- The authoritative Testagram application adds structured X-style search operators in Explore: `from:`, `to:`, hashtags, `topic:`, inclusive `since:`/`until:` dates, `has:media|image|video|link`, and `source:blogger|federation`. The current client-side filter explicitly applies to the loaded discovery window and must not be advertised as full-archive search.
+- Mastodon interoperability exports Blogger labels and authored hashtags as ActivityStreams Hashtag tags. The Federation package bounds, normalizes and validates these tags on outbound serialization and inbound Create/Note Update parsing.
+- Hashtag follow/mute state, moderation, ranking, D1 persistence and canonical content ownership remain in the main Testagram Worker. The Federation package does not own a second social graph; Actions Rank remains read-only.
+- Testagram CI must run the advanced-search unit tests, Explore integration regression and federation hashtag regression. Actions Rank must verify the package pin, Worker mapping, protocol exports and all CI wiring across the three repositories.
+- This version does not claim that X full-archive search, AT Protocol account/feed-generator hosting, live audio Spaces or scheduled Blogger publication have been implemented. Those remain separate product/engineering workstreams requiring their own runtime and provider acceptance.
