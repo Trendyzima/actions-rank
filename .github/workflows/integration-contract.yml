@@ -585,26 +585,20 @@ jobs:
           ).strip()
           runtime_package = json.loads((source / "package.json").read_text(encoding="utf-8"))
           expected_tarball = f"https://github.com/Trendyzima/federation/archive/{federation_commit}.tar.gz"
-          # Permit the previous immutable pin only during the coordinated main-repository
-          # roll-forward. The authoritative app and its CI checkout are updated together.
-          previous_federation_commit = "270ad2404d3d93ee7ee0c340e02ff0ffe338d1fa"
-          allowed_commits = {federation_commit, previous_federation_commit}
-          allowed_tarballs = {
-              f"https://github.com/Trendyzima/federation/archive/{commit}.tar.gz"
-              for commit in allowed_commits
-          }
-          if runtime_package.get("dependencies", {}).get("@testagram/federation") not in allowed_tarballs:
+          expected_tarball = f"https://github.com/Trendyzima/federation/archive/{federation_commit}.tar.gz"
+          if runtime_package.get("dependencies", {}).get("@testagram/federation") != expected_tarball:
               raise SystemExit(
-                  "Testagram package.json does not pin the current or transition Federation commit: "
+                  "Testagram package.json does not pin the exact Federation main commit: "
                   + federation_commit
               )
           runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
-          if not any(re.search(
-              r"repository:\s*Trendyzima/federation\s+ref:\s*" + re.escape(commit),
+          if not re.search(
+              r"repository:\s*Trendyzima/federation\s+ref:\s*"
+              + re.escape(federation_commit),
               runtime_ci,
-          ) for commit in allowed_commits):
+          ):
               raise SystemExit(
-                  "Testagram CI conformance checkout does not match the current or transition Federation commit: "
+                  "Testagram CI conformance checkout does not match the pinned Federation commit: "
                   + federation_commit
               )
 
