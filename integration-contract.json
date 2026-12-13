@@ -179,7 +179,9 @@
     "worker/youtube.ts",
     "worker/migrations/20261213_youtube_source_sync.sql",
     "tool/test_youtube_source_sync.mjs",
-    "docs/YOUTUBE_SOURCE_SYNC.md"
+    "docs/YOUTUBE_SOURCE_SYNC.md",
+    "src/video-feed-ranking.ts",
+    "tool/test_video_feed_ranking.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -262,7 +264,8 @@
       "npm run test:federation-media",
       "npm run test:federation-runtime",
       "node --experimental-strip-types tool/test_federation_identity.mjs",
-      "npm run test:youtube-source"
+      "npm run test:youtube-source",
+      "node --experimental-strip-types tool/test_video_feed_ranking.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1405,6 +1408,14 @@
     ],
     "wrangler.toml": [
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
+    ],
+    "src/video-feed-ranking.ts": [
+      "item.labels?.some(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() === \"youtube\") ? \"youtube\" : \"blogger\"",
+      "maxPerSource: 35"
+    ],
+    "tool/test_video_feed_ranking.mjs": [
+      "For You video ranking retains both YouTube and Blogger sources",
+      "provider diversity caps prevent either video source from monopolizing the ranked batch"
     ]
   },
   "required_scaling_files": [
