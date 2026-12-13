@@ -593,7 +593,10 @@
       "Verify Blogger upload",
       "Blogger's native editor",
       "nativeEditorJobs",
-      "url.hostname.toLowerCase()===\"www.blogger.com\"&&url.pathname===\"/video.g\""
+      "url.hostname.toLowerCase()===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
+      "isNativeBloggerVideoUrl",
+      "<iframe src={bloggerUrl}",
+      "video.g?token"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -1453,7 +1456,9 @@
     "tool/test_federated_media_import_ui.mjs": [
       "/api/federation/media/complete",
       "Blogger-native video verification UI",
-      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?"
+      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?",
+      "isNativeBloggerVideoUrl",
+      "www.blogger.com/video.g?token"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
@@ -1463,7 +1468,9 @@
       "nativeBloggerVideo",
       "url.pathname === \"/video.g\"",
       "for (const match of html.matchAll(/<iframe",
-      "videoMime(url, knownMimeByUrl[url] || \"\", knownMimeByUrl)"
+      "videoMime(url, knownMimeByUrl[url] || \"\", knownMimeByUrl)",
+      "declaredMime === \"video/x-blogger-embed\" ? \"text/html\"",
+      "url.searchParams.get(\"token\")"
     ],
     "tool/test_federation_media.mjs": [
       "outbound ActivityPub export recognizes only verified Blogger native video player embeds",
