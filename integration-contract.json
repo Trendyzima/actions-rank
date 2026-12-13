@@ -1440,7 +1440,8 @@
     ],
     "src/video-feed-ranking.ts": [
       "item.labels?.some(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() === \"youtube\") ? \"youtube\" : \"blogger\"",
-      "maxPerSource: 35"
+      "maxPerSource: 35",
+      "labels: (item.labels || []).filter(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() !== \"youtube\")"
     ],
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
