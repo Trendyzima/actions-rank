@@ -786,7 +786,7 @@ jobs:
               if token not in worker_federation:
                   raise SystemExit("Blogger-to-ActivityPub hashtag mapping is incomplete: " + token)
           federation_hashtag_tests = (source / "tool/test_federation_hashtags.mjs").read_text(encoding="utf-8")
-          for token in ("normalizeHashtags", "validateActivityPubTags", "Create", "Update"):
+          for token in ("normalizeHashtags", "buildCreate", "Update", "assert.throws"):
               if token not in federation_hashtag_tests:
                   raise SystemExit("Federation hashtag regression coverage is missing: " + token)
           federation_protocol = (federation / "src/index.js").read_text(encoding="utf-8")
