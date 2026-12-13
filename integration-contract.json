@@ -582,7 +582,8 @@
       "const handle = profile.username + \"@\" + target.host",
       "headers.set(\"vary\", \"rel\")",
       "headers.set(\"vary\", \"Accept\")",
-      "headers.set(\"allow\", \"POST\")"
+      "headers.set(\"allow\", \"POST\")",
+      "\"application/jrd+json, application/json\""
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
