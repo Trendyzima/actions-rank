@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 59**
+**Machine-readable contract version: 60**
 
 Version 57 adds end-to-end feedback for rights-gated Fediverse media imports. The authoritative federated feed card polls the authenticated, owner-scoped `/api/federation/media/import-status` endpoint with bounded retries and distinguishes verified Blogger-hosted copies from pending reconciliation, Blogger-native-editor video steps, unsupported external-host items and terminal failures. Actions Rank runs the UI/runtime regression against the authoritative main repository; Gmail acceptance alone is never reported as completed Blogger media storage.
 
