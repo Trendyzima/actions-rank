@@ -1,5 +1,5 @@
 {
-  "contract_version": 68,
+  "contract_version": 69,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1724,7 +1724,7 @@
     "account_read_endpoint": "read-only: expose only owned blogs, derive stale onboarding status without mutating connected_blogs or onboarding rows on every account refresh"
   },
   "blogger_first_login_onboarding_policy": {
-    "first_login": "After Google sign-in, Testagram immediately prompts any member without a verified member-owned Blogger destination to connect Blogger before media publishing.",
+    "first_login": "Only newly created Testagram identities receive the automatic first-login Blogger prompt. Existing members are not interrupted; members returning from a Blogger OAuth callback are prompted to finish setup when their member-owned blog is still missing.",
     "discovery": "Only after the member authorizes Blogger, the authoritative Worker lists blogs through that member's OAuth grant and stores only blog IDs and metadata owned by that Testagram user.",
     "no_existing_blog": "When the authorized Google identity has no Blogger blog, Testagram directs the member to Blogger's own setup experience and rechecks the member's blog list after return; Testagram does not pretend it can create a blog through the Blogger API.",
     "creation_api_limit": "Blogger API v3 exposes Blogs get, getByUrl and listByUser, but no Blogs.insert method; blog creation is completed by the member in Blogger.",
