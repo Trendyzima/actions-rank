@@ -1530,6 +1530,6 @@
     "export function buildExternalVideo",
     "type: \"Video\"",
     "mediaType: \"text/html\"",
-    "canonical YouTube watch link"
+    "Unsupported external video source"
   ]
 }
