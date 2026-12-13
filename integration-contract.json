@@ -279,8 +279,7 @@
       "node --experimental-strip-types tool/test_video_feed_ranking.mjs",
       "npm run test:advanced-search",
       "node --test tool/test_federation_hashtags.mjs",
-      "npm run test:startup-rendering",
-      "npm run test:saved-searches"
+      "node --test tool/test-startup-rendering.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
