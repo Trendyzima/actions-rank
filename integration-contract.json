@@ -1604,7 +1604,7 @@
     "Remote media is not loaded automatically for privacy"
   ],
   "required_federation_media_test_tokens": [
-    "const bloggerUrl = item.storage ===",
+    "assert.match(feedCard, /const bloggerUrl",
     "assert.doesNotMatch(feedCard",
     "Remote media is not loaded automatically for privacy"
   ]
