@@ -1447,7 +1447,9 @@
       "sourceKey: item.labels?.some(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() === \"youtube\") ? \"youtube\" : \"blogger\"",
       "canonicalUrl: item.url",
       "maxPerSource: 35",
-      "return ranked.map(entry => entry.item);"
+      "const rankedItems = ranked.map(entry => entry.item);",
+      "const firstPage: T[] = [];",
+      "return [...firstPage, ...rankedItems.filter((_, index) => !selected.has(index))];"
     ],
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
