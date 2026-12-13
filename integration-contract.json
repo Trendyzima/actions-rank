@@ -1372,7 +1372,7 @@
     "export function getSignatureKeyId",
     "async function verifyMessageSignature"
   ],
-  "federation_commit": "270ad2404d3d93ee7ee0c340e02ff0ffe338d1fa",
+  "federation_commit": "ec8735f8eb1f6ce58771a153a738701b49e2aa7c",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
