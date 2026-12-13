@@ -744,7 +744,13 @@
       "crawl_started_at",
       "datetime(metadata_refreshed_at)<datetime(?)",
       "last_synced_at<datetime('now','-1 hour')",
-      "discoverMyYouTubeVideos(token.access_token,fetch,3"
+      "discoverMyYouTubeVideos(token.access_token,fetch,3",
+      "datetime('now','+5 minutes')",
+      "lease_until<datetime('now')",
+      "The YouTube connection changed during synchronization",
+      "INSERT OR IGNORE INTO youtube_sync_state(user_id) VALUES(?)",
+      "bind(result.nextPageToken,result.nextPageToken?crawlStartedAt:null,account.user_id)",
+      "A different YouTube channel was connected during synchronization."
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1431,14 +1437,9 @@
       "i.ytimg.com"
     ],
     "tool/test_youtube_source_sync.mjs": [
-      "normalization preserves original metadata",
-      "Worker exposes owner-scoped OAuth",
-      "both existing public post and video endpoints",
-      "D1 stores metadata and encrypted credentials",
-      "existing account panel offers YouTube connection",
-      "checkedVideoIds",
-      "YOUTUBE_PUBLIC_FEED_ENABLED",
-      "unavailableIds"
+      "manual and scheduled YouTube synchronization use expiring leases and recheck connection state",
+      "assert.ok(migration.includes(\"lease_until TEXT\"))",
+      "assert.ok(schema.includes(\"lease_until TEXT\"))"
     ],
     "wrangler.toml": [
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
@@ -1915,7 +1916,14 @@
     "privacy": "never import private or unlisted videos into public feeds",
     "feed_compatibility": "add source-aware entries to existing public post and video feed response shapes; no feed renderer redesign",
     "ranking": "rank only eligible, attributed source metadata; canonical URL deduplication and source diversity caps",
-    "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl"
+    "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl",
+    "concurrency_control": {
+      "lease_seconds": 300,
+      "manual_and_scheduled_runs_share_a_single_owner_lease": true,
+      "post_fetch_rechecks_channel_and_sync_enabled": true,
+      "post_write_rechecks_disconnect_and_channel_reconnect": true,
+      "stale_runs_must_not_delete_new_channel_metadata": true
+    }
   },
   "validation_source_branch": "feat/youtube-source-federation-20261213"
 }
