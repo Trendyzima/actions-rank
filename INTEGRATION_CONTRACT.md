@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 58**
+**Machine-readable contract version: 59**
 
 Version 57 adds end-to-end feedback for rights-gated Fediverse media imports. The authoritative federated feed card polls the authenticated, owner-scoped `/api/federation/media/import-status` endpoint with bounded retries and distinguishes verified Blogger-hosted copies from pending reconciliation, Blogger-native-editor video steps, unsupported external-host items and terminal failures. Actions Rank runs the UI/runtime regression against the authoritative main repository; Gmail acceptance alone is never reported as completed Blogger media storage.
 
@@ -336,3 +336,8 @@ The authoritative Testagram frontend owns a complete sectioned `APP_NAV_ITEMS` r
 ## Federation protocol origin and RFC9421 canonicalization (contract version 58)
 
 The protocol profile must match the authoritative Worker configuration: immutable ActivityPub actors and WebFinger handles use `api.flixnet.testagram.site`, while human-facing profiles remain on `testagram.site`. The pinned protocol verifier must canonicalize an absent RFC9421 `@query` component as the empty string, with a cryptographic regression vector in `test/activitypub.test.js`. The protocol package remains a library and conformance suite; it is not a production runtime.
+
+
+## Remote Fediverse media privacy (contract version 59)
+
+The federated feed must not automatically load arbitrary remote image, video, audio or document URLs, or arbitrary remote actor avatars. Only an attachment with a verified Blogger storage state and an approved Blogger media hostname may be embedded. Unimported remote media remains an explicit user-clicked external link; non-approved remote avatars use initials. The authoritative Testagram runtime must enforce this in `src/federated-feed-card.tsx`, with regression coverage in `tool/test_federated_media_import_ui.mjs` and `tool/test_federation_media.mjs`. This avoids third-party tracking and does not proxy unimported binaries through Cloudflare.
