@@ -181,7 +181,8 @@
     "tool/test_youtube_source_sync.mjs",
     "docs/YOUTUBE_SOURCE_SYNC.md",
     "src/video-feed-ranking.ts",
-    "tool/test_video_feed_ranking.mjs"
+    "tool/test_video_feed_ranking.mjs",
+    "src/blogger.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -806,11 +807,12 @@
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
     ],
     "src/blogger.ts": [
-      "bloggerVideoProxyUrl",
-      "/media/proxy?url=",
-      "parseEntry(entry,apiBase)",
-      "loadBloggerFeedBatch",
-      "nextStartIndex:safeStart+safeSize"
+      "\"/api/public/posts\"",
+      "loadTestagramPostsPage",
+      "\"/api/public/videos\"",
+      "iframe[src*=\"youtube.com\"]",
+      "youtube-nocookie.com",
+      "parseFeedEntries"
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
