@@ -592,7 +592,8 @@
       "onVerifyNativeMedia",
       "Verify Blogger upload",
       "Blogger's native editor",
-      "nativeEditorJobs"
+      "nativeEditorJobs",
+      "url.hostname.toLowerCase()===\"www.blogger.com\"&&url.pathname===\"/video.g\""
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -1456,6 +1457,16 @@
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
       "member-assisted native-editor handoff"
+    ],
+    "worker/federation-media.ts": [
+      "nativeBloggerVideo",
+      "url.pathname === \"/video.g\"",
+      "for (const match of html.matchAll(/<iframe",
+      "videoMime(url, knownMimeByUrl[url] || \"\", knownMimeByUrl)"
+    ],
+    "tool/test_federation_media.mjs": [
+      "outbound ActivityPub export recognizes only verified Blogger native video player embeds",
+      "https://www.blogger.com/video.g?token=public-video-token"
     ]
   },
   "required_scaling_files": [
