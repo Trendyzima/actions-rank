@@ -593,7 +593,7 @@ jobs:
           runtime_package = json.loads((source / "package.json").read_text(encoding="utf-8"))
           runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
           runtime_federation_match = re.search(
-              r"repository:\\s*Trendyzima/federation\\s+ref:\\s*([a-f0-9]{40})",
+              r"repository:\s*Trendyzima/federation\s+ref:\s*([a-f0-9]{40})",
               runtime_ci,
           )
           if not runtime_federation_match:
