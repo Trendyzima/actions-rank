@@ -1,5 +1,5 @@
 {
-  "contract_version": 69,
+  "contract_version": 70,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -175,7 +175,14 @@
     "tool/test_federation_runtime_integration.mjs",
     ".github/workflows/deploy-worker.yml",
     "tool/test_federation_identity.mjs",
-    "worker/federation.ts"
+    "worker/federation.ts",
+    "worker/youtube.ts",
+    "worker/migrations/20261213_youtube_source_sync.sql",
+    "tool/test_youtube_source_sync.mjs",
+    "docs/YOUTUBE_SOURCE_SYNC.md",
+    "src/video-feed-ranking.ts",
+    "tool/test_video_feed_ranking.mjs",
+    "src/blogger.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -247,7 +254,6 @@
       "npm run test:profile-avatar-upload",
       "npm run test:pages-branding",
       "npm run test:marketplace-social-commerce",
-      "npm run test:media-upload-orchestrator",
       "npm run test:composer-media-studio",
       "npm run test:mail2blogger",
       "npm run test:blogger-media-picker",
@@ -258,7 +264,9 @@
       "node --experimental-strip-types tool/test_federation_security.mjs",
       "npm run test:federation-media",
       "npm run test:federation-runtime",
-      "node --experimental-strip-types tool/test_federation_identity.mjs"
+      "node --experimental-strip-types tool/test_federation_identity.mjs",
+      "npm run test:youtube-source",
+      "node --experimental-strip-types tool/test_video_feed_ranking.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -302,7 +310,8 @@
       "npm run test:federation-runtime",
       "node --experimental-strip-types tool/test_federation_identity.mjs",
       "nodeInfoDiscovery = await request",
-      "nodeInfo = await request"
+      "nodeInfo = await request",
+      "20261213_youtube_source_sync.sql"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -319,7 +328,8 @@
     "protocol/ACTIVITYPUB_PROFILE.md",
     "src/index.js",
     "test/activitypub.test.js",
-    ".github/workflows/ci.yml"
+    ".github/workflows/ci.yml",
+    "src/index.d.ts"
   ],
   "required_runtime_features": {
     "src/discovery-signals.ts": [
@@ -543,7 +553,22 @@
       "fetch(API_BASE+\"/api/capabilities\"",
       "data?.capabilities?.nativeTextPublishing===true",
       "if(!nativeTextPublishingAvailable)",
-      "/api/federation/media/import-status"
+      "/api/federation/media/import-status",
+      "\"/api/youtube/status\"",
+      "\"/api/youtube/sync\"",
+      "\"/api/youtube/pause\"",
+      "\"/api/youtube/disconnect\"",
+      "Connect my YouTube channel",
+      "Synchronize my videos",
+      "Exclude",
+      "Disconnect YouTube",
+      "/api/federation/media/complete",
+      "onVerifyNativeMedia={verifyFederatedNativeMedia}",
+      "url.searchParams.get(\"youtube\")",
+      "account_changed:",
+      "channel_already_linked:",
+      "Your YouTube channel is connected.",
+      "window.history.replaceState"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -569,7 +594,15 @@
       "safeBloggerMediaUrl(verifiedJob?.provider_media_url",
       "resolvedAttachments.every",
       "source_media_url",
-      "provider_media_url"
+      "provider_media_url",
+      "onVerifyNativeMedia",
+      "Verify Blogger upload",
+      "Blogger's native editor",
+      "nativeEditorJobs",
+      "url.hostname.toLowerCase()===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
+      "isNativeBloggerVideoUrl",
+      "<iframe src={bloggerUrl}",
+      "video.g?token"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -610,7 +643,13 @@
       "resolveSignedActor",
       "queueAccept",
       "SELECT id,source_media_url,source_media_type",
-      "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?"
+      "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?",
+      "/api/federation/media/complete",
+      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?",
+      "status='verified',provider_media_url=?",
+      "JOIN media_assets a ON a.owner_id=j.owner_id AND a.blog_id=j.blog_id AND a.media_url=j.provider_media_url",
+      "assetMime===\"video/x-blogger-embed\"",
+      "sourceMime.startsWith(\"video/\")"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -663,7 +702,6 @@
       "storage_provider='blogger'",
       "binaryTransfer:\"native-editor\",binaryCopied:false",
       "resolveOwnedPageImage=async(assetId?:string,legacyUrl?:string)",
-      "storage_provider='blogger'",
       "imageAssetId?:string",
       "resolveOwnedProfileImage=async(assetId?:string,legacyUrl?:string,previousUrl?:string)",
       "A selected media asset is not owned by this account or Blogger blog",
@@ -675,7 +713,6 @@
       "gmail.send",
       "encrypted_email_address",
       "encrypted_refresh_token",
-      "Public Blogger media cannot be attached to private community discussions",
       "message/rfc822",
       "mediaUnavailable",
       "resolveOwnedBloggerImageAsset(db:any,ownerId:string,assetId?:string,legacyUrl?:string)",
@@ -692,7 +729,41 @@
       "cb.blog_id<>?",
       "creator_rank=1",
       "blog.id!==platformBlogId",
-      "const preferredBlogId=String((blogs.results||[])[0]?.blog_id||\"\")"
+      "const preferredBlogId=String((blogs.results||[])[0]?.blog_id||\"\")",
+      "p===\"/auth/youtube/start\"",
+      "p===\"/auth/youtube/callback\"",
+      "p===\"/api/youtube/status\"",
+      "p===\"/api/youtube/sync\"",
+      "p===\"/api/youtube/pause\"",
+      "p===\"/api/youtube/disconnect\"",
+      "p===\"/api/public/videos\"",
+      "youtube_public_videos",
+      "syncConnectedYouTubeSources(e)",
+      "metadata_refreshed_at<datetime('now','-30 days')",
+      "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
+      "checkedVideoIds",
+      "unavailableIds",
+      "DELETE FROM youtube_public_videos WHERE owner_id=? AND video_id=?",
+      "YOUTUBE_PUBLIC_FEED_ENABLED===\"true\"",
+      "metadata_refreshed_at>=datetime('now','-30 days') AND ?='true'",
+      "invalidateBloggerPublicPostsCache",
+      "crawl_started_at",
+      "datetime(metadata_refreshed_at)<datetime(?)",
+      "last_synced_at<datetime('now','-1 hour')",
+      "discoverMyYouTubeVideos(token.access_token,fetch,3",
+      "datetime('now','+5 minutes')",
+      "lease_until<datetime('now')",
+      "The YouTube connection changed during synchronization",
+      "INSERT OR IGNORE INTO youtube_sync_state(user_id) VALUES(?)",
+      "bind(result.nextPageToken,result.nextPageToken?crawlStartedAt:null,account.user_id)",
+      "A different YouTube channel was connected during synchronization.",
+      "SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?",
+      "youtube=channel_already_linked",
+      "initiatingUserId",
+      "youtube=account_changed",
+      "flixnet_youtube_oauth=${state}.${verifier}.${me.id}",
+      "initiatingUserId!==me.id",
+      "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -746,11 +817,13 @@
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
     ],
     "src/blogger.ts": [
-      "bloggerVideoProxyUrl",
-      "/media/proxy?url=",
-      "parseEntry(entry,apiBase)",
-      "loadBloggerFeedBatch",
-      "nextStartIndex:safeStart+safeSize"
+      "api/public/posts?maxResults=",
+      "loadTestagramPostsPage",
+      "api/public/videos?maxResults=",
+      "iframe[src*=\"youtube.com\"]",
+      "youtube-nocookie.com",
+      "parseFeedEntries",
+      "bloggerVideoProxyUrl"
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
@@ -923,7 +996,9 @@
       "20261209_testagram_universal_identity.sql",
       "20261209_blogger_media_upload_jobs.sql",
       "media_upload_jobs",
-      "npm run test:federation-runtime"
+      "npm run test:federation-runtime",
+      "20261213_youtube_source_sync.sql",
+      "youtube_public_videos"
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
@@ -1363,6 +1438,85 @@
       "OAuth callback, legacy grant refresh and explicit blog refresh must exclude the platform Blogger blog",
       "scheduled shared ingestion must preserve per-creator fair scheduling while excluding the platform Blogger account",
       "interactive video synchronization must never scan the platform Blogger account as a creator blog"
+    ],
+    "worker/youtube.ts": [
+      "YOUTUBE_READONLY_SCOPE",
+      "channels",
+      "playlistItems",
+      "videos",
+      "privacyStatus !== \"public\"",
+      "canonicalUrl",
+      "status.embeddable !== true",
+      "checkedVideoIds",
+      "2 * 1024 * 1024",
+      "i.ytimg.com"
+    ],
+    "tool/test_youtube_source_sync.mjs": [
+      "manual and scheduled YouTube synchronization use expiring leases and recheck connection state",
+      "assert.ok(migration.includes(\"lease_until TEXT\"))",
+      "assert.ok(schema.includes(\"lease_until TEXT\"))",
+      "\"SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?\"",
+      "?youtube=channel_already_linked",
+      "existing unified Blogger/Testagram feed parser renders source-linked YouTube videos without a new renderer",
+      "\"initiatingUserId\"",
+      "?youtube=account_changed",
+      "\"flixnet_youtube_oauth=${state}.${verifier}.${me.id}\"",
+      "\"initiatingUserId!==me.id\"",
+      "\"last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL\""
+    ],
+    "wrangler.toml": [
+      "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
+    ],
+    "src/video-feed-ranking.ts": [
+      "sourceKey: item.labels?.some(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() === \"youtube\") ? \"youtube\" : \"blogger\"",
+      "canonicalUrl: item.url",
+      "maxPerSource: 35",
+      "const rankedItems = ranked.map(entry => entry.item);",
+      "const firstPage: T[] = [];",
+      "return [...firstPage, ...rankedItems.filter((_, index) => !selected.has(index))];"
+    ],
+    "tool/test_video_feed_ranking.mjs": [
+      "For You video ranking retains both YouTube and Blogger sources",
+      "YouTube receives a balanced first-page source allocation",
+      "Blogger receives a balanced first-page source allocation",
+      "deferred YouTube inventory remains available after the balanced first page",
+      "deferred Blogger inventory remains available after the balanced first page"
+    ],
+    "worker/migrations/20261213_youtube_source_sync.sql": [
+      "crawl_started_at"
+    ],
+    "tool/test_federated_media_import_ui.mjs": [
+      "assert.match(card, /Blogger's native editor/);",
+      "assert.match(card, /onVerifyNativeMedia\\(job.id/);",
+      "assert.match(card, /Verify Blogger upload/);",
+      "assert.match(runtime, /path === \"\\/api\\/federation\\/media\\/complete\"/);",
+      "assert.match(runtime, /media_assets WHERE owner_id=\\? AND blog_id=\\? AND media_url=\\?/);",
+      "assert.match(runtime, /status='verified',provider_media_url=\\?/);",
+      "assert.match(runtime, /job.status!==\"awaiting_native_editor\"/);",
+      "assert.match(card, /isNativeBloggerVideoUrl/);",
+      "assert.match(card, /www\\.blogger\\.com\\/video\\.g\\?token/);"
+    ],
+    "docs/FEDIVERSE_MEDIA_INGESTION.md": [
+      "Native Blogger video handoff",
+      "member-assisted native-editor handoff"
+    ],
+    "worker/federation-media.ts": [
+      "nativeBloggerVideo",
+      "url.pathname === \"/video.g\"",
+      "for (const match of html.matchAll(/<iframe",
+      "videoMime(url, declaredMime, knownMimeByUrl)",
+      "declaredMime === \"video/x-blogger-embed\" ? \"text/html\"",
+      "url.searchParams.get(\"token\")"
+    ],
+    "tool/test_federation_media.mjs": [
+      "outbound ActivityPub export recognizes only verified Blogger native video player embeds",
+      "https://www.blogger.com/video.g?token=public-video-token",
+      "video/x-blogger-embed",
+      "text/html"
+    ],
+    "docs/FEDERATION_RUNTIME.md": [
+      "Existing Mastodon instance media lifecycle",
+      "Blogger-native video player URLs are exported as HTML links"
     ]
   },
   "required_scaling_files": [
@@ -1479,9 +1633,13 @@
     "export async function signHttpMessageRequest",
     "export function getSignatureKeyId",
     "async function verifyMessageSignature",
-    "if(component===\"@query\")return url.search;"
+    "if(component===\"@query\")return url.search;",
+    "normalizeMastodonMediaAttachment",
+    "normalizeMastodonMediaAttachments",
+    "validateActivityPubAttachments",
+    "attachment: normalizeMastodonMediaAttachments(attachments)"
   ],
-  "federation_commit": "fc34e3d6751487a4a0d79d95281b00aa6504e7f6",
+  "federation_commit": "2da40b6909e7a4260a7bd11ff822acddf2bbb33f",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
@@ -1671,7 +1829,10 @@
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component",
-    "ActivityPub actor identity remains independent of Blogger publishing destinations"
+    "ActivityPub actor identity remains independent of Blogger publishing destinations",
+    "Mastodon REST media attachments normalize to ActivityPub metadata without fetching binaries",
+    "Inbound Mastodon ActivityPub media attachments are bounded and type-checked",
+    "Testagram ActivityPub Notes can export verified media metadata to Mastodon-compatible servers"
   ],
   "required_federated_media_privacy_tokens": [
     "function safeBloggerMediaUrl",
@@ -1745,5 +1906,47 @@
     "companion": [
       "integration-contract.json"
     ]
-  }
+  },
+  "required_external_video_federation_tokens": [
+    "export function buildExternalVideo",
+    "type: \"Video\"",
+    "mediaType: \"text/html\"",
+    "Unsupported external video source"
+  ],
+  "youtube_source_contract": {
+    "provider": "YouTube Data API v3",
+    "authorization_scope": "https://www.googleapis.com/auth/youtube.readonly",
+    "discovery": [
+      "channels.list(mine=true)",
+      "playlistItems.list(uploads playlist)",
+      "videos.list"
+    ],
+    "eligibility": [
+      "member-authorized channel ownership",
+      "public visibility",
+      "embeddable video",
+      "current provider metadata"
+    ],
+    "playback": "official YouTube embedded player and canonical watch URL",
+    "storage": "metadata and encrypted OAuth refresh token only; never audiovisual bytes or copied thumbnails",
+    "retention": "refresh or delete API data within 30 calendar days; revoke and disconnect promptly",
+    "member_controls": [
+      "pause synchronization",
+      "exclude individual videos",
+      "disconnect channel"
+    ],
+    "deduplication": "canonical YouTube video URL and stable provider video ID",
+    "privacy": "never import private or unlisted videos into public feeds",
+    "feed_compatibility": "add source-aware entries to existing public post and video feed response shapes; no feed renderer redesign",
+    "ranking": "rank only eligible, attributed source metadata; canonical URL deduplication and source diversity caps",
+    "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl",
+    "concurrency_control": {
+      "lease_seconds": 300,
+      "manual_and_scheduled_runs_share_a_single_owner_lease": true,
+      "post_fetch_rechecks_channel_and_sync_enabled": true,
+      "post_write_rechecks_disconnect_and_channel_reconnect": true,
+      "stale_runs_must_not_delete_new_channel_metadata": true
+    }
+  },
+  "validation_source_branch": "feat/youtube-source-federation-20261213"
 }
