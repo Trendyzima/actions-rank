@@ -61,7 +61,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: ${{ github.event_name == 'pull_request' && steps.validation-source.outputs.branch || 'main' }}
+          ref: ${{ steps.validation-source.outputs.branch }}
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
