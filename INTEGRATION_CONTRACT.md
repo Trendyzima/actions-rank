@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 69**
+**Machine-readable contract version: 70**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -364,3 +364,8 @@ Version 63 is additive: all pre-existing Worker deployment, ownership, D1 migrat
 ## Immediate verified Blogger media promotion and NodeInfo privacy (contract version 64)
 
 The current federated card must match owner-scoped import jobs by the original `source_media_url`, validate the verified `provider_media_url` against the Blogger allowlist, and immediately render the Blogger-hosted copy without requiring a feed refresh. Original remote URLs remain attribution-only; pending, failed or unmatched imports must never become embed sources. The contract requires regression coverage for owner scope, same-card promotion and media privacy. It also runs the NodeInfo 2.0 identity and aggregate-privacy regression in the Actions Rank integration workflow, while retaining the existing signed federation lifecycle and Worker deployment gates from version 63.
+
+
+## Version 70 — YouTube source synchronization
+
+YouTube is an external source, not a media-storage destination. The production runtime owns OAuth consent, channel ownership verification, encrypted token lifecycle, bounded API discovery, metadata retention, pause/exclude/disconnect controls, visibility enforcement and feed serialization. This repository owns only the machine-readable cross-repository contract and source-aware indexing/ranking policy. The Federation repository may serialize a source-attributed ActivityStreams Video link but does not own YouTube credentials or synchronization. Ranking must deduplicate by canonical YouTube URL, respect source diversity, and never imply that Testagram hosts the audiovisual content. Existing feed rendering remains unchanged.
