@@ -1,5 +1,5 @@
 {
-  "contract_version": 58,
+  "contract_version": 59,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -168,7 +168,8 @@
     "tool/test_federated_media_import_ui.mjs",
     "tests/federated_media_import_jobs_test.py",
     "docs/FEDERATION_INSTANCE_DISCOVERY.md",
-    "src/federation.tsx"
+    "src/federation.tsx",
+    "tool/test_federation_media.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -540,7 +541,11 @@
       "data-testagram-post={post.url}",
       "onImportStatus",
       "Blogger verification in progress",
-      "Blogger-hosted attachment(s) verified"
+      "Blogger-hosted attachment(s) verified",
+      "safeBloggerMediaUrl",
+      "Remote media is not loaded automatically for privacy",
+      "item.storage === \"blogger\"",
+      "title=\"Remote avatar not loaded for privacy\""
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -1585,5 +1590,22 @@
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component"
+  ],
+  "required_federated_media_privacy_tokens": [
+    "function safeBloggerMediaUrl",
+    "safeBloggerMediaUrl(post.avatarUrl",
+    "safeBloggerMediaUrl(item.url",
+    "Remote media is not loaded automatically for privacy",
+    "Remote avatar not loaded for privacy"
+  ],
+  "required_federated_media_ui_test_tokens": [
+    "assert.match(card, /function safeBloggerMediaUrl/);",
+    "assert.doesNotMatch(card",
+    "Remote media is not loaded automatically for privacy"
+  ],
+  "required_federation_media_test_tokens": [
+    "const bloggerUrl = item.storage ===",
+    "assert.doesNotMatch(feedCard",
+    "Remote media is not loaded automatically for privacy"
   ]
 }
