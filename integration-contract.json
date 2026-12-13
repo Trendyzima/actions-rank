@@ -1553,7 +1553,11 @@
     "export async function signHttpMessageRequest",
     "export function getSignatureKeyId",
     "async function verifyMessageSignature",
-    "if(component===\"@query\")return url.search;"
+    "if(component===\"@query\")return url.search;",
+    "normalizeMastodonMediaAttachment",
+    "normalizeMastodonMediaAttachments",
+    "validateActivityPubAttachments",
+    "attachment: normalizeMastodonMediaAttachments(attachments)"
   ],
   "federation_commit": "2da40b6909e7a4260a7bd11ff822acddf2bbb33f",
   "universal_identity_policy": {
@@ -1745,7 +1749,10 @@
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component",
-    "ActivityPub actor identity remains independent of Blogger publishing destinations"
+    "ActivityPub actor identity remains independent of Blogger publishing destinations",
+    "Mastodon REST media attachments normalize to ActivityPub metadata without fetching binaries",
+    "Inbound Mastodon ActivityPub media attachments are bounded and type-checked",
+    "Testagram ActivityPub Notes can export verified media metadata to Mastodon-compatible servers"
   ],
   "required_federated_media_privacy_tokens": [
     "function safeBloggerMediaUrl",
