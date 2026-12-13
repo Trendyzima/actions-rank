@@ -812,7 +812,8 @@
       "api/public/videos?maxResults=",
       "iframe[src*=\"youtube.com\"]",
       "youtube-nocookie.com",
-      "parseFeedEntries"
+      "parseFeedEntries",
+      "bloggerVideoProxyUrl"
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
