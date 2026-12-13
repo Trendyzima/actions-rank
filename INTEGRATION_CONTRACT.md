@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 71**
+**Machine-readable contract version: 72**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -382,3 +382,11 @@ Version 70 also pins Mastodon interoperability: remote public posts and their bo
 - Hashtag follow/mute state, moderation, ranking, D1 persistence and canonical content ownership remain in the main Testagram Worker. The Federation package does not own a second social graph; Actions Rank remains read-only.
 - Testagram CI must run the advanced-search unit tests, Explore integration regression and federation hashtag regression. Actions Rank must verify the package pin, Worker mapping, protocol exports and all CI wiring across the three repositories.
 - This version does not claim that X full-archive search, AT Protocol account/feed-generator hosting, live audio Spaces or scheduled Blogger publication have been implemented. Those remain separate product/engineering workstreams requiring their own runtime and provider acceptance.
+
+
+## Saved search persistence (version 72)
+
+- The authoritative Worker provides authenticated, rate-limited GET/POST/DELETE routes for saved searches. Every query belongs to its signed-in owner; IDs cannot be used to read or delete another member's search.
+- D1 enforces per-owner query uniqueness, bounded names and query lengths, user-delete cascading and an indexed recent-update list. Duplicate normalized queries update the saved name instead of creating duplicate rows.
+- Explore exposes save, load/run and delete controls. The search parser validates filters before a query can be saved. The UI reports errors and loading states; saved searches are not public or shared by default.
+- The D1 migration is included in the canonical schema and is gated behind the explicit Worker release migration input. CI validates the migration, owner scoping and frontend/API wiring; no production migration is run by this contract.
