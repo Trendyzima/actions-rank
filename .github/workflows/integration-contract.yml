@@ -57,14 +57,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: 2da40b6909e7a4260a7bd11ff822acddf2bbb33f
+          ref: d126c1cbdbe16b1e0d2d82ebe53f4bd06e8e507d
           path: federation-source
           persist-credentials: false
       - name: Verify immutable federation protocol pin
         shell: bash
         run: |
           set -euo pipefail
-          expected="2da40b6909e7a4260a7bd11ff822acddf2bbb33f"
+          expected="d126c1cbdbe16b1e0d2d82ebe53f4bd06e8e507d"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
       - name: Run Testagram community knowledge network regression suite
@@ -186,6 +186,8 @@ jobs:
       - name: Install authoritative Testagram runtime dependencies
         working-directory: testagram-source
         run: npm ci
+      - name: Verify competitive search and federation feature integration
+        run: node tool/test_competitive_capabilities.mjs
       - name: Verify NodeInfo 2.0 and public aggregate privacy
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
