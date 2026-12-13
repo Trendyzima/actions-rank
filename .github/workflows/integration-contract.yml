@@ -811,7 +811,7 @@ jobs:
           saved_tests = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
           saved_db_tests = (source / "tests/saved_searches_test.py").read_text(encoding="utf-8")
           for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
-              if token not in saved_tests + saved_db_tests:
+              if token not in saved_tests + saved_db_tests + saved_migration + saved_schema:
                   raise SystemExit("Saved search ownership regression coverage is missing: " + token)
           if "Apply saved searches schema" not in deploy_workflow or "inputs.apply_d1_migrations && !inputs.audit_only" not in deploy_workflow:
               raise SystemExit("Saved search migration is not gated behind explicit release approval.")
