@@ -214,6 +214,34 @@ jobs:
               raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
           if contract["contract_version"] < 61:
               raise SystemExit("Actions Rank contract v61 is required for live federation interoperability.")
+          if contract["contract_version"] < 62:
+              raise SystemExit("Actions Rank contract v62 is required for the signed federation lifecycle regression.")
+          lifecycle_test = Path("testagram-source/tool/test_federation_runtime_integration.mjs").read_text(encoding="utf-8")
+          ci_workflow = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+          deploy_workflow = Path("testagram-source/.github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
+          lifecycle_tokens = (
+              'from "node:sqlite"',
+              'new DatabaseSync(":memory:")',
+              "handleFederationRequest",
+              "dispatchFederationJobs",
+              "verifyHttpSignature",
+              "signed inbound Follow",
+              "duplicate Follow",
+              "outbound Follow retry",
+              "remote Undo",
+              "local unfollow delivery",
+              "deliveryStatuses.push(503)",
+              "globalThis.fetch = async",
+          )
+          for token in lifecycle_tokens:
+              if token not in lifecycle_test:
+                  raise SystemExit("Signed federation lifecycle regression is missing: " + token)
+          if "npm run test:federation-runtime" not in ci_workflow:
+              raise SystemExit("Main Testagram CI must run the signed federation lifecycle regression.")
+          if "npm run test:federation-runtime" not in deploy_workflow:
+              raise SystemExit("Production Worker deployment must be gated by the signed federation lifecycle regression.")
+          if "api.flixnet.testagram.site" in lifecycle_test or "CLOUDFLARE_API_TOKEN" in lifecycle_test:
+              raise SystemExit("The signed lifecycle regression must remain isolated from production credentials and endpoints.")
           live_smoke = Path("testagram-source/tool/test_federation_live.mjs").read_text(encoding="utf-8")
           live_workflow = Path("testagram-source/.github/workflows/federation-live-smoke.yml").read_text(encoding="utf-8")
           wrangler_config = Path("testagram-source/wrangler.toml").read_text(encoding="utf-8")
