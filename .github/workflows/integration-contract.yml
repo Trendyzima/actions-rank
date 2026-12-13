@@ -837,7 +837,7 @@ jobs:
           for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
               if token not in saved_tests + saved_db_tests + saved_migration + saved_schema:
                   raise SystemExit("Saved search ownership regression coverage is missing: " + token)
-          if "Apply saved searches schema" not in deploy_workflow or "inputs.apply_d1_migrations && !inputs.audit_only" not in deploy_workflow:
+          if "Apply saved searches schema" not in deploy_workflow or "Verify saved searches schema" not in deploy_workflow or "inputs.apply_d1_migrations && !inputs.audit_only" not in deploy_workflow:
               raise SystemExit("Saved search migration is not gated behind explicit release approval.")
           if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
               raise SystemExit("Testagram CI does not run saved search integration tests.")
