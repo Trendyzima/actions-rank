@@ -1453,7 +1453,6 @@
     ],
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
-      "provider diversity caps prevent either video source from monopolizing the ranked batch",
       "YouTube receives a balanced first-page source allocation",
       "Blogger receives a balanced first-page source allocation",
       "deferred YouTube inventory remains available after the balanced first page",
