@@ -197,8 +197,6 @@ jobs:
       - name: Install authoritative Testagram runtime dependencies
         working-directory: testagram-source
         run: npm ci
-      - name: Verify competitive search and federation feature integration
-        run: node tool/test_competitive_capabilities.mjs
       - name: Verify NodeInfo 2.0 and public aggregate privacy
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
@@ -764,6 +762,37 @@ jobs:
                   raise SystemExit("Federated nested reply parent is not preserved: " + token)
           if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow:
               raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
+
+          # Competitive social capability checks belong in this contract validator;
+          # Actions Rank must not carry application runtime test files.
+          advanced_search = (source / "src/advanced-search.ts").read_text(encoding="utf-8")
+          for token in ("from", "to", "topic", "since", "until", "media", "video", "image", "link", "source"):
+              if token not in advanced_search:
+                  raise SystemExit("Testagram advanced search operator is missing: " + token)
+          explore = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
+          for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"'):
+              if token not in explore:
+                  raise SystemExit("Explore advanced search UI/validation is incomplete: " + token)
+          explore_tests = (source / "tool/test_advanced_search.mjs").read_text(encoding="utf-8")
+          explore_ui_tests = (source / "tool/test_explore_studio.mjs").read_text(encoding="utf-8")
+          for token in ("from:", "since:", "until:", "has:video", "source:federation"):
+              if token not in explore_tests:
+                  raise SystemExit("Advanced search regression coverage is missing: " + token)
+          for token in ("parsedSearch.invalid.length > 0", 'role="alert"'):
+              if token not in explore_ui_tests:
+                  raise SystemExit("Explore UI regression coverage is missing: " + token)
+          worker_federation = (source / "worker/federation.ts").read_text(encoding="utf-8")
+          for token in ("hashtags:", "post.labels", "rawContent.matchAll"):
+              if token not in worker_federation:
+                  raise SystemExit("Blogger-to-ActivityPub hashtag mapping is incomplete: " + token)
+          federation_hashtag_tests = (source / "tool/test_federation_hashtags.mjs").read_text(encoding="utf-8")
+          for token in ("normalizeHashtags", "validateActivityPubTags", "Create", "Update"):
+              if token not in federation_hashtag_tests:
+                  raise SystemExit("Federation hashtag regression coverage is missing: " + token)
+          federation_protocol = (federation / "src/index.js").read_text(encoding="utf-8")
+          for token in ("normalizeHashtags", "validateActivityPubTags", 'type: "Hashtag"'):
+              if token not in federation_protocol:
+                  raise SystemExit("Federation hashtag protocol support is missing: " + token)
 
           print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
           print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
