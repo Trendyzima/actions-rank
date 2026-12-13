@@ -794,7 +794,7 @@ jobs:
           for token in ("UNIQUE(user_id, query_key)", "idx_user_saved_searches_user_updated"):
               if token not in saved_search_schema:
                   raise SystemExit("Saved-search D1 constraint/index is missing: " + token)
-          for token in ("user_saved_searches", "idx_user_saved_searches_user_updated", "savedSearchBusy"):
+          for token in ("UNIQUE(user_id, query_key)", "idx_user_saved_searches_user_updated", "savedSearchBusy"):
               if token not in explore_ui_tests:
                   raise SystemExit("Saved-search regression coverage is missing: " + token)
 
