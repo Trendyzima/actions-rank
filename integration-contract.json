@@ -311,7 +311,12 @@
       "node --experimental-strip-types tool/test_federation_identity.mjs",
       "nodeInfoDiscovery = await request",
       "nodeInfo = await request",
-      "20261213_youtube_source_sync.sql"
+      "20261213_youtube_source_sync.sql",
+      "YOUTUBE_REDIRECT_URI",
+      "auth/youtube/callback",
+      "YOUTUBE_CLIENT_ID",
+      "YOUTUBE_CLIENT_SECRET",
+      "Google Cloud OAuth consent-screen scope"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
