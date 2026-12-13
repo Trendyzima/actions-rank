@@ -2028,5 +2028,5 @@
       "stale_runs_must_not_delete_new_channel_metadata": true
     }
   },
-  "validation_source_branch": "feature/competitive-social-capabilities-20261214"
+  "validation_source_branch": "main"
 }
