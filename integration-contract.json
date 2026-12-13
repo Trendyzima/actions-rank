@@ -335,8 +335,6 @@
       "media-integrity",
       "youtube-sources",
       "automation-health",
-      "persist-credentials: false",
-      "does not impersonate a member",
       "pull_request:",
       "push:",
       "github.event_name == 'push'",
