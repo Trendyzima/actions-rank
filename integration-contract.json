@@ -337,12 +337,11 @@
       "automation-health",
       "pull_request:",
       "push:",
-      "github.event_name == 'push'",
       "repository_dispatch:",
-      "github.event.action == matrix.service",
       "uses: ./.github/workflows/service-lane.yml",
       "inputs.service == 'feed-ranking'",
-      "github.event.action == 'suggestions'"
+      "github.event.action == 'suggestions'",
+      "github.event.action == 'feed-ranking'"
     ],
     ".github/workflows/service-lane.yml": [
       "workflow_call:",
