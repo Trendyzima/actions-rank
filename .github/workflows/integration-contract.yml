@@ -781,6 +781,23 @@ jobs:
           for token in ("parsedSearch.invalid.length > 0", 'role="alert"'):
               if token not in explore_ui_tests:
                   raise SystemExit("Explore UI regression coverage is missing: " + token)
+          # Saved searches are member-owned D1 data, never shared across accounts.
+          saved_search_ui = explore
+          for token in ("/api/saved-searches", "saveCurrentSearch", "removeSavedSearch", "savedSearchBusy", "savedSearchError"):
+              if token not in saved_search_ui:
+                  raise SystemExit("Explore saved-search UI is incomplete: " + token)
+          saved_search_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+          for token in ('p==="/api/saved-searches"&&r.method==="GET"', 'p==="/api/saved-searches"&&r.method==="POST"', "DELETE FROM user_saved_searches WHERE id=? AND user_id=?"):
+              if token not in saved_search_worker:
+                  raise SystemExit("Saved-search Worker ownership/API guard is missing: " + token)
+          saved_search_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+          for token in ("UNIQUE(user_id, query_key)", "idx_user_saved_searches_user_updated"):
+              if token not in saved_search_schema:
+                  raise SystemExit("Saved-search D1 constraint/index is missing: " + token)
+          for token in ("user_saved_searches", "idx_user_saved_searches_user_updated", "savedSearchBusy"):
+              if token not in explore_ui_tests:
+                  raise SystemExit("Saved-search regression coverage is missing: " + token)
+
           worker_federation = (source / "worker/federation.ts").read_text(encoding="utf-8")
           for token in ("hashtags:", "post.labels", "rawContent.matchAll"):
               if token not in worker_federation:
