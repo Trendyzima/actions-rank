@@ -1,5 +1,5 @@
 {
-  "contract_version": 71,
+  "contract_version": 72,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -189,7 +189,10 @@
     "docs/COMPETITIVE_SOCIAL_CAPABILITIES.md",
     "src/theme-balance.css",
     "tool/test-startup-rendering.mjs",
-    "tool/test_social_home_priority.mjs"
+    "tool/test_social_home_priority.mjs",
+    "worker/migrations/20261214_saved_searches.sql",
+    "tool/test_saved_searches.mjs",
+    "tests/saved_searches_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -276,7 +279,8 @@
       "node --experimental-strip-types tool/test_video_feed_ranking.mjs",
       "npm run test:advanced-search",
       "node --test tool/test_federation_hashtags.mjs",
-      "npm run test:startup-rendering"
+      "npm run test:startup-rendering",
+      "npm run test:saved-searches"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1135,7 +1139,8 @@
       "npm run test:private-message-media-security",
       "npm run test:advanced-search",
       "npm run test:explore-studio",
-      "node --test tool/test_federation_hashtags.mjs"
+      "node --test tool/test_federation_hashtags.mjs",
+      "npm run test:saved-searches"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
