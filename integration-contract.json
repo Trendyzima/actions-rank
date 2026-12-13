@@ -1,5 +1,5 @@
 {
-  "contract_version": 56,
+  "contract_version": 57,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -523,7 +523,8 @@
       "nativeTextPublishingAvailable",
       "fetch(API_BASE+\"/api/capabilities\"",
       "data?.capabilities?.nativeTextPublishing===true",
-      "if(!nativeTextPublishingAvailable)"
+      "if(!nativeTextPublishingAvailable)",
+      "/api/federation/media/import-status"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -536,7 +537,10 @@
       "Original",
       "feedReason",
       "noopener noreferrer",
-      "data-testagram-post={post.url}"
+      "data-testagram-post={post.url}",
+      "onImportStatus",
+      "Blogger verification in progress",
+      "Blogger-hosted attachment(s) verified"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -558,7 +562,9 @@
       "base+\".well-known/nodeinfo\"",
       "base+\"api/v1/instance/peers\"",
       "isPublicFederationDomain",
-      "federation-instance-discovery:"
+      "federation-instance-discovery:",
+      "/api/federation/media/import-status",
+      "WHERE owner_id=? AND object_id=?"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",

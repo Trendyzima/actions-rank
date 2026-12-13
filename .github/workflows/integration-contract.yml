@@ -177,6 +177,9 @@ jobs:
       - name: Enforce Blogger-only federation media storage
         working-directory: testagram-source
         run: node tool/test-federation-storage-contract.mjs
+      - name: Verify Fediverse media import status polling and ownership feedback
+        working-directory: testagram-source
+        run: node tool/test_federated_media_import_ui.mjs
       - name: Validate three-repository ownership and integration
         run: |
           python3 - <<'PY'
