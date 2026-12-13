@@ -1,5 +1,5 @@
 {
-  "contract_version": 53,
+  "contract_version": 54,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -159,7 +159,8 @@
     "src/blogger-media-picker.css",
     "tool/test-blogger-media-picker.mjs",
     "tool/test_private_message_media_security.mjs",
-    "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md"
+    "docs/PRIVATE_MESSAGE_MEDIA_SECURITY.md",
+    "tool/test_native_post_publishing.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -235,7 +236,8 @@
       "npm run test:composer-media-studio",
       "npm run test:mail2blogger",
       "npm run test:blogger-media-picker",
-      "npm run test:private-message-media-security"
+      "npm run test:private-message-media-security",
+      "npm run test:native-post-publishing"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -505,7 +507,11 @@
       "purpose={mediaKind===\"image\"?\"Media library photo\":\"Media library video\"}",
       "Verified Blogger media selected. It is ready to attach to this post.",
       "setMediaAssets(current=>[{id:asset.id,blog_id:asset.blog_id,media_url:asset.media_url",
-      "Only verified Blogger assets can be published."
+      "Only verified Blogger assets can be published.",
+      "nativeTextPublishingAvailable",
+      "fetch(API_BASE+\"/api/capabilities\"",
+      "data?.capabilities?.nativeTextPublishing===true",
+      "if(!nativeTextPublishingAvailable)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -606,7 +612,10 @@
       "mediaUnavailable:true",
       "media:mediaUnavailable?[]:parsed",
       "connected_blogs cb WHERE cb.user_id=a.owner_id AND cb.blog_id=a.blog_id",
-      "Page branding images must be selected from your own verified Blogger media library."
+      "Page branding images must be selected from your own verified Blogger media library.",
+      "if(p===\"/api/capabilities\"&&r.method===\"GET\")",
+      "nativeTextPublishing:true",
+      "nativeMediaPublishing:false"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
