@@ -1860,5 +1860,6 @@
     "feed_compatibility": "add source-aware entries to existing public post and video feed response shapes; no feed renderer redesign",
     "ranking": "rank only eligible, attributed source metadata; canonical URL deduplication and source diversity caps",
     "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl"
-  }
+  },
+  "validation_source_branch": "feat/youtube-source-federation-20261213"
 }
