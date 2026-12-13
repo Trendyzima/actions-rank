@@ -1548,7 +1548,7 @@
     "async function verifyMessageSignature",
     "if(component===\"@query\")return url.search;"
   ],
-  "federation_commit": "f311657ceafca1e3fa5cd1478d4b953e93b6df9c",
+  "federation_commit": "2da40b6909e7a4260a7bd11ff822acddf2bbb33f",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
