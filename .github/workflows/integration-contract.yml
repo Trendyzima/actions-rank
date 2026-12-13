@@ -208,6 +208,28 @@ jobs:
                   raise SystemExit(f"Invalid integration contract field: {key}")
           if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
               raise SystemExit("Integration contract version must be a positive integer.")
+          # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
+          # CI must execute the regression that prevents automatic remote media loads.
+          if contract["contract_version"] < 60:
+              raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
+          privacy_tokens = {
+              "function safeBloggerMediaUrl",
+              "safeBloggerMediaUrl(post.avatarUrl",
+              "safeBloggerMediaUrl(item.url",
+              "Remote media is not loaded automatically for privacy",
+              "Remote avatar not loaded for privacy",
+          }
+          declared_privacy = set(contract.get("required_federation_media_privacy_tokens", []))
+          missing_privacy = sorted(privacy_tokens - declared_privacy)
+          if missing_privacy:
+              raise SystemExit("Federated media privacy contract is incomplete: " + ", ".join(missing_privacy))
+          if "tool/test_federation_media.mjs" not in contract.get("required_runtime_files", []):
+              raise SystemExit("Federated media privacy regression file is not required by the contract.")
+          if "npm run test:federation-media" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
+              raise SystemExit("Federated media privacy regression is not mandatory in Testagram CI.")
+          source_ci = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+          if "npm run test:federation-media" not in source_ci:
+              raise SystemExit("Authoritative Testagram CI is not running the outgoing federated media privacy regression.")
 
           expected_frontend_direction = {
               "primary_reference": "X.com",
