@@ -560,7 +560,9 @@
       "Connect my YouTube channel",
       "Synchronize my videos",
       "Exclude",
-      "Disconnect YouTube"
+      "Disconnect YouTube",
+      "/api/federation/media/complete",
+      "onVerifyNativeMedia={verifyFederatedNativeMedia}"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -586,7 +588,11 @@
       "safeBloggerMediaUrl(verifiedJob?.provider_media_url",
       "resolvedAttachments.every",
       "source_media_url",
-      "provider_media_url"
+      "provider_media_url",
+      "onVerifyNativeMedia",
+      "Verify Blogger upload",
+      "Blogger's native editor",
+      "nativeEditorJobs"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -627,7 +633,11 @@
       "resolveSignedActor",
       "queueAccept",
       "SELECT id,source_media_url,source_media_type",
-      "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?"
+      "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?",
+      "/api/federation/media/complete",
+      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?",
+      "status='verified',provider_media_url=?",
+      "JOIN media_assets a ON a.owner_id=j.owner_id AND a.blog_id=j.blog_id AND a.media_url=j.provider_media_url"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1437,6 +1447,15 @@
     ],
     "worker/migrations/20261213_youtube_source_sync.sql": [
       "crawl_started_at"
+    ],
+    "tool/test_federated_media_import_ui.mjs": [
+      "/api/federation/media/complete",
+      "Blogger-native video verification UI",
+      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?"
+    ],
+    "docs/FEDIVERSE_MEDIA_INGESTION.md": [
+      "Native Blogger video handoff",
+      "member-assisted native-editor handoff"
     ]
   },
   "required_scaling_files": [
