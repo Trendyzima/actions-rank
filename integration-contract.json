@@ -269,7 +269,9 @@
       "npm run test:federation-runtime",
       "node --experimental-strip-types tool/test_federation_identity.mjs",
       "npm run test:youtube-source",
-      "node --experimental-strip-types tool/test_video_feed_ranking.mjs"
+      "node --experimental-strip-types tool/test_video_feed_ranking.mjs",
+      "npm run test:advanced-search",
+      "node --test tool/test_federation_hashtags.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
