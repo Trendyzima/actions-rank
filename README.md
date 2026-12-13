@@ -130,3 +130,6 @@ YouTube is an external source, not a Testagram media host. The authoritative Wor
 
 
 The source-ranker contract checks that the first page contains a balanced 35/35 Blogger/YouTube mix while preserving the remaining eligible videos for later pages.
+
+
+The cross-repository contract now verifies the current rights-gated Blogger-native video handoff and its owner-scoped media completion regression, alongside the YouTube/Blogger source ranking tests.
