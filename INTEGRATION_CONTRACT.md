@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 70**
+**Machine-readable contract version: 72**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -32,7 +32,7 @@ Version 46 adds `worker/publishing.ts` to the required authoritative runtime inv
 - The initial destination is the importing member's connected Blogger blog, using the existing owner-scoped Testagram media identity and Blogger authorization. Each attachment retains the original ActivityPub actor, object ID, canonical URL, source media URL, caption and alt text.
 - Re-hosting requires an explicit member confirmation that they have redistribution rights. Public addressing alone is not a license. Followers-only, private, deleted, blocked, moderated, encrypted, direct-message and private-community media must never be copied to public Blogger storage.
 - JPEG, PNG and GIF are the currently automated Mail2Blogger formats, subject to the 3 MiB delivered-byte limit and exact Blogger draft reconciliation. WebP/AVIF/other image formats require a verified conversion path. Video remains on the supported Blogger native-editor path until automated binary ingestion is independently proven. Audio and documents require a separately approved Google-hosted provider and remain pending.
-- The runtime must not store binaries in D1, KV, Durable Objects, Cache API, R2 or Worker static assets; it must not proxy media delivery. Cloudflare is limited to authenticated control-plane operations, bounded transfer orchestration and metadata.
+- The runtime must not store binaries in D1, KV, Durable Objects, Cache API, R2 or Worker static assets. It may stream already-registered, verified Blogger-hosted media through the bounded Worker delivery gateway, including byte-range video and no-store image delivery. The gateway must reject unapproved hosts and redirects, must not persist bytes in Cache API or R2, and must not proxy unimported remote media or become a permanent media host. Cloudflare remains limited to authenticated control-plane operations, bounded transfer orchestration, metadata and this no-store Blogger media delivery path.
 - Jobs are idempotent by owner, connected blog, ActivityPub object and attachment fingerprint. Gmail acceptance is not upload success; only an exact, owner-verified Blogger asset marks the attachment verified. Uncertain sends are reconciled before retry.
 - Actions Rank remains a read-only cross-repository validator. Federation remains a protocol library and conformance suite; the authoritative Worker owns import APIs, queues, permissions, provider delivery and media lifecycle.
 
@@ -127,7 +127,7 @@ Version 45 upgrades the News, Sports and Entertainment discovery desks without c
 - Blogger remains the canonical image/video binary store. The authenticated `POST /api/media/upload-session` route accepts bounded file metadata and an owner-scoped idempotency key, creates a labelled Blogger draft, and records a D1 lifecycle job; it does not transfer selected file bytes.
 - Members complete binary ingestion with Blogger's own Insert image / Insert video editor controls. Testagram reconciles the resulting Blogger post and registers media only after provider-hosted references pass blog/post ownership, media-kind, MIME/signature and URL validation. The composer must not present a local preview as verified uploaded media.
 - The legacy `POST /api/media/upload` route remains disabled (HTTP 410). Do not reintroduce guessed multipart `posts.insert`, generic client-library upload helpers, private Blogger editor endpoints or a competing binary store. Real authenticated Blogger image/video acceptance remains a separate non-production release gate.
-- The Worker streams already-registered Blogger-hosted media with byte-range support for video and `no-store` image delivery; upstream redirects are rejected and media binaries are not persisted in Cloudflare Cache API or R2.
+- The Worker streams already-registered Blogger-hosted media with byte-range support for video and no-store image delivery; upstream redirects are rejected and media binaries are not persisted in Cloudflare Cache API or R2.
 - Audio and arbitrary document uploads remain unsupported until a supported Blogger-native storage path is verified.
 
 - Re-registering the same Blogger URL for the same member and blog updates supplied metadata without changing the stable media asset ID; omitted optional values do not erase existing metadata. The exact Worker upsert SQL is exercised by SQLite regression tests.
@@ -373,3 +373,20 @@ YouTube is an external source, not a media-storage destination. The production r
 Version 70 also requires an explicit public-feed release flag for YouTube API data. The flag must remain disabled until the cross-member aggregation/ranking model is reviewed against current YouTube API Services policies and any required approval is obtained. Scanned playlist IDs must be used to remove videos that become private, unlisted, deleted or non-embeddable; the runtime must invalidate feed caches after changes and reject metadata older than 30 days.
 
 Version 70 also pins Mastodon interoperability: remote public posts and their bounded, HTTPS-validated media references are imported through signed ActivityPub activities; Testagram posts explicitly shared by members are exported to accepted Mastodon followers. The protocol package validates attachment type/MIME agreement and bounded metadata but never downloads media. Rights-confirmed binary import remains owned by the production Worker and the member's own Blogger destination.
+
+
+## Competitive social capabilities (version 72)
+
+- The authoritative Testagram application adds structured X-style search operators in Explore: `from:`, `to:`, hashtags, `topic:`, inclusive `since:`/`until:` dates, `has:media|image|video|link`, and `source:blogger|federation`. The current client-side filter explicitly applies to the loaded discovery window and must not be advertised as full-archive search.
+- Mastodon interoperability exports Blogger labels and authored hashtags as ActivityStreams Hashtag tags. The Federation package bounds, normalizes and validates these tags on outbound serialization and inbound Create/Note Update parsing.
+- Hashtag follow/mute state, moderation, ranking, D1 persistence and canonical content ownership remain in the main Testagram Worker. The Federation package does not own a second social graph; Actions Rank remains read-only.
+- Testagram CI must run the advanced-search unit tests, Explore integration regression and federation hashtag regression. Actions Rank must verify the package pin, Worker mapping, protocol exports and all CI wiring across the three repositories.
+- This version does not claim that X full-archive search, AT Protocol account/feed-generator hosting, live audio Spaces or scheduled Blogger publication have been implemented. Those remain separate product/engineering workstreams requiring their own runtime and provider acceptance.
+
+
+## Saved search persistence (version 72)
+
+- The authoritative Worker provides authenticated, rate-limited GET/POST/DELETE routes for saved searches. Every query belongs to its signed-in owner; IDs cannot be used to read or delete another member's search.
+- D1 enforces per-owner query uniqueness, bounded names and query lengths, user-delete cascading and an indexed recent-update list. Duplicate normalized queries update the saved name instead of creating duplicate rows.
+- Explore exposes save, load/run and delete controls. The search parser validates filters before a query can be saved. The UI reports errors and loading states; saved searches are not public or shared by default.
+- The D1 migration is included in the canonical schema and is gated behind the explicit Worker release migration input. CI validates the migration, owner scoping and frontend/API wiring; no production migration is run by this contract.

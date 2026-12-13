@@ -1,5 +1,5 @@
 {
-  "contract_version": 70,
+  "contract_version": 72,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -182,7 +182,17 @@
     "docs/YOUTUBE_SOURCE_SYNC.md",
     "src/video-feed-ranking.ts",
     "tool/test_video_feed_ranking.mjs",
-    "src/blogger.ts"
+    "src/blogger.ts",
+    "src/advanced-search.ts",
+    "tool/test_advanced_search.mjs",
+    "tool/test_federation_hashtags.mjs",
+    "docs/COMPETITIVE_SOCIAL_CAPABILITIES.md",
+    "src/theme-balance.css",
+    "tool/test-startup-rendering.mjs",
+    "tool/test_social_home_priority.mjs",
+    "worker/migrations/20261214_saved_searches.sql",
+    "tool/test_saved_searches.mjs",
+    "tests/saved_searches_test.py"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -266,7 +276,11 @@
       "npm run test:federation-runtime",
       "node --experimental-strip-types tool/test_federation_identity.mjs",
       "npm run test:youtube-source",
-      "node --experimental-strip-types tool/test_video_feed_ranking.mjs"
+      "node --experimental-strip-types tool/test_video_feed_ranking.mjs",
+      "npm run test:advanced-search",
+      "node --test tool/test_federation_hashtags.mjs",
+      "npm run test:saved-searches",
+      "npm run test:startup-rendering"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -444,7 +458,6 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "React.Suspense fallback={<main className=\"app-loading\" role=\"status\" aria-live=\"polite\">Loading Testagram…</main>}",
       "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
@@ -537,7 +550,6 @@
       "syncVisibleMixWindow",
       "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
       "import \"./moderation-center.css\";",
-      "page===\"moderation\"&&<ModerationCenter",
       "page!==\"moderation\"",
       "if(route.page===\"saved\")setView(\"saved\")",
       "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})",
@@ -602,7 +614,17 @@
       "account_changed:",
       "channel_already_linked:",
       "Your YouTube channel is connected.",
-      "window.history.replaceState"
+      "window.history.replaceState",
+      "class DeferredSectionBoundary extends React.Component",
+      "createRoot(rootElement).render(<React.StrictMode><App/></React.StrictMode>);",
+      "page===\"moderation\"&&<DeferredSectionBoundary><React.Suspense",
+      "const ExploreStudio=React.lazy(()=>import(\"./explore-studio\")",
+      "const FeedDirectory=React.lazy(()=>import(\"./feed-directory\")",
+      "const TrendingDiscovery=React.lazy(()=>import(\"./trending-discovery\")",
+      "import \"./trending-discovery.css\";",
+      "page===\"explore\"&&<DeferredSectionBoundary><React.Suspense",
+      "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
+      "className=\"sidebar-community-card\""
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1114,7 +1136,11 @@
       "npm run test:blogger-media-bridge",
       "npx playwright install chromium",
       "npm run test:blogger-media-picker",
-      "npm run test:private-message-media-security"
+      "npm run test:private-message-media-security",
+      "npm run test:advanced-search",
+      "npm run test:explore-studio",
+      "node --test tool/test_federation_hashtags.mjs",
+      "npm run test:saved-searches"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
@@ -1551,6 +1577,22 @@
     "docs/FEDERATION_RUNTIME.md": [
       "Existing Mastodon instance media lifecycle",
       "Blogger-native video player URLs are exported as HTML links"
+    ],
+    "src/theme-balance.css": [
+      ".app-shell .sidebar-community-card{",
+      ".app-shell .sidebar-community-card .community-stats{"
+    ],
+    "tool/test-startup-rendering.mjs": [
+      "secondary discovery destinations are split from the initial Home bundle",
+      "Opening Explore…",
+      "Opening your feeds…",
+      "Opening Trending…",
+      "import \"./trending-discovery.css\";"
+    ],
+    "tool/test_social_home_priority.mjs": [
+      "className=\"sidebar-community-card\"",
+      "theme-balance.css",
+      "sidebar-community-card"
     ]
   },
   "required_scaling_files": [
@@ -1671,9 +1713,13 @@
     "normalizeMastodonMediaAttachment",
     "normalizeMastodonMediaAttachments",
     "validateActivityPubAttachments",
-    "attachment: normalizeMastodonMediaAttachments(attachments)"
+    "attachment: normalizeMastodonMediaAttachments(attachments)",
+    "normalizeHashtags",
+    "validateActivityPubTags",
+    "type: \"Hashtag\"",
+    "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "2da40b6909e7a4260a7bd11ff822acddf2bbb33f",
+  "federation_commit": "6e85d07783a17efc3ca58505f5aea3c36b1e7515",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
@@ -1982,5 +2028,5 @@
       "stale_runs_must_not_delete_new_channel_metadata": true
     }
   },
-  "validation_source_branch": "feat/youtube-source-federation-20261213"
+  "validation_source_branch": "feature/competitive-social-capabilities-20261214"
 }
