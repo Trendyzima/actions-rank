@@ -1719,6 +1719,7 @@
     "publishing_invariant": "every-publish-and-media-operation-revalidates-owner-and-rejects-platform-blog-id",
     "shared_feed": "aggregate-public-posts-from-all-eligible-member-registered-blogs-through-the-shared-index",
     "scheduler": "incremental-per-blog-sync-with-per-creator-fairness-and-platform-blog-exclusion",
-    "frontend_constraint": "preserve-existing-feed-rendering-and-central-blogger-management-composer"
+    "frontend_constraint": "preserve-existing-feed-rendering-and-central-blogger-management-composer",
+    "account_read_endpoint": "read-only: expose only owned blogs, derive stale onboarding status without mutating connected_blogs or onboarding rows on every account refresh"
   }
 }
