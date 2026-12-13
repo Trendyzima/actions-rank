@@ -49,8 +49,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          # Validate the coordinated feature branch during this contract PR; scheduled/main runs use production main.
-          ref: ${{ github.event_name == 'pull_request' && 'feat/youtube-source-federation-20261213' || 'main' }}
+          # The application feature is merged; every contract run now validates the authoritative mainline.
+          ref: main
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
