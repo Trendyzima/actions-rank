@@ -339,7 +339,9 @@
       "does not impersonate a member",
       "pull_request:",
       "push:",
-      "github.event_name == 'push'"
+      "github.event_name == 'push'",
+      "repository_dispatch:",
+      "github.event.action == matrix.service"
     ]
   },
   "required_federation_files": [
