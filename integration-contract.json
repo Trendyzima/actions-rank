@@ -1,5 +1,5 @@
 {
-  "contract_version": 55,
+  "contract_version": 56,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -166,7 +166,9 @@
     "tool/test_federated_media_ingestion.mjs",
     "docs/FEDIVERSE_MEDIA_INGESTION.md",
     "tool/test_federated_media_import_ui.mjs",
-    "tests/federated_media_import_jobs_test.py"
+    "tests/federated_media_import_jobs_test.py",
+    "docs/FEDERATION_INSTANCE_DISCOVERY.md",
+    "src/federation.tsx"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -245,7 +247,8 @@
       "npm run test:private-message-media-security",
       "npm run test:native-post-publishing",
       "npm run test:federated-media-ingestion",
-      "npm run test:federated-media-import-ui"
+      "npm run test:federated-media-import-ui",
+      "node --experimental-strip-types tool/test_federation_security.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -284,7 +287,8 @@
       "20261212_blogger_mail2blogger.sql",
       "20261212_blogger_mail2blogger_job_columns.sql",
       "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0",
-      "npm run test:blogger-media-picker"
+      "npm run test:blogger-media-picker",
+      "/api/federation/instances?domain=mastodon.social"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -547,7 +551,14 @@
       "safeRemoteUrl",
       "private, no-store",
       "parentReplyId?: string",
-      "inReplyTo: directParentObjectId"
+      "inReplyTo: directParentObjectId",
+      "path === \"/api/federation/instances\"",
+      "export async function discoverFederationInstance",
+      "base+\"api/v2/instance\"",
+      "base+\".well-known/nodeinfo\"",
+      "base+\"api/v1/instance/peers\"",
+      "isPublicFederationDomain",
+      "federation-instance-discovery:"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1255,6 +1266,11 @@
       "copied link",
       "text-only direct messaging",
       "The public `POST /api/media/upload` route is the authenticated Mail2Blogger image-ingestion path for public surfaces only"
+    ],
+    "src/federation.tsx": [
+      "federation-instance-discovery",
+      "Discover Mastodon & Fediverse instances",
+      "Discover instance"
     ]
   },
   "required_scaling_files": [
