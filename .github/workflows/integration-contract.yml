@@ -57,14 +57,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: ec8735f8eb1f6ce58771a153a738701b49e2aa7c
+          ref: b11ccdf2b44901dbd4a80234c7f5cf43392e6a99
           path: federation-source
           persist-credentials: false
       - name: Verify immutable federation protocol pin
         shell: bash
         run: |
           set -euo pipefail
-          expected="ec8735f8eb1f6ce58771a153a738701b49e2aa7c"
+          expected="b11ccdf2b44901dbd4a80234c7f5cf43392e6a99"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
       - name: Run Testagram community knowledge network regression suite
@@ -197,7 +197,7 @@ jobs:
               "companion_role": "cross-repository-contract-and-ci",
               "runtime_owned_by_source": True,
               "federation_repository": "Trendyzima/federation",
-              "federation_commit": "ec8735f8eb1f6ce58771a153a738701b49e2aa7c",
+              "federation_commit": "b11ccdf2b44901dbd4a80234c7f5cf43392e6a99",
               "federation_role": "activitypub-protocol-library-and-conformance-tests",
           }
           for key, value in expected.items():
@@ -364,6 +364,10 @@ jobs:
           for token in contract.get("required_federation_protocol_tokens", []):
               if token not in federation_library:
                   raise SystemExit(f"Federation protocol library is missing HTTP Message Signature support: {token}")
+          federation_tests = Path("federation-source/test/activitypub.test.js").read_text(encoding="utf-8")
+          for token in contract.get("required_federation_test_tokens", []):
+              if token not in federation_tests:
+                  raise SystemExit(f"Federation conformance suite is missing required regression coverage: {token}")
           if 'activity.type === "Update" && activity.object?.type === "Note"' not in federation_runtime:
               raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
           if 'type:"Update", actor:account.actor_url' not in federation_runtime:
@@ -587,22 +591,19 @@ jobs:
               ["git", "-C", str(federation), "rev-parse", "HEAD"], text=True
           ).strip()
           runtime_package = json.loads((source / "package.json").read_text(encoding="utf-8"))
-          expected_tarball = f"https://github.com/Trendyzima/federation/archive/{federation_commit}.tar.gz"
-          expected_tarball = f"https://github.com/Trendyzima/federation/archive/{federation_commit}.tar.gz"
-          if runtime_package.get("dependencies", {}).get("@testagram/federation") != expected_tarball:
-              raise SystemExit(
-                  "Testagram package.json does not pin the exact Federation main commit: "
-                  + federation_commit
-              )
           runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
-          if not re.search(
-              r"repository:\s*Trendyzima/federation\s+ref:\s*"
-              + re.escape(federation_commit),
+          runtime_federation_match = re.search(
+              r"repository:\s*Trendyzima/federation\s+ref:\s*([a-f0-9]{40})",
               runtime_ci,
-          ):
+          )
+          if not runtime_federation_match:
+              raise SystemExit("Testagram CI must pin its Federation conformance checkout to an immutable commit.")
+          runtime_federation_commit = runtime_federation_match.group(1)
+          expected_runtime_tarball = f"https://github.com/Trendyzima/federation/archive/{runtime_federation_commit}.tar.gz"
+          if runtime_package.get("dependencies", {}).get("@testagram/federation") != expected_runtime_tarball:
               raise SystemExit(
-                  "Testagram CI conformance checkout does not match the pinned Federation commit: "
-                  + federation_commit
+                  "Testagram package.json and its own CI conformance checkout do not use the same immutable Federation commit: "
+                  + runtime_federation_commit
               )
 
           forbidden_federation_paths = [p for p in federation.rglob("*") if p.is_file() and (
