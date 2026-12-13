@@ -750,7 +750,9 @@
       "The YouTube connection changed during synchronization",
       "INSERT OR IGNORE INTO youtube_sync_state(user_id) VALUES(?)",
       "bind(result.nextPageToken,result.nextPageToken?crawlStartedAt:null,account.user_id)",
-      "A different YouTube channel was connected during synchronization."
+      "A different YouTube channel was connected during synchronization.",
+      "SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?",
+      "youtube=channel_already_linked"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1439,7 +1441,9 @@
     "tool/test_youtube_source_sync.mjs": [
       "manual and scheduled YouTube synchronization use expiring leases and recheck connection state",
       "assert.ok(migration.includes(\"lease_until TEXT\"))",
-      "assert.ok(schema.includes(\"lease_until TEXT\"))"
+      "assert.ok(schema.includes(\"lease_until TEXT\"))",
+      "\"SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?\"",
+      "\"youtube=channel_already_linked\""
     ],
     "wrangler.toml": [
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
