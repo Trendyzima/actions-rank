@@ -127,3 +127,6 @@ The Federation repository keeps ActivityPub actor identity rooted in the Testagr
 ## YouTube source contract (v70)
 
 YouTube is an external source, not a Testagram media host. The authoritative Worker owns OAuth, channel ownership, encrypted tokens, D1 metadata, bounded synchronization, member pause/exclude/disconnect controls, policy retention and feed serialization. This repository owns the cross-repository contract and source-aware indexing/ranking rules only: canonical video URL deduplication, provider/source diversity, visibility and embeddability eligibility, and quality checks. Federation may serialize a public ActivityStreams Video object with the canonical YouTube watch URL and Testagram actor attribution; it must not expose copied media bytes or a substitute content URL. Blogger remains the permanent host for Testagram-authored media. No second runtime, database or credentials are introduced.
+
+
+The source-ranker contract checks that the first page contains a balanced 35/35 Blogger/YouTube mix while preserving the remaining eligible videos for later pages.
