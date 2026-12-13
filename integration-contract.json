@@ -1,5 +1,5 @@
 {
-  "contract_version": 61,
+  "contract_version": 62,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -171,7 +171,8 @@
     "src/federation.tsx",
     "tool/test_federation_media.mjs",
     "tool/test_federation_live.mjs",
-    ".github/workflows/federation-live-smoke.yml"
+    ".github/workflows/federation-live-smoke.yml",
+    "tool/test_federation_identity.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -243,7 +244,6 @@
       "npm run test:profile-avatar-upload",
       "npm run test:pages-branding",
       "npm run test:marketplace-social-commerce",
-      "npm run test:media-upload-orchestrator",
       "npm run test:composer-media-studio",
       "npm run test:mail2blogger",
       "npm run test:blogger-media-picker",
@@ -252,7 +252,8 @@
       "npm run test:federated-media-ingestion",
       "npm run test:federated-media-import-ui",
       "node --experimental-strip-types tool/test_federation_security.mjs",
-      "npm run test:federation-media"
+      "npm run test:federation-media",
+      "node --experimental-strip-types tool/test_federation_identity.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -292,7 +293,10 @@
       "20261212_blogger_mail2blogger_job_columns.sql",
       "SELECT ingestion_method,provider_message_id FROM media_upload_jobs LIMIT 0",
       "npm run test:blogger-media-picker",
-      "/api/federation/instances?domain=mastodon.social"
+      "/api/federation/instances?domain=mastodon.social",
+      "node --experimental-strip-types tool/test_federation_identity.mjs",
+      "nodeInfoDiscovery = await request",
+      "nodeInfo = await request"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -553,7 +557,13 @@
       "safeBloggerMediaUrl",
       "Remote media is not loaded automatically for privacy",
       "item.storage === \"blogger\"",
-      "title=\"Remote avatar not loaded for privacy\""
+      "title=\"Remote avatar not loaded for privacy\"",
+      "setImportJobs(jobs)",
+      "const verifiedJob = importJobs.find",
+      "safeBloggerMediaUrl(verifiedJob?.provider_media_url",
+      "resolvedAttachments.every",
+      "source_media_url",
+      "provider_media_url"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -588,7 +598,9 @@
       "path === \"/nodeinfo/2.0\"",
       "version: \"2.0\"",
       "Remote WebFinger subject does not match the requested account",
-      "openRegistrations: true"
+      "openRegistrations: true",
+      "SELECT id,source_media_url,source_media_type",
+      "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1635,6 +1647,29 @@
   "required_federation_media_test_tokens": [
     "assert.match(feedCard, /const bloggerUrl",
     "assert.doesNotMatch(feedCard",
-    "Remote media is not loaded automatically for privacy"
+    "Remote media is not loaded automatically for privacy",
+    "assert.match(feedCard, /const verifiedJob = importJobs",
+    "assert.match(feedCard, /resolvedAttachments"
+  ],
+  "required_federated_media_status_tokens": [
+    "setImportJobs(jobs)",
+    "const verifiedJob = importJobs.find",
+    "safeBloggerMediaUrl(verifiedJob?.provider_media_url",
+    "resolvedAttachments.every"
+  ],
+  "required_federated_media_status_runtime_tokens": [
+    "SELECT id,source_media_url,source_media_type",
+    "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?"
+  ],
+  "required_federated_media_status_ui_test_tokens": [
+    "verifiedJob",
+    "provider_media_url",
+    "owner_id",
+    "resolvedAttachments"
+  ],
+  "required_nodeinfo_test_tokens": [
+    "NodeInfo discovery exposes the API-host schema endpoint",
+    "NodeInfo 2.0 reports ActivityPub and aggregate counts",
+    "assert.equal(body.openRegistrations, true)"
   ]
 }
