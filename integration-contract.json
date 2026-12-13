@@ -717,7 +717,14 @@
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
       "syncConnectedYouTubeSources(e)",
-      "metadata_refreshed_at<datetime('now','-30 days')"
+      "metadata_refreshed_at<datetime('now','-30 days')",
+      "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
+      "checkedVideoIds",
+      "unavailableIds",
+      "DELETE FROM youtube_public_videos WHERE owner_id=? AND video_id=?",
+      "YOUTUBE_PUBLIC_FEED_ENABLED===\"true\"",
+      "metadata_refreshed_at>=datetime('now','-30 days') AND ?='true'",
+      "invalidateBloggerPublicPostsCache"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1397,14 +1404,21 @@
       "playlistItems",
       "videos",
       "privacyStatus !== \"public\"",
-      "canonicalUrl"
+      "canonicalUrl",
+      "status.embeddable !== true",
+      "checkedVideoIds",
+      "2 * 1024 * 1024",
+      "i.ytimg.com"
     ],
     "tool/test_youtube_source_sync.mjs": [
       "normalization preserves original metadata",
       "Worker exposes owner-scoped OAuth",
       "both existing public post and video endpoints",
       "D1 stores metadata and encrypted credentials",
-      "existing account panel offers YouTube connection"
+      "existing account panel offers YouTube connection",
+      "checkedVideoIds",
+      "YOUTUBE_PUBLIC_FEED_ENABLED",
+      "unavailableIds"
     ],
     "wrangler.toml": [
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
