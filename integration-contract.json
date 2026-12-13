@@ -1364,7 +1364,8 @@
     "referrerPolicy=\"no-referrer\""
   ],
   "required_federation_runtime_tokens": [
-    "url:a.url,storage:\"remote-reference\""
+    "storage:\"remote-reference\",importRequired:true",
+    "applyVerifiedImportedMedia"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
