@@ -2023,5 +2023,5 @@
       "stale_runs_must_not_delete_new_channel_metadata": true
     }
   },
-  "validation_source_branch": "feat/youtube-source-federation-20261213"
+  "validation_source_branch": "feature/competitive-social-capabilities-20261214"
 }
