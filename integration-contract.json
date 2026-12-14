@@ -1,5 +1,5 @@
 {
-  "contract_version": 72,
+  "contract_version": 73,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1719,7 +1719,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "b3b7a509ed9459e7314a0bf661475018e7340f49",
+  "federation_commit": "267f813d9eecbdbd35b85531eb9921a58daa3cc2",
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
