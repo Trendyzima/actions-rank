@@ -549,7 +549,6 @@
       "Math.floor(Date.now()/120000)",
       "syncVisibleMixWindow",
       "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
-      "import \"./moderation-center.css\";",
       "page!==\"moderation\"",
       "if(route.page===\"saved\")setView(\"saved\")",
       "React.useState<FeedView>(()=>{const initialRoute=pageFromHash();return initialRoute===\"saved\"?\"saved\":initialRoute===\"videos\"||initialRoute===\"media\"?\"media\":\"latest\"})",
@@ -1324,7 +1323,8 @@
       "reviewReport(report, \"dismissed\")",
       "reviewSeller(seller, \"approved\")",
       "reviewSeller(seller, \"rejected\")",
-      "Content visibility changes are applied only to target types supported"
+      "Content visibility changes are applied only to target types supported",
+      "import \"./moderation-center.css\";"
     ],
     "src/moderation-center.css": [
       ".moderation-center",
