@@ -68,14 +68,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: 6e85d07783a17efc3ca58505f5aea3c36b1e7515
+          ref: d15355825e2d49a8cae8e683864e0c33e734433e
           path: federation-source
           persist-credentials: false
       - name: Verify immutable federation protocol pin
         shell: bash
         run: |
           set -euo pipefail
-          expected="6e85d07783a17efc3ca58505f5aea3c36b1e7515"
+          expected="d15355825e2d49a8cae8e683864e0c33e734433e"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
       - name: Run Testagram community knowledge network regression suite
@@ -217,7 +217,7 @@ jobs:
               "companion_role": "cross-repository-contract-and-ci",
               "runtime_owned_by_source": True,
               "federation_repository": "Trendyzima/federation",
-              "federation_commit": "6e85d07783a17efc3ca58505f5aea3c36b1e7515",
+              "federation_commit": "d15355825e2d49a8cae8e683864e0c33e734433e",
               "federation_role": "activitypub-protocol-library-and-conformance-tests",
           }
           for key, value in expected.items():
