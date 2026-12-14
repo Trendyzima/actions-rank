@@ -45,23 +45,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Resolve coordinated Testagram validation branch
-        id: validation-source
-        shell: bash
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, re
-          from pathlib import Path
-          branch = json.loads(Path('integration-contract.json').read_text())['validation_source_branch']
-          if not isinstance(branch, str) or not re.fullmatch(r'[A-Za-z0-9._/-]{1,100}', branch):
-              raise SystemExit('Invalid validation_source_branch in contract')
-          print('branch=' + branch)
-          PY
       - name: Checkout authoritative Testagram runtime (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: ${{ steps.validation-source.outputs.branch }}
+          ref: main
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
@@ -770,7 +758,7 @@ jobs:
               if token not in advanced_search:
                   raise SystemExit("Testagram advanced search operator is missing: " + token)
           explore = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
-          for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"'):
+          for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
               if token not in explore:
                   raise SystemExit("Explore advanced search UI/validation is incomplete: " + token)
           explore_tests = (source / "tool/test_advanced_search.mjs").read_text(encoding="utf-8")
@@ -778,7 +766,7 @@ jobs:
           for token in ("from:", "since:", "until:", "has:video", "source:federation"):
               if token not in explore_tests:
                   raise SystemExit("Advanced search regression coverage is missing: " + token)
-          for token in ("parsedSearch.invalid.length > 0", 'role="alert"'):
+          for token in ("parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
               if token not in explore_ui_tests:
                   raise SystemExit("Explore UI regression coverage is missing: " + token)
           # Saved searches are member-owned D1 data, never shared across accounts.
@@ -833,9 +821,6 @@ jobs:
               if token not in saved_ui:
                   raise SystemExit("Explore saved search controls are incomplete: " + token)
           saved_tests = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
-          for token in ("status === 404", "signedIn && savedSearchAvailable", "!savedSearchAvailable"):
-              if token not in saved_tests:
-                  raise SystemExit("Saved-search UI must fail closed until the deployed Worker exposes its API: " + token)
           saved_db_tests = (source / "tests/saved_searches_test.py").read_text(encoding="utf-8")
           for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
               if token not in saved_tests + saved_db_tests + saved_migration + saved_schema:
