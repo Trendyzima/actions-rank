@@ -149,6 +149,39 @@ jobs:
       - name: Run lazy direct-message center regression
         working-directory: testagram-source
         run: npm run test:direct-message-center
+      - name: Enforce text-only private-message contract
+        working-directory: testagram-source
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          component = Path("src/direct-messages.tsx").read_text(encoding="utf-8")
+          worker = Path("worker/index.ts").read_text(encoding="utf-8")
+          schema = Path("worker/schema.sql").read_text(encoding="utf-8")
+          package = json.loads(Path("package.json").read_text(encoding="utf-8"))
+
+          forbidden_ui = ("MessageMedia", "mediaPickerOpen", "selectedMediaIds", "mediaAssetIds", "dm-media-picker")
+          forbidden_runtime = ("direct_message_media", "direct-message-media", "/api/direct-message-media", "/api/direct-messages/media")
+          for token in forbidden_ui:
+              if token in component:
+                  raise SystemExit("Private messages must remain text-only; forbidden UI marker: " + token)
+          for token in forbidden_runtime:
+              if token in worker or token in schema:
+                  raise SystemExit("Private messages must remain text-only; forbidden persistence/API marker: " + token)
+
+          scripts = package.get("scripts", {})
+          dm_script = scripts.get("test:direct-message-center", "")
+          if "test_direct_message_media" in dm_script or "direct_message_media_test" in dm_script:
+              raise SystemExit("DM media tests must not be wired into the text-only message suite.")
+          if "db:migrate-direct-message-media" in scripts:
+              raise SystemExit("Unsafe DM media migration must not be exposed as a release script.")
+          for forbidden_path in ("tool/test_direct_message_media.mjs", "tests/direct_message_media_test.py", "worker/migrations/20261212_direct_message_media.sql"):
+              if Path(forbidden_path).exists():
+                  raise SystemExit("Unsafe DM media implementation file is present: " + forbidden_path)
+
+          print("Text-only private-message contract passed: no media UI, API, persistence, migration or media-specific test wiring.")
+          PY
       - name: Run exposure-aware feed session regression
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_feed_session.mjs
