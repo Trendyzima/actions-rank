@@ -38,7 +38,7 @@ Version 46 adds `worker/publishing.ts` to the required authoritative runtime inv
 
 ## Purpose
 
-The federation protocol checkout is immutable and must match the current immutable Federation main commit `267f813d9eecbdbd35b85531eb9921a58daa3cc2`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
+The federation protocol checkout is immutable and must match the current immutable Federation main commit `21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3`. Testagram CI and Actions Rank CI use the same federation commit so protocol conformance cannot drift independently between the three repositories.
 
 Actions Rank is Testagram's cross-repository integration contract and CI guard; scheduled editorial execution remains in the authoritative Testagram repository. The Testagram runtime is fused into `Trendyzima/blogger-and-GitHub-`. This repository is not a second publisher or production service.
 
@@ -339,7 +339,7 @@ The authoritative Testagram frontend owns a complete sectioned `APP_NAV_ITEMS` r
 
 ## Immutable Testagram actor URL protocol builder alignment (contract version 73)
 
-The main Worker owns immutable `/ap/actors/{userId}` identities. The pinned Federation package accepts an explicit canonical same-origin `actorUrl` for Actor, Note, Create, Follow, Accept, Undo, Like and Announce serialization; it rejects cross-origin and query/fragment identity aliases. The Worker passes its stored actor URL directly into the builders, so initial Create and subsequent Update activities preserve one actor and Note identity. The runtime dependency, CI checkout, release preflight and this companion contract all pin Federation commit `267f813d9eecbdbd35b85531eb9921a58daa3cc2`.
+The main Worker owns immutable `/ap/actors/{userId}` identities. The pinned Federation package accepts an explicit canonical same-origin `actorUrl` for Actor, Note, Create, Follow, Accept, Undo, Like and Announce serialization; it rejects cross-origin and query/fragment identity aliases. The Worker passes its stored actor URL directly into the builders, so initial Create and subsequent Update activities preserve one actor and Note identity. The runtime dependency, CI checkout, release preflight and this companion contract all pin Federation commit `21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3`.
 
 ## Federation protocol origin and RFC9421 canonicalization (contract version 58)
 
