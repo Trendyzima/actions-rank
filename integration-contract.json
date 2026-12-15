@@ -1735,7 +1735,10 @@
       "removeLocalMedia(item.id);if(result.privacyStatus",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "Blogger is the primary video destination.",
-      "Upload with Blogger’s native player"
+      "Upload with Blogger’s native player",
+      "Blogger-native video upload is the primary composer destination with YouTube optional",
+      "YouTube is an optional secondary destination.",
+      "<details className=\"compose-youtube-secondary\"><summary>Use YouTube instead (optional)</summary>"
     ],
     "tool/test_video_experience.mjs": [
       "YouTube and Blogger are both first-class player providers in the same feed renderer",
