@@ -1724,6 +1724,11 @@
     "validateActivityPubTags(object.tag)"
   ],
   "federation_commit": "21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3",
+  "federation_signature_profile": {
+    "algorithms": ["rsa-v1_5-sha256", "ed25519"],
+    "authorized_fetch_get": "sign @method and @target-uri; Content-Digest is optional",
+    "activity_delivery_post": "sign and verify Content-Digest against the request body"
+  },
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
