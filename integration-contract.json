@@ -635,7 +635,11 @@
       "className=\"sidebar-community-card\"",
       "YouTubeVideoUploader",
       "purpose=\"Profile cover image\" mediaType=\"image\"",
-      "coverMediaAssetId:profileCoverMediaAssetId||undefined"
+      "coverMediaAssetId:profileCoverMediaAssetId||undefined",
+      "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
+      "setPublishAfterUpload(true)",
+      "result.privacyStatus!==\"public\"||!result.listedInPublicFeed",
+      "if(videoUrl&&!youtubeVideoEmbed)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -835,7 +839,10 @@
       "p===\"/api/youtube/uploads\"&&r.method===\"POST\"",
       "p.startsWith(\"/api/youtube/uploads/\")&&p.endsWith(\"/chunk\")&&r.method===\"PUT\"",
       "p===\"/api/youtube/status\"&&r.method===\"GET\"",
-      "WHERE id=? AND owner_id=?"
+      "WHERE id=? AND owner_id=?",
+      "extractYouTubeVideoIds(b.content)",
+      "JOIN youtube_connections c ON c.user_id=v.owner_id AND c.channel_id=v.channel_id",
+      "v.is_testagram_upload=1"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1640,7 +1647,16 @@
     "tool/test_youtube_resumable_upload.mjs": [
       "resumable session URL is restricted",
       "video verification fails closed",
-      "verified public media requires processed"
+      "verified public media requires processed",
+      "verified YouTube videos can be embedded in a member-owned Blogger post",
+      "Blogger Worker verifies YouTube video ownership",
+      "successful public YouTube upload is carried into the Blogger composer"
+    ],
+    "worker/publishing.ts": [
+      "isSafeYouTubeEmbedUrl",
+      "extractYouTubeVideoIds",
+      "YouTube embeds are provider-owned references",
+      "isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)"
     ]
   },
   "required_scaling_files": [
