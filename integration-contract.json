@@ -1,5 +1,5 @@
 {
-  "contract_version": 76,
+  "contract_version": 77,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -642,7 +642,12 @@
       "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
       "setPublishAfterUpload(true)",
       "result.privacyStatus!==\"public\"||!result.listedInPublicFeed",
-      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))"
+      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))",
+      "customAvatarUrl?:string",
+      "setProfileAvatarUrl(accountUser.customAvatarUrl||\"\")",
+      "clearAvatar:profileAvatarCleared,clearCover:profileCoverCleared",
+      "setProfileAvatarCleared(true)",
+      "setProfileCoverCleared(true)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -850,7 +855,13 @@
       "fileFingerprint:job.file_fingerprint||\"\"",
       "mimeType:job.mime_type",
       "prior.file_fingerprint!==fileFingerprint",
-      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)"
+      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)",
+      "clearAvatar?:boolean;clearCover?:boolean",
+      "b.clearAvatar?null:await resolveOwnedProfileImage",
+      "b.clearCover?null:await resolveOwnedProfileImage",
+      "Choose a profile image or clear it, not both.",
+      "customAvatarUrl:profile?.profile_avatar_url||\"\"",
+      "statements.push(e.DB.prepare(\"DELETE FROM member_profile_branding"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1395,7 +1406,10 @@
       "rotateBloggerMediaIdempotencyKeyFromMetadata",
       "fileMetadata",
       "owned, verified Blogger-hosted asset",
-      "Choose a non-empty video file."
+      "Choose a non-empty video file.",
+      "postBloggerImageForm",
+      "xhr.upload.onprogress",
+      "phase:\"uploading\""
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
@@ -1406,7 +1420,9 @@
     "tool/test-profile-avatar-upload.mjs": [
       "profile studio supports member-owned Blogger avatar and cover uploads end to end",
       "coverMediaAssetId",
-      "Profile cover image"
+      "Profile cover image",
+      "setProfileAvatarCleared(true)",
+      "setProfileCoverCleared(true)"
     ],
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
@@ -1474,7 +1490,9 @@
       "deliveryMode===\"blogger_editor\"",
       "image/jpeg,image/png,image/gif",
       "12*1024*1024",
-      "onSelect(asset)"
+      "onSelect(asset)",
+      "progress.phase===\"uploading\"",
+      "aria-label=\"Photo upload progress\""
     ],
     "tool/test-blogger-media-picker.mjs": [
       "shared picker uses the common Blogger preparation and verification contract",
@@ -1666,6 +1684,10 @@
       "extractYouTubeVideoIds",
       "YouTube embeds are provider-owned references",
       "if (!isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)) return false;"
+    ],
+    "tool/test_composer_media_studio.mjs": [
+      "xhr.upload.onprogress",
+      "aria-label=\"Photo upload progress\""
     ]
   },
   "required_scaling_files": [
