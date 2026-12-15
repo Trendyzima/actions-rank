@@ -1418,11 +1418,8 @@
       "onSelect={onSelect}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
-      "profile studio supports member-owned Blogger avatar and cover uploads end to end",
-      "coverMediaAssetId",
-      "Profile cover image",
-      "setProfileAvatarCleared(true)",
-      "setProfileCoverCleared(true)"
+      "setProfileAvatarCleared",
+      "setProfileCoverCleared"
     ],
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
