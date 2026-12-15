@@ -1,5 +1,5 @@
 {
-  "contract_version": 78,
+  "contract_version": 79,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -652,7 +652,10 @@
       "onProgress:progress=>setMediaUploadProgress",
       "Post photo upload progress",
       "removeLocalMedia(item.id);if(result.privacyStatus",
-      "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress"
+      "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
+      "testagram:profile-updated",
+      "void refreshNotifications()",
+      "setPosts(items=>items.map(post=>post.authorUrl==="
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -733,7 +736,10 @@
       "status='verified',provider_media_url=?",
       "JOIN media_assets a ON a.owner_id=j.owner_id AND a.blog_id=j.blog_id AND a.media_url=j.provider_media_url",
       "assetMime===\"video/x-blogger-embed\"",
-      "sourceMime.startsWith(\"video/\")"
+      "sourceMime.startsWith(\"video/\")",
+      "publishLocalActorProfileUpdate",
+      "type:\"Update\"",
+      "caches.default.delete(publicDiscoveryCacheKey"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -866,7 +872,10 @@
       "b.clearCover?null:await resolveOwnedProfileImage",
       "Choose a profile image or clear it, not both.",
       "customAvatarUrl:profile?.profile_avatar_url||\"\"",
-      "statements.push(e.DB.prepare(\"DELETE FROM member_profile_branding"
+      "statements.push(e.DB.prepare(\"DELETE FROM member_profile_branding",
+      "publishLocalActorProfileUpdate(e,me.id)",
+      "federationActorUpdateQueued",
+      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1047,7 +1056,10 @@
       "member-profile-featured",
       "navigator.share",
       "Search profile posts",
-      "Filter profile content"
+      "Filter profile content",
+      "testagram:profile-updated",
+      "profileRefreshKey",
+      "setConnections(items=>items.map(item=>item.id===userId?"
     ],
     "worker/migrations/20261208_social_action_counts.sql": [
       "idx_saved_posts_post",
@@ -2145,5 +2157,14 @@
       "stale_runs_must_not_delete_new_channel_metadata": true
     }
   },
-  "validation_source_branch": "main"
+  "validation_source_branch": "main",
+  "profile_avatar_sync_policy": {
+    "owner": "Trendyzima/blogger-and-GitHub-",
+    "canonical_field": "avatar_url",
+    "persistence": "member_profile_branding.avatar_url with users.avatar_url fallback",
+    "local_sync": "testagram:profile-updated updates mounted member directory, profile, feed, comment, reply, notification, message and muted-user views; stale API snapshots are refreshed",
+    "api_projection": "All Worker member avatar projections prefer member_profile_branding.avatar_url over users.avatar_url",
+    "federation": "Successful profile saves publish an ActivityPub Update with the current actor icon and invalidate known actor-document cache variants",
+    "ranking": "Avatar URLs are presentation metadata only and must never influence ranking"
+  }
 }
