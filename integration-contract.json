@@ -655,7 +655,7 @@
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "testagram:profile-updated",
       "void refreshNotifications()",
-      "setPosts(items=>items.map(post=>post.authorUrl===(detail.profileUrl||accountUser.profileUrl)?"
+      "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
