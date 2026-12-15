@@ -474,7 +474,6 @@
       "React.lazy(()=>import(\"./home-discovery\")",
       "React.lazy(()=>import(\"./federation\")",
       "React.lazy(()=>import(\"./product-experience\")",
-      "maxPerSource:6",
       "sourceKey:entry.source",
       "geminiFeedTopics[feedAiKey(\"blogger\",post.id)]",
       "geminiFeedTopics[feedAiKey(\"federation\",post.url)]",
@@ -661,10 +660,7 @@
       "void refreshNotifications()",
       "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?",
       "Upload with Blogger’s native player",
-      "Both providers are supported in the unified video feed on Android and desktop.",
       "<AutoplayVideo immersive src={p.video||\"\"}",
-      "embed=\"https://www.youtube-nocookie.com/embed/\"",
-      "host===\"www.blogger.com\"&&u.pathname===\"/video.g\"&&u.searchParams.has(\"token\")",
       "Blogger is the primary video destination.",
       "<details className=\"compose-youtube-secondary\">",
       "Use YouTube instead (optional)"
@@ -1742,6 +1738,12 @@
     "tool/test_video_experience.mjs": [
       "YouTube and Blogger are both first-class player providers in the same feed renderer",
       "Blogger native video.g embeds request muted inline autoplay only while visible and preserve their signed token"
+    ],
+    "src/video-embed.ts": [
+      "host===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
+      "url.searchParams.get(\"token\")",
+      "new URLSearchParams({token})",
+      "provider:\"Blogger\""
     ]
   },
   "required_scaling_files": [
