@@ -1734,7 +1734,7 @@
       "Post photo upload progress",
       "removeLocalMedia(item.id);if(result.privacyStatus",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
-      "Blogger-native video upload is a first-class composer destination alongside YouTube",
+      "Blogger is the primary video destination.",
       "Upload with Blogger’s native player"
     ],
     "tool/test_video_experience.mjs": [
