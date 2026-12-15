@@ -200,7 +200,8 @@
     "tool/test_youtube_resumable_upload.mjs",
     "src/youtube-file-fingerprint.ts",
     "worker/migrations/20261215_youtube_upload_file_fingerprint.sql",
-    "worker/migrations/20261215_youtube_upload_made_for_kids.sql"
+    "worker/migrations/20261215_youtube_upload_made_for_kids.sql",
+    "src/blogger-video.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -948,11 +949,12 @@
       "youtube-nocookie.com",
       "parseFeedEntries",
       "bloggerVideoDeliveryUrl",
-      "BLOG_video_class",
+      "hasBloggerNativeVideoMarkup",
       "/api/public/blogger-video?postKey=",
       "url.pathname===\"/video.g\"",
       "entry.provider===\"youtube\"",
-      "entry.provider===\"blogger\""
+      "entry.provider===\"blogger\"",
+      "isBloggerNativeVideoUrl"
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
@@ -1751,6 +1753,13 @@
       "url.searchParams.get(\"token\")",
       "new URLSearchParams({token})",
       "provider:\"Blogger\""
+    ],
+    "src/blogger-video.ts": [
+      "hasBloggerNativeVideoMarkup",
+      "isBloggerNativeVideoUrl",
+      "extractBloggerNativeVideoPlayerUrl",
+      "BLOG_video_class",
+      "b-hbp-video"
     ]
   },
   "required_scaling_files": [
