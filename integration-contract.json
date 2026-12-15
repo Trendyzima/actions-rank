@@ -794,6 +794,7 @@
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
       "syncConnectedYouTubeSources(e,dailyMaintenance)",
+      "https://www.youtube.com/embed/",
       "metadata_refreshed_at<datetime('now','-30 days')",
       "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
       "checkedVideoIds",
