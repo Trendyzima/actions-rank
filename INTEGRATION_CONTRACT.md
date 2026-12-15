@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 78**
+**Machine-readable contract version: 79**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -429,3 +429,11 @@ Version 76 additionally binds every saved upload-recovery key and status check t
 ## Version 78 — primary composer upload integration
 
 The primary post composer now reports photo byte-transfer progress for both manual upload and publish-time upload. Provider reconciliation and verified asset registration remain separate phases. Completing one member-owned YouTube video upload removes only that selected file, preserving other local media in the composer.
+
+## Canonical profile avatar synchronization (version 79)
+
+- The authoritative Testagram Worker is the only owner of avatar upload, member-owned Blogger verification, persistence and fallback resolution.
+- `member_profile_branding.avatar_url` is the canonical custom image; every member-generated Worker response must prefer it over `users.avatar_url`.
+- After a successful profile save, mounted first-party views refresh through the `testagram:profile-updated` event and authoritative API revalidation.
+- The Worker publishes an ActivityPub actor `Update` with the current icon to accepted followers and invalidates known actor-document cache variants. Stable actor IDs and signing keys remain unchanged.
+- Avatar URLs are presentation metadata only and are never ranking signals.
