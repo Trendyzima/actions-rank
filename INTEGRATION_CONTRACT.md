@@ -1,3 +1,11 @@
+## Version 84 — direct Blogger CDN video delivery and native token privacy
+
+- Direct Blogger-hosted video files are assigned to the browser's native video element using the validated original HTTPS Blogger CDN URL. The feed must not rewrite them to a Worker proxy or redirect endpoint.
+- The browser requests video bytes, byte ranges, seeks and buffering directly from the creator's Blogger CDN. The Worker is control-plane only for feed discovery, creator/post ownership checks and native `video.g` token resolution; it never relays video bytes.
+- Blogger's opaque `video.g?token=` player remains in Blogger's native iframe with Blogger-owned controls. Token-bearing resolution responses must use `no-store` and must never enter Worker Cache API or CDN edge caches.
+- The legacy registered-media redirect endpoint may remain only for compatibility with older references; new feed entries must not depend on it.
+- Testagram CI and this contract require the direct-CDN parser regression, native token no-store regression, Blogger video discovery regression, and real Android/desktop provider acceptance to remain separate.
+
 # Actions Rank integration contract
 
 **Machine-readable contract version: 83**
