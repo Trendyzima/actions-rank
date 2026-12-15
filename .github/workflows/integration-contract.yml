@@ -421,7 +421,7 @@ jobs:
           print("Verified one feature directory for all ordinary users, moderator-only controls, and anonymous public discovery ranking.")
           
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
-          version_match = re.search(r"Machine-readable contract version:\\s*(\\d+)", contract_doc)
+          version_match = re.search(r"Machine-readable contract version:\s*(\d+)", contract_doc)
           document_version = int(version_match.group(1)) if version_match else None
           if document_version != contract["contract_version"]:
               raise SystemExit(f"INTEGRATION_CONTRACT.md version mismatch: JSON={contract['contract_version']}, document={document_version}, path={Path.cwd() / 'INTEGRATION_CONTRACT.md'}")
