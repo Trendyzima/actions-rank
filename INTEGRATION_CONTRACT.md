@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 76**
+**Machine-readable contract version: 77**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -417,3 +417,10 @@ Version 75 binds member-owned YouTube resumable-upload recovery to a bounded-mem
 
 
 Version 76 additionally binds every saved upload-recovery key and status check to the selected MIME type. A same-content file selected with a different media type cannot silently resume a resumable provider session created under another content type; the Worker returns the persisted MIME declaration and the browser fails closed on a mismatch.
+
+
+## Version 77 — media transfer and profile image integrity
+
+- Direct photo uploads expose actual multipart byte-transfer progress separately from the later Blogger draft reconciliation and ownership verification phase.
+- Profile editing carries explicit avatar and cover clear intent. The Worker rejects conflicting set-and-clear requests, verifies selected assets belong to the signed-in member's Blogger media library, and persists profile details and avatar branding in one D1 batch.
+- The account response distinguishes the custom Testagram avatar from the Google sign-in fallback so restoring the connected photo cannot accidentally re-select the old custom image.
