@@ -1,5 +1,5 @@
 {
-  "contract_version": 77,
+  "contract_version": 78,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -647,7 +647,11 @@
       "setProfileAvatarUrl(accountUser.customAvatarUrl||\"\")",
       "clearAvatar:profileAvatarCleared,clearCover:profileCoverCleared",
       "setProfileAvatarCleared(true)",
-      "setProfileCoverCleared(true)"
+      "setProfileCoverCleared(true)",
+      "type BloggerMediaUploadProgress",
+      "onProgress:progress=>setMediaUploadProgress",
+      "Post photo upload progress",
+      "removeLocalMedia(item.id);if(result.privacyStatus"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1687,7 +1691,9 @@
     ],
     "tool/test_composer_media_studio.mjs": [
       "xhr.upload.onprogress",
-      "aria-label=\"Photo upload progress\""
+      "aria-label=\"Photo upload progress\"",
+      "Post photo upload progress",
+      "removeLocalMedia(item.id);if(result.privacyStatus"
     ]
   },
   "required_scaling_files": [
