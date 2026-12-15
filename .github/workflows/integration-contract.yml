@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'integration/federation-protocol-pin-20261215' && 'integration/federation-ed25519-get-signatures-20261215' || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'contract/member-owned-youtube-uploads-20261215' && 'feat/decentralized-media-composer-hardening' || github.event_name == 'pull_request' && github.head_ref == 'integration/federation-protocol-pin-20261215' && 'integration/federation-ed25519-get-signatures-20261215' || 'main' }}
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
@@ -262,6 +262,10 @@ jobs:
               "20261209_blogger_media_upload_jobs.sql",
               "media_upload_jobs",
               "npm run test:federation-runtime",
+              "npm run test:youtube-resumable-upload",
+              "20261215_youtube_resumable_uploads.sql",
+              "youtube_upload_jobs",
+              "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0",
           )
           deploy_contract = set(contract.get("required_runtime_features", {}).get(".github/workflows/deploy-worker.yml", []))
           missing_deploy_tokens = [token for token in required_deploy_tokens if token not in deploy_contract]
