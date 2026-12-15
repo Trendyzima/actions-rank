@@ -45,6 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # Blogger-first v83 PR validation intentionally targets the matching Main feature branch, never a guessed repository.
       - name: Checkout authoritative Testagram runtime (public read-only)
         uses: actions/checkout@v4
         with:
