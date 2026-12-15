@@ -1801,7 +1801,7 @@
     "blogger_is_backend_only": true,
     "user_facing_blogger_navigation": false,
     "post_quote_notification_profile_and_answer_links": "internal-testagram-navigation",
-    "video_delivery": "cloudflare-worker-byte-range-stream",
+    "video_delivery": "blogger-native-player-and-direct-blogger-cdn-byte-ranges;worker-validates-registered-media-and-returns-no-store-redirects",
     "reject_upstream_redirects": true
   },
   "required_social_discovery_tables": [
