@@ -621,7 +621,7 @@
       "const FeedDirectory=React.lazy(()=>import(\"./feed-directory\")",
       "const TrendingDiscovery=React.lazy(()=>import(\"./trending-discovery\")",
       "import \"./trending-discovery.css\";",
-      "page===\"explore\"&&<DeferredSectionBoundary><React.Suspense",
+      "page===\"explore\"&&<DeferredSectionBoundary sectionName=\"Explore Studio\"><React.Suspense",
       "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
       "className=\"sidebar-community-card\""
     ],
