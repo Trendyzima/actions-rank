@@ -342,7 +342,11 @@
       "npm run test:youtube-resumable-upload",
       "20261215_youtube_resumable_uploads.sql",
       "youtube_upload_jobs",
-      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0"
+      "20261215_youtube_upload_file_fingerprint.sql",
+      "20261215_youtube_upload_made_for_kids.sql",
+      "file_fingerprint",
+      "made_for_kids",
+      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
