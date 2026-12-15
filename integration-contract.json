@@ -1626,7 +1626,7 @@
       "sidebar-community-card"
     ],
     "src/YouTubeVideoUploader.tsx": [
-      "testagram:youtube-upload:v1:",
+      "testagram:youtube-upload:v2:",
       "credentials: \"include\"",
       "requestChunk",
       "uploadEnabled",
