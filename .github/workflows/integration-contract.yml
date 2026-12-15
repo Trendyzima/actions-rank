@@ -258,6 +258,14 @@ jobs:
               raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
           if contract["contract_version"] < 80:
               raise SystemExit("Actions Rank contract v80 is required for complete member-owned YouTube upload migration and schema verification.")
+          if contract["contract_version"] < 81:
+              raise SystemExit("Actions Rank contract v81 is required for dual-provider video publishing.")
+          dual_video = contract.get("dual_provider_video_policy", {})
+          if dual_video.get("providers") != ["blogger", "youtube"]:
+              raise SystemExit("Dual-provider video policy must preserve Blogger and YouTube as first-class providers.")
+          for field in ("ownership", "blogger_upload", "youtube_upload", "playback", "feed", "storage"):
+              if not isinstance(dual_video.get(field), str) or not dual_video[field].strip():
+                  raise SystemExit("Dual-provider video policy is incomplete: " + field)
           required_deploy_tokens = (
               "pagesData.pages.some(page => Number(page.is_following) !== 0)",
               "20261209_testagram_universal_identity.sql",
