@@ -668,7 +668,6 @@
     "src/organic-feed.ts": [
       "mixCommunityFeed",
       "mixWindow: number",
-      "2:1 source pattern rotates on each two-minute active refresh window",
       "isHttpsUrl"
     ],
     "src/federated-feed-card.tsx": [
