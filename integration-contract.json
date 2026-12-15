@@ -846,7 +846,11 @@
       "extractYouTubeVideoIds(b.content)",
       "JOIN youtube_connections c ON c.user_id=v.owner_id AND c.channel_id=v.channel_id",
       "v.is_testagram_upload=1",
-      "String(connection.granted_scopes||\"\").trim().split(\" \").filter(Boolean).includes(YOUTUBE_UPLOAD_SCOPE)"
+      "String(connection.granted_scopes||\"\").trim().split(\" \").filter(Boolean).includes(YOUTUBE_UPLOAD_SCOPE)",
+      "fileFingerprint:job.file_fingerprint||\"\"",
+      "mimeType:job.mime_type",
+      "prior.file_fingerprint!==fileFingerprint",
+      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
