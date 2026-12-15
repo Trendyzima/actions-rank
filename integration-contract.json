@@ -1742,7 +1742,9 @@
     ],
     "tool/test_video_experience.mjs": [
       "YouTube and Blogger are both first-class player providers in the same feed renderer",
-      "Blogger native video.g embeds request muted inline autoplay only while visible and preserve their signed token"
+      "Blogger native video.g embeds preserve the signed token and use Blogger's documented native controls",
+      "only tokenized Blogger native player URLs may be embedded",
+      "do not apply undocumented YouTube-style playback parameters to Blogger"
     ],
     "src/video-embed.ts": [
       "host===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
