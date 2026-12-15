@@ -651,7 +651,8 @@
       "type BloggerMediaUploadProgress",
       "onProgress:progress=>setMediaUploadProgress",
       "Post photo upload progress",
-      "removeLocalMedia(item.id);if(result.privacyStatus"
+      "removeLocalMedia(item.id);if(result.privacyStatus",
+      "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1693,7 +1694,8 @@
       "xhr.upload.onprogress",
       "aria-label=\"Photo upload progress\"",
       "Post photo upload progress",
-      "removeLocalMedia(item.id);if(result.privacyStatus"
+      "removeLocalMedia(item.id);if(result.privacyStatus",
+      "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress"
     ]
   },
   "required_scaling_files": [
