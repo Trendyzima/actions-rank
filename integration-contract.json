@@ -1445,8 +1445,7 @@
       "Only verified Blogger assets can be published",
       "postBloggerImageForm",
       "xhr.upload.onprogress",
-      "xhr.send(form)",
-      "xhr.send(file"
+      "xhr.send(form)"
     ],
     "tests/community_discussions_test.py": [
       "Public Blogger media cannot be attached to private community discussions",
