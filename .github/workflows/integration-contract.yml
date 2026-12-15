@@ -254,10 +254,10 @@ jobs:
               raise SystemExit("Actions Rank contract v61 is required for live federation interoperability.")
           if contract["contract_version"] < 62:
               raise SystemExit("Actions Rank contract v62 is required for the signed federation lifecycle regression.")
-          if contract["contract_version"] < 63
-          if contract["contract_version"] < 80:
-              raise SystemExit("Actions Rank contract v80 is required for complete member-owned YouTube upload migration and schema verification."):
+          if contract["contract_version"] < 63:
               raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
+          if contract["contract_version"] < 80:
+              raise SystemExit("Actions Rank contract v80 is required for complete member-owned YouTube upload migration and schema verification.")
           required_deploy_tokens = (
               "pagesData.pages.some(page => Number(page.is_following) !== 0)",
               "20261209_testagram_universal_identity.sql",
