@@ -1621,10 +1621,11 @@
       "canonicalUrl: item.url",
       "maxPerSource: 35",
       "const rankedItems = ranked.map(entry => entry.item);",
-      "const firstPage: T[] = [];",
-      "return [...firstPage, ...rankedItems.filter((_, index) => !selected.has(index))];",
       "prioritizeBloggerVideos",
-      "four Blogger videos for each secondary-provider item"
+      "const first:T[]=[],selected=new Set<T>();",
+      "return [...first,...items.filter(item=>!selected.has(item))];",
+      "for(let slot=0;slot<4&&bloggerIndex<blogger.length&&first.length<limit;slot++)",
+      "Blogger is the primary creator publishing surface"
     ],
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
