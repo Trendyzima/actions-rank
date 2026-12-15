@@ -405,6 +405,7 @@ jobs:
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
           if f"**Machine-readable contract version: {contract['contract_version']}**" not in contract_doc:
               raise SystemExit("INTEGRATION_CONTRACT.md version does not match integration-contract.json")
+          print(f"Validated Actions Rank integration contract v{contract['contract_version']} against its human-readable specification.")
 
 
           profile_policy = contract.get("profile_identity_policy", {})
