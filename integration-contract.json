@@ -1,5 +1,5 @@
 {
-  "contract_version": 82,
+  "contract_version": 83,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -664,7 +664,10 @@
       "Both providers are supported in the unified video feed on Android and desktop.",
       "<AutoplayVideo immersive src={p.video||\"\"}",
       "embed=\"https://www.youtube-nocookie.com/embed/\"",
-      "host===\"www.blogger.com\"&&u.pathname===\"/video.g\"&&u.searchParams.has(\"token\")"
+      "host===\"www.blogger.com\"&&u.pathname===\"/video.g\"&&u.searchParams.has(\"token\")",
+      "Blogger is the primary video destination.",
+      "<details className=\"compose-youtube-secondary\">",
+      "Use YouTube instead (optional)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -884,7 +887,9 @@
       "statements.push(e.DB.prepare(\"DELETE FROM member_profile_branding",
       "publishLocalActorProfileUpdate(e,me.id)",
       "federationActorUpdateQueued",
-      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url"
+      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url",
+      "source_rank+MIN(youtube_total,CAST((source_rank-1)/4 AS INTEGER))",
+      "MIN(blogger_total,source_rank*4)+source_rank"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -1620,7 +1625,9 @@
       "maxPerSource: 35",
       "const rankedItems = ranked.map(entry => entry.item);",
       "const firstPage: T[] = [];",
-      "return [...firstPage, ...rankedItems.filter((_, index) => !selected.has(index))];"
+      "return [...firstPage, ...rankedItems.filter((_, index) => !selected.has(index))];",
+      "prioritizeBloggerVideos",
+      "four Blogger videos for each secondary-provider item"
     ],
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
@@ -2201,15 +2208,19 @@
       "youtube"
     ],
     "ownership": "Each member chooses their own connected Blogger blog or their own authorized YouTube channel; no central Testagram publishing account is a destination.",
-    "blogger_upload": "Blogger video publishing is a first-class composer destination. The member completes binary ingestion in Blogger's native editor, then Testagram synchronizes the exact saved post and verifies either a direct Blogger-hosted video or a tokenized /video.g native player reference.",
-    "youtube_upload": "YouTube video publishing is a first-class composer destination using member-authorized resumable uploads, fingerprint-bound recovery, channel ownership verification and provider processing checks.",
+    "blogger_upload": "Primary video publishing path. The member completes binary ingestion in their own Blogger native editor after Testagram prepares the exact owner-scoped draft; Testagram synchronizes and verifies either a direct Blogger-hosted video or tokenized /video.g native player before attachment.",
+    "youtube_upload": "Optional secondary publishing path only when the member explicitly selects Use YouTube instead. It uses member-authorized resumable uploads, fingerprint-bound recovery, channel ownership verification and provider processing checks.",
     "playback": "The shared visibility-aware player must render both the official privacy-enhanced YouTube embed and Blogger's native /video.g player. Preserve provider attribution and provider-owned playback URLs.",
-    "feed": "Both eligible public Blogger and YouTube videos appear in the unified and vertical video feeds on Android and desktop. Private or unlisted YouTube videos remain excluded.",
-    "storage": "Blogger and YouTube remain the permanent binary hosts; D1 stores only owner-scoped metadata and encrypted resumable-session capabilities."
+    "feed": "Prioritize four eligible Blogger videos for each secondary-provider item in public discovery and vertical video feeds on Android and desktop while retaining all eligible inventory and both native players. Private or unlisted YouTube videos remain excluded.",
+    "storage": "Blogger and YouTube remain the permanent binary hosts; D1 stores only owner-scoped metadata and encrypted resumable-session capabilities.",
+    "composer_priority": [
+      "blogger",
+      "youtube"
+    ]
   },
   "youtube_upload_contract": {
     "owner": "Trendyzima/blogger-and-GitHub-",
-    "scope": "new device videos selected in the primary Testagram post composer",
+    "scope": "new device videos explicitly selected through the optional secondary YouTube upload action in the Testagram post composer",
     "client": "src/YouTubeVideoUploader.tsx",
     "worker": "worker/youtube-upload.ts",
     "oauth_scope": "https://www.googleapis.com/auth/youtube.upload",
