@@ -256,6 +256,8 @@ jobs:
               raise SystemExit("Actions Rank contract v62 is required for the signed federation lifecycle regression.")
           if contract["contract_version"] < 63:
               raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
+          if contract["contract_version"] < 80:
+              raise SystemExit("Actions Rank contract v80 is required for complete member-owned YouTube upload migration and schema verification.")
           required_deploy_tokens = (
               "pagesData.pages.some(page => Number(page.is_following) !== 0)",
               "20261209_testagram_universal_identity.sql",
@@ -265,7 +267,11 @@ jobs:
               "npm run test:youtube-resumable-upload",
               "20261215_youtube_resumable_uploads.sql",
               "youtube_upload_jobs",
-              "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0",
+              "20261215_youtube_upload_file_fingerprint.sql",
+              "20261215_youtube_upload_made_for_kids.sql",
+              "file_fingerprint",
+              "made_for_kids",
+              "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0",
           )
           deploy_contract = set(contract.get("required_runtime_features", {}).get(".github/workflows/deploy-worker.yml", []))
           missing_deploy_tokens = [token for token in required_deploy_tokens if token not in deploy_contract]
@@ -403,6 +409,7 @@ jobs:
           contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
           if f"**Machine-readable contract version: {contract['contract_version']}**" not in contract_doc:
               raise SystemExit("INTEGRATION_CONTRACT.md version does not match integration-contract.json")
+          print(f"Validated Actions Rank integration contract v{contract['contract_version']} against its human-readable specification.")
 
 
           profile_policy = contract.get("profile_identity_policy", {})

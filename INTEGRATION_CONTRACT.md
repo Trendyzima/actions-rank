@@ -1,6 +1,8 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 79**
+**Machine-readable contract version: 80**
+
+Version 80 closes the member-owned YouTube resumable-upload schema release gate. Actions Rank now requires the Main deployment workflow to apply or detect the resumable-upload base migration, the file-fingerprint migration and the made-for-kids declaration migration, then verify the complete owner/channel/idempotency/progress/encrypted-session/fingerprint/audience/status column set. The contract also checks that the Worker binds retries to the same file fingerprint and explicit audience declaration, and that uploaded videos are verified against the connected member-owned channel before they can be attached to a Blogger post. Actions Rank remains contract and CI only; all media runtime, D1 and publishing remain in Main.
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 

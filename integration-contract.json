@@ -1,5 +1,5 @@
 {
-  "contract_version": 79,
+  "contract_version": 80,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -342,7 +342,11 @@
       "npm run test:youtube-resumable-upload",
       "20261215_youtube_resumable_uploads.sql",
       "youtube_upload_jobs",
-      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0"
+      "20261215_youtube_upload_file_fingerprint.sql",
+      "20261215_youtube_upload_made_for_kids.sql",
+      "file_fingerprint",
+      "made_for_kids",
+      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -1118,7 +1122,11 @@
       "npm run test:youtube-resumable-upload",
       "20261215_youtube_resumable_uploads.sql",
       "youtube_upload_jobs",
-      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0"
+      "20261215_youtube_upload_file_fingerprint.sql",
+      "20261215_youtube_upload_made_for_kids.sql",
+      "file_fingerprint",
+      "made_for_kids",
+      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0"
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
@@ -1693,7 +1701,11 @@
       "verified public media requires processed",
       "verified YouTube videos can be embedded in a member-owned Blogger post",
       "Blogger Worker verifies YouTube video ownership",
-      "successful public YouTube upload is carried into the Blogger composer"
+      "successful public YouTube upload is carried into the Blogger composer",
+      "prior.file_fingerprint!==fileFingerprint",
+      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)",
+      "inspectYouTubeUploadedVideo",
+      "does not belong"
     ],
     "worker/publishing.ts": [
       "isSafeYouTubeEmbedUrl",
