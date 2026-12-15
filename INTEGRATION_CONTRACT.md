@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 75**
+**Machine-readable contract version: 76**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -414,3 +414,6 @@ A successful public upload is not complete merely because it appears in the YouT
 
 
 Version 75 binds member-owned YouTube resumable-upload recovery to a bounded-memory SHA-256 fingerprint over ordered 8 MiB file blocks, the authenticated member's current channel, MIME type and complete upload metadata. The Worker persists the fingerprint and made-for-kids declaration with the owner-scoped job, rejects mismatched idempotency replays, returns file/channel identity during recovery, and bounds its isolate-local YouTube token cache. The deployment workflow applies each additive D1 column only when its schema probe shows it is absent; production migration and Worker release remain explicitly manual. Actions Rank validates the authoritative hardening branch during this contract PR and pins the existing Federation protocol package by immutable commit.
+
+
+Version 76 additionally binds every saved upload-recovery key and status check to the selected MIME type. A same-content file selected with a different media type cannot silently resume a resumable provider session created under another content type; the Worker returns the persisted MIME declaration and the browser fails closed on a mismatch.
