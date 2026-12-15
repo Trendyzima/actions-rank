@@ -1,5 +1,5 @@
 {
-  "contract_version": 73,
+  "contract_version": 74,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -192,7 +192,11 @@
     "tool/test_social_home_priority.mjs",
     "worker/migrations/20261214_saved_searches.sql",
     "tool/test_saved_searches.mjs",
-    "tests/saved_searches_test.py"
+    "tests/saved_searches_test.py",
+    "src/YouTubeVideoUploader.tsx",
+    "worker/youtube-upload.ts",
+    "worker/migrations/20261215_youtube_resumable_uploads.sql",
+    "tool/test_youtube_resumable_upload.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -280,7 +284,8 @@
       "npm run test:advanced-search",
       "node --test tool/test_federation_hashtags.mjs",
       "npm run test:saved-searches",
-      "npm run test:startup-rendering"
+      "npm run test:startup-rendering",
+      "npm run test:youtube-resumable-upload"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -330,7 +335,11 @@
       "auth/youtube/callback",
       "YOUTUBE_CLIENT_ID",
       "YOUTUBE_CLIENT_SECRET",
-      "Google Cloud OAuth consent-screen scope"
+      "Google Cloud OAuth consent-screen scope",
+      "npm run test:youtube-resumable-upload",
+      "20261215_youtube_resumable_uploads.sql",
+      "youtube_upload_jobs",
+      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -623,7 +632,14 @@
       "import \"./trending-discovery.css\";",
       "page===\"explore\"&&<DeferredSectionBoundary sectionName=\"Explore Studio\"><React.Suspense",
       "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
-      "className=\"sidebar-community-card\""
+      "className=\"sidebar-community-card\"",
+      "YouTubeVideoUploader",
+      "purpose=\"Profile cover image\" mediaType=\"image\"",
+      "coverMediaAssetId:profileCoverMediaAssetId||undefined",
+      "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
+      "setPublishAfterUpload(true)",
+      "result.privacyStatus!==\"public\"||!result.listedInPublicFeed",
+      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -819,7 +835,15 @@
       "youtube=account_changed",
       "flixnet_youtube_oauth=${state}.${verifier}.${me.id}",
       "initiatingUserId!==me.id",
-      "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL"
+      "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL",
+      "p===\"/api/youtube/uploads\"&&r.method===\"POST\"",
+      "p.startsWith(\"/api/youtube/uploads/\")&&p.endsWith(\"/chunk\")&&r.method===\"PUT\"",
+      "p===\"/api/youtube/status\"&&r.method===\"GET\"",
+      "WHERE id=? AND owner_id=?",
+      "extractYouTubeVideoIds(b.content)",
+      "JOIN youtube_connections c ON c.user_id=v.owner_id AND c.channel_id=v.channel_id",
+      "v.is_testagram_upload=1",
+      "String(connection.granted_scopes||\"\").trim().split(\" \").filter(Boolean).includes(YOUTUBE_UPLOAD_SCOPE)"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
@@ -867,7 +891,9 @@
       "idx_feed_topic_annotations_expiry",
       "CREATE TABLE IF NOT EXISTS user_feed_learning",
       "parent_reply_id",
-      "idx_social_comment_replies_parent_reply"
+      "idx_social_comment_replies_parent_reply",
+      "CREATE TABLE IF NOT EXISTS youtube_upload_jobs",
+      "encrypted_session_url TEXT NOT NULL"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -1053,7 +1079,11 @@
       "media_upload_jobs",
       "npm run test:federation-runtime",
       "20261213_youtube_source_sync.sql",
-      "youtube_public_videos"
+      "youtube_public_videos",
+      "npm run test:youtube-resumable-upload",
+      "20261215_youtube_resumable_uploads.sql",
+      "youtube_upload_jobs",
+      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,status FROM youtube_upload_jobs LIMIT 0"
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
@@ -1139,7 +1169,8 @@
       "npm run test:advanced-search",
       "npm run test:explore-studio",
       "node --test tool/test_federation_hashtags.mjs",
-      "npm run test:saved-searches"
+      "npm run test:saved-searches",
+      "npm run test:youtube-resumable-upload"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
@@ -1366,12 +1397,9 @@
       "onSelect={onSelect}"
     ],
     "tool/test-profile-avatar-upload.mjs": [
-      "profile avatar delegates to the shared Blogger media picker",
-      "profile avatar only receives verified owned Blogger media",
-      "BloggerMediaPicker",
-      "purpose=\"Profile avatar\"",
-      "onSelect={onSelect}",
-      "resolveOwnedProfileImage=async\\(assetId\\?:string,legacyUrl\\?:string,previousUrl\\?:string\\)"
+      "profile studio supports member-owned Blogger avatar and cover uploads end to end",
+      "coverMediaAssetId",
+      "Profile cover image"
     ],
     "tool/test-marketplace-social-commerce.mjs": [
       "purpose=\"Marketplace product photo\"",
@@ -1593,6 +1621,43 @@
       "className=\"sidebar-community-card\"",
       "theme-balance.css",
       "sidebar-community-card"
+    ],
+    "src/YouTubeVideoUploader.tsx": [
+      "testagram:youtube-upload:v1:",
+      "credentials: \"include\"",
+      "requestChunk",
+      "uploadEnabled",
+      "privacyStatus",
+      "listedInPublicFeed",
+      "Resume / verify YouTube upload"
+    ],
+    "worker/youtube-upload.ts": [
+      "isSafeYouTubeResumableSessionUrl",
+      "sendYouTubeResumableChunk",
+      "inspectYouTubeUploadedVideo",
+      "expectedChannelId",
+      "YOUTUBE_UPLOAD_MAX_BYTES",
+      "processing !== \"succeeded\""
+    ],
+    "worker/migrations/20261215_youtube_resumable_uploads.sql": [
+      "CREATE TABLE IF NOT EXISTS youtube_upload_jobs",
+      "owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+      "encrypted_session_url TEXT NOT NULL",
+      "UNIQUE(owner_id,idempotency_key)"
+    ],
+    "tool/test_youtube_resumable_upload.mjs": [
+      "resumable session URL is restricted",
+      "video verification fails closed",
+      "verified public media requires processed",
+      "verified YouTube videos can be embedded in a member-owned Blogger post",
+      "Blogger Worker verifies YouTube video ownership",
+      "successful public YouTube upload is carried into the Blogger composer"
+    ],
+    "worker/publishing.ts": [
+      "isSafeYouTubeEmbedUrl",
+      "extractYouTubeVideoIds",
+      "YouTube embeds are provider-owned references",
+      "if (!isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)) return false;"
     ]
   },
   "required_scaling_files": [

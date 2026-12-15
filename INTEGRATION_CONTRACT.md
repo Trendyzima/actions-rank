@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 73**
+**Machine-readable contract version: 74**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -394,3 +394,20 @@ Version 70 also pins Mastodon interoperability: remote public posts and their bo
 - D1 enforces per-owner query uniqueness, bounded names and query lengths, user-delete cascading and an indexed recent-update list. Duplicate normalized queries update the saved name instead of creating duplicate rows.
 - Explore exposes save, load/run and delete controls only after the authenticated Worker route responds successfully. A 404 is treated as an unavailable capability and the UI stays hidden until the Worker release is complete; other API errors retain visible feedback. The search parser validates filters before a query can be saved. Saved searches are not public or shared by default.
 - The D1 migration is included in the canonical schema and is gated behind the explicit Worker release migration input. CI validates the migration, owner scoping and frontend/API wiring; no production migration is run by this contract.
+
+
+## Version 74 — decentralized member-owned media and profile branding
+
+- The shared composer accepts local photos and videos from Android and desktop. Photos use the member's connected Blogger destination through the documented Mail2Blogger flow; the exact Blogger draft and provider-hosted image must be reconciled and verified before the asset can be attached.
+- New device videos use the member's own authorized YouTube channel, never a central Testagram channel. OAuth must include the YouTube upload scope and channel ownership must be checked against the authenticated Testagram principal.
+- YouTube uploads use owner-scoped idempotency, encrypted resumable session capabilities, bounded 8 MiB chunks, exact byte-range validation, progress reporting, interrupted-upload recovery and provider processing checks. D1 stores metadata only, never video bytes.
+- Only videos confirmed by YouTube as processed, public and embeddable may enter public video feeds. Unlisted/private, failed, deleted, non-embeddable or otherwise restricted videos remain excluded. Existing Blogger-native video synchronization remains supported as a distinct legacy ingestion path.
+- The controlled Worker deployment must apply `worker/migrations/20261215_youtube_resumable_uploads.sql` when migrations are explicitly approved, verify the `youtube_upload_jobs` table and its owner/idempotency/session fields, and run `npm run test:youtube-resumable-upload` before mutation. Main CI must run the same regression.
+- Profile avatar and cover selection both use the shared Blogger media picker. The save endpoint accepts only owner-verified Blogger asset IDs; arbitrary URLs, another member's assets and local preview URLs are never accepted as profile media. The profile-avatar regression also checks cover selection, profile save payloads and Worker ownership enforcement.
+- Actions Rank remains a read-only contract validator. Federation remains a protocol-only library that serializes verified public YouTube references without copying, proxying, caching or re-hosting media binaries.
+- Automated tests and Chromium acceptance do not replace real Google OAuth, real Blogger photo ingestion, a real Android-to-YouTube upload, YouTube processing, production feed playback or privacy/retry acceptance. Those remain explicit production gates.
+
+
+### Verified YouTube-to-Blogger post attachment
+
+A successful public upload is not complete merely because it appears in the YouTube source table. The composer must carry the verified video ID into a Blogger post through the member's own connected blog. The post uses a privacy-enhanced YouTube embed; it does not claim the YouTube binary is a Blogger asset. The Worker extracts the video ID from the allow-listed embed URL and independently requires a matching owner-scoped `youtube_public_videos` record joined to the same member's connected `youtube_connections` channel, with `is_testagram_upload=1`, public visibility and embeddability. Arbitrary YouTube URLs, other members' videos and unverified uploads are rejected. Private and unlisted videos are not attached to public Blogger posts. The Blogger publishing request retains its existing idempotency/reconciliation boundary, so an uncertain provider result cannot silently create duplicate posts.
