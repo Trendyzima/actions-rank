@@ -897,7 +897,7 @@
       "POST /api/media/upload",
       "POST /api/media/upload-session",
       "GET /api/media/upload-status?key=",
-      "HTTP 410; callers cannot register arbitrary public URLs as owned assets.",
+      "**HTTP 410**; callers cannot register arbitrary public URLs as owned assets.",
       "Marketplace",
       "Pages",
       "Community discussions",
