@@ -1865,7 +1865,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3",
+  "federation_commit": "26b2374ccf66b022278a901ee5903c8245cb1e07",
   "federation_signature_profile": {
     "algorithms": [
       "rsa-v1_5-sha256",
