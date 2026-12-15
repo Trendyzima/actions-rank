@@ -1,5 +1,5 @@
 {
-  "contract_version": 83,
+  "contract_version": 84,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -72,6 +72,7 @@
     "tool/test-member-profile-studio.mjs",
     "tool/test-marketplace-discovery.mjs",
     "tool/test_video_experience.mjs",
+    "tool/test-video-discovery.mjs",
     "tool/test_question_answer_discovery.mjs",
     "tool/test_creator_ledger_studio.mjs",
     "tool/test_community_discussion_discovery.mjs",
@@ -251,6 +252,7 @@
       "node --experimental-strip-types tool/test_home_discovery_ui.mjs",
       "npm run test:marketplace-discovery",
       "node --test tool/test_video_experience.mjs",
+      "tool/test-video-discovery.mjs",
       "npm run test:question-answer-discovery",
       "npm run test:creator-ledger-studio",
       "npm run test:community-discussion-discovery",
@@ -1801,7 +1803,7 @@
     "blogger_is_backend_only": true,
     "user_facing_blogger_navigation": false,
     "post_quote_notification_profile_and_answer_links": "internal-testagram-navigation",
-    "video_delivery": "blogger-native-player-and-direct-blogger-cdn-byte-ranges;worker-validates-registered-media-and-returns-no-store-redirects",
+    "video_delivery": "blogger-native-player-and-direct-blogger-cdn-byte-ranges;no-worker-video-byte-relay;native-player-token-responses-no-store;legacy-redirect-compatibility-only",
     "reject_upstream_redirects": true
   },
   "required_social_discovery_tables": [
@@ -2211,7 +2213,7 @@
     "ownership": "Each member chooses their own connected Blogger blog or their own authorized YouTube channel; no central Testagram publishing account is a destination.",
     "blogger_upload": "Primary video publishing path. The member completes binary ingestion in their own Blogger native editor after Testagram prepares the exact owner-scoped draft; Testagram synchronizes and verifies either a direct Blogger-hosted video or tokenized /video.g native player before attachment.",
     "youtube_upload": "Optional secondary publishing path only when the member explicitly selects Use YouTube instead. It uses member-authorized resumable uploads, fingerprint-bound recovery, channel ownership verification and provider processing checks.",
-    "playback": "The shared visibility-aware player must render both the official privacy-enhanced YouTube embed and Blogger's native /video.g player. Preserve provider attribution and provider-owned playback URLs.",
+    "playback": "The shared visibility-aware player renders Blogger native video.g iframes and direct creator-owned Blogger CDN files from the original HTTPS media URL, plus the official privacy-enhanced YouTube embed. Video bytes, ranges, seeking and buffering go browser-to-provider; the Testagram Worker never relays Blogger video bytes. Preserve provider attribution and signed native player tokens.",
     "feed": "Prioritize four eligible Blogger videos for each secondary-provider item in public discovery and vertical video feeds on Android and desktop while retaining all eligible inventory and both native players. Private or unlisted YouTube videos remain excluded.",
     "storage": "Blogger and YouTube remain the permanent binary hosts; D1 stores only owner-scoped metadata and encrypted resumable-session capabilities.",
     "composer_priority": [
@@ -2274,5 +2276,13 @@
       "unified feed visibility and official playback on Android and desktop"
     ],
     "federation": "protocol-only ActivityStreams Video serialization of eligible verified public references; no YouTube OAuth, uploads, binary fetching, storage or playback proxy"
+  },
+  "blogger_video_delivery_policy": {
+    "direct_file_delivery": "browser-to-creator-owned-blogger-cdn",
+    "worker_video_bytes": "never-relay",
+    "feed_video_source": "validated-original-https-blogger-cdn-url",
+    "native_player": "Blogger video.g iframe; preserve the opaque token and Blogger-owned controls",
+    "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
+    "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it"
   }
 }
