@@ -1,5 +1,5 @@
 {
-  "contract_version": 80,
+  "contract_version": 81,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -659,7 +659,12 @@
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "testagram:profile-updated",
       "void refreshNotifications()",
-      "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?"
+      "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?",
+      "Upload with Blogger’s native player",
+      "Both providers are supported in the unified video feed on Android and desktop.",
+      "<AutoplayVideo immersive src={p.video||\"\"}",
+      "embed=\"https://www.youtube-nocookie.com/embed/\"",
+      "host===\"www.blogger.com\"&&u.pathname===\"/video.g\"&&u.searchParams.has(\"token\")"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -940,7 +945,12 @@
       "api/public/videos?maxResults=",
       "youtube-nocookie.com",
       "parseFeedEntries",
-      "bloggerVideoProxyUrl"
+      "bloggerVideoProxyUrl",
+      "BLOG_video_class",
+      "/api/public/blogger-video?postKey=",
+      "url.pathname===\"/video.g\"",
+      "entry.provider===\"youtube\"",
+      "entry.provider===\"blogger\""
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
@@ -1718,7 +1728,13 @@
       "aria-label=\"Photo upload progress\"",
       "Post photo upload progress",
       "removeLocalMedia(item.id);if(result.privacyStatus",
-      "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress"
+      "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
+      "Blogger-native video upload is a first-class composer destination alongside YouTube",
+      "Upload with Blogger’s native player"
+    ],
+    "tool/test_video_experience.mjs": [
+      "YouTube and Blogger are both first-class player providers in the same feed renderer",
+      "Blogger native video.g embeds request muted inline autoplay only while visible and preserve their signed token"
     ]
   },
   "required_scaling_files": [
@@ -1979,7 +1995,7 @@
       "page_branding"
     ],
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
-    "video_upload_boundary": "metadata-only-session-then-member-completes-binary-ingestion-in-Blogger-editor",
+    "video_upload_boundary": "Member chooses either (a) member-owned YouTube resumable upload with channel/processing verification or (b) member-owned Blogger native-editor upload with exact post/player verification; both providers retain their native player in unified feeds.",
     "selection_gate": "feature-specific UI selects owner-scoped verified Blogger media IDs; Worker validates connected-blog ownership",
     "local_preview": "device-only object URL for composer/avatar preview; revoke on file change or unmount; no local preview URL is persisted as media",
     "pending_recovery": "owner-scoped D1 idempotency key and request fingerprint; reconcile unknown Gmail sends against Blogger draft markers before retry",
@@ -2178,5 +2194,17 @@
     "api_projection": "All Worker member avatar projections prefer member_profile_branding.avatar_url over users.avatar_url",
     "federation": "Successful profile saves publish an ActivityPub Update with the current actor icon and invalidate known actor-document cache variants",
     "ranking": "Avatar URLs are presentation metadata only and must never influence ranking"
+  },
+  "dual_provider_video_policy": {
+    "providers": [
+      "blogger",
+      "youtube"
+    ],
+    "ownership": "Each member chooses their own connected Blogger blog or their own authorized YouTube channel; no central Testagram publishing account is a destination.",
+    "blogger_upload": "Blogger video publishing is a first-class composer destination. The member completes binary ingestion in Blogger's native editor, then Testagram synchronizes the exact saved post and verifies either a direct Blogger-hosted video or a tokenized /video.g native player reference.",
+    "youtube_upload": "YouTube video publishing is a first-class composer destination using member-authorized resumable uploads, fingerprint-bound recovery, channel ownership verification and provider processing checks.",
+    "playback": "The shared visibility-aware player must render both the official privacy-enhanced YouTube embed and Blogger's native /video.g player. Preserve provider attribution and provider-owned playback URLs.",
+    "feed": "Both eligible public Blogger and YouTube videos appear in the unified and vertical video feeds on Android and desktop. Private or unlisted YouTube videos remain excluded.",
+    "storage": "Blogger and YouTube remain the permanent binary hosts; D1 stores only owner-scoped metadata and encrypted resumable-session capabilities."
   }
 }
