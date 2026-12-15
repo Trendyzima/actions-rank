@@ -437,3 +437,18 @@ The primary post composer now reports photo byte-transfer progress for both manu
 - After a successful profile save, mounted first-party views refresh through the `testagram:profile-updated` event and authoritative API revalidation.
 - The Worker publishes an ActivityPub actor `Update` with the current icon to accepted followers and invalidates known actor-document cache variants. Stable actor IDs and signing keys remain unchanged.
 - Avatar URLs are presentation metadata only and are never ranking signals.
+
+
+## Version 80 — member-owned YouTube device-video uploads
+
+The primary post composer uploads newly selected device videos directly to the authenticated member's own YouTube channel through the YouTube Data API v3 resumable-upload protocol. The Worker creates the resumable session, forwards bounded 8 MiB chunks, and stores only an encrypted session capability and upload metadata in D1. The upload ceiling is 2 GiB; accepted MIME types are MP4, WebM, QuickTime, 3GPP and 3GPP2.
+
+The upload identity is owner-scoped and bound to the selected file's ordered SHA-256 block fingerprint, connected YouTube channel, MIME type and complete upload metadata. Recovery must reconcile the existing job before retrying and must reject a mismatched file, channel, MIME type or metadata. Browser byte-transfer progress is distinct from YouTube processing and verification.
+
+A video is not accepted as complete when YouTube merely accepts the final chunk. The Worker must verify that the provider's channel ID matches the member's current connected channel, processing has succeeded, upload status is processed, and the video is public and embeddable before adding it to public feed discovery. Unlisted and private videos remain excluded from public feeds.
+
+When attaching a newly uploaded video to a post, the primary composer carries the verified video ID into a Blogger post on the same member's connected blog using the privacy-enhanced YouTube embed. The Worker independently checks the owner-scoped YouTube source row, connected channel, Testagram-upload marker, public visibility and embeddability. Arbitrary YouTube URLs, another member's videos and unverified uploads are rejected. Blogger post idempotency and unknown-outcome reconciliation remain mandatory.
+
+Legacy Blogger-hosted videos continue to use Blogger's native editor and exact-post synchronization; that legacy path is distinct from new device-video upload. D1 stores metadata and encrypted resumable-session capabilities only, never audiovisual bytes. Playback uses the official YouTube player and canonical watch URL.
+
+Actions Rank requires the Main repository's YouTube uploader, Worker protocol, fingerprint implementation, three additive D1 migrations, resumable-upload regression and controlled Worker deployment gates. Production acceptance remains incomplete until actual authenticated Android and desktop uploads, provider processing, ownership, retries, Blogger post attachment, feed visibility and playback have been exercised. Federation remains protocol-only: it may serialize verified public references but owns no YouTube OAuth, uploads, binary transfer, storage or proxying.
