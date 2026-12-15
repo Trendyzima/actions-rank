@@ -1414,7 +1414,8 @@
       "Choose a non-empty video file.",
       "postBloggerImageForm",
       "xhr.upload.onprogress",
-      "phase:\"uploading\""
+      "phase:\"uploading\"",
+      "xhr.send(form)"
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
@@ -1445,9 +1446,7 @@
       "Direct Blogger URL registration is disabled",
       "purpose=\\{mediaKind===\"image\"\\?\"Media library photo\":\"Media library video\"\\}",
       "Only verified Blogger assets can be published",
-      "postBloggerImageForm",
-      "xhr.upload.onprogress",
-      "xhr.send(form)"
+      "postBloggerImageForm"
     ],
     "tests/community_discussions_test.py": [
       "Public Blogger media cannot be attached to private community discussions",
