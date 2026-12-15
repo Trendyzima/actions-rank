@@ -142,3 +142,6 @@ The version 72 contract adds structured X-style search operators to the unified 
 
 
 Contract version 72 adds owner-scoped saved search persistence and Explore controls, with D1 uniqueness/cascade tests, a gated migration and cross-repository API/UI wiring validation.
+
+
+The federation signature contract pins the protocol library to `21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3`: RSA and Ed25519 RFC 9421 support, digest-free Authorized Fetch GET signatures, and mandatory body-bound `Content-Digest` on POST delivery. Actions Rank validates the protocol/runtime boundary but does not operate a federation service.
