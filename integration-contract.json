@@ -1656,7 +1656,7 @@
       "isSafeYouTubeEmbedUrl",
       "extractYouTubeVideoIds",
       "YouTube embeds are provider-owned references",
-      "isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)"
+      "if (!isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)) return false;"
     ]
   },
   "required_scaling_files": [
