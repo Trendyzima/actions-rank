@@ -1528,7 +1528,7 @@
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
     ],
     "src/video-feed-ranking.ts": [
-      "sourceKey: item.labels?.some(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() === \"youtube\") ? \"youtube\" : \"blogger\"",
+      "sourceKey: videoProvider(item),",
       "canonicalUrl: item.url",
       "maxPerSource: 35",
       "const rankedItems = ranked.map(entry => entry.item);",
