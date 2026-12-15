@@ -1,6 +1,6 @@
 # Actions Rank integration contract
 
-**Machine-readable contract version: 74**
+**Machine-readable contract version: 75**
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
@@ -411,3 +411,6 @@ Version 70 also pins Mastodon interoperability: remote public posts and their bo
 ### Verified YouTube-to-Blogger post attachment
 
 A successful public upload is not complete merely because it appears in the YouTube source table. The composer must carry the verified video ID into a Blogger post through the member's own connected blog. The post uses a privacy-enhanced YouTube embed; it does not claim the YouTube binary is a Blogger asset. The Worker extracts the video ID from the allow-listed embed URL and independently requires a matching owner-scoped `youtube_public_videos` record joined to the same member's connected `youtube_connections` channel, with `is_testagram_upload=1`, public visibility and embeddability. Arbitrary YouTube URLs, other members' videos and unverified uploads are rejected. Private and unlisted videos are not attached to public Blogger posts. The Blogger publishing request retains its existing idempotency/reconciliation boundary, so an uncertain provider result cannot silently create duplicate posts.
+
+
+Version 75 binds member-owned YouTube resumable-upload recovery to a bounded-memory SHA-256 fingerprint over ordered 8 MiB file blocks, the authenticated member's current channel, MIME type and complete upload metadata. The Worker persists the fingerprint and made-for-kids declaration with the owner-scoped job, rejects mismatched idempotency replays, returns file/channel identity during recovery, and bounds its isolate-local YouTube token cache. The deployment workflow applies each additive D1 column only when its schema probe shows it is absent; production migration and Worker release remain explicitly manual. Actions Rank validates the authoritative hardening branch during this contract PR and pins the existing Federation protocol package by immutable commit.

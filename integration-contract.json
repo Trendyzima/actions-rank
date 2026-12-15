@@ -1,5 +1,5 @@
 {
-  "contract_version": 74,
+  "contract_version": 75,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -196,7 +196,10 @@
     "src/YouTubeVideoUploader.tsx",
     "worker/youtube-upload.ts",
     "worker/migrations/20261215_youtube_resumable_uploads.sql",
-    "tool/test_youtube_resumable_upload.mjs"
+    "tool/test_youtube_resumable_upload.mjs",
+    "src/youtube-file-fingerprint.ts",
+    "worker/migrations/20261215_youtube_upload_file_fingerprint.sql",
+    "worker/migrations/20261215_youtube_upload_made_for_kids.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1623,7 +1626,7 @@
       "sidebar-community-card"
     ],
     "src/YouTubeVideoUploader.tsx": [
-      "testagram:youtube-upload:v1:",
+      "testagram:youtube-upload:v2:",
       "credentials: \"include\"",
       "requestChunk",
       "uploadEnabled",
