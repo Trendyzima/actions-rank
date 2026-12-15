@@ -1629,10 +1629,10 @@
     ],
     "tool/test_video_feed_ranking.mjs": [
       "For You video ranking retains both YouTube and Blogger sources",
-      "YouTube receives a balanced first-page source allocation",
-      "Blogger receives a balanced first-page source allocation",
-      "deferred YouTube inventory remains available after the balanced first page",
-      "deferred Blogger inventory remains available after the balanced first page"
+      "YouTube remains a secondary lane at one item per four Blogger videos while Blogger inventory is available",
+      "Blogger dominates the first 55 cards with a four-to-one source allocation",
+      "all YouTube inventory remains available after Blogger inventory is exhausted",
+      "all Blogger inventory remains available after the first page"
     ],
     "worker/migrations/20261213_youtube_source_sync.sql": [
       "crawl_started_at"
