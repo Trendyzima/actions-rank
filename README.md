@@ -126,7 +126,7 @@ The Federation repository keeps ActivityPub actor identity rooted in the Testagr
 
 ## YouTube source contract (v70)
 
-YouTube is an external source, not a Testagram media host. The authoritative Worker owns OAuth, channel ownership, encrypted tokens, D1 metadata, bounded synchronization, member pause/exclude/disconnect controls, policy retention and feed serialization. This repository owns the cross-repository contract and source-aware indexing/ranking rules only: canonical video URL deduplication, provider/source diversity, visibility and embeddability eligibility, and quality checks. Federation may serialize a public ActivityStreams Video object with the canonical YouTube watch URL and Testagram actor attribution; it must not expose copied media bytes or a substitute content URL. Blogger remains the permanent host for Testagram-authored media. No second runtime, database or credentials are introduced.
+YouTube is an external source, not a Testagram media host. The authoritative Worker owns OAuth, channel ownership, encrypted tokens, D1 metadata, bounded synchronization, member pause/exclude/disconnect controls, policy retention and feed serialization. This repository owns the cross-repository contract and source-aware indexing/ranking rules only: canonical video URL deduplication, explicit provider-derived `sourceKey` attribution, provider/source diversity, visibility and embeddability eligibility, and quality checks. Federation may serialize a public ActivityStreams Video object with the canonical YouTube watch URL and Testagram actor attribution; it must not expose copied media bytes or a substitute content URL. Blogger remains the permanent host for Testagram-authored media. No second runtime, database or credentials are introduced.
 
 
 The source-ranker contract checks that the first page contains a balanced 35/35 Blogger/YouTube mix while preserving the remaining eligible videos for later pages.
@@ -142,3 +142,6 @@ The version 72 contract adds structured X-style search operators to the unified 
 
 
 Contract version 72 adds owner-scoped saved search persistence and Explore controls, with D1 uniqueness/cascade tests, a gated migration and cross-repository API/UI wiring validation.
+
+
+The federation signature contract pins the protocol library to `21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3`: RSA and Ed25519 RFC 9421 support, digest-free Authorized Fetch GET signatures, and mandatory body-bound `Content-Digest` on POST delivery. Actions Rank validates the protocol/runtime boundary but does not operate a federation service.

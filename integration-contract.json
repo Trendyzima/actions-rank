@@ -621,7 +621,7 @@
       "const FeedDirectory=React.lazy(()=>import(\"./feed-directory\")",
       "const TrendingDiscovery=React.lazy(()=>import(\"./trending-discovery\")",
       "import \"./trending-discovery.css\";",
-      "page===\"explore\"&&<DeferredSectionBoundary><React.Suspense",
+      "page===\"explore\"&&<DeferredSectionBoundary sectionName=\"Explore Studio\"><React.Suspense",
       "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
       "className=\"sidebar-community-card\""
     ],
@@ -780,7 +780,7 @@
       "nativeTextPublishing:true",
       "nativeMediaPublishing:false",
       "function platformBloggerBlogId(e:Env)",
-      "blog_id<>? ORDER BY name,blog_id",
+      "blog_id<>? AND upper(role) IN ('ADMIN','AUTHOR') ORDER BY name,blog_id",
       "cb.blog_id<>?",
       "creator_rank=1",
       "blog.id!==platformBlogId",
@@ -793,7 +793,8 @@
       "p===\"/api/youtube/disconnect\"",
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
-      "syncConnectedYouTubeSources(e)",
+      "syncConnectedYouTubeSources(e,dailyMaintenance)",
+      "https://www.youtube.com/embed/",
       "metadata_refreshed_at<datetime('now','-30 days')",
       "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
       "checkedVideoIds",
@@ -875,7 +876,6 @@
       "api/public/posts?maxResults=",
       "loadTestagramPostsPage",
       "api/public/videos?maxResults=",
-      "iframe[src*=\"youtube.com\"]",
       "youtube-nocookie.com",
       "parseFeedEntries",
       "bloggerVideoProxyUrl"
@@ -1190,7 +1190,7 @@
     "src/action-hub.css": [
       "@media(max-width:720px)",
       "prefers-reduced-motion",
-      "bottom:146px"
+      "bottom:92px"
     ],
     "public/sw.js": [
       "request.mode !== 'navigate'",
@@ -1528,7 +1528,7 @@
       "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
     ],
     "src/video-feed-ranking.ts": [
-      "sourceKey: item.labels?.some(label => label.trim().replace(/^#/, \"\").toLocaleLowerCase() === \"youtube\") ? \"youtube\" : \"blogger\"",
+      "sourceKey: videoProvider(item),",
       "canonicalUrl: item.url",
       "maxPerSource: 35",
       "const rankedItems = ranked.map(entry => entry.item);",
@@ -1695,7 +1695,9 @@
     "if(previous.type===\"Update\")recipientsQueued=await deliverToFollowers(env,user.id,previous)",
     "getSignatureKeyId(request)",
     "signHttpMessageRequest",
-    "response.status===400||response.status===401"
+    "response.status===400||response.status===401",
+    "if(modern.contentDigest)modernHeaders.set(\"Content-Digest\",modern.contentDigest);",
+    "if(!modern.contentDigest)throw new Error(\"RFC9421 POST signature is missing Content-Digest\");"
   ],
   "required_federation_ui_tokens": [
     "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
@@ -1709,6 +1711,8 @@
     "export async function signHttpMessageRequest",
     "export function getSignatureKeyId",
     "async function verifyMessageSignature",
+    "const requiresDigest=method===\"POST\"||hasDigestComponent;",
+    "input.algorithm===\"ed25519\"?{name:\"Ed25519\"}",
     "if(component===\"@query\")return url.search;",
     "normalizeMastodonMediaAttachment",
     "normalizeMastodonMediaAttachments",
@@ -1719,7 +1723,15 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "267f813d9eecbdbd35b85531eb9921a58daa3cc2",
+  "federation_commit": "21905ff4f4bac9e3efe37d1a501f0cf425ecb8b3",
+  "federation_signature_profile": {
+    "algorithms": [
+      "rsa-v1_5-sha256",
+      "ed25519"
+    ],
+    "authorized_fetch_get": "sign @method and @target-uri; Content-Digest is optional",
+    "activity_delivery_post": "sign and verify Content-Digest against the request body"
+  },
   "universal_identity_policy": {
     "canonical_principal": "users.id",
     "email_identity_table": "testagram_email_identities",
@@ -1909,6 +1921,9 @@
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component",
+    "RFC9421 Ed25519 signs and verifies POST bodies and rejects tampering",
+    "RFC9421 Ed25519 Authorized Fetch GET does not require Content-Digest",
+    "RFC9421 parser rejects duplicate covered components, invalid timestamps and unknown algorithms",
     "ActivityPub actor identity remains independent of Blogger publishing destinations",
     "Mastodon REST media attachments normalize to ActivityPub metadata without fetching binaries",
     "Inbound Mastodon ActivityPub media attachments are bounded and type-checked",
