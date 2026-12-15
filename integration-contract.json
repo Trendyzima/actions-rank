@@ -1,5 +1,5 @@
 {
-  "contract_version": 79,
+  "contract_version": 80,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -199,7 +199,8 @@
     "tool/test_youtube_resumable_upload.mjs",
     "src/youtube-file-fingerprint.ts",
     "worker/migrations/20261215_youtube_upload_file_fingerprint.sql",
-    "worker/migrations/20261215_youtube_upload_made_for_kids.sql"
+    "worker/migrations/20261215_youtube_upload_made_for_kids.sql",
+    "src/youtube-file-fingerprint.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1937,7 +1938,7 @@
     "delivered_image_limit_bytes": 3145728,
     "jpeg_normalization": "client-side resize/compress to 3 MB",
     "png_gif_policy": "preserve original transparency/animation; reject above 3 MB",
-    "video_ingestion": "metadata-only Blogger draft followed by member upload in Blogger editor",
+    "video_ingestion": "primary-post-composer-new-device-videos-use-member-owned-YouTube-resumable-upload; legacy-Blogger-videos-use-Blogger-native-editor-and-exact-post-reconciliation",
     "verification": "Gmail receipt is not success; exact unique Blogger draft marker reconciliation; provider-hosted image verification; connected-blog owner check; upload-status and owner-scoped media-library verification",
     "idempotency": "owner-scoped upload job, server byte fingerprint, persisted client key and unknown-outcome reconciliation before retry",
     "d1_role": "encrypted Gmail refresh token and Mail2Blogger address plus upload lifecycle, ownership and media-reference metadata only; never binary storage",
@@ -1967,10 +1968,10 @@
       "page_branding"
     ],
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
-    "video_upload_boundary": "metadata-only-session-then-member-completes-binary-ingestion-in-Blogger-editor",
+    "video_upload_boundary": "primary-composer-new-device-video-to-member-owned-YouTube-resumable-session-in-8MiB-chunks-to-channel-processing-and-ownership-verification-to-owner-verified-YouTube-reference; legacy-Blogger-video-editor-ingestion-remains-separate",
     "selection_gate": "feature-specific UI selects owner-scoped verified Blogger media IDs; Worker validates connected-blog ownership",
     "local_preview": "device-only object URL for composer/avatar preview; revoke on file change or unmount; no local preview URL is persisted as media",
-    "pending_recovery": "owner-scoped D1 idempotency key and request fingerprint; reconcile unknown Gmail sends against Blogger draft markers before retry",
+    "pending_recovery": "Blogger-image-unknown-outcomes-reconcile-exact-draft-before-retry; YouTube-video-unknown-outcomes-resume-owner-scoped-job-only-after-matching-file-fingerprint-channel-MIME-and-metadata",
     "image_formats": [
       "image/jpeg",
       "image/png",
@@ -1979,13 +1980,16 @@
     "video_formats": [
       "video/mp4",
       "video/webm",
-      "video/ogg"
+      "video/quicktime",
+      "video/3gpp",
+      "video/3gpp2"
     ],
     "private_direct_messages": "excluded-from-public-blogger-storage",
     "private_community_media": "rejected-until-private-media-storage-exists",
     "page_branding": "Page creation selects owner-scoped verified Blogger library assets by ID; local file upload is performed through the shared media library uploader.",
     "orchestrator": "src/media-upload-orchestrator.ts",
-    "media_library_uploader": "src/BloggerMediaLibraryUploader.tsx"
+    "media_library_uploader": "src/BloggerMediaLibraryUploader.tsx",
+    "video_ingestion": "new-device-videos-in-primary-post-composer-upload-to-the-authenticated-member-owned-YouTube-channel; legacy-Blogger-hosted-videos-are-synchronized-through-Blogger-editor"
   },
   "shared_media_picker_policy": {
     "component": "src/BloggerMediaPicker.tsx",
@@ -2166,5 +2170,61 @@
     "api_projection": "All Worker member avatar projections prefer member_profile_branding.avatar_url over users.avatar_url",
     "federation": "Successful profile saves publish an ActivityPub Update with the current actor icon and invalidate known actor-document cache variants",
     "ranking": "Avatar URLs are presentation metadata only and must never influence ranking"
+  },
+  "youtube_upload_contract": {
+    "owner": "Trendyzima/blogger-and-GitHub-",
+    "scope": "new device videos selected in the primary Testagram post composer",
+    "client": "src/YouTubeVideoUploader.tsx",
+    "worker": "worker/youtube-upload.ts",
+    "oauth_scope": "https://www.googleapis.com/auth/youtube.upload",
+    "channel_ownership": "authenticated Testagram owner must match youtube_connections.user_id and the persisted connected channel_id; reject channels owned by another Testagram member",
+    "endpoints": {
+      "create": "POST /api/youtube/uploads",
+      "chunk": "PUT /api/youtube/uploads/{uploadId}/chunk",
+      "status": "GET /api/youtube/uploads/{uploadId}"
+    },
+    "transfer": {
+      "protocol": "YouTube Data API v3 resumable upload",
+      "chunk_bytes": 8388608,
+      "max_file_bytes": 2147483648,
+      "mime_types": [
+        "video/mp4",
+        "video/webm",
+        "video/quicktime",
+        "video/3gpp",
+        "video/3gpp2"
+      ],
+      "progress": "actual browser chunk transfer progress is distinct from provider processing and verification"
+    },
+    "recovery": {
+      "idempotency": "owner-scoped idempotency key bound to selected file SHA-256 fingerprint, connected channel, MIME type and complete upload metadata",
+      "fingerprint": "ordered SHA-256 digests of bounded 8 MiB file blocks",
+      "resume": "reconcile the persisted owner-scoped upload job before retry; same file, channel, MIME type and metadata required",
+      "session_security": "resumable session URL encrypted at rest in D1 and never returned to the browser"
+    },
+    "provider_acceptance": {
+      "channel": "YouTube videos.list response snippet.channelId must equal the member's connected channel",
+      "processing": "processingDetails.processingStatus=succeeded and status.uploadStatus=processed",
+      "public_feed": "public visibility and embeddable=true; private and unlisted uploads are never added to public feeds",
+      "made_for_kids": "persist and preserve the member's explicit made-for-kids declaration"
+    },
+    "post_attachment": {
+      "destination": "the same member's connected Blogger blog",
+      "embed": "privacy-enhanced https://www.youtube-nocookie.com/embed/{videoId}",
+      "worker_enforcement": "require matching owner-scoped youtube_public_videos row joined to youtube_connections on owner and channel, is_testagram_upload=1, public visibility and embeddability; reject arbitrary or another member's video IDs",
+      "publishing": "retain Blogger post idempotency and unknown-outcome reconciliation"
+    },
+    "persistence": "D1 stores owner/channel identity, upload state, provider video ID, metadata, encrypted resumable session capability and fingerprint only; never video bytes",
+    "playback": "official YouTube privacy-enhanced embedded player and canonical watch URL; Testagram never proxies or re-hosts YouTube video bytes",
+    "required_acceptance": [
+      "Android device video upload using the authenticated member's own YouTube channel",
+      "desktop browser device video upload using the authenticated member's own YouTube channel",
+      "provider processing and channel ownership verification",
+      "public/private/unlisted visibility and embeddability enforcement",
+      "same-file retry and reload recovery without duplicate uploads",
+      "verified video attachment to the member's Blogger post",
+      "unified feed visibility and official playback on Android and desktop"
+    ],
+    "federation": "protocol-only ActivityStreams Video serialization of eligible verified public references; no YouTube OAuth, uploads, binary fetching, storage or playback proxy"
   }
 }
