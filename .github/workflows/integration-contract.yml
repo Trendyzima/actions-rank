@@ -45,11 +45,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # Blogger-first v84 PR validation intentionally targets the matching Main feature branch, never a guessed repository.
       - name: Checkout authoritative Testagram runtime (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'contract/member-owned-youtube-uploads-20261215' && 'feat/decentralized-media-composer-hardening' || github.event_name == 'pull_request' && github.head_ref == 'integration/federation-protocol-pin-20261215' && 'integration/federation-ed25519-get-signatures-20261215' || github.event_name == 'pull_request' && github.head_ref == 'docs/profile-avatar-refresh-contract-20261215' && 'fix/profile-avatar-live-sync-20261215' || github.event_name == 'pull_request' && github.head_ref == 'contract/dual-blogger-youtube-video-publishing-v81' && 'fix/media-release-secret-preflight-and-docs' || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'feat/blogger-first-video-contract-v83' && 'fix/blogger-native-player-token-resolution' || github.event_name == 'pull_request' && github.head_ref == 'contract/member-owned-youtube-uploads-20261215' && 'feat/decentralized-media-composer-hardening' || github.event_name == 'pull_request' && github.head_ref == 'integration/federation-protocol-pin-20261215' && 'integration/federation-ed25519-get-signatures-20261215' || github.event_name == 'pull_request' && github.head_ref == 'docs/profile-avatar-refresh-contract-20261215' && 'fix/profile-avatar-live-sync-20261215' || github.event_name == 'pull_request' && github.head_ref == 'contract/dual-blogger-youtube-video-publishing-v81' && 'fix/media-release-secret-preflight-and-docs' || 'main' }}
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
@@ -119,6 +120,9 @@ jobs:
       - name: Run vertical video feed and watch-history regression
         working-directory: testagram-source
         run: node --test tool/test_video_experience.mjs
+      - name: Run Blogger native-video discovery and direct-CDN regression
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test-video-discovery.mjs
       - name: Run Question answer discovery regression
         working-directory: testagram-source
         run: npm run test:question-answer-discovery
@@ -260,6 +264,8 @@ jobs:
               raise SystemExit("Actions Rank contract v80 is required for complete member-owned YouTube upload migration and schema verification.")
           if contract["contract_version"] < 81:
               raise SystemExit("Actions Rank contract v81 is required for dual-provider video publishing.")
+          if contract["contract_version"] < 84:
+              raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
           dual_video = contract.get("dual_provider_video_policy", {})
           if dual_video.get("providers") != ["blogger", "youtube"]:
               raise SystemExit("Dual-provider video policy must preserve Blogger and YouTube as first-class providers.")
@@ -584,11 +590,30 @@ jobs:
               "blogger_is_backend_only": True,
               "user_facing_blogger_navigation": False,
               "post_quote_notification_profile_and_answer_links": "internal-testagram-navigation",
-              "video_delivery": "cloudflare-worker-byte-range-stream",
+              "video_delivery": "blogger-native-player-and-direct-blogger-cdn-byte-ranges;no-worker-video-byte-relay;native-player-token-responses-no-store;legacy-redirect-compatibility-only",
               "reject_upstream_redirects": True,
           }
           if contract.get("browser_navigation_policy") != navigation_policy:
               raise SystemExit("Blogger backend-only / internal-navigation policy is missing or changed.")
+          expected_blogger_video_delivery = {
+              "direct_file_delivery": "browser-to-creator-owned-blogger-cdn",
+              "worker_video_bytes": "never-relay",
+              "feed_video_source": "validated-original-https-blogger-cdn-url",
+              "native_player": "Blogger video.g iframe; preserve the opaque token and Blogger-owned controls",
+              "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
+              "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it",
+          }
+          if contract.get("blogger_video_delivery_policy") != expected_blogger_video_delivery:
+              raise SystemExit("Direct Blogger CDN and native-player token privacy contract is missing or changed.")
+          blogger_client = Path("testagram-source/src/blogger.ts").read_text(encoding="utf-8")
+          worker_source = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
+          if "function bloggerVideoDeliveryUrl" not in blogger_client or "return url.href" not in blogger_client or "/media/proxy?url=" in blogger_client:
+              raise SystemExit("Direct Blogger CDN URLs must remain on the original creator-owned media host.")
+          native_route_start = worker_source.index('if(p==="/api/public/blogger-video"&&r.method==="GET"){' )
+          native_route_end = worker_source.index('if(p==="/api/public/posts"&&r.method==="GET"){' , native_route_start)
+          native_route = worker_source[native_route_start:native_route_end]
+          if '"cache-control":"no-store"' not in native_route or '"cloudflare-cdn-cache-control":"no-store"' not in native_route or "caches.default.match" in native_route or "caches.default.put" in native_route:
+              raise SystemExit("Opaque Blogger video.g tokens must never be cached by the Worker or CDN.")
           legacy_navigation_tokens = {
               "Open Blogger editor",
               'uploadUrl:"https://www.blogger.com/mediamanager"',
