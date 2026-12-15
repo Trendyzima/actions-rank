@@ -639,7 +639,7 @@
       "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
       "setPublishAfterUpload(true)",
       "result.privacyStatus!==\"public\"||!result.listedInPublicFeed",
-      "if(videoUrl&&!youtubeVideoEmbed)"
+      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
