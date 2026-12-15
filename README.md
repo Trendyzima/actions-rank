@@ -45,7 +45,7 @@ The runtime is not duplicated here. Pull-request, push, scheduled and manually d
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
 | Community feed mixing | Authoritative frontend, stable two-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
-| Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, no-store Worker streaming with byte-range video support, no Cloudflare media cache/R2 or public direct-upload endpoint |
+| Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, validated no-store Worker redirects for registered media, direct Blogger CDN video byte ranges, no Cloudflare media cache/R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
 | Gemini semantic feed enrichment | Shared seven-day content-only topic cache, weak explainable AI subject affinity, and sustained-reading creator/topic signals; Testagram retains final ranking authority |
 | Live social action counts | Aggregate reply/like/repost/bookmark/quote counts with per-post D1 cache revisions and immediate invalidation; private bookmark identities and private-profile quotes remain protected |
