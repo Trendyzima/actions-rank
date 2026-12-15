@@ -947,7 +947,7 @@
       "api/public/videos?maxResults=",
       "youtube-nocookie.com",
       "parseFeedEntries",
-      "bloggerVideoProxyUrl",
+      "bloggerVideoDeliveryUrl",
       "BLOG_video_class",
       "/api/public/blogger-video?postKey=",
       "url.pathname===\"/video.g\"",
