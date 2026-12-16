@@ -858,7 +858,8 @@
       "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url",
       "p===\"/api/youtube/uploads\"||p.startsWith(\"/api/youtube/uploads/\")",
       "uploadEnabled:false",
-      "Open external video source"
+      "Open external video source",
+      "blogger.googleusercontent.com"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
@@ -1669,7 +1670,7 @@
       "uploadedLocalAssets.map(asset=>asset.media_url)"
     ],
     "tool/test_video_experience.mjs": [
-      "YouTube and Blogger are both first-class player providers in the same feed renderer",
+      "Blogger videos are rendered through the shared visibility-aware native player in both vertical video discovery and ordinary post feeds",
       "Blogger native video.g embeds preserve the signed token and use Blogger's documented native controls",
       "only tokenized Blogger native player URLs may be embedded",
       "do not apply undocumented YouTube-style playback parameters to Blogger"
