@@ -1664,8 +1664,8 @@
       "purpose=\"Testagram post video\" mediaType=\"video\"",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "Blogger is the primary video destination.",
-      "New videos are published through your own Blogger blog using Blogger’s native editor and player.",
-      "Complete the Blogger video upload using the Blogger video picker below before publishing.",
+      "Blogger-native video upload is the only Testagram-authored video destination",
+      "YouTube is not used for Testagram-authored video storage or native playback.",
       "uploadedLocalAssets.map(asset=>asset.media_url)"
     ],
     "tool/test_video_experience.mjs": [
