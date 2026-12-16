@@ -287,6 +287,7 @@
       "node --test tool/test_federation_hashtags.mjs",
       "npm run test:saved-searches",
       "npm run test:startup-rendering",
+      "npm run test:video-embed",
       "npm run test:video-embed"
     ],
     ".github/workflows/deploy-worker.yml": [
@@ -337,11 +338,9 @@
       "auth/youtube/callback",
       "YOUTUBE_CLIENT_ID",
       "YOUTUBE_CLIENT_SECRET",
-      "Google Cloud OAuth consent-screen scope",
-      "20261215_youtube_upload_file_fingerprint.sql",
-      "20261215_youtube_upload_made_for_kids.sql",
-      "file_fingerprint",
-      "made_for_kids"
+      "Verify read-only external video metadata wiring",
+      "uploadEnabled:false",
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -847,10 +846,7 @@
       "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL",
       "WHERE id=? AND owner_id=?",
       "extractYouTubeVideoIds(b.content)",
-      "fileFingerprint:job.file_fingerprint||\"\"",
       "mimeType:job.mime_type",
-      "prior.file_fingerprint!==fileFingerprint",
-      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)",
       "clearAvatar?:boolean;clearCover?:boolean",
       "b.clearAvatar?null:await resolveOwnedProfileImage",
       "b.clearCover?null:await resolveOwnedProfileImage",
@@ -1106,8 +1102,6 @@
       "npm run test:federation-runtime",
       "20261213_youtube_source_sync.sql",
       "youtube_public_videos",
-      "file_fingerprint",
-      "made_for_kids",
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
       "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
