@@ -654,7 +654,9 @@
       "Use YouTube instead (optional)",
       "YouTubeVideoUploader",
       "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
-      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))"
+      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))",
+      "purpose=\"Testagram post video\" mediaType=\"video\"",
+      "Blogger is the primary video destination."
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
