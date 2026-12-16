@@ -883,9 +883,6 @@
       "POST `/api/media/upload-session`",
       "GET `/api/media/upload-status`",
       "return HTTP 410",
-      "Marketplace",
-      "Pages",
-      "Community discussions",
       "cannot be represented as private media",
       "uses Blogger's native Insert video control",
       "Audio and arbitrary document uploads are not supported yet"
