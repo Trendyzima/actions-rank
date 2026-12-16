@@ -1846,7 +1846,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "26b2374ccf66b022278a901ee5903c8245cb1e07",
+  "federation_commit": "7020bc4e1185d978b1ad7419e9f64d0c0b974585",
   "federation_signature_profile": {
     "algorithms": [
       "rsa-v1_5-sha256",
@@ -1976,7 +1976,7 @@
       "page_branding"
     ],
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
-    "video_upload_boundary": "Member chooses either (a) member-owned YouTube resumable upload with channel/processing verification or (b) member-owned Blogger native-editor upload with exact post/player verification; both providers retain their native player in unified feeds.",
+    "video_upload_boundary": "Testagram-authored video binaries are uploaded only by the member through their own Blogger blog's native editor; Main reconciles the exact owner-scoped Blogger draft and native player before publication. YouTube is optional read-only external metadata/link discovery only: no YouTube upload, embed, player, iframe, playback fallback or canonical media storage.",
     "selection_gate": "feature-specific UI selects owner-scoped verified Blogger media IDs; Worker validates connected-blog ownership",
     "local_preview": "device-only object URL for composer/avatar preview; revoke on file change or unmount; no local preview URL is persisted as media",
     "pending_recovery": "owner-scoped D1 idempotency key and request fingerprint; reconcile unknown Gmail sends against Blogger draft markers before retry",
@@ -2166,7 +2166,7 @@
     },
     "purpose": "Optional read-only external metadata discovery only; not part of Testagram-authored publishing or native playback."
   },
-  "validation_source_branch": "integration/blogger-native-video-v1",
+  "validation_source_branch": "main",
   "profile_avatar_sync_policy": {
     "owner": "Trendyzima/blogger-and-GitHub-",
     "canonical_field": "avatar_url",
