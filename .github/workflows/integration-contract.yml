@@ -124,6 +124,7 @@ jobs:
         working-directory: testagram-source
         run: npm run test:composer-media-studio
       - name: Run Blogger-only native player regression
+        working-directory: testagram-source
         run: npm run test:video-embed
       - name: Run Blogger media security and encrypted credential regression
         working-directory: testagram-source
