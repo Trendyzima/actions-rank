@@ -936,13 +936,11 @@
       "api/public/posts?maxResults=",
       "loadTestagramPostsPage",
       "api/public/videos?maxResults=",
-      "youtube-nocookie.com",
       "parseFeedEntries",
       "bloggerVideoDeliveryUrl",
       "hasBloggerNativeVideoMarkup",
       "/api/public/blogger-video?postKey=",
       "url.pathname===\"/video.g\"",
-      "entry.provider===\"youtube\"",
       "entry.provider===\"blogger\"",
       "isBloggerNativeVideoUrl"
     ],
