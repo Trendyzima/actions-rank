@@ -7,14 +7,17 @@ readme = (root / "README.md").read_text()
 human = (root / "INTEGRATION_CONTRACT.md").read_text()
 main = Path("testagram-source")
 
-assert "ai_topic_batch" in contract, "integration workflow must accept AI topic signals"
-assert "allowed_keys = {'signal_id', 'signal_type', 'occurred_at', 'source', 'candidate_count', 'annotated_count', 'model'}" in contract
-assert "candidate_count" in contract and "annotated_count" in contract
+assert "ai_topic_batch" in evaluation, "lightweight evaluator must accept AI topic signals"
+assert "allowed_keys = {'signal_id', 'signal_type', 'occurred_at', 'source', 'candidate_count', 'annotated_count', 'model'}" in evaluation
+assert "candidate_count" in evaluation and "annotated_count" in evaluation
 assert "types: [feed-impulse]" in evaluation
 assert 'cron: "*/10 * * * *"' in evaluation
 assert "workflow_dispatch:" in evaluation
 assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
+assert "ref: 26b2374ccf66b022278a901ee5903c8245cb1e07" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
+assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
+assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
