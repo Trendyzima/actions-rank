@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: main
+          ref: feat/source-neutral-video-discovery-20261216
           path: testagram-source
           persist-credentials: false
 
