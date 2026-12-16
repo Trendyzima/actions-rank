@@ -1,16 +1,21 @@
-## Version 84 — direct Blogger CDN video delivery and native token privacy
-
-- Direct Blogger-hosted video files are assigned to the browser's native video element using the validated original HTTPS Blogger CDN URL. The feed must not rewrite them to a Worker proxy or redirect endpoint.
-- The browser requests video bytes, byte ranges, seeks and buffering directly from the creator's Blogger CDN. The Worker is control-plane only for feed discovery, creator/post ownership checks and native `video.g` token resolution; it never relays video bytes.
-- Blogger's opaque `video.g?token=` player remains in Blogger's native iframe with Blogger-owned controls. Token-bearing resolution responses must use `no-store` and must never enter Worker Cache API or CDN edge caches.
-- The legacy registered-media redirect endpoint may remain only for compatibility with older references; new feed entries must not depend on it.
-- Testagram CI and this contract require the direct-CDN parser regression, native token no-store regression, Blogger video discovery regression, and real Android/desktop provider acceptance to remain separate.
-
 # Actions Rank integration contract
 
-**Machine-readable contract version: 85**
+**Machine-readable contract version: 86**
 
-Version 83 makes Blogger-native editor upload the primary video publishing path in the member-owned composer. Testagram prepares the exact draft in the member's own Blogger blog; the member completes binary upload in Blogger's native editor; Testagram synchronizes and verifies the native player before attachment. YouTube resumable upload remains an explicitly optional secondary choice, not an equal/default composer destination. Public video discovery prioritizes four Blogger videos per secondary-provider item while retaining eligible YouTube inventory and both providers' native players. Version 82 hardens the optional YouTube resumable path with file-fingerprint-bound recovery, provider processing/visibility verification, made-for-kids preservation and verified Blogger post attachment. Version 81's equal-destination priority is superseded by this Blogger-first contract. The shared visibility-aware player and unified Android/desktop video feeds must preserve both native players and provider attribution. Version 80 closes the member-owned YouTube resumable-upload schema release gate. Actions Rank now requires the Main deployment workflow to apply or detect the resumable-upload base migration, the file-fingerprint migration and the made-for-kids declaration migration, then verify the complete owner/channel/idempotency/progress/encrypted-session/fingerprint/audience/status column set. The contract also checks that the Worker binds retries to the same file fingerprint and explicit audience declaration, and that uploaded videos are verified against the connected member-owned channel before they can be attached to a Blogger post. Actions Rank remains contract and CI only; all media runtime, D1 and publishing remain in Main.
+## Version 86 — one Blogger-native media pipeline across six repositories
+
+- The exact integration set is Main, Flutter, API contracts, Actions Rank, Federation and CDN compatibility. Main is the sole production application, Worker/D1, identity, authorization, publishing, media lifecycle and deployment authority.
+- Blogger is the canonical binary host for Testagram-authored public images and videos. Every member uses their own connected, writable Blogger blog. D1 stores metadata and verified references only.
+- Images use the member-authorized Mail2Blogger route, unique draft reconciliation and hosted-image verification. Videos use a metadata-only Blogger draft, the native Blogger editor for binary upload, exact post synchronization and provider verification.
+- The public native video feed is Blogger-only. Testagram-authored YouTube uploads are disabled and return HTTP 410. Optional read-only YouTube source discovery is a separate external-content feature and never supplies canonical media bytes or a native-feed fallback.
+- Direct Blogger CDN URLs are eligible for HTML5/ExoPlayer playback only after MIME/signature and byte-range verification. Opaque `video.g?token=...` URLs remain exact Blogger-owned native-player references, are no-store, and must never be scraped into invented direct media URLs.
+- Flutter consumes Main's shared API contract. API owns schemas/OpenAPI/SDKs only. Actions Rank validates immutable source pins. Federation exports verified public Blogger references only and never fetches, copies, transforms or re-hosts media bytes. CDN is compatibility tooling only, not a production origin, proxy, cache or byte relay.
+- Blogger media is public-origin. Private messages, encrypted conversations, private communities and followers-only media fail closed.
+- A green source/CI run does not prove live Blogger upload, Android playback or production deployment. Real provider and device acceptance remain separate release gates.
+
+## Superseded historical contract notes
+
+Version 85 and earlier included dual-provider upload/feed assumptions and optional YouTube upload language. Those assumptions are superseded by version 86. Historical version notes below remain for traceability only; they do not authorize YouTube uploads, a second runtime, a CDN media origin or a second media store.
 
 Version 65 makes decentralized Blogger ownership an explicit production invariant. Each member publishes and manages content only through Blogger blogs discovered under that member's authenticated Google authorization; the configured platform Blogger blog is not a member publishing destination, upload target, media library, or creator-sync source. The unified public index continues aggregating eligible public posts from registered member-owned blogs, and historical platform-blog content is not deleted as a side effect of destination isolation. The frontend's existing feed rendering and central connected-blog management/composer experience remain unchanged. The account read endpoint exposes only member-owned blogs and derives stale onboarding status without repeatedly mutating Blogger connection or onboarding records. Runtime ownership checks, OAuth blog discovery, onboarding state, manual video synchronization, and scheduled shared ingestion must all enforce this boundary.
 
