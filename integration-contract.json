@@ -2200,7 +2200,14 @@
     "privacy": "Never import private or unlisted videos into public discovery.",
     "feed_compatibility": "Optional external-link metadata only; never enter the Blogger-native video inventory or player.",
     "ranking": "External metadata must remain source-attributed and cannot displace or masquerade as Blogger-owned media.",
-    "external_video_federation": "Canonical external link metadata only; no copied media bytes or player contentUrl."
+    "external_video_federation": "Canonical external link metadata only; no copied media bytes or player contentUrl.",
+    "concurrency_control": {
+      "lease_seconds": 300,
+      "manual_and_scheduled_runs_share_a_single_owner_lease": true,
+      "post_fetch_rechecks_channel_and_sync_enabled": true,
+      "post_write_rechecks_disconnect_and_channel_reconnect": true,
+      "stale_runs_must_not_delete_new_channel_metadata": true
+    }
   },
   "validation_source_branch": "main",
   "profile_avatar_sync_policy": {
