@@ -1,0 +1,19 @@
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+contract = (root / ".github/workflows/integration-contract.yml").read_text()
+evaluation = (root / ".github/workflows/feed-ranking-evaluation.yml").read_text()
+readme = (root / "README.md").read_text()
+human = (root / "INTEGRATION_CONTRACT.md").read_text()
+
+assert "ai_topic_batch" in contract, "integration workflow must accept AI topic signals"
+assert "allowed_keys = {'signal_id', 'signal_type', 'occurred_at', 'source', 'candidate_count', 'annotated_count', 'model'}" in contract
+assert "candidate_count" in contract and "annotated_count" in contract
+assert "types: [feed-impulse]" in evaluation
+assert 'cron: "*/10 * * * *"' in evaluation
+assert "workflow_dispatch:" in evaluation
+assert "Summarize AI ranking trigger" in evaluation
+assert "no member feed or private data is read" in evaluation
+assert "companion contract and contributor-check repository" in readme
+assert "Actions Rank" in human
+print("Actions Rank GitHub Actions cadence, AI signal envelope and privacy boundary checks passed.")
