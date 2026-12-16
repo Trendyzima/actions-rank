@@ -14,9 +14,12 @@ assert "types: [feed-impulse]" in evaluation
 assert 'cron: "*/10 * * * *"' in evaluation
 assert "workflow_dispatch:" in evaluation
 assert "Summarize AI ranking trigger" in evaluation
+assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
+integration = (root / ".github/workflows/integration-contract.yml").read_text()
+assert "tool/test_video_feed_ranking.mjs" in integration, "cross-repository contract must run the authoritative video ranker regression"
 print("Actions Rank GitHub Actions cadence, AI signal envelope and privacy boundary checks passed.")
 assert (main / "worker/actions-rank.ts").is_file(), "Main must own the Actions Rank dispatch bridge"
 bridge = (main / "worker/actions-rank.ts").read_text()
@@ -27,3 +30,12 @@ for token in ("dispatchActionsRankSignal", "ACTIONS_RANK_DISPATCH_TOKEN", "actio
     assert token in worker, "Gemini-to-Actions-Rank Worker wiring missing: " + token
 assert "test:actions-rank-dispatch" in (main / "package.json").read_text()
 print("Main Gemini-to-Actions-Rank bridge is present and wired; only bounded aggregate signals are dispatched.")
+
+video_ranker = (main / "src/video-feed-ranking.ts").read_text()
+video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
+for token in ("sourceKey: videoProvider(item)", "Provider identity is attribution metadata", "maxPerAuthor: 2", "maxPerTopic: 4", "deduplicateNearDuplicates: true"):
+    assert token in video_ranker, "Main provider-neutral video ranker missing: " + token
+assert "maxPerSource" not in video_ranker and "prioritizeBloggerVideos" not in video_ranker, "provider quotas must not override relevance"
+for token in ("youtubeFront>=20&&youtubeFront<=35", "bloggerFront>=20&&bloggerFront<=35", "latestMixed.every", "latestMixed.length,90"):
+    assert token in video_test, "Main mixed-provider video regression missing: " + token
+print("Provider-neutral video ranking, cross-provider Latest chronology and mixed-media quality contract passed.")
