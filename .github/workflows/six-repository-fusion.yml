@@ -60,8 +60,20 @@ jobs:
           assert api["media_bytes_in_d1"] is False
           rank = json.loads((root / "actions-rank" / "integration-contract.json").read_text())
           assert rank["contract_version"] >= 85
-          assert rank["media_storage_authority"]["canonical_binary_host"] == "Blogger"
-          assert rank["media_storage_authority"]["worker_proxy_bytes"] is False
+          video_policy = rank["dual_provider_video_policy"]
+          assert video_policy["providers"] == ["blogger"]
+          assert "member's own connected Blogger blog" in video_policy["ownership"]
+          assert "HTTP 410" in video_policy["youtube_upload"]
+          assert "No YouTube/Vimeo embed" in video_policy["playback"]
+          assert "Blogger is the sole canonical public binary host" in video_policy["storage"]
+          delivery = rank["blogger_video_delivery_policy"]
+          assert delivery["direct_file_delivery"] == "browser-to-creator-owned-blogger-cdn"
+          assert delivery["worker_video_bytes"] == "never-relay"
+          assert "preserve the opaque token" in delivery["native_player"]
+          assert "no-store" in delivery["native_player_token_cache"]
+          pipeline = rank["media_upload_pipeline"]
+          assert pipeline["coordinator"] == "Main shared media-upload-orchestrator and BloggerMediaPicker"
+          assert "rights-gated-fediverse-import" in pipeline["surfaces"]
           federation = (root / "federation" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
           assert "never fetches, copies, transforms" in federation
           cdn = (root / "cdn-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
