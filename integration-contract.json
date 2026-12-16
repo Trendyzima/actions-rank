@@ -1,5 +1,5 @@
 {
-  "contract_version": 86,
+  "contract_version": 87,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1593,20 +1593,23 @@
     "src/video-feed-ranking.ts": [
       "sourceKey: videoProvider(item),",
       "canonicalUrl: item.url",
-      "maxPerSource: 35",
-      "const rankedItems = ranked.map(entry => entry.item);",
-      "prioritizeBloggerVideos",
-      "const first:T[]=[],selected=new Set<T>();",
-      "return [...first,...items.filter(item=>!selected.has(item))];",
-      "for(let slot=0;slot<4&&bloggerIndex<blogger.length&&first.length<limit;slot++)",
-      "Blogger is the primary creator publishing surface"
+      "Provider identity is attribution metadata, not a ranking preference.",
+      "maxPerAuthor: 2",
+      "maxPerTopic: 4",
+      "deduplicateNearDuplicates: true",
+      "return ranked.map(entry => entry.item);",
+      "if (preferences.mode === \"latest\")",
+      "preferences.mode !== \"following\" || following.has",
+      "deduplicateYouTubeVideos(followedItems)"
     ],
     "tool/test_video_feed_ranking.mjs": [
-      "For You video ranking retains both YouTube and Blogger sources",
-      "YouTube remains a secondary lane at one item per four Blogger videos while Blogger inventory is available",
-      "Blogger dominates the first 55 cards with a four-to-one source allocation",
-      "all YouTube inventory remains available after Blogger inventory is exhausted",
-      "all Blogger inventory remains available after the first page"
+      "assert.ok(youtubeFront>=20&&youtubeFront<=35",
+      "assert.ok(bloggerFront>=20&&bloggerFront<=35",
+      "assert.equal(mixedRanked.length,90",
+      "assert.ok(latestMixed.every",
+      "assert.equal(latestMixed.length,90",
+      "provider-neutral video discovery",
+      "Following filters must run before cross-source deduplication"
     ],
     "worker/migrations/20261213_youtube_source_sync.sql": [
       "crawl_started_at"
@@ -2241,5 +2244,15 @@
     "live_ranking_authority": "Trendyzima/blogger-and-GitHub- Worker",
     "actions_rank_role": "asynchronous ranking evaluation, benchmarks and validated algorithm recommendations",
     "no_vps": true
+  },
+  "video_feed_ranking_policy": {
+    "provider_preference": "none",
+    "eligible_providers": "all eligible source-attributed items compete in one candidate pool",
+    "relevance": "shared Testagram rankSocialFeed relevance, freshness, followed creators/topics, watched-author, mute and not-interested signals",
+    "diversity": "maximum two per creator and four per topic; no source quota",
+    "latest": "strictly chronological across all eligible providers",
+    "deduplication": "deduplicate identical YouTube assets; preserve the creator's Blogger post for same-owner copies and original channel attribution for cross-creator copies",
+    "media": "video discovery uses the same shared ranking philosophy as the unified text/image/video feed",
+    "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   }
 }
