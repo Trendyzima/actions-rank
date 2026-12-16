@@ -813,7 +813,6 @@
       "Page branding images must be selected from your own verified Blogger media library.",
       "if(p===\"/api/capabilities\"&&r.method===\"GET\")",
       "nativeTextPublishing:true",
-      "nativeMediaPublishing:false",
       "function platformBloggerBlogId(e:Env)",
       "blog_id<>? AND upper(role) IN ('ADMIN','AUTHOR') ORDER BY name,blog_id",
       "cb.blog_id<>?",
@@ -836,7 +835,6 @@
       "unavailableIds",
       "DELETE FROM youtube_public_videos WHERE owner_id=? AND video_id=?",
       "YOUTUBE_PUBLIC_FEED_ENABLED===\"true\"",
-      "metadata_refreshed_at>=datetime('now','-30 days') AND ?='true'",
       "invalidateBloggerPublicPostsCache",
       "crawl_started_at",
       "datetime(metadata_refreshed_at)<datetime(?)",
@@ -860,8 +858,6 @@
       "p===\"/api/youtube/status\"&&r.method===\"GET\"",
       "WHERE id=? AND owner_id=?",
       "extractYouTubeVideoIds(b.content)",
-      "JOIN youtube_connections c ON c.user_id=v.owner_id AND c.channel_id=v.channel_id",
-      "v.is_testagram_upload=1",
       "String(connection.granted_scopes||\"\").trim().split(\" \").filter(Boolean).includes(YOUTUBE_UPLOAD_SCOPE)",
       "fileFingerprint:job.file_fingerprint||\"\"",
       "mimeType:job.mime_type",
@@ -875,9 +871,7 @@
       "statements.push(e.DB.prepare(\"DELETE FROM member_profile_branding",
       "publishLocalActorProfileUpdate(e,me.id)",
       "federationActorUpdateQueued",
-      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url",
-      "source_rank+MIN(youtube_total,CAST((source_rank-1)/4 AS INTEGER))",
-      "MIN(blogger_total,source_rank*4)+source_rank"
+      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Blogger remains the canonical binary host",
