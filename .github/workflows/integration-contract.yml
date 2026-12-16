@@ -36,9 +36,22 @@ jobs:
               raise SystemExit('Feed impulse envelope exceeds bounds')
           if not re.fullmatch(r'[a-zA-Z0-9._:-]+', payload['signal_id']):
               raise SystemExit('Invalid signal_id format')
-          allowed = {'post_created', 'reply_created', 'engagement_burst', 'topic_velocity', 'scheduled_refresh'}
+          allowed = {'post_created', 'reply_created', 'engagement_burst', 'topic_velocity', 'scheduled_refresh', 'ai_topic_batch'}
           if payload['signal_type'] not in allowed:
               raise SystemExit('Unsupported feed impulse type')
+          if payload['signal_type'] == 'ai_topic_batch':
+              allowed_keys = {'signal_id', 'signal_type', 'occurred_at', 'source', 'candidate_count', 'annotated_count', 'model'}
+              if set(payload) != allowed_keys:
+                  raise SystemExit('AI ranking signals may contain aggregate metrics only')
+              if payload['source'] != 'gemini-feed-topics':
+                  raise SystemExit('Unexpected AI ranking signal source')
+              candidates, annotated = payload['candidate_count'], payload['annotated_count']
+              if not isinstance(candidates, int) or not 1 <= candidates <= 18:
+                  raise SystemExit('Invalid AI ranking candidate count')
+              if not isinstance(annotated, int) or not 0 <= annotated <= candidates:
+                  raise SystemExit('Invalid AI ranking annotation count')
+              if not isinstance(payload['model'], str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,80}', payload['model']):
+                  raise SystemExit('Invalid AI ranking model alias')
           print('Accepted bounded feed impulse:', payload['signal_id'], payload['signal_type'], payload['source'])
           PY
       - name: Checkout Actions Rank contract
