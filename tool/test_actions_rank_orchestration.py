@@ -14,9 +14,12 @@ assert "types: [feed-impulse]" in evaluation
 assert 'cron: "*/10 * * * *"' in evaluation
 assert "workflow_dispatch:" in evaluation
 assert "Summarize AI ranking trigger" in evaluation
+assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
+integration = (root / ".github/workflows/integration-contract.yml").read_text()
+assert "tool/test_video_feed_ranking.mjs" in integration, "cross-repository contract must run the authoritative video ranker regression"
 print("Actions Rank GitHub Actions cadence, AI signal envelope and privacy boundary checks passed.")
 assert (main / "worker/actions-rank.ts").is_file(), "Main must own the Actions Rank dispatch bridge"
 bridge = (main / "worker/actions-rank.ts").read_text()
