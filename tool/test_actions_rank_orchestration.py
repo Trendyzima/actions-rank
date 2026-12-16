@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation mus
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
 assert "Contract v88" in readme, "README must describe the current v88 integration contract"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
-assert "ref: 26b2374ccf66b022278a901ee5903c8245cb1e07" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
+assert "ref: 7020bc4e1185d978b1ad7419e9f64d0c0b974585" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "without a fixed provider ratio" in contract, "integration contract must validate the provider-neutral Main feed policy"
@@ -52,3 +53,12 @@ assert "feedTopicCandidateId" in (main / "src/feed-topic-ai.ts").read_text(), "G
 for token in ("youtubeRanked.length>0&&bloggerRanked.length>0", "mixedRanked.length,90", "latestMixed.every", "latestMixed.length,90", "followedChronology.map(video=>video.id)"):
     assert token in video_test, "Main mixed-provider video regression missing: " + token
 print("Provider-neutral video ranking, cross-provider Latest chronology and mixed-media quality contract passed.")
+
+
+contract_data = json.loads((root / "integration-contract.json").read_text())
+assert contract_data["federation_commit"] == "7020bc4e1185d978b1ad7419e9f64d0c0b974585"
+assert contract_data["validation_source_branch"] == "main"
+assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
+media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
+assert "Blogger" in media_boundary and "read-only external metadata" in media_boundary
+assert "YouTube upload" not in media_boundary and "YouTube embed" not in media_boundary
