@@ -910,7 +910,7 @@ jobs:
           if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
               raise SystemExit("Testagram CI does not run saved search integration tests.")
 
-          print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated three-repository ownership.")
+          print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated six-repository ownership.")
           print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
           print("No second production runtime, database, VPS, or credentials are introduced.")
           PY
