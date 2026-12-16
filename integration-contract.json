@@ -2176,7 +2176,7 @@
     "Unsupported external video source"
   ],
   "youtube_source_contract": {
-    "provider": "YouTube Data API v3",
+    "provider": "Optional read-only external metadata discovery; not part of Testagram-authored publishing or native playback.",
     "authorization_scope": "https://www.googleapis.com/auth/youtube.readonly",
     "discovery": [
       "channels.list(mine=true)",
@@ -2186,29 +2186,21 @@
     "eligibility": [
       "member-authorized channel ownership",
       "public visibility",
-      "embeddable video",
       "current provider metadata"
     ],
-    "playback": "official YouTube embedded player and canonical watch URL",
-    "storage": "metadata and encrypted OAuth refresh token only; never audiovisual bytes or copied thumbnails",
-    "retention": "refresh or delete API data within 30 calendar days; revoke and disconnect promptly",
+    "playback": "No YouTube player, iframe, embed or playback fallback. At most a canonical external link; the Testagram native player never loads YouTube.",
+    "storage": "Metadata only; never audiovisual bytes or copied thumbnails.",
+    "retention": "Refresh or delete provider API data within 30 calendar days; revoke and disconnect promptly.",
     "member_controls": [
       "pause synchronization",
       "exclude individual videos",
       "disconnect channel"
     ],
-    "deduplication": "canonical YouTube video URL and stable provider video ID",
-    "privacy": "never import private or unlisted videos into public feeds",
-    "feed_compatibility": "add source-aware entries to existing public post and video feed response shapes; no feed renderer redesign",
-    "ranking": "rank only eligible, attributed source metadata; canonical URL deduplication and source diversity caps",
-    "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl",
-    "concurrency_control": {
-      "lease_seconds": 300,
-      "manual_and_scheduled_runs_share_a_single_owner_lease": true,
-      "post_fetch_rechecks_channel_and_sync_enabled": true,
-      "post_write_rechecks_disconnect_and_channel_reconnect": true,
-      "stale_runs_must_not_delete_new_channel_metadata": true
-    }
+    "deduplication": "Canonical external URL and stable provider video ID.",
+    "privacy": "Never import private or unlisted videos into public discovery.",
+    "feed_compatibility": "Optional external-link metadata only; never enter the Blogger-native video inventory or player.",
+    "ranking": "External metadata must remain source-attributed and cannot displace or masquerade as Blogger-owned media.",
+    "external_video_federation": "Canonical external link metadata only; no copied media bytes or player contentUrl."
   },
   "validation_source_branch": "main",
   "profile_avatar_sync_policy": {
@@ -2222,75 +2214,17 @@
   },
   "dual_provider_video_policy": {
     "providers": [
-      "blogger",
-      "youtube"
+      "blogger"
     ],
-    "ownership": "Each member chooses their own connected Blogger blog or their own authorized YouTube channel; no central Testagram publishing account is a destination.",
-    "blogger_upload": "Primary video publishing path. The member completes binary ingestion in their own Blogger native editor after Testagram prepares the exact owner-scoped draft; Testagram synchronizes and verifies either a direct Blogger-hosted video or tokenized /video.g native player before attachment.",
-    "youtube_upload": "Optional secondary publishing path only when the member explicitly selects Use YouTube instead. It uses member-authorized resumable uploads, fingerprint-bound recovery, channel ownership verification and provider processing checks.",
-    "playback": "The shared visibility-aware player renders Blogger native video.g iframes and direct creator-owned Blogger CDN files from the original HTTPS media URL, plus the official privacy-enhanced YouTube embed. Video bytes, ranges, seeking and buffering go browser-to-provider; the Testagram Worker never relays Blogger video bytes. Preserve provider attribution and signed native player tokens.",
-    "feed": "Prioritize four eligible Blogger videos for each secondary-provider item in public discovery and vertical video feeds on Android and desktop while retaining all eligible inventory and both native players. Private or unlisted YouTube videos remain excluded.",
-    "storage": "Blogger and YouTube remain the permanent binary hosts; D1 stores only owner-scoped metadata and encrypted resumable-session capabilities.",
+    "ownership": "Every Testagram-authored video is published through the authenticated member's own connected Blogger blog; no central publishing account or secondary upload provider is allowed.",
+    "blogger_upload": "Main prepares the exact owner-scoped Blogger draft. The member completes binary ingestion in Blogger's native editor. Main synchronizes and verifies the exact Blogger post and native player before public feed attachment.",
+    "youtube_upload": "Disabled. Testagram-authored YouTube uploads are not supported; legacy /api/youtube/uploads routes return HTTP 410.",
+    "playback": "Blogger-only. Direct verified Blogger CDN files play through native HTMLMediaElement/video_player with range support; opaque Blogger video.g tokens remain in Blogger's native player. No YouTube/Vimeo embed, fallback or playback dependency.",
+    "feed": "Public Testagram-authored video inventory contains verified Blogger-owned media only. Both direct-file and Blogger video.g native playback modes work on Android and desktop.",
+    "storage": "Blogger is the sole canonical public binary host. D1 stores owner-scoped media metadata only; Cloudflare Worker, CDN and Actions Rank never store, relay or proxy media bytes.",
     "composer_priority": [
-      "blogger",
-      "youtube"
+      "blogger"
     ]
-  },
-  "youtube_upload_contract": {
-    "owner": "Trendyzima/blogger-and-GitHub-",
-    "scope": "new device videos explicitly selected through the optional secondary YouTube upload action in the Testagram post composer",
-    "client": "src/YouTubeVideoUploader.tsx",
-    "worker": "worker/youtube-upload.ts",
-    "oauth_scope": "https://www.googleapis.com/auth/youtube.upload",
-    "channel_ownership": "authenticated Testagram owner must match youtube_connections.user_id and the persisted connected channel_id; reject channels owned by another Testagram member",
-    "endpoints": {
-      "create": "POST /api/youtube/uploads",
-      "chunk": "PUT /api/youtube/uploads/{uploadId}/chunk",
-      "status": "GET /api/youtube/uploads/{uploadId}"
-    },
-    "transfer": {
-      "protocol": "YouTube Data API v3 resumable upload",
-      "chunk_bytes": 8388608,
-      "max_file_bytes": 2147483648,
-      "mime_types": [
-        "video/mp4",
-        "video/webm",
-        "video/quicktime",
-        "video/3gpp",
-        "video/3gpp2"
-      ],
-      "progress": "actual browser chunk transfer progress is distinct from provider processing and verification"
-    },
-    "recovery": {
-      "idempotency": "owner-scoped idempotency key bound to selected file SHA-256 fingerprint, connected channel, MIME type and complete upload metadata",
-      "fingerprint": "ordered SHA-256 digests of bounded 8 MiB file blocks",
-      "resume": "reconcile the persisted owner-scoped upload job before retry; same file, channel, MIME type and metadata required",
-      "session_security": "resumable session URL encrypted at rest in D1 and never returned to the browser"
-    },
-    "provider_acceptance": {
-      "channel": "YouTube videos.list response snippet.channelId must equal the member's connected channel",
-      "processing": "processingDetails.processingStatus=succeeded and status.uploadStatus=processed",
-      "public_feed": "public visibility and embeddable=true; private and unlisted uploads are never added to public feeds",
-      "made_for_kids": "persist and preserve the member's explicit made-for-kids declaration"
-    },
-    "post_attachment": {
-      "destination": "the same member's connected Blogger blog",
-      "embed": "privacy-enhanced https://www.youtube-nocookie.com/embed/{videoId}",
-      "worker_enforcement": "require matching owner-scoped youtube_public_videos row joined to youtube_connections on owner and channel, is_testagram_upload=1, public visibility and embeddability; reject arbitrary or another member's video IDs",
-      "publishing": "retain Blogger post idempotency and unknown-outcome reconciliation"
-    },
-    "persistence": "D1 stores owner/channel identity, upload state, provider video ID, metadata, encrypted resumable session capability and fingerprint only; never video bytes",
-    "playback": "official YouTube privacy-enhanced embedded player and canonical watch URL; Testagram never proxies or re-hosts YouTube video bytes",
-    "required_acceptance": [
-      "Android device video upload using the authenticated member's own YouTube channel",
-      "desktop browser device video upload using the authenticated member's own YouTube channel",
-      "provider processing and channel ownership verification",
-      "public/private/unlisted visibility and embeddability enforcement",
-      "same-file retry and reload recovery without duplicate uploads",
-      "verified video attachment to the member's Blogger post",
-      "unified feed visibility and official playback on Android and desktop"
-    ],
-    "federation": "protocol-only ActivityStreams Video serialization of eligible verified public references; no YouTube OAuth, uploads, binary fetching, storage or playback proxy"
   },
   "blogger_video_delivery_policy": {
     "direct_file_delivery": "browser-to-creator-owned-blogger-cdn",
