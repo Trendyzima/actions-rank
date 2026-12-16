@@ -14,7 +14,7 @@ permissions:
   contents: read
 concurrency:
   group: actions-rank-contract-${{ github.event.client_payload.signal_id || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   validate-contract:
     runs-on: ubuntu-latest
