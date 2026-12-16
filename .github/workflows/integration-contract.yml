@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      # Actions Rank v87 validates the authoritative Main default branch after the provider-neutral video ranking change is merged.
+      # Actions Rank v88 validates the authoritative Main default branch after the provider-neutral video ranking change is merged.
       - name: Checkout authoritative Testagram runtime (public read-only)
         uses: actions/checkout@v4
         with:
