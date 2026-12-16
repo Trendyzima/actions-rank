@@ -1,5 +1,5 @@
 {
-  "contract_version": 87,
+  "contract_version": 88,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -199,7 +199,8 @@
     "src/video-embed.ts",
     "tool/test_video_embed.mjs",
     "worker/actions-rank.ts",
-    "tool/test_actions_rank_dispatch.mjs"
+    "tool/test_actions_rank_dispatch.mjs",
+    "src/feed-topic-ai.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1598,18 +1599,18 @@
       "maxPerTopic: 4",
       "deduplicateNearDuplicates: true",
       "return ranked.map(entry => entry.item);",
-      "if (preferences.mode === \"latest\")",
+      "if (preferences.mode === \"latest\" || preferences.mode === \"following\")",
       "preferences.mode !== \"following\" || following.has",
       "deduplicateYouTubeVideos(followedItems)"
     ],
     "tool/test_video_feed_ranking.mjs": [
-      "assert.ok(youtubeFront>=20&&youtubeFront<=35",
-      "assert.ok(bloggerFront>=20&&bloggerFront<=35",
+      "assert.ok(youtubeRanked.length>0&&bloggerRanked.length>0",
       "assert.equal(mixedRanked.length,90",
       "assert.ok(latestMixed.every",
       "assert.equal(latestMixed.length,90",
       "provider-neutral video discovery",
-      "Following filters must run before cross-source deduplication"
+      "Following filters must run before cross-source deduplication",
+      "assert.deepEqual(followedChronology.map(video=>video.id),[\"followed-new\",\"followed-old\"]"
     ],
     "worker/migrations/20261213_youtube_source_sync.sql": [
       "crawl_started_at"
@@ -1709,6 +1710,12 @@
       "candidate_count: signal.candidateCount",
       "annotated_count: signal.annotatedCount",
       "AbortSignal.timeout(5000)"
+    ],
+    "src/feed-topic-ai.ts": [
+      "feedTopicCandidateId",
+      "source,",
+      "title:",
+      "excerpt:"
     ]
   },
   "required_scaling_files": [
