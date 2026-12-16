@@ -18,6 +18,7 @@ assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation 
 assert "ref: 26b2374ccf66b022278a901ee5903c8245cb1e07" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
+assert "without a fixed provider ratio" in contract, "integration contract must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
