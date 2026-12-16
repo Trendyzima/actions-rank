@@ -37,6 +37,9 @@ print("Main Gemini-to-Actions-Rank bridge is present and wired; only bounded agg
 
 video_ranker = (main / "src/video-feed-ranking.ts").read_text()
 video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
+assert "youtubeFront>=20" not in video_test and "bloggerFront>=20" not in video_test, "provider-neutral ranking must not reintroduce fixed front-page provider quotas"
+assert "youtubeRanked.length>0&&bloggerRanked.length>0" in video_test, "both provider pools must remain eligible without a fixed ratio"
+assert "followedChronology.map(video=>video.id)" in video_test, "Following must preserve cross-source chronological order"
 for token in ("sourceKey: videoProvider(item)", "Provider identity is attribution metadata", "maxPerAuthor: 2", "maxPerTopic: 4", "deduplicateNearDuplicates: true"):
     assert token in video_ranker, "Main provider-neutral video ranker missing: " + token
 assert "maxPerSource" not in video_ranker and "prioritizeBloggerVideos" not in video_ranker, "provider quotas must not override relevance"
