@@ -18,6 +18,7 @@ assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation 
 assert "ref: 26b2374ccf66b022278a901ee5903c8245cb1e07" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
+assert "without a fixed provider ratio" in contract, "integration contract must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
@@ -39,6 +40,8 @@ video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
 for token in ("sourceKey: videoProvider(item)", "Provider identity is attribution metadata", "maxPerAuthor: 2", "maxPerTopic: 4", "deduplicateNearDuplicates: true"):
     assert token in video_ranker, "Main provider-neutral video ranker missing: " + token
 assert "maxPerSource" not in video_ranker and "prioritizeBloggerVideos" not in video_ranker, "provider quotas must not override relevance"
-for token in ("youtubeFront>=20&&youtubeFront<=35", "bloggerFront>=20&&bloggerFront<=35", "latestMixed.every", "latestMixed.length,90"):
+assert "if (preferences.mode === \"latest\" || preferences.mode === \"following\")" in video_ranker, "video Following and Latest must be chronological"
+assert "feedTopicCandidateId" in (main / "src/feed-topic-ai.ts").read_text(), "Gemini client cache must use content-sensitive topic keys"
+for token in ("youtubeRanked.length>0&&bloggerRanked.length>0", "mixedRanked.length,90", "latestMixed.every", "latestMixed.length,90", "followedChronology.map(video=>video.id)"):
     assert token in video_test, "Main mixed-provider video regression missing: " + token
 print("Provider-neutral video ranking, cross-provider Latest chronology and mixed-media quality contract passed.")

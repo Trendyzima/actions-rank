@@ -1,10 +1,11 @@
-## Version 87 — provider-neutral mixed-media ranking and chronological video discovery
+## Version 88 — provider-neutral mixed-media ranking and chronological video discovery
 
 - Video candidates from all eligible providers compete in one ranking pool using Main's shared relevance, freshness, followed-creator/topic, watched-author, mute, not-interested and creator/topic-diversity signals.
 - Provider identity is attribution metadata, not a ranking boost or penalty. No fixed Blogger/YouTube or Blogger/Fediverse ratio is permitted.
-- For You, diversity limits creator repetition and topic repetition without removing eligible inventory. Following filters to followed creators before deduplication. Latest is strictly chronological across every eligible provider.
+- For You, diversity limits creator repetition and topic repetition without removing eligible inventory. Following filters to followed creators before deduplication and is strictly newest-first across followed creators. Latest is strictly chronological across every eligible provider.
 - Duplicate YouTube assets are collapsed; when a creator's own Blogger post and connected-channel record represent the same asset, retain the creator-owned Blogger post. Cross-creator copies preserve original channel attribution.
-- Text, image and video remain eligible in a unified social candidate pool. Actions Rank evaluates quality using synthetic mixed-media fixtures and Main's authoritative regression; it never fetches member feeds or serves production ranking.
+- Text, image and video remain eligible in a unified social candidate pool. Provider mix is determined by candidate availability, relevance, freshness and creator/topic diversity; quality tests must not enforce provider quotas or minimum exposure ratios. Actions Rank evaluates quality using synthetic mixed-media fixtures and Main's authoritative regression; it never fetches member feeds or serves production ranking.
+- Main's browser-side Gemini topic cache uses normalized content-sensitive keys so edited titles, labels or excerpts cannot retain stale semantic annotations. Shared server annotations remain public-content-only and content-addressed.
 - Blogger remains the only Testagram-authored video destination and the only native playback path. External video metadata remains read-only; no external player, iframe, upload or media-host fallback is introduced.
 
 ## Version 86 — AI-assisted ranking orchestration through GitHub Actions
@@ -37,7 +38,7 @@
 
 # Actions Rank integration contract
 
-**Machine-readable contract version: 87**
+**Machine-readable contract version: 88**
 
 ## Contract version 85 — Blogger-only video publishing and playback
 

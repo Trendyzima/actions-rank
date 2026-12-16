@@ -21,7 +21,8 @@ const candidates = Array.from({ length: 36 }, (_, index) => {
     sourceKey: author < 6 ? "blogger" : "federation",
   };
 });
-const diversified = rankSocialFeed(candidates, { now, maxPerAuthor: 2, maxPerTopic: 4, maxPerSource: 6 });
+const diversified = rankSocialFeed(candidates, { now, maxPerAuthor: 2, maxPerTopic: 4 });
+assert.equal(diversified.length, candidates.length, "provider identity must not cause eligible posts to be dropped");
 
 // One unified discovery pool should retain text, image and video posts together.
 const mixedMediaInventory = Array.from({ length: 24 }, (_, index) => ({
@@ -38,6 +39,32 @@ assert.equal(mixedMediaRanked.length, 24, "the unified ranker retains every elig
 const mixedMediaLead = new Set(mixedMediaRanked.slice(0, 12).map(item => item.mediaType));
 assert.deepEqual([...mixedMediaLead].sort(), ["image", "text", "video"], "text, image and video compete in one mixed discovery stream");
 
+const providerNeutralInventory = [
+  ...Array.from({ length: 10 }, (_, index) => ({
+    id: "relevant-blogger-" + index,
+    title: "Followed topic update " + index,
+    labels: ["Followed topic " + index],
+    published,
+    authorKey: "blogger-creator-" + index,
+    sourceKey: "blogger",
+  })),
+  {
+    id: "unrelated-federated",
+    title: "An unrelated public conversation",
+    labels: ["Unrelated"],
+    published,
+    authorKey: "federated-creator",
+    sourceKey: "federation",
+  },
+];
+const providerNeutralRanked = rankSocialFeed(providerNeutralInventory, {
+  now,
+  followedTopics: Array.from({ length: 10 }, (_, index) => "Followed topic " + index),
+});
+assert.equal(providerNeutralRanked.length, 11, "provider-neutral ranking preserves all eligible inventory");
+assert.equal(providerNeutralRanked.filter(item => item.sourceKey === "blogger").length, 10, "relevance may produce an asymmetric provider mix without a quota");
+assert.equal(providerNeutralRanked[0].sourceKey, "blogger", "explicit topic relevance can outweigh source identity");
+
 const lead = diversified.slice(0, 10);
 const authorCounts = new Map();
 const topicCounts = new Map();
@@ -53,8 +80,6 @@ assert.ok([...authorCounts.values()].every(count => count <= 2), "no creator dom
 assert.ok([...topicCounts.values()].every(count => count <= 4), "no topic dominates the ten-item lead");
 assert.ok(authorCounts.size >= 5, "top ten should contain at least five distinct creators");
 assert.ok(topicCounts.size >= 3, "top ten should contain at least three distinct topics");
-assert.ok(sourceCounts.get("blogger") <= 6, "Blogger cannot dominate a mixed-source lead");
-assert.ok(sourceCounts.get("federation") >= 4, "Fediverse receives meaningful exposure when inventory exists");
 
 const fatigue = rankSocialFeed([
   { id: "seen", title: "Same topic", labels: ["Technology"], published, authorKey: "creator-a" },
@@ -74,7 +99,7 @@ const freshInventory = Array.from({ length: 8 }, (_, index) => ({
 const repeatCooldown = rankSocialFeed([
   { id: "seen-favourite", title: "Previously viewed favourite", labels: ["Technology"], authorKey: "favourite-creator", sourceKey: "blogger", published },
   ...freshInventory,
-], { now, recentlySeenIds: ["seen-favourite"], followedAuthors: ["favourite-creator"], followedTopics: ["Technology"], maxPerSource: 6 });
+], { now, recentlySeenIds: ["seen-favourite"], followedAuthors: ["favourite-creator"], followedTopics: ["Technology"] });
 assert.ok(repeatCooldown.slice(0, 8).every(item => item.id !== "seen-favourite"), "eight fresh candidates outrank a strong previously seen favourite");
 assert.equal(repeatCooldown[8].id, "seen-favourite", "previously seen content remains available after fresh inventory is exhausted");
 
@@ -95,11 +120,12 @@ console.log(JSON.stringify({
   benchmark: "Testagram For You quality",
   mixedMediaTypes: [...mixedMediaLead].sort(),
   mixedMediaInventory: mixedMediaRanked.length,
+  providerNeutralInventory: providerNeutralRanked.length,
+  providerNeutralLead: providerNeutralRanked.slice(0, 10).reduce((counts, item) => ({ ...counts, [item.sourceKey]: (counts[item.sourceKey] || 0) + 1 }), {}),
   leadItems: lead.length,
   distinctCreators: authorCounts.size,
   distinctTopics: topicCounts.size,
   distinctSources: sourceCounts.size,
-  maxSourceExposure: Math.max(...sourceCounts.values()),
   maxCreatorExposure: Math.max(...authorCounts.values()),
   maxTopicExposure: Math.max(...topicCounts.values()),
   recentlySeenPostDownranked: fatigue[0].id === "fresh",
