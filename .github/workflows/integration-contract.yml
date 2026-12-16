@@ -67,6 +67,9 @@ jobs:
           expected="26b2374ccf66b022278a901ee5903c8245cb1e07"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
+      - name: Run Federation protocol and media-audience conformance suite
+        working-directory: federation-source
+        run: npm test
       - name: Run Testagram community knowledge network regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'community_*_test.py' -v
@@ -105,6 +108,12 @@ jobs:
       - name: Run shared Blogger upload-session, synchronization, owner-only attachment and picker reload-recovery regressions
         working-directory: testagram-source
         run: npm run test:media-upload-orchestrator
+      - name: Run every-surface shared media picker regression
+        working-directory: testagram-source
+        run: npm run test:blogger-media-picker
+      - name: Run rights-gated Fediverse media ingestion regression
+        working-directory: testagram-source
+        run: npm run test:federated-media-ingestion
       - name: Run Blogger native media bridge and reconciliation regressions
         working-directory: testagram-source
         run: npm run test:blogger-media-bridge
