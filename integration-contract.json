@@ -1,5 +1,5 @@
 {
-  "contract_version": 85,
+  "contract_version": 86,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2196,5 +2196,35 @@
       "test:federated-media-ingestion",
       "federation npm test"
     ]
+  },
+  "ranking_orchestration": {
+    "ai_provider": "Gemini in the authoritative Main Worker",
+    "event_type": "feed-impulse",
+    "signal_type": "ai_topic_batch",
+    "trigger_workflow": ".github/workflows/feed-ranking-evaluation.yml",
+    "cadence": "GitHub Actions scheduled every ten minutes, plus AI-triggered and manual runs",
+    "signal_fields": [
+      "signal_id",
+      "signal_type",
+      "occurred_at",
+      "source",
+      "candidate_count",
+      "annotated_count",
+      "model"
+    ],
+    "forbidden_signal_data": [
+      "post text",
+      "topic names",
+      "member identifiers",
+      "private feed history",
+      "engagement history",
+      "profile attributes",
+      "OAuth tokens",
+      "production database credentials"
+    ],
+    "dispatch_cooldown_seconds": 600,
+    "live_ranking_authority": "Trendyzima/blogger-and-GitHub- Worker",
+    "actions_rank_role": "asynchronous ranking evaluation, benchmarks and validated algorithm recommendations",
+    "no_vps": true
   }
 }
