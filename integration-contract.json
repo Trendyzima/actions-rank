@@ -194,14 +194,10 @@
     "worker/migrations/20261214_saved_searches.sql",
     "tool/test_saved_searches.mjs",
     "tests/saved_searches_test.py",
-    "src/YouTubeVideoUploader.tsx",
-    "worker/youtube-upload.ts",
-    "worker/migrations/20261215_youtube_resumable_uploads.sql",
-    "tool/test_youtube_resumable_upload.mjs",
     "src/youtube-file-fingerprint.ts",
-    "worker/migrations/20261215_youtube_upload_file_fingerprint.sql",
-    "worker/migrations/20261215_youtube_upload_made_for_kids.sql",
-    "src/blogger-video.ts"
+    "src/blogger-video.ts",
+    "src/video-embed.ts",
+    "tool/test_video_embed.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -829,7 +825,6 @@
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
       "syncConnectedYouTubeSources(e,dailyMaintenance)",
-      "https://www.youtube.com/embed/",
       "metadata_refreshed_at<datetime('now','-30 days')",
       "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
       "checkedVideoIds",
@@ -854,12 +849,8 @@
       "flixnet_youtube_oauth=${state}.${verifier}.${me.id}",
       "initiatingUserId!==me.id",
       "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL",
-      "p===\"/api/youtube/uploads\"&&r.method===\"POST\"",
-      "p.startsWith(\"/api/youtube/uploads/\")&&p.endsWith(\"/chunk\")&&r.method===\"PUT\"",
-      "p===\"/api/youtube/status\"&&r.method===\"GET\"",
       "WHERE id=? AND owner_id=?",
       "extractYouTubeVideoIds(b.content)",
-      "String(connection.granted_scopes||\"\").trim().split(\" \").filter(Boolean).includes(YOUTUBE_UPLOAD_SCOPE)",
       "fileFingerprint:job.file_fingerprint||\"\"",
       "mimeType:job.mime_type",
       "prior.file_fingerprint!==fileFingerprint",
@@ -872,7 +863,10 @@
       "statements.push(e.DB.prepare(\"DELETE FROM member_profile_branding",
       "publishLocalActorProfileUpdate(e,me.id)",
       "federationActorUpdateQueued",
-      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url"
+      "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url",
+      "p===\"/api/youtube/uploads\"||p.startsWith(\"/api/youtube/uploads/\")",
+      "uploadEnabled:false",
+      "Open external video source"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
@@ -920,9 +914,7 @@
       "idx_feed_topic_annotations_expiry",
       "CREATE TABLE IF NOT EXISTS user_feed_learning",
       "parent_reply_id",
-      "idx_social_comment_replies_parent_reply",
-      "CREATE TABLE IF NOT EXISTS youtube_upload_jobs",
-      "encrypted_session_url TEXT NOT NULL"
+      "idx_social_comment_replies_parent_reply"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -931,7 +923,6 @@
       "api/public/posts?maxResults=",
       "loadTestagramPostsPage",
       "api/public/videos?maxResults=",
-      "youtube-nocookie.com",
       "parseFeedEntries",
       "bloggerVideoDeliveryUrl",
       "hasBloggerNativeVideoMarkup",
@@ -939,7 +930,8 @@
       "url.pathname===\"/video.g\"",
       "entry.provider===\"youtube\"",
       "entry.provider===\"blogger\"",
-      "isBloggerNativeVideoUrl"
+      "isBloggerNativeVideoUrl",
+      "host===\"www.blogger.com\"&&url.pathname===\"/video.g\"&&!!url.searchParams.get(\"token\")"
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
@@ -1118,14 +1110,11 @@
       "npm run test:federation-runtime",
       "20261213_youtube_source_sync.sql",
       "youtube_public_videos",
-      "npm run test:youtube-resumable-upload",
-      "20261215_youtube_resumable_uploads.sql",
-      "youtube_upload_jobs",
-      "20261215_youtube_upload_file_fingerprint.sql",
-      "20261215_youtube_upload_made_for_kids.sql",
       "file_fingerprint",
       "made_for_kids",
-      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0"
+      "Verify read-only external video metadata wiring",
+      "uploadEnabled:false",
+      "Testagram-authored video uploads use each creator’s connected Blogger blog."
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
@@ -1212,7 +1201,7 @@
       "npm run test:explore-studio",
       "node --test tool/test_federation_hashtags.mjs",
       "npm run test:saved-searches",
-      "npm run test:youtube-resumable-upload"
+      "run: npm run test:video-embed"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
       "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
@@ -1299,7 +1288,8 @@
       "tool/test_action_hub.mjs",
       "test:blogger-media-picker",
       "test:private-message-media-security",
-      "test:federation-runtime"
+      "test:federation-runtime",
+      "\"test:video-embed\": \"node --experimental-strip-types --test tool/test_video_embed.mjs\""
     ],
     "src/unified-discovery-mosaic.css": [
       ".trending-topic-list",
@@ -1671,41 +1661,6 @@
       "theme-balance.css",
       "sidebar-community-card"
     ],
-    "src/YouTubeVideoUploader.tsx": [
-      "testagram:youtube-upload:v2:",
-      "credentials: \"include\"",
-      "requestChunk",
-      "uploadEnabled",
-      "privacyStatus",
-      "listedInPublicFeed",
-      "Resume / verify YouTube upload",
-      "file.type.toLowerCase()"
-    ],
-    "worker/youtube-upload.ts": [
-      "isSafeYouTubeResumableSessionUrl",
-      "sendYouTubeResumableChunk",
-      "inspectYouTubeUploadedVideo",
-      "expectedChannelId",
-      "YOUTUBE_UPLOAD_MAX_BYTES",
-      "processing !== \"succeeded\""
-    ],
-    "worker/migrations/20261215_youtube_resumable_uploads.sql": [
-      "CREATE TABLE IF NOT EXISTS youtube_upload_jobs",
-      "owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
-      "encrypted_session_url TEXT NOT NULL",
-      "UNIQUE(owner_id,idempotency_key)"
-    ],
-    "tool/test_youtube_resumable_upload.mjs": [
-      "Testagram no longer exposes YouTube as a native video upload destination",
-      "storage:\"blogger\",supported:false},410",
-      "YouTube embeds are not accepted as Blogger media assets",
-      "Complete the Blogger video upload using the Blogger video picker below before publishing.",
-      "deliveryMode: \"blogger_editor\"",
-      "Blogger video resolution prefers a verified range-playable URL",
-      "YouTube account linking, if retained, requests read-only access only",
-      "YOUTUBE_READONLY_SCOPE",
-      "!route.includes(\"YOUTUBE_UPLOAD_SCOPE\")"
-    ],
     "worker/publishing.ts": [
       "isSafeYouTubeEmbedUrl",
       "extractYouTubeVideoIds",
@@ -1731,10 +1686,9 @@
       "do not apply undocumented YouTube-style playback parameters to Blogger"
     ],
     "src/video-embed.ts": [
-      "host===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
-      "url.searchParams.get(\"token\")",
-      "new URLSearchParams({token})",
-      "provider:\"Blogger\""
+      "provider:\"Blogger\"",
+      "host!==\"www.blogger.com\"||url.pathname!==\"/video.g\"",
+      "new URLSearchParams({token})"
     ],
     "src/blogger-video.ts": [
       "hasBloggerNativeVideoMarkup",
@@ -1742,6 +1696,11 @@
       "extractBloggerNativeVideoPlayerUrl",
       "BLOG_video_class",
       "b-hbp-video"
+    ],
+    "tool/test_video_embed.mjs": [
+      "YouTube and Vimeo URLs are never converted into player embeds",
+      "resolveTrustedVideoEmbed(\"https://www.blogger.com/video.g?",
+      "assert.equal(resolveTrustedVideoEmbed(url, false, \"https://testagram.site\"), null, url)"
     ]
   },
   "required_scaling_files": [
