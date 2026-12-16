@@ -811,7 +811,7 @@
       "Page branding images must be selected from your own verified Blogger media library.",
       "if(p===\"/api/capabilities\"&&r.method===\"GET\")",
       "nativeTextPublishing:true",
-      "nativeMediaPublishing:false",
+      "nativeMediaPublishing:true",
       "function platformBloggerBlogId(e:Env)",
       "blog_id<>? AND upper(role) IN ('ADMIN','AUTHOR') ORDER BY name,blog_id",
       "cb.blog_id<>?",
