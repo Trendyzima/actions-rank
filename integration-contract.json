@@ -1572,7 +1572,7 @@
       "assert.ok(schema.includes(\"lease_until TEXT\"))",
       "\"SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?\"",
       "?youtube=channel_already_linked",
-      "existing unified Blogger/Testagram feed parser renders source-linked YouTube videos without a new renderer",
+      "Blogger is the primary video destination.",
       "\"initiatingUserId\"",
       "?youtube=account_changed",
       "\"flixnet_youtube_oauth=${state}.${verifier}.${me.id}\"",
