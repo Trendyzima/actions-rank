@@ -14,6 +14,6 @@ assert 'cron: "*/10 * * * *"' in evaluation
 assert "workflow_dispatch:" in evaluation
 assert "Summarize AI ranking trigger" in evaluation
 assert "no member feed or private data is read" in evaluation
-assert "companion contract and contributor-check repository" in readme
+assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
 print("Actions Rank GitHub Actions cadence, AI signal envelope and privacy boundary checks passed.")
