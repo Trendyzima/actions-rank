@@ -57,6 +57,27 @@ jobs:
         working-directory: federation-source
         run: npm test
 
+      - name: Summarize AI ranking trigger
+        if: github.event_name == 'repository_dispatch'
+        env:
+          SIGNAL_TYPE: ${{ github.event.client_payload.signal_type }}
+          SIGNAL_SOURCE: ${{ github.event.client_payload.source }}
+          CANDIDATE_COUNT: ${{ github.event.client_payload.candidate_count }}
+          ANNOTATED_COUNT: ${{ github.event.client_payload.annotated_count }}
+          SIGNAL_ID: ${{ github.event.client_payload.signal_id }}
+        run: |
+          {
+            echo "### Actions Rank trigger"
+            echo "- Signal: ${SIGNAL_TYPE:-unknown}"
+            echo "- Source: ${SIGNAL_SOURCE:-unknown}"
+            echo "- Signal ID: ${SIGNAL_ID:-unknown}"
+            if [ "${SIGNAL_TYPE:-}" = "ai_topic_batch" ]; then
+              echo "- Public metadata candidates: ${CANDIDATE_COUNT:-0}"
+              echo "- Gemini annotations returned: ${ANNOTATED_COUNT:-0}"
+            fi
+            echo "- Evaluation uses public/synthetic quality checks only; no member feed or private data is read."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Report evaluation boundary
         run: |
           echo "Ranking and federation regression checks passed."

@@ -1,5 +1,5 @@
 {
-  "contract_version": 85,
+  "contract_version": 86,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -197,7 +197,9 @@
     "src/youtube-file-fingerprint.ts",
     "src/blogger-video.ts",
     "src/video-embed.ts",
-    "tool/test_video_embed.mjs"
+    "tool/test_video_embed.mjs",
+    "worker/actions-rank.ts",
+    "tool/test_actions_rank_dispatch.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -859,7 +861,11 @@
       "p===\"/api/youtube/uploads\"||p.startsWith(\"/api/youtube/uploads/\")",
       "uploadEnabled:false",
       "Open external video source",
-      "blogger.googleusercontent.com"
+      "blogger.googleusercontent.com",
+      "import { dispatchActionsRankSignal } from \"./actions-rank\";",
+      "ACTIONS_RANK_DISPATCH_TOKEN?:string",
+      "dispatchActionsRankSignal(e.ACTIONS_RANK_DISPATCH_TOKEN",
+      "\"actions-rank-ai-dispatch\",1,600,\"global\""
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
@@ -995,9 +1001,9 @@
       "Never expose provider response bodies"
     ],
     "docs/GEMINI_INTEGRATION.md": [
-      "wrangler secret put GEMINI_API_KEY",
-      "browser clients never receive the Gemini API key",
-      "Feed enrichment"
+      "ACTIONS_RANK_DISPATCH_TOKEN",
+      "one event per ten minutes",
+      "never delays the live feed"
     ],
     "tool/test_gemini_provider.mjs": [
       "Gemini provider authentication, request contract and error privacy tests passed."
@@ -1281,7 +1287,8 @@
       "test:blogger-media-picker",
       "test:private-message-media-security",
       "test:federation-runtime",
-      "\"test:video-embed\": \"node --experimental-strip-types --test tool/test_video_embed.mjs\""
+      "\"test:video-embed\": \"node --experimental-strip-types --test tool/test_video_embed.mjs\"",
+      "\"test:actions-rank-dispatch\""
     ],
     "src/unified-discovery-mosaic.css": [
       ".trending-topic-list",
@@ -1691,6 +1698,14 @@
       "YouTube and Vimeo URLs are never converted into player embeds",
       "resolveTrustedVideoEmbed(\"https://www.blogger.com/video.g?",
       "assert.equal(resolveTrustedVideoEmbed(url, false, \"https://testagram.site\"), null, url)"
+    ],
+    "worker/actions-rank.ts": [
+      "https://api.github.com/repos/Trendyzima/actions-rank/dispatches",
+      "event_type: \"feed-impulse\"",
+      "signal_type: \"ai_topic_batch\"",
+      "candidate_count: signal.candidateCount",
+      "annotated_count: signal.annotatedCount",
+      "AbortSignal.timeout(5000)"
     ]
   },
   "required_scaling_files": [
@@ -2196,5 +2211,35 @@
       "test:federated-media-ingestion",
       "federation npm test"
     ]
+  },
+  "ranking_orchestration": {
+    "ai_provider": "Gemini in the authoritative Main Worker",
+    "event_type": "feed-impulse",
+    "signal_type": "ai_topic_batch",
+    "trigger_workflow": ".github/workflows/feed-ranking-evaluation.yml",
+    "cadence": "GitHub Actions scheduled every ten minutes, plus AI-triggered and manual runs",
+    "signal_fields": [
+      "signal_id",
+      "signal_type",
+      "occurred_at",
+      "source",
+      "candidate_count",
+      "annotated_count",
+      "model"
+    ],
+    "forbidden_signal_data": [
+      "post text",
+      "topic names",
+      "member identifiers",
+      "private feed history",
+      "engagement history",
+      "profile attributes",
+      "OAuth tokens",
+      "production database credentials"
+    ],
+    "dispatch_cooldown_seconds": 600,
+    "live_ranking_authority": "Trendyzima/blogger-and-GitHub- Worker",
+    "actions_rank_role": "asynchronous ranking evaluation, benchmarks and validated algorithm recommendations",
+    "no_vps": true
   }
 }
