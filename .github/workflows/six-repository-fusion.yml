@@ -112,7 +112,7 @@ jobs:
         run: npm test
       - uses: actions/setup-go@v5
         with:
-          go-version-file: /tmp/testagram-six/cdn/go.mod
+          go-version: '1.27.4'
           cache-dependency-path: /tmp/testagram-six/cdn/go.sum
       - name: Run CDN Blogger-origin compatibility tests
         working-directory: /tmp/testagram-six/cdn
