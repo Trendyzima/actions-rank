@@ -267,8 +267,8 @@ jobs:
           media_boundary = contract.get("shared_media_ingestion_policy", {}).get("video_upload_boundary", "")
           if "Blogger" not in media_boundary or "read-only external metadata" not in media_boundary:
               raise SystemExit("Current video ingestion must be Blogger-only with read-only external metadata.")
-          if "YouTube upload" in media_boundary or "YouTube embed" in media_boundary:
-              raise SystemExit("YouTube upload and player fallbacks are forbidden by the current Blogger-only media contract.")
+          if "no YouTube upload" not in media_boundary or "playback fallback" not in media_boundary:
+              raise SystemExit("The current Blogger-only media contract must explicitly forbid YouTube upload and playback fallback.")
           for field in ("ownership", "blogger_upload", "youtube_upload", "playback", "feed", "storage"):
               if not isinstance(dual_video.get(field), str) or not dual_video[field].strip():
                   raise SystemExit("Dual-provider video policy is incomplete: " + field)
