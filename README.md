@@ -16,7 +16,7 @@ The owner-directed integration set is exactly:
 5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub protocol primitives and conformance tests; Main owns production identity, persistence and delivery.
 6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin delivery compatibility specifications and regression fixtures only; no competing media origin, cache or proxy.
 
-**Repository-selection rule:** Use only these six exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Do not substitute similarly named legacy repositories, forks or unrelated services. Main remains the only production application/runtime and source of truth. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+**Repository-selection rule:** Use only these six exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Do not substitute similarly named legacy repositories, forks or unrelated services. Main remains the authoritative application repository, the only production application/runtime and source of truth. No VPS or always-on service is introduced. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
 
 **Change ownership:** Implement product/runtime changes in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; and Blogger-origin compatibility tests in CDN. Actions Rank, API, Federation and CDN must not become competing production runtimes or binary stores.
 
