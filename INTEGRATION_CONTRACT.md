@@ -1,3 +1,11 @@
+## Version 85 — unified media upload coordination and cross-repository audience guards
+
+- Main owns the shared media upload coordinator and production upload routes. Composer, profile media, threaded replies, public community discussions, Pages branding, Marketplace product media and the media library must use the shared Blogger upload orchestration and attach only owner-verified Blogger assets.
+- Public creator media is stored in the publishing member's own Blogger blog. Exact Blogger post/media reconciliation is required before an asset is selected or published; Gmail acceptance or a prepared video draft is not proof of completed media storage.
+- Federation exports media metadata only and must preserve ActivityPub audience addressing. A followers-only Note with attachments remains addressed only to the actor's followers and must not be promoted to ActivityStreams Public.
+- Actions Rank remains CI and contract only. Its integration workflow runs Main's shared orchestrator, every-surface picker and rights-gated Fediverse import regressions, plus Federation's protocol conformance suite.
+- Private direct messages remain text-only until a complete end-to-end encrypted attachment protocol, recipient-device authorization, ciphertext storage and membership-rechecked delivery are implemented. Public Blogger URLs are never a private-media fallback.
+
 ## Version 84 — direct Blogger CDN video delivery and native token privacy
 
 - Direct Blogger-hosted video files are assigned to the browser's native video element using the validated original HTTPS Blogger CDN URL. The feed must not rewrite them to a Worker proxy or redirect endpoint.
@@ -8,7 +16,7 @@
 
 # Actions Rank integration contract
 
-**Machine-readable contract version: 84**
+**Machine-readable contract version: 85**
 
 Version 83 makes Blogger-native editor upload the primary video publishing path in the member-owned composer. Testagram prepares the exact draft in the member's own Blogger blog; the member completes binary upload in Blogger's native editor; Testagram synchronizes and verifies the native player before attachment. YouTube resumable upload remains an explicitly optional secondary choice, not an equal/default composer destination. Public video discovery prioritizes four Blogger videos per secondary-provider item while retaining eligible YouTube inventory and both providers' native players. Version 82 hardens the optional YouTube resumable path with file-fingerprint-bound recovery, provider processing/visibility verification, made-for-kids preservation and verified Blogger post attachment. Version 81's equal-destination priority is superseded by this Blogger-first contract. The shared visibility-aware player and unified Android/desktop video feeds must preserve both native players and provider attribution. Version 80 closes the member-owned YouTube resumable-upload schema release gate. Actions Rank now requires the Main deployment workflow to apply or detect the resumable-upload base migration, the file-fingerprint migration and the made-for-kids declaration migration, then verify the complete owner/channel/idempotency/progress/encrypted-session/fingerprint/audience/status column set. The contract also checks that the Worker binds retries to the same file fingerprint and explicit audience declaration, and that uploaded videos are verified against the connected member-owned channel before they can be attached to a Blogger post. Actions Rank remains contract and CI only; all media runtime, D1 and publishing remain in Main.
 
