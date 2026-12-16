@@ -874,18 +874,21 @@
       "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url"
     ],
     "docs/MEDIA_STORAGE.md": [
-      "Blogger remains the canonical binary host",
       "Each member uploads through their own connected, writable Blogger blog.",
       "Cloudflare D1 stores owner/blog/post IDs, MIME type, dimensions, lifecycle state, hashes and verified Blogger URLs only.",
-      "never stores or relays video bytes",
-      "The Cloudflare Worker is a control-plane and metadata service",
+      "The Cloudflare Worker is a control-plane and metadata service; it validates Blogger media origins and issues bounded redirects, but never stores or relays video bytes.",
       "POST `/api/media/upload`",
       "POST `/api/media/upload-session`",
+      "POST `/api/media/draft-sync`",
       "GET `/api/media/upload-status`",
-      "return HTTP 410",
-      "cannot be represented as private media",
-      "uses Blogger's native Insert video control",
-      "Audio and arbitrary document uploads are not supported yet"
+      "The legacy POST `/api/youtube/uploads`",
+      "Audio and arbitrary document uploads are not supported yet",
+      "The shared owner-scoped media orchestrator serves profile avatars and covers, post composition, threaded replies, Marketplace product photos, Pages branding and public Community discussions.",
+      "Public Blogger URLs are never used as private-message delivery.",
+      "Video ingestion remains through Blogger's editor.",
+      "Verified direct Blogger CDN URLs are served browser-to-Blogger with byte-range support.",
+      "Cloudflare Cache API storage and R2 are not part of this flow.",
+      "Web HTML5 playback and Android ExoPlayer direct playback; Blogger token-player fallback."
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store with Mail2Blogger images and editor videos",
