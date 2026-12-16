@@ -656,7 +656,8 @@
       "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?",
       "<AutoplayVideo immersive src={p.video||\"\"}",
       "Blogger is the primary video destination.",
-      "Verified Blogger-native video selected for this post."
+      "Verified Blogger-native video selected for this post.",
+      "purpose=\"Testagram post video\""
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
