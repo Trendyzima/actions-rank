@@ -195,7 +195,9 @@
     "tool/test_saved_searches.mjs",
     "tests/saved_searches_test.py",
     "src/youtube-file-fingerprint.ts",
-    "src/blogger-video.ts"
+    "src/blogger-video.ts",
+    "src/video-embed.ts",
+    "tool/test_video_embed.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -284,7 +286,9 @@
       "npm run test:advanced-search",
       "node --test tool/test_federation_hashtags.mjs",
       "npm run test:saved-searches",
-      "npm run test:startup-rendering"
+      "npm run test:startup-rendering",
+      "npm run test:video-embed",
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -334,14 +338,9 @@
       "auth/youtube/callback",
       "YOUTUBE_CLIENT_ID",
       "YOUTUBE_CLIENT_SECRET",
-      "Google Cloud OAuth consent-screen scope",
-      "20261215_youtube_resumable_uploads.sql",
-      "youtube_upload_jobs",
-      "20261215_youtube_upload_file_fingerprint.sql",
-      "20261215_youtube_upload_made_for_kids.sql",
-      "file_fingerprint",
-      "made_for_kids",
-      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0"
+      "Verify read-only external video metadata wiring",
+      "uploadEnabled:false",
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -634,8 +633,6 @@
       "className=\"sidebar-community-card\"",
       "purpose=\"Profile cover image\" mediaType=\"image\"",
       "coverMediaAssetId:profileCoverMediaAssetId||undefined",
-      "setPublishAfterUpload(true)",
-      "result.privacyStatus!==\"public\"||!result.listedInPublicFeed",
       "customAvatarUrl?:string",
       "setProfileAvatarUrl(accountUser.customAvatarUrl||\"\")",
       "clearAvatar:profileAvatarCleared,clearCover:profileCoverCleared",
@@ -644,19 +641,14 @@
       "type BloggerMediaUploadProgress",
       "onProgress:progress=>setMediaUploadProgress",
       "Post photo upload progress",
-      "removeLocalMedia(item.id);if(result.privacyStatus",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "testagram:profile-updated",
       "void refreshNotifications()",
       "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?",
       "<AutoplayVideo immersive src={p.video||\"\"}",
-      "<details className=\"compose-youtube-secondary\">",
-      "Use YouTube instead (optional)",
-      "YouTubeVideoUploader",
-      "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
-      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))",
-      "purpose=\"Testagram post video\" mediaType=\"video\"",
-      "Blogger is the primary video destination."
+      "Blogger is the primary video destination.",
+      "Verified Blogger-native video selected for this post.",
+      "purpose=\"Testagram post video\""
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -813,7 +805,6 @@
       "Page branding images must be selected from your own verified Blogger media library.",
       "if(p===\"/api/capabilities\"&&r.method===\"GET\")",
       "nativeTextPublishing:true",
-      "nativeMediaPublishing:true",
       "function platformBloggerBlogId(e:Env)",
       "blog_id<>? AND upper(role) IN ('ADMIN','AUTHOR') ORDER BY name,blog_id",
       "cb.blog_id<>?",
@@ -829,14 +820,12 @@
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
       "syncConnectedYouTubeSources(e,dailyMaintenance)",
-      "https://www.youtube.com/embed/",
       "metadata_refreshed_at<datetime('now','-30 days')",
       "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
       "checkedVideoIds",
       "unavailableIds",
       "DELETE FROM youtube_public_videos WHERE owner_id=? AND video_id=?",
       "YOUTUBE_PUBLIC_FEED_ENABLED===\"true\"",
-      "metadata_refreshed_at>=datetime('now','-30 days') AND ?='true'",
       "invalidateBloggerPublicPostsCache",
       "crawl_started_at",
       "datetime(metadata_refreshed_at)<datetime(?)",
@@ -855,18 +844,9 @@
       "flixnet_youtube_oauth=${state}.${verifier}.${me.id}",
       "initiatingUserId!==me.id",
       "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL",
-      "p===\"/api/youtube/uploads\"&&r.method===\"POST\"",
-      "p.startsWith(\"/api/youtube/uploads/\")&&p.endsWith(\"/chunk\")&&r.method===\"PUT\"",
-      "p===\"/api/youtube/status\"&&r.method===\"GET\"",
       "WHERE id=? AND owner_id=?",
       "extractYouTubeVideoIds(b.content)",
-      "JOIN youtube_connections c ON c.user_id=v.owner_id AND c.channel_id=v.channel_id",
-      "v.is_testagram_upload=1",
-      "String(connection.granted_scopes||\"\").trim().split(\" \").filter(Boolean).includes(YOUTUBE_UPLOAD_SCOPE)",
-      "fileFingerprint:job.file_fingerprint||\"\"",
-      "mimeType:job.mime_type",
-      "prior.file_fingerprint!==fileFingerprint",
-      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)",
+      "mimeType=attachment.mediaType",
       "clearAvatar?:boolean;clearCover?:boolean",
       "b.clearAvatar?null:await resolveOwnedProfileImage",
       "b.clearCover?null:await resolveOwnedProfileImage",
@@ -876,25 +856,28 @@
       "publishLocalActorProfileUpdate(e,me.id)",
       "federationActorUpdateQueued",
       "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url",
-      "source_rank+MIN(youtube_total,CAST((source_rank-1)/4 AS INTEGER))",
-      "MIN(blogger_total,source_rank*4)+source_rank"
+      "p===\"/api/youtube/uploads\"||p.startsWith(\"/api/youtube/uploads/\")",
+      "uploadEnabled:false",
+      "Open external video source",
+      "blogger.googleusercontent.com"
     ],
     "docs/MEDIA_STORAGE.md": [
-      "Blogger remains the canonical binary host",
-      "Blogger's documented **Post using email (Mail2Blogger)** product feature",
-      "D1 stores ownership, upload state, provider IDs, metadata and stable references only",
-      "it never stores image/video bytes",
-      "The Cloudflare Worker is a control-plane and metadata service, not a video delivery gateway",
-      "POST /api/media/upload",
-      "POST /api/media/upload-session",
-      "GET /api/media/upload-status?key=",
-      "**HTTP 410**; callers cannot register arbitrary public URLs as owned assets.",
-      "Marketplace",
-      "Pages",
-      "Community discussions",
-      "Public Blogger URLs are never used as private-message delivery",
-      "Video ingestion remains through Blogger's editor",
-      "Audio and arbitrary document uploads are not supported yet"
+      "Each member uploads through their own connected, writable Blogger blog.",
+      "Cloudflare D1 stores owner/blog/post IDs, MIME type, dimensions, lifecycle state, hashes and verified Blogger URLs only.",
+      "The Cloudflare Worker is a control-plane and metadata service; it validates Blogger media origins and issues bounded redirects, but never stores or relays video bytes.",
+      "POST `/api/media/upload`",
+      "POST `/api/media/upload-session`",
+      "POST `/api/media/draft-sync`",
+      "GET `/api/media/upload-status`",
+      "The legacy POST `/api/youtube/uploads`",
+      "Audio and arbitrary document uploads are not supported yet",
+      "The shared owner-scoped media orchestrator serves profile avatars and covers, post composition, threaded replies, Marketplace product photos, Pages branding and public Community discussions.",
+      "Public Blogger URLs are never used as private-message delivery.",
+      "Video ingestion remains through Blogger's editor.",
+      "Verified direct Blogger CDN URLs are served browser-to-Blogger with byte-range support.",
+      "Cloudflare Cache API storage and R2 are not part of this flow.",
+      "Web HTML5 playback and Android ExoPlayer direct playback; Blogger token-player fallback.",
+      "D1 stores ownership, upload state, provider IDs, metadata and stable references only"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store with Mail2Blogger images and editor videos",
@@ -925,9 +908,7 @@
       "idx_feed_topic_annotations_expiry",
       "CREATE TABLE IF NOT EXISTS user_feed_learning",
       "parent_reply_id",
-      "idx_social_comment_replies_parent_reply",
-      "CREATE TABLE IF NOT EXISTS youtube_upload_jobs",
-      "encrypted_session_url TEXT NOT NULL"
+      "idx_social_comment_replies_parent_reply"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -936,7 +917,6 @@
       "api/public/posts?maxResults=",
       "loadTestagramPostsPage",
       "api/public/videos?maxResults=",
-      "youtube-nocookie.com",
       "parseFeedEntries",
       "bloggerVideoDeliveryUrl",
       "hasBloggerNativeVideoMarkup",
@@ -944,7 +924,8 @@
       "url.pathname===\"/video.g\"",
       "entry.provider===\"youtube\"",
       "entry.provider===\"blogger\"",
-      "isBloggerNativeVideoUrl"
+      "isBloggerNativeVideoUrl",
+      "host===\"www.blogger.com\"&&url.pathname===\"/video.g\"&&!!url.searchParams.get(\"token\")"
     ],
     "src/social-feed-ranking.ts": [
       "aiTopics",
@@ -1123,9 +1104,9 @@
       "npm run test:federation-runtime",
       "20261213_youtube_source_sync.sql",
       "youtube_public_videos",
-      "npm run test:youtube-resumable-upload",
-      "file_fingerprint",
-      "made_for_kids"
+      "Verify read-only external video metadata wiring",
+      "uploadEnabled:false",
+      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
@@ -1212,15 +1193,13 @@
       "npm run test:explore-studio",
       "node --test tool/test_federation_hashtags.mjs",
       "npm run test:saved-searches",
-      "npm run test:youtube-resumable-upload"
+      "run: npm run test:video-embed"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
-      "Images use Blogger's documented **Post using email (Mail2Blogger)** workflow.",
-      "The Worker builds an RFC 822 MIME email with the image attachment",
-      "D1 stores metadata and ownership, never the image bytes.",
-      "The member must explicitly confirm that Blogger is set to **Save emails as draft posts**",
-      "Videos are uploaded by the creator through Blogger's native editor, then synchronized and verified",
-      "Private-message attachments must not use public Blogger media"
+      "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
+      "Video ingestion remains on Blogger's native editor:",
+      "Testagram does not claim a direct video-binary upload API.",
+      "D1 stores ownership, upload lifecycle and synchronization metadata only, never media bytes."
     ],
     "tool/test_blogger_media_bridge.mjs": [
       "item.assetId",
@@ -1301,7 +1280,8 @@
       "tool/test_action_hub.mjs",
       "test:blogger-media-picker",
       "test:private-message-media-security",
-      "test:federation-runtime"
+      "test:federation-runtime",
+      "\"test:video-embed\": \"node --experimental-strip-types --test tool/test_video_embed.mjs\""
     ],
     "src/unified-discovery-mosaic.css": [
       ".trending-topic-list",
@@ -1593,7 +1573,7 @@
       "assert.ok(schema.includes(\"lease_until TEXT\"))",
       "\"SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?\"",
       "?youtube=channel_already_linked",
-      "existing unified Blogger/Testagram feed parser renders source-linked YouTube videos without a new renderer",
+      "YouTube discovery remains metadata-only and cannot enter Blogger-native video playback",
       "\"initiatingUserId\"",
       "?youtube=account_changed",
       "\"flixnet_youtube_oauth=${state}.${verifier}.${me.id}\"",
@@ -1673,42 +1653,6 @@
       "theme-balance.css",
       "sidebar-community-card"
     ],
-    "src/YouTubeVideoUploader.tsx": [
-      "testagram:youtube-upload:v2:",
-      "credentials: \"include\"",
-      "requestChunk",
-      "uploadEnabled",
-      "privacyStatus",
-      "listedInPublicFeed",
-      "Resume / verify YouTube upload",
-      "file.type.toLowerCase()"
-    ],
-    "worker/youtube-upload.ts": [
-      "isSafeYouTubeResumableSessionUrl",
-      "sendYouTubeResumableChunk",
-      "inspectYouTubeUploadedVideo",
-      "expectedChannelId",
-      "YOUTUBE_UPLOAD_MAX_BYTES",
-      "processing !== \"succeeded\""
-    ],
-    "worker/migrations/20261215_youtube_resumable_uploads.sql": [
-      "CREATE TABLE IF NOT EXISTS youtube_upload_jobs",
-      "owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
-      "encrypted_session_url TEXT NOT NULL",
-      "UNIQUE(owner_id,idempotency_key)"
-    ],
-    "tool/test_youtube_resumable_upload.mjs": [
-      "resumable session URL is restricted",
-      "video verification fails closed",
-      "verified public media requires processed",
-      "verified YouTube videos can be embedded in a member-owned Blogger post",
-      "Blogger Worker verifies YouTube video ownership",
-      "successful public YouTube upload is carried into the Blogger composer",
-      "prior.file_fingerprint!==fileFingerprint",
-      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)",
-      "inspectYouTubeUploadedVideo",
-      "does not belong"
-    ],
     "worker/publishing.ts": [
       "isSafeYouTubeEmbedUrl",
       "extractYouTubeVideoIds",
@@ -1716,28 +1660,25 @@
       "if (!isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)) return false;"
     ],
     "tool/test_composer_media_studio.mjs": [
-      "xhr.upload.onprogress",
-      "aria-label=\"Photo upload progress\"",
-      "Post photo upload progress",
-      "removeLocalMedia(item.id);if(result.privacyStatus",
+      "composer uses the shared picker and attaches only verified Blogger assets",
+      "purpose=\"Testagram post photos\" mediaType=\"image\"",
+      "purpose=\"Testagram post video\" mediaType=\"video\"",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "Blogger is the primary video destination.",
-      "Upload photos and video to your Blogger blog",
-      "Blogger-native video upload is the primary composer destination with YouTube optional",
-      "YouTube is an optional secondary destination.",
-      "<details className=\"compose-youtube-secondary\"><summary>Use YouTube instead (optional)</summary>"
+      "Blogger-native video upload is the only Testagram-authored video destination",
+      "YouTube is not used for Testagram-authored video storage or native playback.",
+      "uploadedLocalAssets.map(asset=>asset.media_url)"
     ],
     "tool/test_video_experience.mjs": [
-      "YouTube and Blogger are both first-class player providers in the same feed renderer",
+      "Blogger videos are rendered through the shared visibility-aware native player in both vertical video discovery and ordinary post feeds",
       "Blogger native video.g embeds preserve the signed token and use Blogger's documented native controls",
       "only tokenized Blogger native player URLs may be embedded",
       "do not apply undocumented YouTube-style playback parameters to Blogger"
     ],
     "src/video-embed.ts": [
-      "host===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
-      "url.searchParams.get(\"token\")",
-      "new URLSearchParams({token})",
-      "provider:\"Blogger\""
+      "provider:\"Blogger\"",
+      "host!==\"www.blogger.com\"||url.pathname!==\"/video.g\"",
+      "new URLSearchParams({token})"
     ],
     "src/blogger-video.ts": [
       "hasBloggerNativeVideoMarkup",
@@ -1745,6 +1686,11 @@
       "extractBloggerNativeVideoPlayerUrl",
       "BLOG_video_class",
       "b-hbp-video"
+    ],
+    "tool/test_video_embed.mjs": [
+      "YouTube and Vimeo URLs are never converted into player embeds",
+      "resolveTrustedVideoEmbed(\"https://www.blogger.com/video.g?",
+      "assert.equal(resolveTrustedVideoEmbed(url, false, \"https://testagram.site\"), null, url)"
     ]
   },
   "required_scaling_files": [
@@ -2171,31 +2117,31 @@
     "eligibility": [
       "member-authorized channel ownership",
       "public visibility",
-      "embeddable video",
       "current provider metadata"
     ],
-    "playback": "official YouTube embedded player and canonical watch URL",
-    "storage": "metadata and encrypted OAuth refresh token only; never audiovisual bytes or copied thumbnails",
-    "retention": "refresh or delete API data within 30 calendar days; revoke and disconnect promptly",
+    "playback": "No YouTube player, iframe, embed or playback fallback. At most a canonical external link; the Testagram native player never loads YouTube.",
+    "storage": "Metadata only; never audiovisual bytes or copied thumbnails.",
+    "retention": "Refresh or delete provider API data within 30 calendar days; revoke and disconnect promptly.",
     "member_controls": [
       "pause synchronization",
       "exclude individual videos",
       "disconnect channel"
     ],
-    "deduplication": "canonical YouTube video URL and stable provider video ID",
-    "privacy": "never import private or unlisted videos into public feeds",
-    "feed_compatibility": "add source-aware entries to existing public post and video feed response shapes; no feed renderer redesign",
-    "ranking": "rank only eligible, attributed source metadata; canonical URL deduplication and source diversity caps",
-    "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl",
+    "deduplication": "Canonical external URL and stable provider video ID.",
+    "privacy": "Never import private or unlisted videos into public discovery.",
+    "feed_compatibility": "Optional external-link metadata only; never enter the Blogger-native video inventory or player.",
+    "ranking": "External metadata must remain source-attributed and cannot displace or masquerade as Blogger-owned media.",
+    "external_video_federation": "Canonical external link metadata only; no copied media bytes or player contentUrl.",
     "concurrency_control": {
       "lease_seconds": 300,
       "manual_and_scheduled_runs_share_a_single_owner_lease": true,
       "post_fetch_rechecks_channel_and_sync_enabled": true,
       "post_write_rechecks_disconnect_and_channel_reconnect": true,
       "stale_runs_must_not_delete_new_channel_metadata": true
-    }
+    },
+    "purpose": "Optional read-only external metadata discovery only; not part of Testagram-authored publishing or native playback."
   },
-  "validation_source_branch": "main",
+  "validation_source_branch": "integration/blogger-native-video-v1",
   "profile_avatar_sync_policy": {
     "owner": "Trendyzima/blogger-and-GitHub-",
     "canonical_field": "avatar_url",
@@ -2209,12 +2155,12 @@
     "providers": [
       "blogger"
     ],
-    "ownership": "Each member publishes public media only to their own connected Blogger blog; YouTube is not an upload or publishing destination.",
-    "blogger_upload": "Primary video publishing path. The member completes binary ingestion in their own Blogger native editor after Testagram prepares the exact owner-scoped draft; Testagram synchronizes and verifies either a direct Blogger-hosted video or tokenized /video.g native player before attachment.",
-    "youtube_upload": "Disabled for all new Testagram publishing. Legacy external YouTube references may remain discoverable/playable only where already supported, but no new uploads or post attachments may target YouTube.",
-    "playback": "New Testagram media uses Blogger native video.g iframes or direct creator-owned Blogger CDN files from the original HTTPS media URL. Existing historical external YouTube links may be rendered as external legacy content only; Testagram never uploads, copies or proxies them.",
-    "feed": "Prioritize four eligible Blogger videos for each secondary-provider item in public discovery and vertical video feeds on Android and desktop while retaining all eligible inventory and both native players. Private or unlisted YouTube videos remain excluded.",
-    "storage": "Blogger is the only canonical binary host for new Testagram-authored public media; D1 stores metadata only.",
+    "ownership": "Every Testagram-authored video is published through the authenticated member's own connected Blogger blog; no central publishing account or secondary upload provider is allowed.",
+    "blogger_upload": "Main prepares the exact owner-scoped Blogger draft. The member completes binary ingestion in Blogger's native editor. Main synchronizes and verifies the exact Blogger post and native player before public feed attachment.",
+    "youtube_upload": "Disabled. Testagram-authored YouTube uploads are not supported; legacy /api/youtube/uploads routes return HTTP 410.",
+    "playback": "Blogger-only. Direct verified Blogger CDN files play through native HTMLMediaElement/video_player with range support; opaque Blogger video.g tokens remain in Blogger's native player. No YouTube/Vimeo embed, fallback or playback dependency.",
+    "feed": "Public Testagram-authored video inventory contains verified Blogger-owned media only. Both direct-file and Blogger video.g native playback modes work on Android and desktop.",
+    "storage": "Blogger is the sole canonical public binary host. D1 stores owner-scoped media metadata only; Cloudflare Worker, CDN and Actions Rank never store, relay or proxy media bytes.",
     "composer_priority": [
       "blogger"
     ]
@@ -2227,40 +2173,28 @@
     "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
     "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it"
   },
-  "approved_repositories": [
-    "Trendyzima/blogger-and-GitHub-",
-    "Trendyzima/testagram-flutter-client-",
-    "Trendyzima/testagram-api",
-    "Trendyzima/actions-rank",
-    "Trendyzima/federation",
-    "Trendyzima/cdn-"
-  ],
-  "runtime_authority": {
-    "repository": "Trendyzima/blogger-and-GitHub-",
-    "runtime": "Cloudflare Worker",
-    "database": "Cloudflare D1",
-    "public_api": true,
-    "identity_authority": true,
-    "authorization_authority": true
-  },
-  "media_storage_authority": {
-    "canonical_binary_host": "Blogger",
-    "ownership": "member-owned connected Blogger blog",
-    "d1_binary_storage": false,
-    "shared_upload_coordinator": "Main Worker",
-    "image_ingestion": "Gmail API Mail2Blogger draft with exact Blogger reconciliation",
-    "video_ingestion": "member uploads through Blogger native editor; exact post sync and native player verification",
-    "delivery": "direct browser-to-Blogger CDN/native player",
-    "worker_proxy_bytes": false,
-    "cdn_runtime": false,
-    "private_media_public_blogger_urls": false
-  },
-  "retired_competing_services": [
-    "separate Go Backend runtime",
-    "separate Data Centre storage runtime",
-    "independent CDN proxy/cache/origin",
-    "R2/object-storage media authority",
-    "VPS-hosted media service",
-    "YouTube upload as a Testagram publishing destination"
-  ]
+  "media_upload_pipeline": {
+    "coordinator": "Main shared media-upload-orchestrator and BloggerMediaPicker",
+    "surfaces": [
+      "composer",
+      "profile-avatar-and-cover",
+      "threaded-replies",
+      "public-community-discussions",
+      "pages-branding",
+      "marketplace-product-media",
+      "media-library",
+      "rights-gated-fediverse-import"
+    ],
+    "public_destination": "creator-owned Blogger blog; verify exact saved Blogger post and hosted media before attachment",
+    "private_destination": "private encrypted delivery only; public Blogger media is forbidden in private contexts",
+    "direct_messages": "remain text-only until an end-to-end encrypted attachment transport and recipient authorization are implemented",
+    "video": "Blogger-native editor handoff is not counted as binary upload until Blogger post/player reconciliation verifies the creator-owned video",
+    "ranking_and_federation": "consume only verified, visibility-eligible post/media metadata; never become media binary storage",
+    "required_tests": [
+      "test:media-upload-orchestrator",
+      "test:blogger-media-picker",
+      "test:federated-media-ingestion",
+      "federation npm test"
+    ]
+  }
 }
