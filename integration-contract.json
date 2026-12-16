@@ -650,15 +650,12 @@
       "void refreshNotifications()",
       "setPosts(items=>items.map(post=>previousUrls.has(post.authorUrl)?",
       "<AutoplayVideo immersive src={p.video||\"\"}",
-      "Blogger is the primary video destination.",
       "<details className=\"compose-youtube-secondary\">",
       "Use YouTube instead (optional)",
-      "New Testagram video publishing uses Blogger only.",
-      "purpose=\"Testagram post video\" mediaType=\"video\"",
-      "Uploads awaiting Blogger",
-      "Open exact Blogger draft",
-      "resolveTrustedVideoEmbed",
-      "video.g"
+      "YouTubeVideoUploader",
+      "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
+      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))",
+      "\"Use YouTube instead (optional)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
