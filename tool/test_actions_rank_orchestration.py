@@ -61,4 +61,4 @@ assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
 assert "Blogger" in media_boundary and "read-only external metadata" in media_boundary
-assert "YouTube upload" not in media_boundary and "YouTube embed" not in media_boundary
+assert "no YouTube upload" in media_boundary and "playback fallback" in media_boundary, "external YouTube must remain metadata-only without upload or playback"
