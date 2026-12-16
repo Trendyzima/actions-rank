@@ -1,67 +1,119 @@
 name: Six-repository Blogger media fusion
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * *"
 
 permissions:
   contents: read
 
 concurrency:
-  group: six-repository-fusion-${{ github.ref }}
+  group: six-repository-fusion-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  contract:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+  source-contract:
+    name: Immutable six-repository media contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      TESTAGRAM_SIX_ROOT: /tmp/testagram-six
+      TESTAGRAM_PIN_MODE: ${{ github.event_name == 'pull_request' && 'candidate' || 'production' }}
     steps:
-      - name: Checkout Actions Rank
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-
-      - name: Checkout six approved repositories
-        shell: bash
+          node-version: 22
+      - name: Checkout exact upstream commit pins
         run: |
-          set -euo pipefail
-          mkdir -p /tmp/testagram-six
-          for repo in blogger-and-GitHub- testagram-flutter-client- testagram-api actions-rank federation cdn-; do
-            git clone --depth 1 "https://github.com/Trendyzima/$repo.git" "/tmp/testagram-six/$repo"
-          done
-
-      - name: Enforce one runtime and Blogger as canonical public media host
-        shell: bash
+          mkdir -p "$TESTAGRAM_SIX_ROOT"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import path from 'node:path';
+          const contract=JSON.parse(fs.readFileSync('integration-contract.json','utf8'));
+          const mode=process.env.TESTAGRAM_PIN_MODE;
+          const pins=mode==='candidate'?contract.candidate_pins:contract.repository_pins;
+          const repos=[
+            'Trendyzima/blogger-and-GitHub-',
+            'Trendyzima/testagram-flutter-client-',
+            'Trendyzima/testagram-api',
+            'Trendyzima/federation',
+            'Trendyzima/cdn-'
+          ];
+          for(const repo of repos){
+            const sha=pins?.[repo];
+            if(!/^[0-9a-f]{40}$/.test(sha||'')) throw new Error(`Missing immutable ${mode} pin for ${repo}`);
+            const key=repo==='Trendyzima/blogger-and-GitHub-'?'main':
+              repo==='Trendyzima/testagram-flutter-client-'?'flutter':
+              repo==='Trendyzima/testagram-api'?'api':
+              repo==='Trendyzima/federation'?'federation':'cdn';
+            const target=path.join(process.env.TESTAGRAM_SIX_ROOT,key);
+            fs.mkdirSync(target,{recursive:true});
+            execFileSync('git',['init',target],{stdio:'ignore'});
+            execFileSync('git',['-C',target,'remote','add','origin',`https://github.com/${repo}.git`],{stdio:'ignore'});
+            execFileSync('git',['-C',target,'fetch','--depth=1','origin',sha],{stdio:'inherit'});
+            execFileSync('git',['-C',target,'checkout','--detach','FETCH_HEAD'],{stdio:'inherit'});
+            const actual=execFileSync('git',['-C',target,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+            if(actual!==sha) throw new Error(`${repo} checked out ${actual}, expected ${sha}`);
+            console.log(`${key}: ${repo}@${sha}`);
+          }
+          NODE
+      - name: Verify six-repository ownership and Blogger media contract
+        run: node tool/test_blogger_native_media_contract.mjs
+      - name: Run Main Blogger video and composer regression tests
+        working-directory: /tmp/testagram-six/main
         run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          root = Path("/tmp/testagram-six")
-          names = ["blogger-and-GitHub-", "testagram-flutter-client-", "testagram-api", "actions-rank", "federation", "cdn-"]
-          for name in names:
-              doc = root / name / "docs/SIX_REPOSITORY_INTEGRATION.md"
-              if not doc.exists():
-                  raise SystemExit(f"Missing six-repository authority document: {name}")
-          main = (root / "blogger-and-GitHub-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "sole Testagram product runtime" in main
-          assert "Blogger is the canonical binary host" in main
-          assert "D1 stores metadata" in main
-          assert "Private-message" in main
-          flutter = (root / "testagram-flutter-client-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "only the Cloudflare Worker" in flutter
-          api = json.loads((root / "testagram-api" / "contracts/registry/six-repository-media-authority.json").read_text())
-          assert api["runtime_authority"] == "Trendyzima/blogger-and-GitHub-"
-          assert api["canonical_public_media_binary_host"] == "Blogger"
-          assert api["media_bytes_in_d1"] is False
-          rank = json.loads((root / "actions-rank" / "integration-contract.json").read_text())
-          assert rank["contract_version"] >= 85
-          assert rank["media_storage_authority"]["canonical_binary_host"] == "Blogger"
-          assert rank["media_storage_authority"]["worker_proxy_bytes"] is False
-          federation = (root / "federation" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "never fetches, copies, transforms" in federation
-          cdn = (root / "cdn-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "compatibility tooling only" in cdn
-          print("PASS: six repositories share one Main runtime and Blogger-only public media authority")
-          PY
+          node --experimental-strip-types --test \
+            tool/test-video-classification.mjs \
+            tool/test-video-discovery.mjs \
+            tool/test_video_experience.mjs \
+            tool/test_composer_media_studio.mjs \
+            tool/test_blogger_media_bridge.mjs \
+            tool/test_youtube_resumable_upload.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install API contract dependencies
+        working-directory: /tmp/testagram-six/api
+        run: npm install --ignore-scripts
+      - name: Lint Main Worker media OpenAPI
+        working-directory: /tmp/testagram-six/api
+        run: npm run lint:openapi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve Flutter dependencies
+        working-directory: /tmp/testagram-six/flutter
+        run: flutter pub get
+      - name: Analyze Flutter client
+        working-directory: /tmp/testagram-six/flutter
+        run: flutter analyze
+      - name: Run Flutter unit and widget tests
+        working-directory: /tmp/testagram-six/flutter
+        run: flutter test
+      - name: Build Android debug APK
+        working-directory: /tmp/testagram-six/flutter
+        run: flutter build apk --debug
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Federation protocol dependencies
+        working-directory: /tmp/testagram-six/federation
+        run: npm install --ignore-scripts
+      - name: Run Federation conformance tests
+        working-directory: /tmp/testagram-six/federation
+        run: npm test
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: /tmp/testagram-six/cdn/go.mod
+          cache-dependency-path: /tmp/testagram-six/cdn/go.sum
+      - name: Run CDN Blogger-origin compatibility tests
+        working-directory: /tmp/testagram-six/cdn
+        run: go test ./...
