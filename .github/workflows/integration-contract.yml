@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'feat/blogger-first-video-contract-v83' && 'fix/blogger-native-player-token-resolution' || github.event_name == 'pull_request' && github.head_ref == 'contract/member-owned-youtube-uploads-20261215' && 'feat/decentralized-media-composer-hardening' || github.event_name == 'pull_request' && github.head_ref == 'integration/federation-protocol-pin-20261215' && 'integration/federation-ed25519-get-signatures-20261215' || github.event_name == 'pull_request' && github.head_ref == 'docs/profile-avatar-refresh-contract-20261215' && 'fix/profile-avatar-live-sync-20261215' || github.event_name == 'pull_request' && github.head_ref == 'contract/dual-blogger-youtube-video-publishing-v81' && 'fix/media-release-secret-preflight-and-docs' || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'integration/actions-rank-v85-reconciled' && 'integration/blogger-native-video-v1' || github.event_name == 'pull_request' && github.head_ref == 'ci/unified-media-pipeline-contract-v85' && 'integration/blogger-native-video-v1' || github.event_name == 'pull_request' && github.head_ref == 'feat/blogger-first-video-contract-v83' && 'fix/blogger-native-player-token-resolution' || github.event_name == 'pull_request' && github.head_ref == 'contract/member-owned-youtube-uploads-20261215' && 'feat/decentralized-media-composer-hardening' || github.event_name == 'pull_request' && github.head_ref == 'integration/federation-protocol-pin-20261215' && 'integration/federation-ed25519-get-signatures-20261215' || github.event_name == 'pull_request' && github.head_ref == 'docs/profile-avatar-refresh-contract-20261215' && 'fix/profile-avatar-live-sync-20261215' || github.event_name == 'pull_request' && github.head_ref == 'contract/dual-blogger-youtube-video-publishing-v81' && 'fix/media-release-secret-preflight-and-docs' || 'main' }}
           path: testagram-source
           persist-credentials: false
       - name: Checkout federation protocol library (public read-only)
@@ -67,6 +67,9 @@ jobs:
           expected="26b2374ccf66b022278a901ee5903c8245cb1e07"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
+      - name: Run Federation protocol and media-audience conformance suite
+        working-directory: federation-source
+        run: npm test
       - name: Run Testagram community knowledge network regression suite
         working-directory: testagram-source
         run: python3 -m unittest discover -s tests -p 'community_*_test.py' -v
@@ -105,6 +108,12 @@ jobs:
       - name: Run shared Blogger upload-session, synchronization, owner-only attachment and picker reload-recovery regressions
         working-directory: testagram-source
         run: npm run test:media-upload-orchestrator
+      - name: Run every-surface shared media picker regression
+        working-directory: testagram-source
+        run: npm run test:blogger-media-picker
+      - name: Run rights-gated Fediverse media ingestion regression
+        working-directory: testagram-source
+        run: npm run test:federated-media-ingestion
       - name: Run Blogger native media bridge and reconciliation regressions
         working-directory: testagram-source
         run: npm run test:blogger-media-bridge
