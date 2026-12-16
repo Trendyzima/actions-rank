@@ -22,6 +22,22 @@ const candidates = Array.from({ length: 36 }, (_, index) => {
   };
 });
 const diversified = rankSocialFeed(candidates, { now, maxPerAuthor: 2, maxPerTopic: 4, maxPerSource: 6 });
+
+// One unified discovery pool should retain text, image and video posts together.
+const mixedMediaInventory = Array.from({ length: 24 }, (_, index) => ({
+  id: "mixed-media-" + index,
+  title: "Independent community update " + index,
+  labels: ["Mixed topic " + index],
+  published,
+  authorKey: "mixed-creator-" + index,
+  sourceKey: index % 2 ? "blogger" : "federation",
+  mediaType: ["text", "image", "video"][index % 3],
+}));
+const mixedMediaRanked = rankSocialFeed(mixedMediaInventory, { now, maxPerAuthor: 2, maxPerTopic: 4 });
+assert.equal(mixedMediaRanked.length, 24, "the unified ranker retains every eligible content type");
+const mixedMediaLead = new Set(mixedMediaRanked.slice(0, 12).map(item => item.mediaType));
+assert.deepEqual([...mixedMediaLead].sort(), ["image", "text", "video"], "text, image and video compete in one mixed discovery stream");
+
 const lead = diversified.slice(0, 10);
 const authorCounts = new Map();
 const topicCounts = new Map();
@@ -77,6 +93,8 @@ assert.equal(followed[0].id, "followed", "explicitly followed topics retain a me
 
 console.log(JSON.stringify({
   benchmark: "Testagram For You quality",
+  mixedMediaTypes: [...mixedMediaLead].sort(),
+  mixedMediaInventory: mixedMediaRanked.length,
   leadItems: lead.length,
   distinctCreators: authorCounts.size,
   distinctTopics: topicCounts.size,
