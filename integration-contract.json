@@ -1598,7 +1598,7 @@
       "maxPerTopic: 4",
       "deduplicateNearDuplicates: true",
       "return ranked.map(entry => entry.item);",
-      "if (preferences.mode === \"latest\")",
+      "if (preferences.mode === \"latest\" || preferences.mode === \"following\")",
       "preferences.mode !== \"following\" || following.has",
       "deduplicateYouTubeVideos(followedItems)"
     ],
