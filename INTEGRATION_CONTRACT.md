@@ -1,3 +1,11 @@
+## Version 86 — AI-assisted ranking orchestration through GitHub Actions
+
+- Gemini remains a server-side Main Worker capability. When a bounded public-content topic batch is annotated, Main may send Actions Rank a privacy-minimized `feed-impulse` event.
+- The event contains only a stable signal ID, timestamp, fixed source/type, model alias and aggregate candidate/annotation counts. It must never include post text, topic names, account IDs, private feed history, engagement history, profile attributes, OAuth tokens or production database access.
+- The Actions Rank `feed-ranking-evaluation` workflow accepts these signals, writes a compact run summary, and executes relevance, freshness, creator/topic diversity, resurfacing, chronological-feed and Federation regressions. It also runs on a ten-minute GitHub Actions schedule and manual dispatch; no VPS or always-on runner is required.
+- GitHub Actions evaluates and validates algorithm improvements asynchronously. Main's Worker remains the low-latency, per-member live ranking authority and applies privacy, blocks, mutes, following chronology, exposure fatigue and safety constraints before any feed item is returned.
+- AI-triggered runs are globally throttled in Main to at most one dispatch per ten minutes. Missing/invalid dispatch credentials or GitHub Actions failures must never interrupt feed rendering.
+
 ## Version 85 — unified media upload coordination and cross-repository audience guards
 
 - Testagram-authored video has one destination: the creator's connected Blogger blog. The native player resolves verified Blogger CDN media or Blogger's opaque native player token; YouTube source discovery is metadata-only and must never become an upload, storage, or playback fallback.
