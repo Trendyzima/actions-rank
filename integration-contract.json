@@ -1658,16 +1658,14 @@
       "if (!isBloggerNativeVideoEmbedUrl(value) && !isSafeYouTubeEmbedUrl(value)) return false;"
     ],
     "tool/test_composer_media_studio.mjs": [
-      "xhr.upload.onprogress",
-      "aria-label=\"Photo upload progress\"",
-      "Post photo upload progress",
-      "removeLocalMedia(item.id);if(result.privacyStatus",
+      "composer uses the shared picker and attaches only verified Blogger assets",
+      "purpose=\"Testagram post photos\" mediaType=\"image\"",
+      "purpose=\"Testagram post video\" mediaType=\"video\"",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
       "Blogger is the primary video destination.",
-      "Upload with Blogger’s native player",
-      "Blogger-native video upload is the primary composer destination with YouTube optional",
-      "YouTube is an optional secondary destination.",
-      "<details className=\"compose-youtube-secondary\"><summary>Use YouTube instead (optional)</summary>"
+      "New videos are published through your own Blogger blog using Blogger’s native editor and player.",
+      "Complete the Blogger video upload using the Blogger video picker below before publishing.",
+      "uploadedLocalAssets.map(asset=>asset.media_url)"
     ],
     "tool/test_video_experience.mjs": [
       "YouTube and Blogger are both first-class player providers in the same feed renderer",
