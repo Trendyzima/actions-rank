@@ -1,3 +1,5 @@
+> **Binding policy — contract v88:** Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v88.
+
 ## Version 88 — provider-neutral mixed-media ranking and chronological video discovery
 
 - Video candidates from all eligible providers compete in one ranking pool using Main's shared relevance, freshness, followed-creator/topic, watched-author, mute, not-interested and creator/topic-diversity signals.
