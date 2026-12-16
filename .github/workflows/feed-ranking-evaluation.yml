@@ -53,6 +53,10 @@ jobs:
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_organic_feed.mjs
 
+      - name: Verify provider-neutral video discovery and chronological Latest
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_video_feed_ranking.mjs
+
       - name: Verify federation protocol conformance
         working-directory: federation-source
         run: npm test
