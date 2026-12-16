@@ -1,3 +1,7 @@
+## AI-assisted algorithm orchestration (v86)
+
+Gemini operates inside the authoritative Main Worker and annotates only bounded public post metadata. On a successful new annotation batch, Main can dispatch a privacy-minimized `feed-impulse` signal to this repository. GitHub Actions evaluates ranking quality on a ten-minute cadence, on manual dispatch, and on AI-triggered events. The signal carries aggregate counts and a model alias only—never post text, topic names, member IDs, private reading history, engagement histories, tokens or database access. Actions Rank reports and validates algorithm quality; Main remains responsible for immediate per-member feed ordering and all privacy/safety constraints. This is intentionally asynchronous and requires no VPS.
+
 # Actions Rank — Testagram integration contract
 
 > **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
