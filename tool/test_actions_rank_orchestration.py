@@ -39,6 +39,8 @@ video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
 for token in ("sourceKey: videoProvider(item)", "Provider identity is attribution metadata", "maxPerAuthor: 2", "maxPerTopic: 4", "deduplicateNearDuplicates: true"):
     assert token in video_ranker, "Main provider-neutral video ranker missing: " + token
 assert "maxPerSource" not in video_ranker and "prioritizeBloggerVideos" not in video_ranker, "provider quotas must not override relevance"
-for token in ("youtubeFront>=20&&youtubeFront<=35", "bloggerFront>=20&&bloggerFront<=35", "latestMixed.every", "latestMixed.length,90"):
+assert "if (preferences.mode === \"latest\" || preferences.mode === \"following\")" in video_ranker, "video Following and Latest must be chronological"
+assert "feedTopicCandidateId" in (main / "src/feed-topic-ai.ts").read_text(), "Gemini client cache must use content-sensitive topic keys"
+for token in ("youtubeRanked.length>0&&bloggerRanked.length>0", "mixedRanked.length,90", "latestMixed.every", "latestMixed.length,90", "followedChronology.map(video=>video.id)"):
     assert token in video_test, "Main mixed-provider video regression missing: " + token
 print("Provider-neutral video ranking, cross-provider Latest chronology and mixed-media quality contract passed.")
