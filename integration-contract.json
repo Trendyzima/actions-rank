@@ -846,7 +846,7 @@
       "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL",
       "WHERE id=? AND owner_id=?",
       "extractYouTubeVideoIds(b.content)",
-      "mimeType:job.mime_type",
+      "mimeType:attachment.mediaType",
       "clearAvatar?:boolean;clearCover?:boolean",
       "b.clearAvatar?null:await resolveOwnedProfileImage",
       "b.clearCover?null:await resolveOwnedProfileImage",
