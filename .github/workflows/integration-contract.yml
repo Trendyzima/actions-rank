@@ -752,7 +752,7 @@ jobs:
                   raise SystemExit(f"Publisher violates the no-production-database/no-new-API boundary: {forbidden}")
 
           source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
-          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "two-minute active refresh window" not in source_docs or "Gemini integration" not in source_docs:
+          if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "without a fixed provider ratio" not in source_docs or "Gemini integration" not in source_docs:
               raise SystemExit("Authoritative Testagram documentation does not describe the fused two-minute community feed and Actions Rank ownership")
 
           federation = Path("federation-source")
