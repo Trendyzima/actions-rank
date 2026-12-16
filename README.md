@@ -178,3 +178,8 @@ Version 77 hardens the shared media and profile workflows: Blogger photo transfe
 
 
 Version 78 also pins the primary post-composer upload path: byte-transfer progress is visible during both explicit photo upload and publish-time photo upload, while Blogger verification remains a distinct stage. Completing one YouTube video upload removes only that local file and preserves other selected media.
+
+
+## Owner-approved six-repository fusion scope
+
+The former three-repository scope is expanded by explicit project-owner instruction. See the Main integration authority at https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/SIX_REPOSITORY_INTEGRATION.md and this repository's [six-repository integration boundary](docs/SIX_REPOSITORY_INTEGRATION.md). Actions Rank remains CI/orchestration only; Main is the sole runtime; Blogger is the canonical public media binary host; CDN is compatibility tooling only. Do not deploy a competing backend, object store, CDN, media proxy or VPS.

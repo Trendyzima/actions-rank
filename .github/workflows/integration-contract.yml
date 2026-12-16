@@ -260,15 +260,13 @@ jobs:
               raise SystemExit("Actions Rank contract v62 is required for the signed federation lifecycle regression.")
           if contract["contract_version"] < 63:
               raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
-          if contract["contract_version"] < 80:
-              raise SystemExit("Actions Rank contract v80 is required for complete member-owned YouTube upload migration and schema verification.")
-          if contract["contract_version"] < 81:
-              raise SystemExit("Actions Rank contract v81 is required for dual-provider video publishing.")
+          if contract["contract_version"] < 85:
+              raise SystemExit("Actions Rank contract v85 is required for the six-repository Blogger-only media authority.")
           if contract["contract_version"] < 84:
               raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
           dual_video = contract.get("dual_provider_video_policy", {})
-          if dual_video.get("providers") != ["blogger", "youtube"]:
-              raise SystemExit("Dual-provider video policy must preserve Blogger and YouTube as first-class providers.")
+          if dual_video.get("providers") != ["blogger"]:
+              raise SystemExit("New Testagram media publishing must use Blogger only.")
           for field in ("ownership", "blogger_upload", "youtube_upload", "playback", "feed", "storage"):
               if not isinstance(dual_video.get(field), str) or not dual_video[field].strip():
                   raise SystemExit("Dual-provider video policy is incomplete: " + field)
@@ -278,15 +276,7 @@ jobs:
               "20261209_blogger_media_upload_jobs.sql",
               "media_upload_jobs",
               "npm run test:federation-runtime",
-              "npm run test:youtube-resumable-upload",
-              "20261215_youtube_resumable_uploads.sql",
-              "youtube_upload_jobs",
-              "20261215_youtube_upload_file_fingerprint.sql",
-              "20261215_youtube_upload_made_for_kids.sql",
-              "file_fingerprint",
-              "made_for_kids",
-              "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0",
-          )
+                        )
           deploy_contract = set(contract.get("required_runtime_features", {}).get(".github/workflows/deploy-worker.yml", []))
           missing_deploy_tokens = [token for token in required_deploy_tokens if token not in deploy_contract]
           if missing_deploy_tokens:
@@ -635,6 +625,8 @@ jobs:
               ".github/workflows/integration-contract.yml",
               ".github/workflows/feed-ranking-evaluation.yml",
               "tool/test_feed_quality.mjs",
+              ".github/workflows/six-repository-fusion.yml",
+              "docs/SIX_REPOSITORY_INTEGRATION.md",
           }
           tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           unexpected = sorted(tracked - allowed)
