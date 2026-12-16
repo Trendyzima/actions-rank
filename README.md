@@ -3,25 +3,26 @@
 > **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
 
 
-## Canonical Testagram repository allowlist — do not substitute repositories
+## Canonical six-repository Testagram scope
 
 This README belongs to the exact repository **`Trendyzima/actions-rank`**, permanently tagged **`TESTAGRAM-ACTIONS-RANK`**.
 
-GitHub Actions-only integration contract and CI guard. It validates exact immutable revisions and real runtime behavior in Main and Federation. It is not a production service, app runtime, CDN, ranking API or deployment target.
+The owner-directed integration set is exactly:
 
-The complete and exclusive three-repository Testagram workstream is:
+1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`:** sole production application, Worker/D1, member identity, authorization, Blogger publishing, media lifecycle and production deployment authority.
+2. **[Trendyzima/testagram-flutter-client-](https://github.com/Trendyzima/testagram-flutter-client-) — `TESTAGRAM-FLUTTER`:** native Android/mobile client, device UX and native Blogger playback; consumes Main APIs only.
+3. **[Trendyzima/testagram-api](https://github.com/Trendyzima/testagram-api) — `TESTAGRAM-API-CONTRACTS`:** versioned OpenAPI, schemas, SDKs and compatibility checks; no runtime gateway.
+4. **[Trendyzima/actions-rank](https://github.com/Trendyzima/actions-rank) — `TESTAGRAM-ACTIONS-RANK`:** immutable source pins and cross-repository CI assertions only; no product runtime.
+5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub protocol primitives and conformance tests; Main owns production identity, persistence and delivery.
+6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin delivery compatibility specifications and regression fixtures only; no competing media origin, cache or proxy.
 
-1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`**: production application/runtime authority.
-2. **[Trendyzima/actions-rank](https://github.com/Trendyzima/actions-rank) — `TESTAGRAM-ACTIONS-RANK`**: GitHub Actions integration contract and CI guard only.
-3. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`**: reusable ActivityPub protocol package only.
+**Repository-selection rule:** Use only these six exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Do not substitute similarly named legacy repositories, forks or unrelated services. Main remains the only production application/runtime and source of truth. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
 
-**Repository-selection rule:** When the project owner says “Testagram”, “the three repos”, “these repositories”, or asks to continue, audit, upgrade, merge or deploy this project, use only those three exact `Trendyzima/` repository names. Never select a repository by a similar name, search-result ranking, README mention, dependency, fork, archive, or prior conversation. In particular, do not substitute `testagram-api`, `Testagram-backend-`, `Testagram-data-centre-`, `testagram-flutter-client-`, `cdn-`, `federated-content`, or `the-algorithm`. Those are outside this owner-approved three-repository scope unless the owner explicitly changes this allowlist.
+**Change ownership:** Implement product/runtime changes in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; and Blogger-origin compatibility tests in CDN. Actions Rank, API, Federation and CDN must not become competing production runtimes or binary stores.
 
-**Change ownership:** Implement product/runtime changes in Main; protocol-only changes in Federation; cross-repository assertions and immutable source pins in Actions Rank. Actions Rank must never become a second runtime. Federation must never become a separate production service by assumption. Main alone controls production domains, Worker/D1 release and runtime authorization. Member Blogger publishing remains decentralized: each member publishes to their own authorized Blogger blog.
+Before merging, inspect the complete diff, current base, immutable dependency pins and required CI. A successful companion workflow is not proof of a merged or deployed product. Production deployment, secrets, DNS and live provider acceptance remain separately gated.
 
-Before every repository operation, verify the exact owner/name, default branch and current commit. Before merging, inspect the complete diff and current-base CI. Never infer production deployment from CI success. Do not rotate or replace existing production secrets as part of routine repository work.
-
-The canonical ownership policy is also maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If this link or the allowlist conflicts with an old branch, stale PR, or another repository's documentation, this exact three-repository allowlist and the project owner's explicit instruction take precedence.
+The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this owner-directed six-repository scope, the six repositories and their explicit responsibilities above take precedence.
 
 **Status: fused into Testagram's authoritative repository.**
 
