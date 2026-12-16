@@ -64,7 +64,7 @@ jobs:
         with:
           repository: Trendyzima/blogger-and-GitHub-
           # Test against the authoritative Main default branch; stale feature refs can omit current scripts and Worker wiring.
-          ref: main
+          ref: feat/source-neutral-video-discovery-20261216
           path: testagram-source
           persist-credentials: false
       - name: Test Actions Rank AI event and GitHub Actions policy
