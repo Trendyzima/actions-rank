@@ -654,8 +654,7 @@
       "Use YouTube instead (optional)",
       "YouTubeVideoUploader",
       "setDraftVideoUrl(\"https://www.youtube-nocookie.com/embed/\"+result.videoId)",
-      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))",
-      "\"Use YouTube instead (optional)"
+      "if(videoUrl&&!videoUrl.startsWith(\"https://www.youtube-nocookie.com/embed/\"))"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
