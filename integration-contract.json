@@ -1572,7 +1572,7 @@
       "assert.ok(schema.includes(\"lease_until TEXT\"))",
       "\"SELECT user_id FROM youtube_connections WHERE channel_id=? AND user_id<>?\"",
       "?youtube=channel_already_linked",
-      "Blogger is the primary video destination.",
+      "YouTube discovery remains metadata-only and cannot enter Blogger-native video playback",
       "\"initiatingUserId\"",
       "?youtube=account_changed",
       "\"flixnet_youtube_oauth=${state}.${verifier}.${me.id}\"",
