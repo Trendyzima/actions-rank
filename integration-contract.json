@@ -1,5 +1,5 @@
 {
-  "contract_version": 84,
+  "contract_version": 85,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2299,5 +2299,29 @@
     "native_player": "Blogger video.g iframe; preserve the opaque token and Blogger-owned controls",
     "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
     "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it"
+  },
+  "media_upload_pipeline": {
+    "coordinator": "Main shared media-upload-orchestrator and BloggerMediaPicker",
+    "surfaces": [
+      "composer",
+      "profile-avatar-and-cover",
+      "threaded-replies",
+      "public-community-discussions",
+      "pages-branding",
+      "marketplace-product-media",
+      "media-library",
+      "rights-gated-fediverse-import"
+    ],
+    "public_destination": "creator-owned Blogger blog; verify exact saved Blogger post and hosted media before attachment",
+    "private_destination": "private encrypted delivery only; public Blogger media is forbidden in private contexts",
+    "direct_messages": "remain text-only until an end-to-end encrypted attachment transport and recipient authorization are implemented",
+    "video": "Blogger-native editor handoff is not counted as binary upload until Blogger post/player reconciliation verifies the creator-owned video",
+    "ranking_and_federation": "consume only verified, visibility-eligible post/media metadata; never become media binary storage",
+    "required_tests": [
+      "test:media-upload-orchestrator",
+      "test:blogger-media-picker",
+      "test:federated-media-ingestion",
+      "federation npm test"
+    ]
   }
 }
