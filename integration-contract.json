@@ -2172,7 +2172,7 @@
       "embeddable video",
       "current provider metadata"
     ],
-    "playback": "official YouTube embedded player and canonical watch URL",
+    "playback": "Not a Testagram playback provider; source links are metadata only and never a native-player fallback.",
     "storage": "metadata and encrypted OAuth refresh token only; never audiovisual bytes or copied thumbnails",
     "retention": "refresh or delete API data within 30 calendar days; revoke and disconnect promptly",
     "member_controls": [
