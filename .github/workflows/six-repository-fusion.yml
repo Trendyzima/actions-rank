@@ -1,0 +1,67 @@
+name: Six-repository Blogger media fusion
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: six-repository-fusion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Actions Rank
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout six approved repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/testagram-six
+          for repo in blogger-and-GitHub- testagram-flutter-client- testagram-api actions-rank federation cdn-; do
+            git clone --depth 1 "https://github.com/Trendyzima/$repo.git" "/tmp/testagram-six/$repo"
+          done
+
+      - name: Enforce one runtime and Blogger as canonical public media host
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("/tmp/testagram-six")
+          names = ["blogger-and-GitHub-", "testagram-flutter-client-", "testagram-api", "actions-rank", "federation", "cdn-"]
+          for name in names:
+              doc = root / name / "docs/SIX_REPOSITORY_INTEGRATION.md"
+              if not doc.exists():
+                  raise SystemExit(f"Missing six-repository authority document: {name}")
+          main = (root / "blogger-and-GitHub-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
+          assert "sole Testagram product runtime" in main
+          assert "Blogger is the canonical binary host" in main
+          assert "D1 stores metadata" in main
+          assert "Private-message" in main
+          flutter = (root / "testagram-flutter-client-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
+          assert "only the Cloudflare Worker" in flutter
+          api = json.loads((root / "testagram-api" / "contracts/registry/six-repository-media-authority.json").read_text())
+          assert api["runtime_authority"] == "Trendyzima/blogger-and-GitHub-"
+          assert api["canonical_public_media_binary_host"] == "Blogger"
+          assert api["media_bytes_in_d1"] is False
+          rank = json.loads((root / "actions-rank" / "integration-contract.json").read_text())
+          assert rank["contract_version"] >= 85
+          assert rank["media_storage_authority"]["canonical_binary_host"] == "Blogger"
+          assert rank["media_storage_authority"]["worker_proxy_bytes"] is False
+          federation = (root / "federation" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
+          assert "never fetches, copies, transforms" in federation
+          cdn = (root / "cdn-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
+          assert "compatibility tooling only" in cdn
+          print("PASS: six repositories share one Main runtime and Blogger-only public media authority")
+          PY
