@@ -1699,10 +1699,9 @@
       "Testagram no longer exposes YouTube as a native video upload destination",
       "storage:\"blogger\",supported:false},410",
       "YouTube embeds are not accepted as Blogger media assets",
-      "purpose=\"Testagram post video\"",
+      "Complete the Blogger video upload using the Blogger video picker below before publishing.",
       "deliveryMode: \"blogger_editor\"",
-      "playerMode:\"native\"",
-      "playerMode:\"blogger_native\"",
+      "Blogger video resolution prefers a verified range-playable URL",
       "YouTube account linking, if retained, requests read-only access only",
       "YOUTUBE_READONLY_SCOPE",
       "!route.includes(\"YOUTUBE_UPLOAD_SCOPE\")"
