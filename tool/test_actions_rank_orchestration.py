@@ -30,3 +30,12 @@ for token in ("dispatchActionsRankSignal", "ACTIONS_RANK_DISPATCH_TOKEN", "actio
     assert token in worker, "Gemini-to-Actions-Rank Worker wiring missing: " + token
 assert "test:actions-rank-dispatch" in (main / "package.json").read_text()
 print("Main Gemini-to-Actions-Rank bridge is present and wired; only bounded aggregate signals are dispatched.")
+
+video_ranker = (main / "src/video-feed-ranking.ts").read_text()
+video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
+for token in ("sourceKey: videoProvider(item)", "Provider identity is attribution metadata", "maxPerAuthor: 2", "maxPerTopic: 4", "deduplicateNearDuplicates: true"):
+    assert token in video_ranker, "Main provider-neutral video ranker missing: " + token
+assert "maxPerSource" not in video_ranker and "prioritizeBloggerVideos" not in video_ranker, "provider quotas must not override relevance"
+for token in ("youtubeFront>=20&&youtubeFront<=35", "bloggerFront>=20&&bloggerFront<=35", "latestMixed.every", "latestMixed.length,90"):
+    assert token in video_test, "Main mixed-provider video regression missing: " + token
+print("Provider-neutral video ranking, cross-provider Latest chronology and mixed-media quality contract passed.")
