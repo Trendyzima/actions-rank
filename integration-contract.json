@@ -2147,7 +2147,7 @@
     },
     "purpose": "Optional read-only external metadata discovery only; not part of Testagram-authored publishing or native playback."
   },
-  "validation_source_branch": "main",
+  "validation_source_branch": "integration/blogger-native-video-v1-reconciled-20261216",
   "profile_avatar_sync_policy": {
     "owner": "Trendyzima/blogger-and-GitHub-",
     "canonical_field": "avatar_url",
