@@ -1,6 +1,8 @@
 name: Six-repository Blogger media fusion
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
@@ -40,15 +42,16 @@ jobs:
           from pathlib import Path
           root = Path("/tmp/testagram-six")
           names = ["blogger-and-GitHub-", "testagram-flutter-client-", "testagram-api", "actions-rank", "federation", "cdn-"]
-          for name in names:
+          for name in names[1:]:
               doc = root / name / "docs/SIX_REPOSITORY_INTEGRATION.md"
               if not doc.exists():
                   raise SystemExit(f"Missing six-repository authority document: {name}")
-          main = (root / "blogger-and-GitHub-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "sole Testagram product runtime" in main
-          assert "Blogger is the canonical binary host" in main
-          assert "D1 stores metadata" in main
-          assert "Private-message" in main
+          main = (root / "blogger-and-GitHub-" / "docs/BLOGGER_NATIVE_VIDEO_PIPELINE.md").read_text()
+          assert "Every Testagram-authored image or video is stored in the creator's own connected Blogger blog." in main
+          assert "Main Worker D1 stores verified metadata and ownership references only." in main
+          assert "Main attaches the asset to the same Blogger draft" in main
+          assert "private attachments for encrypted DMs" in main
+          assert "Never proxy the video bytes through the Worker or CDN." in main
           flutter = (root / "testagram-flutter-client-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
           assert "only the Cloudflare Worker" in flutter
           api = json.loads((root / "testagram-api" / "contracts/registry/six-repository-media-authority.json").read_text())
@@ -57,8 +60,20 @@ jobs:
           assert api["media_bytes_in_d1"] is False
           rank = json.loads((root / "actions-rank" / "integration-contract.json").read_text())
           assert rank["contract_version"] >= 85
-          assert rank["media_storage_authority"]["canonical_binary_host"] == "Blogger"
-          assert rank["media_storage_authority"]["worker_proxy_bytes"] is False
+          video_policy = rank["dual_provider_video_policy"]
+          assert video_policy["providers"] == ["blogger"]
+          assert "member's own connected Blogger blog" in video_policy["ownership"]
+          assert "HTTP 410" in video_policy["youtube_upload"]
+          assert "No YouTube/Vimeo embed" in video_policy["playback"]
+          assert "Blogger is the sole canonical public binary host" in video_policy["storage"]
+          delivery = rank["blogger_video_delivery_policy"]
+          assert delivery["direct_file_delivery"] == "browser-to-creator-owned-blogger-cdn"
+          assert delivery["worker_video_bytes"] == "never-relay"
+          assert "preserve the opaque token" in delivery["native_player"]
+          assert "no-store" in delivery["native_player_token_cache"]
+          pipeline = rank["media_upload_pipeline"]
+          assert pipeline["coordinator"] == "Main shared media-upload-orchestrator and BloggerMediaPicker"
+          assert "rights-gated-fediverse-import" in pipeline["surfaces"]
           federation = (root / "federation" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
           assert "never fetches, copies, transforms" in federation
           cdn = (root / "cdn-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
