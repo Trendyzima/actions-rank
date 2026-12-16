@@ -287,7 +287,7 @@
       "node --test tool/test_federation_hashtags.mjs",
       "npm run test:saved-searches",
       "npm run test:startup-rendering",
-      "npm run test:youtube-resumable-upload"
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -338,14 +338,10 @@
       "YOUTUBE_CLIENT_ID",
       "YOUTUBE_CLIENT_SECRET",
       "Google Cloud OAuth consent-screen scope",
-      "npm run test:youtube-resumable-upload",
-      "20261215_youtube_resumable_uploads.sql",
-      "youtube_upload_jobs",
       "20261215_youtube_upload_file_fingerprint.sql",
       "20261215_youtube_upload_made_for_kids.sql",
       "file_fingerprint",
-      "made_for_kids",
-      "SELECT id,owner_id,channel_id,idempotency_key,total_bytes,uploaded_bytes,encrypted_session_url,file_fingerprint,made_for_kids,status FROM youtube_upload_jobs LIMIT 0"
+      "made_for_kids"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
