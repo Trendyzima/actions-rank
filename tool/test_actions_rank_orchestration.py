@@ -16,6 +16,8 @@ assert "workflow_dispatch:" in evaluation
 assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
+assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
+assert "Contract v88" in readme, "README must describe the current v88 integration contract"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
 assert "ref: 26b2374ccf66b022278a901ee5903c8245cb1e07" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
