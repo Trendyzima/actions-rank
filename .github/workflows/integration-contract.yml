@@ -625,6 +625,8 @@ jobs:
               ".github/workflows/integration-contract.yml",
               ".github/workflows/feed-ranking-evaluation.yml",
               "tool/test_feed_quality.mjs",
+              ".github/workflows/six-repository-fusion.yml",
+              "docs/SIX_REPOSITORY_INTEGRATION.md",
           }
           tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           unexpected = sorted(tracked - allowed)
