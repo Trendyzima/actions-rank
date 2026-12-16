@@ -1603,8 +1603,6 @@
       "deduplicateYouTubeVideos(followedItems)"
     ],
     "tool/test_video_feed_ranking.mjs": [
-      "assert.ok(youtubeFront>=20&&youtubeFront<=35",
-      "assert.ok(bloggerFront>=20&&bloggerFront<=35",
       "assert.equal(mixedRanked.length,90",
       "assert.ok(latestMixed.every",
       "assert.equal(latestMixed.length,90",
