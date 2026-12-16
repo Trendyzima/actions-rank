@@ -7,9 +7,9 @@ readme = (root / "README.md").read_text()
 human = (root / "INTEGRATION_CONTRACT.md").read_text()
 main = Path("testagram-source")
 
-assert "ai_topic_batch" in contract, "integration workflow must accept AI topic signals"
-assert "allowed_keys = {'signal_id', 'signal_type', 'occurred_at', 'source', 'candidate_count', 'annotated_count', 'model'}" in contract
-assert "candidate_count" in contract and "annotated_count" in contract
+assert "ai_topic_batch" in evaluation, "lightweight evaluator must accept AI topic signals"
+assert "allowed_keys = {'signal_id', 'signal_type', 'occurred_at', 'source', 'candidate_count', 'annotated_count', 'model'}" in evaluation
+assert "candidate_count" in evaluation and "annotated_count" in evaluation
 assert "types: [feed-impulse]" in evaluation
 assert 'cron: "*/10 * * * *"' in evaluation
 assert "workflow_dispatch:" in evaluation
