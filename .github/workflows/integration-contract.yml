@@ -94,6 +94,9 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'social_discovery_personalized_feeds_test.py' -v
       - name: Benchmark feed relevance, exposure fatigue and creator/topic diversity
         run: node --experimental-strip-types tool/test_feed_quality.mjs
+      - name: Verify provider-neutral video ranking and cross-provider Latest chronology
+        working-directory: testagram-source
+        run: node --experimental-strip-types tool/test_video_feed_ranking.mjs
       - name: Verify social discovery and timeline preferences explicitly
         working-directory: testagram-source
         run: python3 -m unittest tests.social_discovery_personalized_feeds_test -v
