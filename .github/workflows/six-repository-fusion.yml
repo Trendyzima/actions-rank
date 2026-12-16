@@ -1,13 +1,21 @@
 name: Six-repository Blogger media fusion
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_call:
+    inputs:
+      pin_mode:
+        description: "Use immutable candidate PR pins or production mainline pins"
+        required: false
+        type: string
+        default: production
   workflow_dispatch:
-  schedule:
-    - cron: "23 4 * * *"
+    inputs:
+      pin_mode:
+        description: "Use immutable candidate PR pins or production mainline pins"
+        required: true
+        type: choice
+        options: [production, candidate]
+        default: production
 
 permissions:
   contents: read
@@ -23,7 +31,7 @@ jobs:
     timeout-minutes: 35
     env:
       TESTAGRAM_SIX_ROOT: /tmp/testagram-six
-      TESTAGRAM_PIN_MODE: ${{ github.event_name == 'pull_request' && 'candidate' || 'production' }}
+      TESTAGRAM_PIN_MODE: ${{ inputs.pin_mode || 'production' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
