@@ -1695,16 +1695,16 @@
       "UNIQUE(owner_id,idempotency_key)"
     ],
     "tool/test_youtube_resumable_upload.mjs": [
-      "resumable session URL is restricted",
-      "video verification fails closed",
-      "verified public media requires processed",
-      "verified YouTube videos can be embedded in a member-owned Blogger post",
-      "Blogger Worker verifies YouTube video ownership",
-      "successful public YouTube upload is carried into the Blogger composer",
-      "prior.file_fingerprint!==fileFingerprint",
-      "Number(prior.made_for_kids)!==(metadata.madeForKids?1:0)",
-      "inspectYouTubeUploadedVideo",
-      "does not belong"
+      "Testagram no longer exposes YouTube as a native video upload destination",
+      "storage:\"blogger\",supported:false},410",
+      "YouTube embeds are not accepted as Blogger media assets",
+      "purpose=\"Testagram post video\"",
+      "deliveryMode: \"blogger_editor\"",
+      "playerMode:\"native\"",
+      "playerMode:\"blogger_native\"",
+      "YouTube account linking, if retained, requests read-only access only",
+      "YOUTUBE_READONLY_SCOPE",
+      "!route.includes(\"YOUTUBE_UPLOAD_SCOPE\")"
     ],
     "worker/publishing.ts": [
       "isSafeYouTubeEmbedUrl",
