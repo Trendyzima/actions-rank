@@ -2160,7 +2160,7 @@
     "Unsupported external video source"
   ],
   "youtube_source_contract": {
-    "provider": "Optional read-only external metadata discovery; not part of Testagram-authored publishing or native playback.",
+    "provider": "YouTube Data API v3",
     "authorization_scope": "https://www.googleapis.com/auth/youtube.readonly",
     "discovery": [
       "channels.list(mine=true)",
@@ -2191,7 +2191,8 @@
       "post_fetch_rechecks_channel_and_sync_enabled": true,
       "post_write_rechecks_disconnect_and_channel_reconnect": true,
       "stale_runs_must_not_delete_new_channel_metadata": true
-    }
+    },
+    "purpose": "Optional read-only external metadata discovery only; not part of Testagram-authored publishing or native playback."
   },
   "validation_source_branch": "main",
   "profile_avatar_sync_policy": {
