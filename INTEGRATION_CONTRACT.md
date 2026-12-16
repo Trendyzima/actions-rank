@@ -1,5 +1,7 @@
 ## Version 85 — unified media upload coordination and cross-repository audience guards
 
+- Testagram-authored video has one destination: the creator's connected Blogger blog. The native player resolves verified Blogger CDN media or Blogger's opaque native player token; YouTube source discovery is metadata-only and must never become an upload, storage, or playback fallback.
+
 - Main owns the shared media upload coordinator and production upload routes. Composer, profile media, threaded replies, public community discussions, Pages branding, Marketplace product media and the media library must use the shared Blogger upload orchestration and attach only owner-verified Blogger assets.
 - Public creator media is stored in the publishing member's own Blogger blog. Exact Blogger post/media reconciliation is required before an asset is selected or published; Gmail acceptance or a prepared video draft is not proof of completed media storage.
 - Federation exports media metadata only and must preserve ActivityPub audience addressing. A followers-only Note with attachments remains addressed only to the actor's followers and must not be promoted to ActivityStreams Public.
