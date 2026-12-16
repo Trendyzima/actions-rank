@@ -1,5 +1,5 @@
 {
-  "contract_version": 85,
+  "contract_version": 86,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -194,8 +194,12 @@
     "worker/migrations/20261214_saved_searches.sql",
     "tool/test_saved_searches.mjs",
     "tests/saved_searches_test.py",
-    "src/youtube-file-fingerprint.ts",
-    "src/blogger-video.ts"
+    "src/blogger-video.ts",
+    "docs/SIX_REPOSITORY_INTEGRATION.md",
+    "docs/BLOGGER_NATIVE_VIDEO_PIPELINE.md",
+    "worker/video-classification.ts",
+    "tool/test-video-classification.mjs",
+    "tool/test_youtube_resumable_upload.mjs"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1875,7 +1879,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "26b2374ccf66b022278a901ee5903c8245cb1e07",
+  "federation_commit": "4eafdcdb68aee7aaa64e09b5b045f23efbf2a678",
   "federation_signature_profile": {
     "algorithms": [
       "rsa-v1_5-sha256",
@@ -2005,7 +2009,7 @@
       "page_branding"
     ],
     "image_upload_boundary": "bounded-local-image-to-Testagram-Worker-to-Gmail-Mail2Blogger-to-unique-Blogger-draft-to-verified-asset",
-    "video_upload_boundary": "Member chooses either (a) member-owned YouTube resumable upload with channel/processing verification or (b) member-owned Blogger native-editor upload with exact post/player verification; both providers retain their native player in unified feeds.",
+    "video_upload_boundary": "Main prepares a metadata-only draft in the member's own connected Blogger blog; the member uploads the original video in Blogger's native editor; Main synchronizes the exact post and verifies the Blogger player/direct CDN reference before the shared asset is attachable. No YouTube upload or alternate video storage path.",
     "selection_gate": "feature-specific UI selects owner-scoped verified Blogger media IDs; Worker validates connected-blog ownership",
     "local_preview": "device-only object URL for composer/avatar preview; revoke on file change or unmount; no local preview URL is persisted as media",
     "pending_recovery": "owner-scoped D1 idempotency key and request fingerprint; reconcile unknown Gmail sends against Blogger draft markers before retry",
@@ -2174,7 +2178,7 @@
       "embeddable video",
       "current provider metadata"
     ],
-    "playback": "official YouTube embedded player and canonical watch URL",
+    "playback": "Official external YouTube embed only for legacy, explicitly authorized external references; never a native Testagram player, upload destination or fallback.",
     "storage": "metadata and encrypted OAuth refresh token only; never audiovisual bytes or copied thumbnails",
     "retention": "refresh or delete API data within 30 calendar days; revoke and disconnect promptly",
     "member_controls": [
@@ -2184,7 +2188,7 @@
     ],
     "deduplication": "canonical YouTube video URL and stable provider video ID",
     "privacy": "never import private or unlisted videos into public feeds",
-    "feed_compatibility": "add source-aware entries to existing public post and video feed response shapes; no feed renderer redesign",
+    "feed_compatibility": "Optional read-only external YouTube source references may be shown only in separately defined external-content surfaces; never include them in the Blogger-native video feed or use them as a fallback for Blogger media.",
     "ranking": "rank only eligible, attributed source metadata; canonical URL deduplication and source diversity caps",
     "external_video_federation": "ActivityStreams Video object with canonical YouTube link, no copied media contentUrl",
     "concurrency_control": {
@@ -2209,11 +2213,11 @@
     "providers": [
       "blogger"
     ],
-    "ownership": "Each member publishes public media only to their own connected Blogger blog; YouTube is not an upload or publishing destination.",
-    "blogger_upload": "Primary video publishing path. The member completes binary ingestion in their own Blogger native editor after Testagram prepares the exact owner-scoped draft; Testagram synchronizes and verifies either a direct Blogger-hosted video or tokenized /video.g native player before attachment.",
-    "youtube_upload": "Disabled for all new Testagram publishing. Legacy external YouTube references may remain discoverable/playable only where already supported, but no new uploads or post attachments may target YouTube.",
-    "playback": "New Testagram media uses Blogger native video.g iframes or direct creator-owned Blogger CDN files from the original HTTPS media URL. Existing historical external YouTube links may be rendered as external legacy content only; Testagram never uploads, copies or proxies them.",
-    "feed": "Prioritize four eligible Blogger videos for each secondary-provider item in public discovery and vertical video feeds on Android and desktop while retaining all eligible inventory and both native players. Private or unlisted YouTube videos remain excluded.",
+    "ownership": "Each member publishes public media only to their own connected Blogger blog. YouTube is not an upload or publishing destination.",
+    "blogger_upload": "Main prepares the exact owner-scoped metadata-only Blogger draft; the member uploads the binary through Blogger's native editor; Main synchronizes the exact post and verifies the direct Blogger CDN media or tokenized native player before attachment.",
+    "youtube_upload": "Disabled for all new Testagram publishing; /api/youtube/uploads and chunk/status routes return HTTP 410.",
+    "playback": "Direct Blogger CDN URLs use HTML5 or Android ExoPlayer only after MIME/signature and byte-range verification. Opaque /video.g?token= URLs remain exact Blogger-owned native players. No YouTube player fallback.",
+    "feed": "The dedicated public native video feed contains Blogger-origin videos only. Optional read-only external YouTube references are separate external content and are never a fallback for missing Blogger media.",
     "storage": "Blogger is the only canonical binary host for new Testagram-authored public media; D1 stores metadata only.",
     "composer_priority": [
       "blogger"
@@ -2222,10 +2226,11 @@
   "blogger_video_delivery_policy": {
     "direct_file_delivery": "browser-to-creator-owned-blogger-cdn",
     "worker_video_bytes": "never-relay",
-    "feed_video_source": "validated-original-https-blogger-cdn-url",
-    "native_player": "Blogger video.g iframe; preserve the opaque token and Blogger-owned controls",
-    "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
-    "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it"
+    "direct_player": "HTML5 video on web and Flutter video_player/ExoPlayer on Android only after Main MIME/signature and byte-range verification",
+    "token_player": "preserve exact Blogger video.g token URL and render Blogger-owned player",
+    "token_cache": "no-store; no Worker Cache API or CDN edge cache",
+    "native_video_feed": "Blogger-origin only",
+    "legacy_redirect_route": "compatibility-only; native feed does not depend on it"
   },
   "approved_repositories": [
     "Trendyzima/blogger-and-GitHub-",
@@ -2262,5 +2267,63 @@
     "R2/object-storage media authority",
     "VPS-hosted media service",
     "YouTube upload as a Testagram publishing destination"
-  ]
+  ],
+  "repository_pins": {
+    "Trendyzima/blogger-and-GitHub-": "96a240dcff0144677d7c1b50708339911432bc59",
+    "Trendyzima/testagram-flutter-client-": "4c44981755e15ce0f4cb3226b09dbeceec690334",
+    "Trendyzima/testagram-api": "1e236c095a559e542277a37043738a46cf3a8699",
+    "Trendyzima/actions-rank": "1abaccca1458d21ce16a354cd359ca021948cd60",
+    "Trendyzima/federation": "4eafdcdb68aee7aaa64e09b5b045f23efbf2a678",
+    "Trendyzima/cdn-": "d2f592461bc5e2a5c317580788bbdd5b402dc11f"
+  },
+  "candidate_pins": {
+    "Trendyzima/blogger-and-GitHub-": "14bd9a8dff5b5e2510da2c90d417901a68bc1ec8",
+    "Trendyzima/testagram-flutter-client-": "1c969c7b8aa7a1ebb821954524276b79d5abb476",
+    "Trendyzima/testagram-api": "34be81c0d181ac3c23a66619fd8d22550bf80abc",
+    "Trendyzima/federation": "e2e886f915696e5063bc5a8777ea795af2fb7707",
+    "Trendyzima/cdn-": "6c55a0c649c69ad6dbb237dc7d1b0cc6fe0f6c4e"
+  },
+  "candidate_branches": {
+    "Trendyzima/blogger-and-GitHub-": "integration/blogger-native-video-v1",
+    "Trendyzima/testagram-flutter-client-": "integration/blogger-native-video-player",
+    "Trendyzima/testagram-api": "integration/media-wire-contract-v1.1",
+    "Trendyzima/federation": "integration/six-repo-blogger-media",
+    "Trendyzima/cdn-": "integration/blogger-origin-compatibility"
+  },
+  "required_cross_repository_files": {
+    "main": [
+      "docs/SIX_REPOSITORY_INTEGRATION.md",
+      "worker/index.ts",
+      "worker/video-classification.ts",
+      "src/blogger.ts",
+      "src/main.tsx",
+      "tool/test-video-discovery.mjs"
+    ],
+    "flutter": [
+      "docs/SIX_REPOSITORY_INTEGRATION.md",
+      "lib/features/video/blogger_video_feed_screen.dart",
+      "test/features/video/blogger_video_feed_client_test.dart",
+      "integration_test/video_feed_staging_test.dart"
+    ],
+    "api": [
+      "docs/SIX_REPOSITORY_INTEGRATION.md",
+      "contracts/openapi/main-worker-media-v1.yaml",
+      "contracts/schemas/blogger-video-playback-v1.schema.json"
+    ],
+    "actionsRank": [
+      "docs/SIX_REPOSITORY_INTEGRATION.md",
+      "integration-contract.json",
+      ".github/workflows/six-repository-fusion.yml"
+    ],
+    "federation": [
+      "docs/SIX_REPOSITORY_INTEGRATION.md",
+      "INTEGRATION_CONTRACT.md",
+      "src/index.js"
+    ],
+    "cdn": [
+      "docs/SIX_REPOSITORY_INTEGRATION.md",
+      "docs/origin-storage-contract.md",
+      "docs/testagram-media-integration.md"
+    ]
+  }
 }
