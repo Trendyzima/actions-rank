@@ -1114,7 +1114,7 @@
       "made_for_kids",
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
-      "Testagram-authored video uploads use each creator’s connected Blogger blog."
+      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
