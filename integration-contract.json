@@ -1,5 +1,5 @@
 {
-  "contract_version": 84,
+  "contract_version": 85,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2299,5 +2299,41 @@
     "native_player": "Blogger video.g iframe; preserve the opaque token and Blogger-owned controls",
     "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
     "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it"
-  }
+  },
+  "approved_repositories": [
+    "Trendyzima/blogger-and-GitHub-",
+    "Trendyzima/testagram-flutter-client-",
+    "Trendyzima/testagram-api",
+    "Trendyzima/actions-rank",
+    "Trendyzima/federation",
+    "Trendyzima/cdn-"
+  ],
+  "runtime_authority": {
+    "repository": "Trendyzima/blogger-and-GitHub-",
+    "runtime": "Cloudflare Worker",
+    "database": "Cloudflare D1",
+    "public_api": true,
+    "identity_authority": true,
+    "authorization_authority": true
+  },
+  "media_storage_authority": {
+    "canonical_binary_host": "Blogger",
+    "ownership": "member-owned connected Blogger blog",
+    "d1_binary_storage": false,
+    "shared_upload_coordinator": "Main Worker",
+    "image_ingestion": "Gmail API Mail2Blogger draft with exact Blogger reconciliation",
+    "video_ingestion": "member uploads through Blogger native editor; exact post sync and native player verification",
+    "delivery": "direct browser-to-Blogger CDN/native player",
+    "worker_proxy_bytes": false,
+    "cdn_runtime": false,
+    "private_media_public_blogger_urls": false
+  },
+  "retired_competing_services": [
+    "separate Go Backend runtime",
+    "separate Data Centre storage runtime",
+    "independent CDN proxy/cache/origin",
+    "R2/object-storage media authority",
+    "VPS-hosted media service",
+    "YouTube upload as a Testagram publishing destination"
+  ]
 }
