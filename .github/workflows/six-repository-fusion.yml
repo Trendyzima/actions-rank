@@ -1,6 +1,8 @@
 name: Six-repository Blogger media fusion
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
