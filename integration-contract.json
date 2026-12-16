@@ -1213,11 +1213,11 @@
       "npm run test:youtube-resumable-upload"
     ],
     "docs/BLOGGER_MEDIA_BRIDGE.md": [
-      "Direct in-app image ingestion is implemented through Blogger's documented **Post using email (Mail2Blogger)** workflow.",
+      "Images use Blogger's documented **Post using email (Mail2Blogger)** workflow.",
       "The Worker builds an RFC 822 MIME email with the image attachment",
       "D1 stores metadata and ownership, never the image bytes.",
       "The member must explicitly confirm that Blogger is set to **Save emails as draft posts**",
-      "Video ingestion remains on Blogger's native editor",
+      "Videos are uploaded by the creator through Blogger's native editor, then synchronized and verified",
       "Private-message attachments must not use public Blogger media"
     ],
     "tool/test_blogger_media_bridge.mjs": [
