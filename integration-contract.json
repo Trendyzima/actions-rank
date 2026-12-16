@@ -875,7 +875,8 @@
       "Video ingestion remains through Blogger's editor.",
       "Verified direct Blogger CDN URLs are served browser-to-Blogger with byte-range support.",
       "Cloudflare Cache API storage and R2 are not part of this flow.",
-      "Web HTML5 playback and Android ExoPlayer direct playback; Blogger token-player fallback."
+      "Web HTML5 playback and Android ExoPlayer direct playback; Blogger token-player fallback.",
+      "D1 stores ownership, upload state, provider IDs, metadata and stable references only"
     ],
     "tool/test_repository_fusion.mjs": [
       "Blogger remains the binary media store with Mail2Blogger images and editor videos",
