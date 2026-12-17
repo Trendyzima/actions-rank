@@ -29,9 +29,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/testagram-six
-          for repo in blogger-and-GitHub- testagram-flutter-client- testagram-api actions-rank federation cdn-; do
+          for repo in blogger-and-GitHub- testagram-flutter-client- testagram-api federation cdn-; do
             git clone --depth 1 "https://github.com/Trendyzima/$repo.git" "/tmp/testagram-six/$repo"
           done
+          # Scan this workflow's exact PR/main checkout, not a second clone of Actions Rank main.
+          ln -s "$GITHUB_WORKSPACE" "/tmp/testagram-six/actions-rank"
 
       - name: Forbid external registrar and DNS-provider coupling
         shell: bash
