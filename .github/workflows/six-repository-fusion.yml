@@ -48,7 +48,7 @@ jobs:
               re.compile(provider, re.IGNORECASE),
               re.compile(r"launch[12]\." + provider + r"\.net", re.IGNORECASE),
               re.compile(provider + r"\.dev", re.IGNORECASE),
-              re.compile(r"SPACESHIP_[A-Z0-9_]+"),
+              re.compile(provider.upper() + r"_[A-Z0-9_]+"),
           ]
           matches = []
           for repo in sorted(path for path in root.iterdir() if path.is_dir()):
