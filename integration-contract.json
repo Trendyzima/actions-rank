@@ -1590,7 +1590,7 @@
       "\"last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL\""
     ],
     "wrangler.toml": [
-      "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
+      "YOUTUBE_REDIRECT_URI = \"https://api.blueski.top/auth/youtube/callback\""
     ],
     "src/video-feed-ranking.ts": [
       "sourceKey: videoProvider(item),",
