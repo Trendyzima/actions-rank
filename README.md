@@ -98,7 +98,7 @@ The two-hour contract also runs Testagram's cache/scaling regression suite and r
 1. Implement runtime changes in [the authoritative Testagram repository](https://github.com/Trendyzima/blogger-and-GitHub-).
 2. Run its automation tests and full CI.
 3. Keep the machine-readable contract aligned with intentional runtime path changes.
-4. Never configure this repository as a production deployment target for `testagram.site` or `www.testagram.site`.
+4. Never configure this repository as a production deployment target for `blueski.top` or `www.blueski.top`.
 
 One source of truth prevents duplicate posts, divergent algorithms, and competing production deployments.
 
