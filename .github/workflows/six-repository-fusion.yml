@@ -57,7 +57,7 @@ jobs:
                   cwd=repo,
                   check=True,
                   capture_output=True,
-              ).stdout.split(b"\\0")
+          ).stdout.split(b"\0")
               for raw_path in tracked:
                   if not raw_path:
                       continue
