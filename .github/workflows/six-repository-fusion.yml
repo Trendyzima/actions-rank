@@ -71,7 +71,7 @@ jobs:
                           matches.append(f"{repo.name}/{path.relative_to(repo)}:{number}: {line.strip()[:240]}")
           if matches:
               print("Forbidden registrar/DNS-provider coupling detected:")
-              print("\\n".join(matches))
+              print("\n".join(matches))
               raise SystemExit(1)
           print("PASS: no forbidden registrar/DNS-provider references in any tracked file across all six repositories")
           PY
