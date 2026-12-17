@@ -640,7 +640,7 @@
       "clearAvatar:profileAvatarCleared,clearCover:profileCoverCleared",
       "setProfileAvatarCleared(true)",
       "setProfileCoverCleared(true)",
-      "type BloggerMediaUploadProgress",
+      "import type { BloggerMediaAsset, BloggerMediaUploadProgress } from \"./media-upload-orchestrator\";",
       "onProgress:progress=>setMediaUploadProgress",
       "Post photo upload progress",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
@@ -1422,7 +1422,8 @@
       "postBloggerImageForm",
       "xhr.upload.onprogress",
       "phase:\"uploading\"",
-      "xhr.send(form)"
+      "xhr.send(form)",
+      "export type BloggerMediaUploadProgress ="
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
