@@ -3,8 +3,8 @@
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
-    "testagram.site",
-    "www.testagram.site"
+    "blueski.top",
+    "www.blueski.top"
   ],
   "companion_role": "cross-repository-contract-and-ci",
   "runtime_owned_by_source": true,
@@ -630,7 +630,6 @@
       "const ExploreStudio=React.lazy(()=>import(\"./explore-studio\")",
       "const FeedDirectory=React.lazy(()=>import(\"./feed-directory\")",
       "const TrendingDiscovery=React.lazy(()=>import(\"./trending-discovery\")",
-      "import \"./trending-discovery.css\";",
       "page===\"explore\"&&<DeferredSectionBoundary sectionName=\"Explore Studio\"><React.Suspense",
       "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
       "className=\"sidebar-community-card\"",
@@ -641,7 +640,7 @@
       "clearAvatar:profileAvatarCleared,clearCover:profileCoverCleared",
       "setProfileAvatarCleared(true)",
       "setProfileCoverCleared(true)",
-      "type BloggerMediaUploadProgress",
+      "import type { BloggerMediaAsset, BloggerMediaUploadProgress } from \"./media-upload-orchestrator\";",
       "onProgress:progress=>setMediaUploadProgress",
       "Post photo upload progress",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
@@ -1328,7 +1327,8 @@
       "trending-topic-media",
       "Catching up with the community",
       "onRefresh",
-      "refreshing"
+      "refreshing",
+      "import \"./trending-discovery.css\";"
     ],
     "src/explore-studio.tsx": [
       "Explore categories",
@@ -1422,7 +1422,8 @@
       "postBloggerImageForm",
       "xhr.upload.onprogress",
       "phase:\"uploading\"",
-      "xhr.send(form)"
+      "xhr.send(form)",
+      "export type BloggerMediaUploadProgress ="
     ],
     "src/ProfileAvatarUpload.tsx": [
       "BloggerMediaPicker",
@@ -1589,7 +1590,7 @@
       "\"last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL\""
     ],
     "wrangler.toml": [
-      "YOUTUBE_REDIRECT_URI = \"https://api.flixnet.testagram.site/auth/youtube/callback\""
+      "YOUTUBE_REDIRECT_URI = \"https://api.blueski.top/auth/youtube/callback\""
     ],
     "src/video-feed-ranking.ts": [
       "sourceKey: videoProvider(item),",
@@ -1656,8 +1657,7 @@
       "secondary discovery destinations are split from the initial Home bundle",
       "Opening Explore…",
       "Opening your feeds…",
-      "Opening Trending…",
-      "import \"./trending-discovery.css\";"
+      "Opening Trending…"
     ],
     "tool/test_social_home_priority.mjs": [
       "className=\"sidebar-community-card\"",

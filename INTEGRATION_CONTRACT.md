@@ -244,7 +244,7 @@ The checkout introduces no API endpoint, service, VPS, database connection, or p
 
 ## Source of truth and release process
 
-- `Trendyzima/blogger-and-GitHub-` is the only repository authorized to deploy `testagram.site` and `www.testagram.site`.
+- `Trendyzima/blogger-and-GitHub-` is the only repository authorized to deploy `blueski.top` and `www.blueski.top`.
 - Runtime changes are reviewed and verified there through automation tests, frontend/Worker CI, build, and deployment checks.
 - `actions-rank` validates integration contracts but never owns runtime deployment or publishing.
 - `federation` supplies protocol primitives and conformance tests; it is not independently deployed.
@@ -421,7 +421,7 @@ The main Worker owns immutable `/ap/actors/{userId}` identities. The pinned Fede
 
 ## Federation protocol origin and RFC9421 canonicalization (contract version 58)
 
-The protocol profile must match the authoritative Worker configuration: immutable ActivityPub actors and WebFinger handles use `api.flixnet.testagram.site`, while human-facing profiles remain on `testagram.site`. The pinned protocol verifier must canonicalize an absent RFC9421 `@query` component as the empty string, with a cryptographic regression vector in `test/activitypub.test.js`. The protocol package remains a library and conformance suite; it is not a production runtime.
+The protocol profile must match the authoritative Worker configuration: immutable ActivityPub actors and WebFinger handles use `api.blueski.top`, while human-facing profiles remain on `blueski.top`. The pinned protocol verifier must canonicalize an absent RFC9421 `@query` component as the empty string, with a cryptographic regression vector in `test/activitypub.test.js`. The protocol package remains a library and conformance suite; it is not a production runtime.
 
 
 ## Remote Fediverse media privacy (contract version 60)
