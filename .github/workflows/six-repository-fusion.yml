@@ -33,6 +33,49 @@ jobs:
             git clone --depth 1 "https://github.com/Trendyzima/$repo.git" "/tmp/testagram-six/$repo"
           done
 
+      - name: Forbid external registrar and DNS-provider coupling
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          root = Path("/tmp/testagram-six")
+          provider = "space" + "ship"
+          forbidden = [
+              re.compile(provider, re.IGNORECASE),
+              re.compile(r"launch[12]\\." + provider + r"\\.net", re.IGNORECASE),
+              re.compile(provider + r"\\.dev", re.IGNORECASE),
+              re.compile(r"SPACESHIP_[A-Z0-9_]+"),
+          ]
+          matches = []
+          for repo in sorted(path for path in root.iterdir() if path.is_dir()):
+              tracked = subprocess.run(
+                  ["git", "ls-files", "-z"],
+                  cwd=repo,
+                  check=True,
+                  capture_output=True,
+              ).stdout.split(b"\\0")
+              for raw_path in tracked:
+                  if not raw_path:
+                      continue
+                  path = repo / raw_path.decode("utf-8", errors="replace")
+                  try:
+                      content = path.read_bytes().decode("utf-8")
+                  except (OSError, UnicodeDecodeError):
+                      continue
+                  for number, line in enumerate(content.splitlines(), start=1):
+                      if any(pattern.search(line) for pattern in forbidden):
+                          matches.append(f"{repo.name}/{path.relative_to(repo)}:{number}: {line.strip()[:240]}")
+          if matches:
+              print("Forbidden registrar/DNS-provider coupling detected:")
+              print("\\n".join(matches))
+              raise SystemExit(1)
+          print("PASS: no forbidden registrar/DNS-provider references in any tracked file across all six repositories")
+          PY
+
       - name: Enforce one runtime and Blogger as canonical public media host
         shell: bash
         run: |
