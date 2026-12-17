@@ -46,8 +46,8 @@ jobs:
           provider = "space" + "ship"
           forbidden = [
               re.compile(provider, re.IGNORECASE),
-              re.compile(r"launch[12]\\." + provider + r"\\.net", re.IGNORECASE),
-              re.compile(provider + r"\\.dev", re.IGNORECASE),
+              re.compile(r"launch[12]\." + provider + r"\.net", re.IGNORECASE),
+              re.compile(provider + r"\.dev", re.IGNORECASE),
               re.compile(r"SPACESHIP_[A-Z0-9_]+"),
           ]
           matches = []
