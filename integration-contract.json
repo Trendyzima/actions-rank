@@ -630,7 +630,6 @@
       "const ExploreStudio=React.lazy(()=>import(\"./explore-studio\")",
       "const FeedDirectory=React.lazy(()=>import(\"./feed-directory\")",
       "const TrendingDiscovery=React.lazy(()=>import(\"./trending-discovery\")",
-      "import \"./trending-discovery.css\";",
       "page===\"explore\"&&<DeferredSectionBoundary sectionName=\"Explore Studio\"><React.Suspense",
       "page===\"trending\"&&<section className=\"directory-panel x-trending-page\"><DeferredSectionBoundary><React.Suspense",
       "className=\"sidebar-community-card\"",
@@ -641,7 +640,6 @@
       "clearAvatar:profileAvatarCleared,clearCover:profileCoverCleared",
       "setProfileAvatarCleared(true)",
       "setProfileCoverCleared(true)",
-      "type BloggerMediaUploadProgress",
       "onProgress:progress=>setMediaUploadProgress",
       "Post photo upload progress",
       "verifyBloggerMediaUpload(API_BASE,prepared,progress=>setMediaUploadProgress",
@@ -651,7 +649,8 @@
       "<AutoplayVideo immersive src={p.video||\"\"}",
       "Blogger is the primary video destination.",
       "Verified Blogger-native video selected for this post.",
-      "purpose=\"Testagram post video\""
+      "purpose=\"Testagram post video\"",
+      "BloggerMediaUploadProgress"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1328,7 +1327,8 @@
       "trending-topic-media",
       "Catching up with the community",
       "onRefresh",
-      "refreshing"
+      "refreshing",
+      "import \"./trending-discovery.css\";"
     ],
     "src/explore-studio.tsx": [
       "Explore categories",
