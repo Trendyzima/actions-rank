@@ -2261,5 +2261,7 @@
     "deduplication": "deduplicate identical YouTube assets; preserve the creator's Blogger post for same-owner copies and original channel attribution for cross-creator copies",
     "media": "video discovery uses the same shared ranking philosophy as the unified text/image/video feed",
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
-  }
+  },
+  "api_contract_repository": "Trendyzima/testagram-api",
+  "api_contract_revision": "c39a5a4391019a2f277a285ccd5122dc3e5334c9"
 }

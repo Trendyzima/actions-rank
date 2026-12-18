@@ -31,6 +31,20 @@ jobs:
           ref: main
           path: testagram-source
           persist-credentials: false
+      - name: Checkout central Testagram API contracts (immutable)
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: c39a5a4391019a2f277a285ccd5122dc3e5334c9
+          path: api-contracts
+          persist-credentials: false
+      - name: Validate central API catalogue and Main implementation
+        working-directory: api-contracts
+        env:
+          TESTAGRAM_MAIN_WORKER_SOURCE: ../testagram-source/worker/index.ts
+        run: |
+          node scripts/check-six-repository-architecture.mjs
+          npm run verify:main-worker
       - name: Test Actions Rank AI event and GitHub Actions policy
         run: python3 tool/test_actions_rank_orchestration.py
       - name: Checkout federation protocol library (public read-only)

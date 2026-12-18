@@ -34,6 +34,17 @@ jobs:
           done
           # Scan this workflow's exact PR/main checkout, not a second clone of Actions Rank main.
           ln -s "$GITHUB_WORKSPACE" "/tmp/testagram-six/actions-rank"
+          git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin c39a5a4391019a2f277a285ccd5122dc3e5334c9
+          git -C /tmp/testagram-six/testagram-api checkout --detach c39a5a4391019a2f277a285ccd5122dc3e5334c9
+
+
+      - name: Validate central API contract registry and Main Worker consumer gate
+        working-directory: /tmp/testagram-six/testagram-api
+        env:
+          TESTAGRAM_MAIN_WORKER_SOURCE: ../blogger-and-GitHub-/worker/index.ts
+        run: |
+          node scripts/check-six-repository-architecture.mjs
+          npm run verify:main-worker
 
       - name: Forbid external registrar and DNS-provider coupling
         shell: bash
@@ -99,6 +110,11 @@ jobs:
           assert "Never proxy the video bytes through the Worker or CDN." in main
           flutter = (root / "testagram-flutter-client-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
           assert "only the Cloudflare Worker" in flutter
+          api_governance = json.loads((root / "testagram-api" / "contracts/registry/api-governance.json").read_text())
+          assert api_governance["authority"]["repository"] == "Trendyzima/testagram-api"
+          assert api_governance["authority"]["does_not_host_runtime"] is True
+          assert api_governance["runtime"]["repository"] == "Trendyzima/blogger-and-GitHub-"
+          assert api_governance["runtime"]["origin"] == "https://api.blueski.top"
           api = json.loads((root / "testagram-api" / "contracts/registry/six-repository-media-authority.json").read_text())
           assert api["runtime_authority"] == "Trendyzima/blogger-and-GitHub-"
           assert api["canonical_public_media_binary_host"] == "Blogger"
