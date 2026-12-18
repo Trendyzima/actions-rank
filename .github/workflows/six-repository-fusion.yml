@@ -46,6 +46,12 @@ jobs:
           node scripts/check-six-repository-architecture.mjs
           npm run verify:main-worker
 
+      - name: Verify automatic Blogger onboarding across all six repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tool/test_six_repo_blogger_onboarding.mjs /tmp/testagram-six
+
       - name: Forbid external registrar and DNS-provider coupling
         shell: bash
         run: |
