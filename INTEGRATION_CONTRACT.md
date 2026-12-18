@@ -1,6 +1,6 @@
-> **Binding policy — contract v88:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v88.
+> **Binding policy — contract v89:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v89.
 
-## Version 88 — provider-neutral mixed-media ranking and chronological video discovery
+## Version 89 — provider-neutral mixed-media ranking and chronological video discovery
 
 - Video candidates from all eligible providers compete in one ranking pool using Main's shared relevance, freshness, followed-creator/topic, watched-author, mute, not-interested and creator/topic-diversity signals.
 - Provider identity is attribution metadata, not a ranking boost or penalty. No fixed Blogger/YouTube or Blogger/Fediverse ratio is permitted.
