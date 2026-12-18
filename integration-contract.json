@@ -416,7 +416,6 @@
       "import \"./quality-polish.css\";",
       "function isBloggerPostUrl(value:string)",
       "onClick={()=>void openPostByKey(quotedPost.url)",
-      
       "rankSocialFeed",
       "explainSocialFeedItem",
       "sortCommunityFeedChronologically",
@@ -810,7 +809,7 @@
       "function platformBloggerBlogId(e:Env)",
       "blog_id<>? AND upper(role) IN ('ADMIN','AUTHOR') ORDER BY name,blog_id",
       "cb.blog_id<>?",
-      "creator_rank=1",
+      "creator_rank<=4",
       "blog.id!==platformBlogId",
       "const preferredBlogId=String((blogs.results||[])[0]?.blog_id||\"\")",
       "p===\"/auth/youtube/start\"",
@@ -865,7 +864,8 @@
       "import { dispatchActionsRankSignal } from \"./actions-rank\";",
       "ACTIONS_RANK_DISPATCH_TOKEN?:string",
       "dispatchActionsRankSignal(e.ACTIONS_RANK_DISPATCH_TOKEN",
-      "\"actions-rank-ai-dispatch\",1,600,\"global\""
+      "\"actions-rank-ai-dispatch\",1,600,\"global\"",
+      "ROW_NUMBER() OVER(PARTITION BY cb.user_id"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
