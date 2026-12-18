@@ -1,14 +1,14 @@
-# Current binding media policy (v89)
+# Current binding media policy (v91)
 
 Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only.
 
-> Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v89 and is not an implementation instruction.
+> Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v91 and is not an implementation instruction.
 
-## Provider-neutral mixed-media ranking (v89)
+## Provider-neutral mixed-media ranking (v91)
 
 Actions Rank now benchmarks one unified video candidate pool: provider identity is attribution only, not a fixed ranking preference. Main ranks eligible videos with shared relevance, freshness, followed-creator/topic, mute, not-interested and creator/topic-diversity signals. Following filters before deduplication; Latest remains chronological across all eligible sources. Duplicate YouTube assets are collapsed while preserving the owner's Blogger post when appropriate. The benchmark checks mixed text/image/video inventory without adding a provider quota or changing Blogger-only publishing/native playback.
 
-## AI-assisted algorithm orchestration (v89)
+## AI-assisted algorithm orchestration (v91)
 
 Gemini operates inside the authoritative Main Worker and annotates only bounded public post metadata. On a successful new annotation batch, Main can dispatch a privacy-minimized `feed-impulse` signal to this repository. GitHub Actions evaluates ranking quality on Main pushes, pull requests, a ten-minute cadence, manual dispatch, and AI-triggered `feed-impulse` events. Every cycle runs the synthetic mixed-media/provider-neutral quality benchmark plus Main's personalization, organic-feed, video Following/Latest and federation regressions. The signal carries aggregate counts and a model alias only—never post text, topic names, member IDs, private reading history, engagement histories, tokens or database access. Actions Rank reports and validates algorithm quality; Main remains responsible for immediate per-member feed ordering and all privacy/safety constraints. This is intentionally asynchronous and requires no VPS.
 
