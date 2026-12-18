@@ -810,7 +810,7 @@
       "function platformBloggerBlogId(e:Env)",
       "blog_id<>? AND upper(role) IN ('ADMIN','AUTHOR') ORDER BY name,blog_id",
       "cb.blog_id<>?",
-      "creator_rank=1",
+      "creator_rank<=4",
       "blog.id!==platformBlogId",
       "const preferredBlogId=String((blogs.results||[])[0]?.blog_id||\"\")",
       "p===\"/auth/youtube/start\"",
