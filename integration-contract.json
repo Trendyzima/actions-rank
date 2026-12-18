@@ -1,5 +1,5 @@
 {
-  "contract_version": 91,
+  "contract_version": 92,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2263,5 +2263,19 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "2b77e35d8d657f18856ae98dcb46729a4b0001f9"
+  "api_contract_revision": "2b77e35d8d657f18856ae98dcb46729a4b0001f9",
+  "blogger_onboarding": {
+    "authority": "Trendyzima/blogger-and-GitHub-",
+    "web": "new account -> automatic Blogger OAuth consent -> owner-verified discovery -> sync or inbox no-blog notice",
+    "mobile": "new account auto_connect_pending -> Main bearer-protected mobile Blogger authorization start -> Main PKCE callback -> owner-verified discovery -> sync or inbox no-blog notice",
+    "no_blog": "member creates a Blogger blog and returns to Testagram; Main refreshes all blog pages and Flutter/web synchronize without manual blog IDs",
+    "required_checks": [
+      "Main Worker mobile Blogger OAuth route and transaction migration",
+      "Main idempotent onboarding inbox notification",
+      "Flutter auto-connect and callback lifecycle",
+      "API OpenAPI operation for mobile Blogger authorization",
+      "Federation and CDN explicitly remain outside identity/OAuth"
+    ],
+    "provider_credentials": "Main Worker only; encrypted refresh token at rest; never sent to Flutter"
+  }
 }
