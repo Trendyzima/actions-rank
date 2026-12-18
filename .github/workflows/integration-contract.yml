@@ -899,8 +899,15 @@ jobs:
           for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
               if token not in saved_tests + saved_db_tests + saved_migration + saved_schema:
                   raise SystemExit("Saved search ownership regression coverage is missing: " + token)
-          if "Apply saved searches schema" not in deploy_workflow or "Verify saved searches schema" not in deploy_workflow or "inputs.apply_d1_migrations && !inputs.audit_only" not in deploy_workflow:
-              raise SystemExit("Saved search migration is not gated behind explicit release approval.")
+          saved_search_apply_step = deploy_workflow.find("      - name: Apply saved searches schema")
+          saved_search_verify_step = deploy_workflow.find("      - name: Verify saved searches schema")
+          saved_search_gate = "${{ (github.event_name == 'push' || inputs.apply_d1_migrations) && (github.event_name == 'push' || !inputs.audit_only) }}"
+          if saved_search_apply_step < 0 or saved_search_verify_step < 0:
+              raise SystemExit("Saved search schema apply/verification steps are missing.")
+          if saved_search_gate not in deploy_workflow[saved_search_apply_step:saved_search_verify_step]:
+              raise SystemExit("Saved search schema application must be gated: automatic main push release OR explicit workflow_dispatch approval, never audit-only.")
+          if saved_search_gate not in deploy_workflow[saved_search_verify_step:]:
+              raise SystemExit("Saved search schema verification must use the same release gate as migration application.")
           if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
               raise SystemExit("Testagram CI does not run saved search integration tests.")
 
