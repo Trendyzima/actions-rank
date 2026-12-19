@@ -731,7 +731,7 @@
       "assetMime===\"video/x-blogger-embed\"",
       "sourceMime.startsWith(\"video/\")",
       "publishLocalActorProfileUpdate",
-      "type: \"Update\"",
+      "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey"
     ],
     "tests/federation_discovery_test.py": [
