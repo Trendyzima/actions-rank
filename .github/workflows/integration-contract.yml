@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 474656990aadfe6cd6683e3c24fe0a281d7b9c70
+          ref: 1340762c159883b9785cb067bcd38091295768d3
           path: api-contracts
           persist-credentials: false
       - name: Validate central API catalogue and Main implementation
