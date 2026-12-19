@@ -58,7 +58,7 @@ The runtime is not duplicated here. Pull-request, push, scheduled and manually d
 | Notification center | Search and filter unread/social/content/community/commerce activity, sort by time, and preserve existing mark-read actions in the lazy-loaded authenticated notification studio |
 | Private messaging inbox | Search conversations by member/message preview, filter unread conversations, and retain existing thread, read-receipt and composer handlers in the lazy-loaded inbox |
 | Composer hashtag suggestions | Shared discovery ranker, excluding already-selected tags, from loaded Blogger + visible Fediverse posts |
-| Community feed mixing | Authoritative frontend, stable two-minute 2:1 Blogger/Fediverse source rotation, attributed remote links |
+| Community feed mixing | Authoritative frontend, one relevance-ranked pool across eligible creators and providers; no fixed Blogger/Fediverse ratio, with source attribution preserved |
 | Federated discovery API | Authenticated, per-user rate-limited, public-root/moderation/block filtered, private no-store, SQL regression-tested |
 | Blogger media storage | Blogger-only image/video binaries, idempotent D1 metadata upserts, stable asset IDs, direct browser-to-Blogger CDN video bytes and ranges, no Worker video-byte relay, no-store native player tokens, legacy registered-media redirects for compatibility only, no Cloudflare media cache/R2 or public direct-upload endpoint |
 | Topic momentum and public place signals | Existing frontend discovery module |
