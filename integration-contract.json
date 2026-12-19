@@ -731,7 +731,7 @@
       "assetMime===\"video/x-blogger-embed\"",
       "sourceMime.startsWith(\"video/\")",
       "publishLocalActorProfileUpdate",
-      "type:\"Update\"",
+      "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey"
     ],
     "tests/federation_discovery_test.py": [
@@ -2263,5 +2263,5 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "daa45e805d24779dd77c11e91584601c83a257a8"
+  "api_contract_revision": "19c6baec7cb9803f1b9812148bdf8a95e5a13b5d"
 }
