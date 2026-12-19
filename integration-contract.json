@@ -1559,8 +1559,7 @@
     ],
     "tool/test-shared-public-ingestion.mjs": [
       "the platform Blogger blog must never become a user's implicit publishing destination",
-      "the account panel must expose only the user's own non-platform blogs",
-      "the shared account-blog persistence filter must exclude the platform Blogger blog for OAuth, recovery and refresh",
+      "the account panel must expose only the user's own non-platform blogs and choose from that owned list",
       "scheduled shared ingestion must fairly process up to four blogs per creator and twelve globally per tick, with an immediate member-scoped refresh path, while excluding the platform Blogger account",
       "manual and scheduled sync must share the member-owned blog filter and never scan the platform Blogger account"
     ],
