@@ -8,6 +8,17 @@ on:
     # Reconcile all three repositories without a VPS; GitHub Actions may start a few minutes late.
     - cron: "23 */2 * * *"
   workflow_dispatch:
+    inputs:
+      apply_d1_migrations:
+        description: "Explicitly approve the integration workflow's migration-path verification."
+        required: false
+        type: boolean
+        default: false
+      audit_only:
+        description: "Keep manual integration runs read-only unless explicitly disabled."
+        required: false
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
