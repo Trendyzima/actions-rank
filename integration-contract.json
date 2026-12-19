@@ -1560,9 +1560,9 @@
     "tool/test-shared-public-ingestion.mjs": [
       "the platform Blogger blog must never become a user's implicit publishing destination",
       "the account panel must expose only the user's own non-platform blogs",
-      "OAuth callback, legacy grant refresh and explicit blog refresh must exclude the platform Blogger blog",
-      "scheduled shared ingestion must preserve per-creator fair scheduling while excluding the platform Blogger account",
-      "interactive video synchronization must never scan the platform Blogger account as a creator blog"
+      "the shared account-blog persistence filter must exclude the platform Blogger blog for OAuth, recovery and refresh",
+      "scheduled shared ingestion must fairly process up to four blogs per creator and twelve globally per tick, with an immediate member-scoped refresh path, while excluding the platform Blogger account",
+      "manual and scheduled sync must share the member-owned blog filter and never scan the platform Blogger account"
     ],
     "worker/youtube.ts": [
       "YOUTUBE_READONLY_SCOPE",
