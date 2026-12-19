@@ -309,8 +309,10 @@ for token in contract.get("required_nodeinfo_test_tokens", []):
         raise SystemExit(f"NodeInfo privacy regression suite is missing: {token}")
 if 'activity.type === "Update" && activity.object?.type === "Note"' not in federation_runtime:
     raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
-if 'type:"Update", actor:account.actor_url' not in federation_runtime:
-    raise SystemExit("Testagram runtime is missing outbound Note Update delivery")
+if "buildUpdate," not in federation_runtime or 'buildUpdate({ origin:origin(env), username:account.username, actorUrl:account.actor_url, activityId:id("update"), object:note })' not in federation_runtime:
+    raise SystemExit("Testagram runtime is missing shared-protocol outbound public Note Update delivery")
+if 'buildUpdate({ origin:origin(env), username:profile.username, actorUrl:profile.actor_url' not in federation_runtime:
+    raise SystemExit("Testagram runtime is missing shared-protocol actor profile Update delivery")
 for token in contract.get("required_authorized_fetch_tokens", []):
     if token not in federation_runtime:
         raise SystemExit(f"Testagram runtime is missing Mastodon Authorized Fetch support: {token}")
