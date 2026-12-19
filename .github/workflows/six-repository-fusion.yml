@@ -49,6 +49,14 @@ jobs:
           git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin 2b77e35d8d657f18856ae98dcb46729a4b0001f9
           git -C /tmp/testagram-six/testagram-api checkout --detach 2b77e35d8d657f18856ae98dcb46729a4b0001f9
 
+      - name: Run extracted six-repository integration verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          ln -s /tmp/testagram-six/blogger-and-GitHub- testagram-source
+          ln -s /tmp/testagram-six/federation federation-source
+          python3 tool/verify_integration_contract.py
+
 
       - name: Validate central API contract registry and Main Worker consumer gate
         working-directory: /tmp/testagram-six/testagram-api
