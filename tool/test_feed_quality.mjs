@@ -162,3 +162,65 @@ assert.equal(rankSocialFeed(duplicateInventory.slice(2), { now, deduplicateNearD
 } else {
   console.log("Duplicate-suppression benchmark is waiting for the authoritative Testagram runtime upgrade.");
 }
+
+
+// Severe source imbalance must not trigger a compensating provider quota.
+// Provider identity is attribution, never a minimum/maximum exposure target.
+const sourceSkew = [
+  ...Array.from({ length: 18 }, (_, index) => ({
+    id: "source-skew-blogger-" + index,
+    title: "Relevant community insight " + index,
+    labels: ["Relevant subject " + index],
+    published,
+    authorKey: "source-skew-creator-" + index,
+    sourceKey: "blogger",
+  })),
+  {
+    id: "source-skew-federation",
+    title: "Unrelated remote item",
+    labels: ["Unrelated"],
+    published,
+    authorKey: "source-skew-remote",
+    sourceKey: "federation",
+  },
+];
+const sourceSkewRanked = rankSocialFeed(sourceSkew, {
+  now,
+  followedTopics: Array.from({ length: 18 }, (_, index) => "Relevant subject " + index),
+});
+assert.equal(sourceSkewRanked.length, 19, "all eligible providers remain in the candidate inventory");
+assert.equal(sourceSkewRanked[0].sourceKey, "blogger", "relevant content wins even when it creates an asymmetric provider mix");
+assert.equal(sourceSkewRanked.filter(item => item.sourceKey === "federation").length, 1, "the ranker does not manufacture a minimum remote-provider quota");
+
+// A prolific creator cannot occupy the visible lead while independent creators
+// are available; deferred posts remain eligible further down the timeline.
+const creatorSkew = [
+  ...Array.from({ length: 12 }, (_, index) => ({
+    id: "prolific-" + index,
+    title: "Prolific creator update " + index,
+    labels: ["Creator updates"],
+    published,
+    authorKey: "one-prolific-creator",
+    sourceKey: "blogger",
+  })),
+  ...Array.from({ length: 8 }, (_, index) => ({
+    id: "independent-" + index,
+    title: "Independent creator insight " + index,
+    labels: ["Independent subject " + index],
+    published,
+    authorKey: "independent-creator-" + index,
+    sourceKey: index % 2 ? "blogger" : "federation",
+  })),
+];
+const creatorSkewRanked = rankSocialFeed(creatorSkew, { now, maxPerAuthor: 2, maxPerTopic: 4 });
+const creatorLead = creatorSkewRanked.slice(0, 10);
+assert.ok(creatorLead.filter(item => item.authorKey === "one-prolific-creator").length <= 2, "creator diversity protects the visible lead");
+assert.ok(creatorLead.filter(item => item.authorKey !== "one-prolific-creator").length >= 8, "independent creators receive discovery opportunities");
+assert.equal(creatorSkewRanked.length, creatorSkew.length, "diversity defers eligible posts rather than deleting them");
+
+console.log(JSON.stringify({
+  sourceSkewInventory: sourceSkewRanked.length,
+  sourceSkewLead: sourceSkewRanked.slice(0, 5).map(item => item.sourceKey),
+  creatorSkewLeadCreators: new Set(creatorLead.map(item => item.authorKey)).size,
+  creatorSkewDeferredInventoryPreserved: creatorSkewRanked.length === creatorSkew.length,
+}, null, 2));
