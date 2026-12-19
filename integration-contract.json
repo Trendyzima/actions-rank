@@ -925,7 +925,6 @@
       "api/public/videos?maxResults=",
       "parseFeedEntries",
       "bloggerVideoDeliveryUrl",
-      "hasBloggerNativeVideoMarkup",
       "/api/public/blogger-video?postKey=",
       "url.pathname===\"/video.g\"",
       "entry.provider===\"youtube\"",
