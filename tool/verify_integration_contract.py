@@ -403,6 +403,7 @@ allowed = {
     ".github/workflows/feed-ranking-evaluation.yml",
     "tool/test_feed_quality.mjs",
     "tool/test_actions_rank_orchestration.py",
+    "tool/verify_integration_contract.py",
     ".github/workflows/six-repository-fusion.yml",
     "docs/SIX_REPOSITORY_INTEGRATION.md",
 }
