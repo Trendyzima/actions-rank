@@ -3,6 +3,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 contract = (root / ".github/workflows/integration-contract.yml").read_text()
+integration_verifier = (root / "tool/verify_integration_contract.py").read_text()
 evaluation = (root / ".github/workflows/feed-ranking-evaluation.yml").read_text()
 readme = (root / "README.md").read_text()
 human = (root / "INTEGRATION_CONTRACT.md").read_text()
@@ -23,12 +24,13 @@ assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluat
 assert "ref: 7020bc4e1185d978b1ad7419e9f64d0c0b974585" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
-assert "without a fixed provider ratio" in contract, "integration contract must validate the provider-neutral Main feed policy"
+assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
+assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
+assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
-integration = (root / ".github/workflows/integration-contract.yml").read_text()
-assert "tool/test_video_feed_ranking.mjs" in integration, "cross-repository contract must run the authoritative video ranker regression"
+assert "tool/test_video_feed_ranking.mjs" in contract, "integration workflow must run the authoritative video ranker regression"
 print("Actions Rank GitHub Actions cadence, AI signal envelope and privacy boundary checks passed.")
 assert (main / "worker/actions-rank.ts").is_file(), "Main must own the Actions Rank dispatch bridge"
 bridge = (main / "worker/actions-rank.ts").read_text()

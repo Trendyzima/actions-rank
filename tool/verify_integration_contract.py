@@ -1,0 +1,697 @@
+import json
+import re
+import subprocess
+from pathlib import Path
+
+contract = json.loads(Path("integration-contract.json").read_text(encoding="utf-8"))
+readme = Path("README.md").read_text(encoding="utf-8")
+expected = {
+    "source_repository": "Trendyzima/blogger-and-GitHub-",
+    "source_branch": "main",
+    "production_domains": ["testagram.site", "www.testagram.site"],
+    "companion_role": "cross-repository-contract-and-ci",
+    "runtime_owned_by_source": True,
+    "federation_repository": "Trendyzima/federation",
+    "federation_commit": "7020bc4e1185d978b1ad7419e9f64d0c0b974585",
+    "federation_role": "activitypub-protocol-library-and-conformance-tests",
+}
+for key, value in expected.items():
+    if contract.get(key) != value:
+        raise SystemExit(f"Invalid integration contract field: {key}")
+if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
+    raise SystemExit("Integration contract version must be a positive integer.")
+# v60 closes the outgoing Fediverse-media privacy loop: the authoritative
+# CI must execute the regression that prevents automatic remote media loads.
+if contract["contract_version"] < 60:
+    raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
+if contract["contract_version"] < 61:
+    raise SystemExit("Actions Rank contract v61 is required for live federation interoperability.")
+if contract["contract_version"] < 62:
+    raise SystemExit("Actions Rank contract v62 is required for the signed federation lifecycle regression.")
+if contract["contract_version"] < 63:
+    raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
+if contract["contract_version"] < 85:
+    raise SystemExit("Actions Rank contract v85 is required for the six-repository Blogger-only media authority.")
+if contract["contract_version"] < 84:
+    raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
+dual_video = contract.get("dual_provider_video_policy", {})
+if dual_video.get("providers") != ["blogger"]:
+    raise SystemExit("New Testagram media publishing must use Blogger only.")
+if contract.get("validation_source_branch") != "main":
+    raise SystemExit("Cross-repository validation must use accepted Main mainline, not a feature branch.")
+media_boundary = contract.get("shared_media_ingestion_policy", {}).get("video_upload_boundary", "")
+if "Blogger" not in media_boundary or "read-only external metadata" not in media_boundary:
+    raise SystemExit("Current video ingestion must be Blogger-only with read-only external metadata.")
+if "no YouTube upload" not in media_boundary or "playback fallback" not in media_boundary:
+    raise SystemExit("The current Blogger-only media contract must explicitly forbid YouTube upload and playback fallback.")
+for field in ("ownership", "blogger_upload", "youtube_upload", "playback", "feed", "storage"):
+    if not isinstance(dual_video.get(field), str) or not dual_video[field].strip():
+        raise SystemExit("Dual-provider video policy is incomplete: " + field)
+required_deploy_tokens = (
+    "pagesData.pages.some(page => Number(page.is_following) !== 0)",
+    "20261209_testagram_universal_identity.sql",
+    "20261209_blogger_media_upload_jobs.sql",
+    "media_upload_jobs",
+    "npm run test:federation-runtime",
+              )
+deploy_contract = set(contract.get("required_runtime_features", {}).get(".github/workflows/deploy-worker.yml", []))
+missing_deploy_tokens = [token for token in required_deploy_tokens if token not in deploy_contract]
+if missing_deploy_tokens:
+    raise SystemExit("Deployment contract lost required gates: " + ", ".join(missing_deploy_tokens))
+lifecycle_test = Path("testagram-source/tool/test_federation_runtime_integration.mjs").read_text(encoding="utf-8")
+ci_workflow = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+deploy_workflow = Path("testagram-source/.github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
+lifecycle_tokens = (
+    'from "node:sqlite"',
+    'new DatabaseSync(":memory:")',
+    "handleFederationRequest",
+    "dispatchFederationJobs",
+    "verifyHttpSignature",
+    "signed inbound Follow",
+    "duplicate Follow",
+    "outbound Follow retry",
+    "remote Undo",
+    "local unfollow delivery",
+    "deliveryStatuses.push(503)",
+    "globalThis.fetch = async",
+)
+for token in lifecycle_tokens:
+    if token not in lifecycle_test:
+        raise SystemExit("Signed federation lifecycle regression is missing: " + token)
+if "npm run test:federation-runtime" not in ci_workflow:
+    raise SystemExit("Main Testagram CI must run the signed federation lifecycle regression.")
+if "npm run test:federation-runtime" not in deploy_workflow:
+    raise SystemExit("Production Worker deployment must be gated by the signed federation lifecycle regression.")
+if "api.flixnet.testagram.site" in lifecycle_test or "CLOUDFLARE_API_TOKEN" in lifecycle_test:
+    raise SystemExit("The signed lifecycle regression must remain isolated from production credentials and endpoints.")
+live_smoke = Path("testagram-source/tool/test_federation_live.mjs").read_text(encoding="utf-8")
+live_workflow = Path("testagram-source/.github/workflows/federation-live-smoke.yml").read_text(encoding="utf-8")
+wrangler_config = Path("testagram-source/wrangler.toml").read_text(encoding="utf-8")
+for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST"):
+    if token not in live_smoke:
+        raise SystemExit("Live federation smoke is missing acceptance probe: " + token)
+if "workflow_dispatch:" not in live_workflow or "node tool/test_federation_live.mjs" not in live_workflow:
+    raise SystemExit("Read-only live federation smoke must remain manually triggered.")
+if "CLOUDFLARE_API_TOKEN" in live_workflow or "wrangler deploy" in live_workflow or "apply_d1_migrations" in live_workflow:
+    raise SystemExit("Live federation smoke must not mutate production or access Cloudflare credentials.")
+if "testagram.site/.well-known/webfinger" in wrangler_config:
+    raise SystemExit("Public WebFinger route ownership must remain gated until separate protocol acceptance.")
+privacy_tokens = {
+    "function safeBloggerMediaUrl",
+    "safeBloggerMediaUrl(post.avatarUrl",
+    "safeBloggerMediaUrl(item.url",
+    "Remote media is not loaded automatically for privacy",
+    "Remote avatar not loaded for privacy",
+}
+declared_privacy = set(contract.get("required_federated_media_privacy_tokens", []))
+missing_privacy = sorted(privacy_tokens - declared_privacy)
+if missing_privacy:
+    raise SystemExit("Federated media privacy contract is incomplete: " + ", ".join(missing_privacy))
+if "tool/test_federation_media.mjs" not in contract.get("required_runtime_files", []):
+    raise SystemExit("Federated media privacy regression file is not required by the contract.")
+if "npm run test:federation-media" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
+    raise SystemExit("Federated media privacy regression is not mandatory in Testagram CI.")
+source_ci = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+if "npm run test:federation-media" not in source_ci:
+    raise SystemExit("Authoritative Testagram CI is not running the outgoing federated media privacy regression.")
+
+expected_frontend_direction = {
+    "primary_reference": "X.com",
+    "primary_experience": "conversation-first public social network",
+    "core_surfaces": ["Home timeline", "Following timeline", "prominent composer", "compact post cards", "replies", "reposts", "likes", "bookmarks", "quote posts", "search", "notifications", "profiles", "mentions", "Explore", "News", "Sports", "Entertainment", "trending", "creator discovery", "public video discovery"],
+    "secondary_reference": "Bluesky",
+    "secondary_scope": "user-directed custom feeds and open social-web/federation affordances only",
+    "brand_identity": "Testagram",
+    "ownership_invariant": "Testagram retains its own identity, backend, Blogger publishing ownership, privacy and moderation rules",
+}
+if contract.get("frontend_product_direction") != expected_frontend_direction:
+    raise SystemExit("Testagram frontend must remain X.com-first; Bluesky is a secondary custom-feed/federation reference.")
+
+navigation = contract.get("required_runtime_features", {})
+for path, tokens in {
+    "src/app-navigation.ts": ["APP_NAV_ITEMS", "moderatorOnly: true"],
+    "src/main.tsx": ["APP_NAV_ITEMS.map(", "const navigateFeature="],
+    "tool/test-unified-navigation.mjs": ["same complete feature registry"],
+    "tool/test_social_feed_ranking.mjs": ["anonymous visitors receive the public discovery inventory", "public ranking has no sign-in prerequisite"],
+}.items():
+    missing = [token for token in tokens if token not in navigation.get(path, [])]
+    if missing:
+        raise SystemExit(f"Unified all-user feature contract missing {path}: {missing}")
+if "node --experimental-strip-types tool/test_social_feed_ranking.mjs" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
+    raise SystemExit("Public visitor feed-ranking regression is not required in authoritative Testagram CI.")
+# One discovery experience spans three routes but remains one frontend runtime.
+mosaic_files = {
+    "src/unified-discovery-mosaic.css",
+    "tool/test-unified-discovery-mosaic.mjs",
+    "tool/browser_acceptance.mjs",
+}
+missing_mosaic_files = sorted(mosaic_files - set(contract.get("required_runtime_files", [])))
+if missing_mosaic_files:
+    raise SystemExit("Unified discovery mosaic files are not pinned by the contract: " + ", ".join(missing_mosaic_files))
+mosaic_workflow = contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", [])
+if "npm run test:unified-discovery-mosaic" not in mosaic_workflow:
+    raise SystemExit("Unified discovery mosaic regression is not mandatory in frontend CI.")
+mosaic_features = contract.get("required_runtime_features", {})
+for path, tokens in {
+    "src/main.tsx": ['import "./unified-discovery-mosaic.css";', 'className="search-result-groups"', 'onClick={()=>openHashtag(tag)}'],
+    "src/unified-discovery-mosaic.css": [".trending-topic-list", ".hashtag-topic-grid", ".search-result-groups", "prefers-reduced-motion:reduce"],
+    "tool/test-unified-discovery-mosaic.mjs": ["Trending, Hashtags and Search share one responsive theme layer"],
+    "tool/browser_acceptance.mjs": ["exerciseDiscoveryMosaics", '.search-suggestion'],
+}.items():
+    missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
+    if missing:
+        raise SystemExit(f"Unified discovery mosaic contract missing {path}: {missing}")
+if "Run real Chromium desktop and mobile acceptance" not in mosaic_workflow:
+    raise SystemExit("Desktop/mobile Chromium acceptance is not required by the shared frontend CI contract.")
+lively_features = {
+    "src/main.tsx": ["lastRefresh=Date.now()", "refreshing={refreshing}", "onRefresh={()=>void refresh()}"],
+    "src/trending-discovery.tsx": ["Trends for you. What’s moving right now?", "mediaPreviews", "trending-topic-media", "Catching up with the community"],
+    "src/hashtag-discovery.tsx": ["Find your next rabbit hole.", "hashtag-topic-signal", "hashtag-remote-post", 'mediaType.startsWith("image/")', "previous: number"],
+    "src/unified-discovery-mosaic.css": [".trending-live-dot", ".hashtag-live-dot", ".trending-topic-media", ".hashtag-topic-signal", ".hashtag-remote-post", "@keyframes discovery-pulse"],
+    "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the visible two-minute refresh clock"],
+    ".github/workflows/testagram-ci.yml": ["npx playwright install chromium"],
+}
+for path, tokens in lively_features.items():
+    missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
+    if missing:
+        raise SystemExit(f"Lively discovery contract missing {path}: {missing}")
+search_refresh_features = {
+    "src/main.tsx": ["searchRefreshKey", "setSearchRefreshKey", "search-refresh-button", "↻ Refresh results", "[page,query,accountUser?.id,searchRefreshKey,routeRevision]"],
+    "src/unified-discovery-mosaic.css": [".search-summary-actions", ".search-refresh-button"],
+    "tool/test-unified-discovery-mosaic.mjs": ["Unified Search must refresh its own API results, not only the shared feed", "Search should offer a visible manual refresh action", "Search refreshes, query changes and browser history restoration must rerun the active query"],
+    "tool/browser_acceptance.mjs": ["search-refresh-button", "Live results across Testagram"],
+}
+for path, tokens in search_refresh_features.items():
+    missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
+    if missing:
+        raise SystemExit(f"Unified Search refresh contract missing {path}: {missing}")
+print("Verified one feature directory for all ordinary users, moderator-only controls, and anonymous public discovery ranking.")
+
+contract_doc = Path("INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
+version_match = re.search(r"Machine-readable contract version:\s*(\d+)", contract_doc)
+document_version = int(version_match.group(1)) if version_match else None
+if document_version != contract["contract_version"]:
+    raise SystemExit(f"INTEGRATION_CONTRACT.md version mismatch: JSON={contract['contract_version']}, document={document_version}, path={Path.cwd() / 'INTEGRATION_CONTRACT.md'}")
+print(f"Validated Actions Rank integration contract v{contract['contract_version']} against its human-readable specification.")
+
+
+profile_policy = contract.get("profile_identity_policy", {})
+expected_profile_policy = {
+    "avatar_source": "member_profile_branding_then_google_identity_fallback",
+    "member_api_avatar_field": "effective_avatar_url",
+    "authenticated_identity_avatar": "effective_avatar_url",
+    "activitypub_actor_icon": "https_image",
+    "image_failure_fallback": "accessible_initials",
+    "identity_and_privacy_invariants": [
+        "google_sign_in_identity_unchanged",
+        "blogger_publishing_ownership_unchanged",
+        "stable_activitypub_actor_id",
+        "federation_remains_opt_in",
+        "private_content_never_exported",
+    ],
+}
+if profile_policy != expected_profile_policy:
+    raise SystemExit("Profile identity and photo consistency policy is missing or changed.")
+runtime = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
+federation_runtime = Path("testagram-source/worker/federation.ts").read_text(encoding="utf-8")
+federation_library = Path("federation-source/src/index.js").read_text(encoding="utf-8")
+member_ui = Path("testagram-source/src/member-pages.tsx").read_text(encoding="utf-8")
+federation_ui = Path("testagram-source/src/federation.tsx").read_text(encoding="utf-8")
+identity_policy = contract.get("universal_identity_policy", {})
+expected_identity_policy = {
+    "canonical_principal": "users.id",
+    "email_identity_table": "testagram_email_identities",
+    "media_identity_table": "testagram_media_identities",
+    "blogger_destination_table": "testagram_media_storage_destinations",
+    "identity_cardinality": "one_media_identity_per_testagram_user",
+    "email_privacy": "private_authentication_verification_and_recovery_attribute",
+    "media_provider": "blogger",
+    "media_authorization": "authenticated_connected_blog_owner",
+    "federation_actor_id": "stable_across_email_and_username_changes",
+}
+if identity_policy != expected_identity_policy:
+    raise SystemExit("Universal Testagram identity contract is missing or changed.")
+handle_policy = contract.get("public_handle_policy", {})
+expected_handle_policy = {
+    "table": "testagram_profiles",
+    "read_model": "testagram_member_profiles",
+    "principal": "users.id",
+    "public_identifier": "@handle",
+    "format": "3_to_24_lowercase_ascii_letters_digits_underscores",
+    "uniqueness": "global_case_insensitive",
+    "provisioning": "before_google_sign_in_session_is_issued",
+    "blogger_dependency": "none",
+    "mutability": "authenticated_owner_only",
+    "activitypub_actor_id": "stable_and_independent_of_handle",
+}
+if handle_policy != expected_handle_policy:
+    raise SystemExit("Permanent Blogger-independent Testagram handle policy is missing or changed.")
+identity_schema = Path("testagram-source/worker/schema.sql").read_text(encoding="utf-8")
+handle_migration = Path("testagram-source/worker/migrations/20261210_testagram_permanent_handles.sql")
+handle_tests = Path("testagram-source/tests/testagram_permanent_handles_test.py")
+if not handle_migration.is_file() or not handle_tests.is_file():
+    raise SystemExit("Permanent Testagram handle migration or regression tests are missing.")
+if "CREATE TABLE IF NOT EXISTS testagram_profiles" not in identity_schema:
+    raise SystemExit("Permanent Testagram profile table is missing from the D1 schema.")
+if "CREATE VIEW IF NOT EXISTS testagram_member_profiles" not in identity_schema:
+    raise SystemExit("Handle-first member profile read model is missing from the D1 schema.")
+for token in ("async function ensureTestagramProfile", "await ensureTestagramProfile(e,id)", "await ensureTestagramProfile(e,me.id)", "testagram_member_profiles"):
+    if token not in runtime:
+        raise SystemExit(f"Permanent Testagram handle provisioning/discovery is missing: {token}")
+identity_migration = Path("testagram-source/worker/migrations/20261209_testagram_universal_identity.sql")
+if not identity_migration.is_file():
+    raise SystemExit("Universal Testagram identity migration is missing.")
+for table in ("testagram_email_identities", "testagram_media_identities", "testagram_media_storage_destinations"):
+    if f"CREATE TABLE IF NOT EXISTS {table}" not in identity_schema:
+        raise SystemExit(f"Universal identity schema is missing {table}.")
+if "emailOwner" not in runtime or "mediaIdentity:mediaIdentity||null" not in runtime:
+    raise SystemExit("Universal email/media identity provisioning is missing from the Worker.")
+federation_contract = Path("federation-source/INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
+if "Email is a private authentication" not in federation_contract or "stable actor URL" not in federation_contract:
+    raise SystemExit("Federation identity privacy contract is missing.")
+
+for activity_type in contract.get("required_federation_activity_types", []):
+    if f'"{activity_type}"' not in federation_library:
+        raise SystemExit(f"Federation protocol library is missing required {activity_type} activity support")
+for token in contract.get("required_federation_protocol_tokens", []):
+    if token not in federation_library:
+        raise SystemExit(f"Federation protocol library is missing HTTP Message Signature support: {token}")
+federation_tests = Path("federation-source/test/activitypub.test.js").read_text(encoding="utf-8")
+for token in contract.get("required_federation_test_tokens", []):
+    if token not in federation_tests:
+        raise SystemExit(f"Federation conformance suite is missing required regression coverage: {token}")
+testagram_runtime = Path("testagram-source")
+federated_card = (testagram_runtime / "src/federated-feed-card.tsx").read_text(encoding="utf-8")
+for token in contract.get("required_federated_media_privacy_tokens", []):
+    if token not in federated_card:
+        raise SystemExit(f"Federated feed media privacy contract is missing: {token}")
+for token in contract.get("required_federated_media_status_tokens", []):
+    if token not in federated_card:
+        raise SystemExit(f"Verified Blogger media promotion is missing: {token}")
+federation_worker = (testagram_runtime / "worker/federation.ts").read_text(encoding="utf-8")
+for token in contract.get("required_federated_media_status_runtime_tokens", []):
+    if token not in federation_worker:
+        raise SystemExit(f"Owner-scoped media status contract is missing: {token}")
+media_ui_tests = (testagram_runtime / "tool/test_federated_media_import_ui.mjs").read_text(encoding="utf-8")
+for token in contract.get("required_federated_media_ui_test_tokens", []):
+    if token not in media_ui_tests:
+        raise SystemExit(f"Federated media UI regression suite is missing: {token}")
+for token in contract.get("required_federated_media_status_ui_test_tokens", []):
+    if token not in media_ui_tests:
+        raise SystemExit(f"Immediate Blogger media promotion regression is missing: {token}")
+federation_media_tests = (testagram_runtime / "tool/test_federation_media.mjs").read_text(encoding="utf-8")
+for token in contract.get("required_federation_media_test_tokens", []):
+    if token not in federation_media_tests:
+        raise SystemExit(f"Federation media privacy regression suite is missing: {token}")
+nodeinfo_tests = (testagram_runtime / "tool/test_federation_identity.mjs").read_text(encoding="utf-8")
+for token in contract.get("required_nodeinfo_test_tokens", []):
+    if token not in nodeinfo_tests:
+        raise SystemExit(f"NodeInfo privacy regression suite is missing: {token}")
+if 'activity.type === "Update" && activity.object?.type === "Note"' not in federation_runtime:
+    raise SystemExit("Testagram runtime is missing signed inbound Note Update reconciliation")
+if 'type:"Update", actor:account.actor_url' not in federation_runtime:
+    raise SystemExit("Testagram runtime is missing outbound Note Update delivery")
+for token in contract.get("required_authorized_fetch_tokens", []):
+    if token not in federation_runtime:
+        raise SystemExit(f"Testagram runtime is missing Mastodon Authorized Fetch support: {token}")
+for token in contract.get("required_federation_runtime_tokens", []):
+    if token not in federation_runtime:
+        raise SystemExit(f"Testagram federation runtime is missing remote-media support: {token}")
+for token in contract.get("required_federation_ui_tokens", []):
+    if token not in federation_ui:
+        raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
+for source, token, label in [
+    (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
+    (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
+    (runtime, "COALESCE(pb.avatar_url,other.avatar_url) AS avatar_url", "direct-message participant avatar"),
+    (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS creator_avatar", "creator marketplace avatar"),
+    (federation_runtime, "iconUrl: profile.avatar_url || undefined", "federated profile icon"),
+    (federation_library, 'type: "Image", url: requireHttpsUrl(iconUrl, "profile photo URL")', "HTTPS actor icon validation"),
+    (member_ui, 'onError={()=>setFailed(true)}', "broken image fallback"),
+    (member_ui, "member-cover-image", "profile cover image and fallback"),
+]:
+    if token not in source:
+        raise SystemExit(f"Profile identity integration is missing {label}.")
+
+
+semantic_ranker = Path("testagram-source/src/social-feed-ranking.ts").read_text(encoding="utf-8")
+app = Path("testagram-source/src/main.tsx").read_text(encoding="utf-8")
+feed_session = Path("testagram-source/src/feed-session.ts").read_text(encoding="utf-8")
+topic_worker = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
+for source, token, label in [
+    (semantic_ranker, "aiTopics", "bounded Gemini semantic subjects"),
+    (semantic_ranker, "aiTopicAffinity", "weak AI-only affinity"),
+    (semantic_ranker, "Gemini found related subjects", "explainable semantic relevance"),
+    (semantic_ranker, "matchedReadingTopics", "reading-interest explanation"),
+    (app, "federationCandidates", "balanced Blogger and Fediverse AI enrichment batches"),
+    (feed_session, "readAuthors", "sustained reading creator signals"),
+    (feed_session, "engagedTopics", "sustained reading topic signals"),
+    (topic_worker, "feedTopicCacheKey", "content-only semantic cache key"),
+    (topic_worker, "feed_topic_annotations", "shared semantic topic cache"),
+    (topic_worker, "expires_at>CURRENT_TIMESTAMP", "semantic cache expiry"),
+    (topic_worker, "datetime('now','+7 days')", "bounded seven-day cache lifetime"),
+    (topic_worker, "cachedCount", "cache-hit provider-call avoidance"),
+]:
+    if token not in source:
+        raise SystemExit(f"Gemini semantic feed integration is missing {label}.")
+
+navigation_policy = {
+    "blogger_is_backend_only": True,
+    "user_facing_blogger_navigation": False,
+    "post_quote_notification_profile_and_answer_links": "internal-testagram-navigation",
+    "video_delivery": "blogger-native-player-and-direct-blogger-cdn-byte-ranges;no-worker-video-byte-relay;native-player-token-responses-no-store;legacy-redirect-compatibility-only",
+    "reject_upstream_redirects": True,
+}
+if contract.get("browser_navigation_policy") != navigation_policy:
+    raise SystemExit("Blogger backend-only / internal-navigation policy is missing or changed.")
+expected_blogger_video_delivery = {
+    "direct_file_delivery": "browser-to-creator-owned-blogger-cdn",
+    "worker_video_bytes": "never-relay",
+    "feed_video_source": "validated-original-https-blogger-cdn-url",
+    "native_player": "Blogger video.g iframe; preserve the opaque token and Blogger-owned controls",
+    "native_player_token_cache": "no-store; no Worker Cache API or CDN edge cache",
+    "legacy_redirect_route": "compatibility-only; new feed entries must not depend on it",
+}
+if contract.get("blogger_video_delivery_policy") != expected_blogger_video_delivery:
+    raise SystemExit("Direct Blogger CDN and native-player token privacy contract is missing or changed.")
+blogger_client = Path("testagram-source/src/blogger.ts").read_text(encoding="utf-8")
+worker_source = Path("testagram-source/worker/index.ts").read_text(encoding="utf-8")
+if "function bloggerVideoDeliveryUrl" not in blogger_client or "return url.href" not in blogger_client or "/media/proxy?url=" in blogger_client:
+    raise SystemExit("Direct Blogger CDN URLs must remain on the original creator-owned media host.")
+native_route_start = worker_source.index('if(p==="/api/public/blogger-video"&&r.method==="GET"){' )
+native_route_end = worker_source.index('if(p==="/api/public/posts"&&r.method==="GET"){' , native_route_start)
+native_route = worker_source[native_route_start:native_route_end]
+if '"cache-control":"no-store"' not in native_route or '"cloudflare-cdn-cache-control":"no-store"' not in native_route or "caches.default.match" in native_route or "caches.default.put" in native_route:
+    raise SystemExit("Opaque Blogger video.g tokens must never be cached by the Worker or CDN.")
+legacy_navigation_tokens = {
+    "Open Blogger editor",
+    'uploadUrl:"https://www.blogger.com/mediamanager"',
+}
+for path, tokens in contract.get("required_runtime_features", {}).items():
+    if legacy_navigation_tokens.intersection(tokens):
+        raise SystemExit(f"{path} still requires a user-facing Blogger destination.")
+
+for required in ("blogger-and-GitHub-", "No VPS", "No new Testagram API", "no duplicate"):
+    if required.lower() not in readme.lower():
+        raise SystemExit(f"README is missing required ownership statement: {required}")
+
+allowed = {
+    "README.md",
+    "INTEGRATION_CONTRACT.md",
+    "integration-contract.json",
+    ".github/workflows/integration-contract.yml",
+    ".github/workflows/feed-ranking-evaluation.yml",
+    "tool/test_feed_quality.mjs",
+    "tool/test_actions_rank_orchestration.py",
+    "tool/verify_integration_contract.py",
+    ".github/workflows/six-repository-fusion.yml",
+    "docs/SIX_REPOSITORY_INTEGRATION.md",
+}
+tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
+unexpected = sorted(tracked - allowed)
+if unexpected:
+    raise SystemExit("Actions Rank is contract-only; remove duplicate runtime files: " + ", ".join(unexpected))
+
+prohibited = {
+    "production frontend", "worker runtime", "Testagram API endpoints",
+    "database migrations or direct database access", "scheduled publishing runtime",
+    "VPS or always-on deployment", "production credentials or publishing secrets",
+}
+missing = sorted(prohibited - set(contract.get("prohibited_capabilities", [])))
+if missing:
+    raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
+
+source = Path("testagram-source")
+for path in contract.get("required_companion_files", []):
+    if not Path(path).is_file():
+        raise SystemExit("Actions Rank companion file is missing: " + path)
+missing_files = [path for path in contract.get("required_runtime_files", []) if not (source / path).is_file()]
+if missing_files:
+    raise SystemExit("Authoritative Testagram main is missing required runtime files: " + ", ".join(missing_files))
+
+for path, required_tokens in contract.get("required_runtime_workflows", {}).items():
+    workflow_path = source / path
+    if not workflow_path.is_file():
+        raise SystemExit(f"Required Testagram workflow is missing: {path}")
+    content = workflow_path.read_text(encoding="utf-8")
+    absent = [token for token in required_tokens if token not in content]
+    if absent:
+        raise SystemExit(f"{path} is missing required integration wiring: {absent}")
+
+for path, required_tokens in contract.get("required_runtime_features", {}).items():
+    feature_path = source / path
+    if not feature_path.is_file():
+        raise SystemExit(f"Required Testagram feature file is missing: {path}")
+    content = feature_path.read_text(encoding="utf-8")
+    absent = [token for token in required_tokens if token not in content]
+    if absent:
+        raise SystemExit(f"{path} is missing required fused feature wiring: {absent}")
+
+# Community Knowledge Network is a production contract: schema, indexes,
+# deployment verification and privacy/governance regressions must stay aligned.
+knowledge_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+deploy_workflow = (source / ".github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
+for table in contract.get("required_community_knowledge_tables", []):
+    table_pattern = r"CREATE TABLE IF NOT EXISTS\s+" + re.escape(table) + r"\b"
+    if not re.search(table_pattern, knowledge_schema):
+        raise SystemExit("Community Knowledge Network D1 table is missing: " + table)
+    if table not in deploy_workflow:
+        raise SystemExit("Worker deployment does not verify the community table: " + table)
+social_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+for table in contract.get("required_social_discovery_tables", []):
+    table_pattern = r"CREATE TABLE IF NOT EXISTS\s+" + re.escape(table) + r"\b"
+    if not re.search(table_pattern, social_schema):
+        raise SystemExit("Social discovery D1 table is missing: " + table)
+    if table not in deploy_workflow:
+        raise SystemExit("Worker deployment does not verify the social discovery table: " + table)
+for index in contract.get("required_community_knowledge_indexes", []):
+    index_pattern = r"CREATE INDEX IF NOT EXISTS\s+" + re.escape(index) + r"\b"
+    if not re.search(index_pattern, knowledge_schema):
+        raise SystemExit("Community Knowledge Network query index is missing: " + index)
+community_tests = source / "tests/community_knowledge_network_test.py"
+community_test_content = community_tests.read_text(encoding="utf-8")
+for required_test in contract.get("required_runtime_features", {}).get("tests/community_knowledge_network_test.py", []):
+    if required_test not in community_test_content:
+        raise SystemExit("Community Knowledge Network regression is missing: " + required_test)
+# Feedback-aware ranking must stay in the authoritative Testagram runtime.
+ranking = (source / "src/social-feed-ranking.ts").read_text(encoding="utf-8")
+for token in ("watchedAuthors", "engagedTopics", "mutedAuthors", "mutedTopics", "notInterestedIds", "preferredMedia", "maxPerAuthor", "maxPerTopic"):
+    if token not in ranking:
+        raise SystemExit("For You ranking feedback/diversity contract is missing: " + token)
+ranking_ui = (source / "src/main.tsx").read_text(encoding="utf-8")
+for token in ("markNotInterested", "preferPostMedia", "testagram:not-interested", "testagram:preferred-media"):
+    if token not in ranking_ui:
+        raise SystemExit("For You ranking feedback UI is missing: " + token)
+
+# Video ranking is part of the authoritative Main runtime and must be tested by its CI.
+video_ranker_test = source / "tool/test_video_feed_ranking.mjs"
+if not video_ranker_test.is_file() or "tool/test_video_feed_ranking.mjs" not in contract.get("required_runtime_files", []):
+    raise SystemExit("Main video feed ranking regression is missing from the runtime contract.")
+
+# Cache-first scaling is an executable cross-repository contract, not just a design note.
+scaling_requirements = {
+    "wrangler.toml": [
+        "[cache]",
+        "enabled = true",
+        'name = "API_RATE_LIMITER"',
+        'name = "FEDERATION_RATE_LIMITER"',
+        'name = "BLOGGER_RATE_LIMITER"',
+    ],
+    "worker/index.ts": [
+        'p==="/api/public/feed"',
+        "cache.match(freshKey)",
+        "cache.match(staleKey)",
+        "ctx.waitUntil(refreshPublicFeed",
+        "stale-if-error=3600",
+        'p==="/api/feed/engagement"',
+        'cacheTtlByStatus:{"200-299":60,"400-599":0}',
+    ],
+    "tests/cache_scaling_test.py": [
+        "test_public_feed_is_served_through_worker_cache_with_stale_fallback",
+        "test_engagement_reads_are_batched_and_indexed",
+        "test_worker_level_response_caching_is_enabled",
+        "test_background_polling_respects_visibility_and_lower_frequency",
+    ],
+    "worker/schema.sql": [
+        "idx_reactions_post",
+        "idx_reposts_post",
+        "idx_poll_votes_poll_user",
+        "idx_federation_objects_replies",
+    ],
+}
+for relative_path, required_tokens in scaling_requirements.items():
+    path = source / relative_path
+    if not path.is_file():
+        raise SystemExit(f"Cache/scaling contract file is missing: {relative_path}")
+    content = path.read_text(encoding="utf-8")
+    absent = [token for token in required_tokens if token not in content]
+    if absent:
+        raise SystemExit(f"{relative_path} has lost cache/scaling guarantees: {absent}")
+
+# Keep the companion repository genuinely active: its scheduled job must
+# continue checking all three repositories on a two-hour cadence.
+rank_workflow = Path(".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+if 'cron: "23 */2 * * *"' not in rank_workflow:
+    raise SystemExit("Actions Rank must retain its two-hour three-repository integration schedule.")
+
+publisher = (source / "scripts/testagram_editorial_publish.py").read_text(encoding="utf-8")
+for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.site/api"):
+    if forbidden.lower() in publisher.lower():
+        raise SystemExit(f"Publisher violates the no-production-database/no-new-API boundary: {forbidden}")
+
+source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
+if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "without a fixed provider ratio" not in source_docs or "Gemini integration" not in source_docs:
+    raise SystemExit("Authoritative Testagram documentation does not describe the fused two-minute community feed and Actions Rank ownership")
+
+federation = Path("federation-source")
+missing_federation = [path for path in contract.get("required_federation_files", []) if not (federation / path).is_file()]
+if missing_federation:
+    raise SystemExit("Federation protocol contract is incomplete: " + ", ".join(missing_federation))
+
+package = json.loads((federation / "package.json").read_text(encoding="utf-8"))
+if package.get("name") != "@testagram/federation" or "test" not in package.get("scripts", {}):
+    raise SystemExit("Federation repository is not the expected testable protocol package")
+
+federation_video = (federation / "src/index.js").read_text(encoding="utf-8")
+for token in contract.get("required_external_video_federation_tokens", []):
+    if token not in federation_video:
+        raise SystemExit("Federation external video attribution contract is incomplete: " + token)
+if "buildExternalVideo" not in (federation / "src/index.d.ts").read_text(encoding="utf-8"):
+    raise SystemExit("Federation external video serializer is missing its TypeScript declaration")
+
+# The application dependency, its CI conformance checkout, and the
+# federation source checked out above must all identify one immutable commit.
+federation_commit = subprocess.check_output(
+    ["git", "-C", str(federation), "rev-parse", "HEAD"], text=True
+).strip()
+runtime_package = json.loads((source / "package.json").read_text(encoding="utf-8"))
+runtime_ci = (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+runtime_federation_match = re.search(
+    r"repository:\s*Trendyzima/federation\s+ref:\s*([a-f0-9]{40})",
+    runtime_ci,
+)
+if not runtime_federation_match:
+    raise SystemExit("Testagram CI must pin its Federation conformance checkout to an immutable commit.")
+runtime_federation_commit = runtime_federation_match.group(1)
+expected_runtime_tarball = f"https://github.com/Trendyzima/federation/archive/{runtime_federation_commit}.tar.gz"
+if runtime_package.get("dependencies", {}).get("@testagram/federation") != expected_runtime_tarball:
+    raise SystemExit(
+        "Testagram package.json and its own CI conformance checkout do not use the same immutable Federation commit: "
+        + runtime_federation_commit
+    )
+
+forbidden_federation_paths = [p for p in federation.rglob("*") if p.is_file() and (
+    p.name in {"wrangler.toml", "Dockerfile"} or p.parts[0] in {"worker", "deploy"}
+)]
+if forbidden_federation_paths:
+    raise SystemExit("Federation repository must remain a library, not a deployed runtime: " + ", ".join(map(str, forbidden_federation_paths)))
+
+# Recursive social conversations remain owned by the main Worker and D1.
+conversation_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+conversation_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+conversation_federation = (source / "worker/federation.ts").read_text(encoding="utf-8")
+conversation_migration = source / "worker/migrations/20261208_recursive_social_comment_replies.sql"
+if not conversation_migration.is_file():
+    raise SystemExit("Recursive conversation D1 migration is missing.")
+conversation_migration_sql = conversation_migration.read_text(encoding="utf-8")
+for token in ("parent_reply_id", "idx_social_comment_replies_parent_reply"):
+    if token not in conversation_schema or token not in conversation_migration_sql:
+        raise SystemExit("Recursive conversation schema/migration is incomplete: " + token)
+for token in ("beforeCreatedAt", "nextCursor", "parentReplyId", "WITH RECURSIVE reply_tree"):
+    if token not in conversation_worker:
+        raise SystemExit("Recursive conversation Worker contract is missing: " + token)
+for token in ("parentReplyId?: string", "inReplyTo: directParentObjectId"):
+    if token not in conversation_federation:
+        raise SystemExit("Federated nested reply parent is not preserved: " + token)
+if "20261208_recursive_social_comment_replies.sql" not in deploy_workflow:
+    raise SystemExit("Worker deployment does not safely upgrade existing recursive-reply schema.")
+
+# Competitive social capability checks belong in this contract validator;
+# Actions Rank must not carry application runtime test files.
+advanced_search = (source / "src/advanced-search.ts").read_text(encoding="utf-8")
+for token in ("from", "to", "topic", "since", "until", "media", "video", "image", "link", "source"):
+    if token not in advanced_search:
+        raise SystemExit("Testagram advanced search operator is missing: " + token)
+explore = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
+for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
+    if token not in explore:
+        raise SystemExit("Explore advanced search UI/validation is incomplete: " + token)
+explore_tests = (source / "tool/test_advanced_search.mjs").read_text(encoding="utf-8")
+explore_ui_tests = (source / "tool/test_explore_studio.mjs").read_text(encoding="utf-8")
+for token in ("from:", "since:", "until:", "has:video", "source:federation"):
+    if token not in explore_tests:
+        raise SystemExit("Advanced search regression coverage is missing: " + token)
+for token in ("parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
+    if token not in explore_ui_tests:
+        raise SystemExit("Explore UI regression coverage is missing: " + token)
+# Saved searches are member-owned D1 data, never shared across accounts.
+saved_search_ui = explore
+for token in ("/api/saved-searches", "saveCurrentSearch", "removeSavedSearch", "savedSearchBusy", "savedSearchError"):
+    if token not in saved_search_ui:
+        raise SystemExit("Explore saved-search UI is incomplete: " + token)
+saved_search_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+for token in ('p==="/api/saved-searches"&&r.method==="GET"', 'p==="/api/saved-searches"&&r.method==="POST"', "DELETE FROM user_saved_searches WHERE id=? AND user_id=?"):
+    if token not in saved_search_worker:
+        raise SystemExit("Saved-search Worker ownership/API guard is missing: " + token)
+saved_search_test = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
+saved_search_migration = (source / "worker/migrations/20261214_saved_searches.sql").read_text(encoding="utf-8")
+for token in ("owner-scoped Worker routes", "UNIQUE\\(user_id, query_key\\)", "D1 migration is gated", "SELECT user_id,name,query,query_key FROM user_saved_searches LIMIT 0"):
+    if token not in saved_search_test:
+        raise SystemExit("Saved-search ownership/migration regression is missing: " + token)
+if "CREATE TABLE IF NOT EXISTS user_saved_searches" not in saved_search_migration:
+    raise SystemExit("Saved-search forward migration is missing its owner-scoped table.")
+saved_search_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+for token in ("UNIQUE(user_id, query_key)", "idx_user_saved_searches_user_updated"):
+    if token not in saved_search_schema:
+        raise SystemExit("Saved-search D1 constraint/index is missing: " + token)
+for token in ("UNIQUE(user_id, query_key)", "idx_user_saved_searches_user_updated", "savedSearchBusy"):
+    if token not in explore_ui_tests:
+        raise SystemExit("Saved-search regression coverage is missing: " + token)
+
+worker_federation = (source / "worker/federation.ts").read_text(encoding="utf-8")
+for token in ("hashtags:", "post.labels", "rawContent.matchAll"):
+    if token not in worker_federation:
+        raise SystemExit("Blogger-to-ActivityPub hashtag mapping is incomplete: " + token)
+federation_hashtag_tests = (source / "tool/test_federation_hashtags.mjs").read_text(encoding="utf-8")
+for token in ("normalizeHashtags", "buildCreate", "Update", "assert.throws"):
+    if token not in federation_hashtag_tests:
+        raise SystemExit("Federation hashtag regression coverage is missing: " + token)
+federation_protocol = (federation / "src/index.js").read_text(encoding="utf-8")
+for token in ("normalizeHashtags", "validateActivityPubTags", 'type: "Hashtag"'):
+    if token not in federation_protocol:
+        raise SystemExit("Federation hashtag protocol support is missing: " + token)
+
+# X-style saved searches: owner-scoped persistence, privacy and release-gated schema.
+saved_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+for token in ('p==="/api/saved-searches"&&r.method==="GET"', 'p==="/api/saved-searches"&&r.method==="POST"', 'p.startsWith("/api/saved-searches/")&&r.method==="DELETE"', "DELETE FROM user_saved_searches WHERE id=? AND user_id=?", "ON CONFLICT(user_id,query_key) DO UPDATE"):
+    if token not in saved_worker:
+        raise SystemExit("Saved search Worker route or owner boundary is missing: " + token)
+saved_migration = (source / "worker/migrations/20261214_saved_searches.sql").read_text(encoding="utf-8")
+saved_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+for token in ("UNIQUE(user_id, query_key)", "ON DELETE CASCADE", "idx_user_saved_searches_user_updated"):
+    if token not in saved_migration or token not in saved_schema:
+        raise SystemExit("Saved search D1 schema is incomplete: " + token)
+saved_ui = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
+for token in ("Save current search", 'method: "POST"', 'method: "DELETE"', "setQuery(item.query)"):
+    if token not in saved_ui:
+        raise SystemExit("Explore saved search controls are incomplete: " + token)
+saved_tests = (source / "tool/test_saved_searches.mjs").read_text(encoding="utf-8")
+saved_db_tests = (source / "tests/saved_searches_test.py").read_text(encoding="utf-8")
+for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
+    if token not in saved_tests + saved_db_tests + saved_migration + saved_schema:
+        raise SystemExit("Saved search ownership regression coverage is missing: " + token)
+saved_search_apply_step = deploy_workflow.find("      - name: Apply saved searches schema")
+saved_search_verify_step = deploy_workflow.find("      - name: Verify saved searches schema")
+saved_search_gate = "${{ (github.event_name == 'push' || inputs.apply_d1_migrations) && (github.event_name == 'push' || !inputs.audit_only) }}"
+if saved_search_apply_step < 0 or saved_search_verify_step < 0:
+    raise SystemExit("Saved search schema apply/verification steps are missing.")
+if saved_search_gate not in deploy_workflow[saved_search_apply_step:saved_search_verify_step]:
+    raise SystemExit("Saved search schema application must be gated: automatic main push release OR explicit workflow_dispatch approval, never audit-only.")
+if saved_search_gate not in deploy_workflow[saved_search_verify_step:]:
+    raise SystemExit("Saved search schema verification must use the same release gate as migration application.")
+if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
+    raise SystemExit("Testagram CI does not run saved search integration tests.")
+
+print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated six-repository ownership.")
+print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
+print("No second production runtime, database, VPS, or credentials are introduced.")
