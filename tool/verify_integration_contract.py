@@ -483,6 +483,11 @@ for token in ("markNotInterested", "preferPostMedia", "testagram:not-interested"
     if token not in ranking_ui:
         raise SystemExit("For You ranking feedback UI is missing: " + token)
 
+# Video ranking is part of the authoritative Main runtime and must be tested by its CI.
+video_ranker_test = source / "tool/test_video_feed_ranking.mjs"
+if not video_ranker_test.is_file() or "tool/test_video_feed_ranking.mjs" not in contract.get("required_runtime_files", []):
+    raise SystemExit("Main video feed ranking regression is missing from the runtime contract.")
+
 # Cache-first scaling is an executable cross-repository contract, not just a design note.
 scaling_requirements = {
     "wrangler.toml": [
