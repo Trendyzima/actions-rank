@@ -408,6 +408,7 @@ allowed = {
     "tool/verify_integration_contract.py",
     ".github/workflows/six-repository-fusion.yml",
     "docs/SIX_REPOSITORY_INTEGRATION.md",
+    "docs/CAPACITY_AND_SOCIAL_QUALITY_EVALUATION.md",
 }
 tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
 unexpected = sorted(tracked - allowed)
