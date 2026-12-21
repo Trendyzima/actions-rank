@@ -3,6 +3,7 @@ name: Nine-repository Testagram fusion
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, 'integration/**']
   workflow_dispatch:
