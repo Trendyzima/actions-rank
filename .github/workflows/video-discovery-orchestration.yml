@@ -81,6 +81,11 @@ jobs:
             echo "::error::Configured InstaBox machine is not labelled testagramRole=video-worker. Refusing to wake or execute on an unverified machine."
             exit 78
           fi
+          idle_pause="$(jq -r '.autoSuspendAfterSeconds // 0' machine.json)"
+          if [[ ! "$idle_pause" =~ ^[0-9]+$ ]] || (( idle_pause < 120 || idle_pause > 1800 )); then
+            echo "::error::InstaBox machine must have auto-pause configured between 120 and 1800 seconds. Refusing to wake an always-on machine."
+            exit 78
+          fi
           if ! python3 video-worker/video-ingestion/instabox-machine-lifecycle.py < machine.json > lifecycle.json; then
             echo "::notice::Machine state is not eligible for automatic wake; respecting operator/provider pause."
             echo "ready=false" >> "$GITHUB_OUTPUT"
