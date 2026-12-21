@@ -1,4 +1,11 @@
-> **Binding policy — contract v92:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v93:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+
+## Version 93 — free-tier VPS containment and no-VPS target architecture
+
+- The Instabox Free-tier machine is not a host for the complete Testagram platform or the archived multi-service Compose stack. It may be used only as a short-lived, tightly bounded transitional bridge while the reported backend workload is inventoried and migrated.
+- Do not run PostgreSQL + the full Go API + object storage + media services + Prometheus/Grafana + CI/ranking on the free-tier host. Keep video bytes on member-owned Blogger origins and run CI/offline evaluation on ephemeral GitHub-hosted runners.
+- Measure provider CPU/RAM/disk/bandwidth quotas and real peak host telemetry before making any capacity claim. Preserve memory/disk headroom, cap concurrency/connections/queues, rotate logs, back up off-host and respect provider idle-pause limits. No keep-alive polling or repeated wake cycles.
+- This is transitional operational guidance only. The target architecture has no VPS production dependency; migrate and verify all required data, jobs and API consumers before decommissioning the machine.
 
 ## Version 92 — nine-repository integration and no-VPS production boundary
 
