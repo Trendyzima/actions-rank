@@ -46,8 +46,13 @@ jobs:
           done
           # Scan this workflow's exact PR/main checkout, not a second clone of Actions Rank main.
           ln -s "$GITHUB_WORKSPACE" "/tmp/testagram-six/actions-rank"
-          git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin 41e58676e476bb1d89e66551f1c0115a5b1e4573
-          git -C /tmp/testagram-six/testagram-api checkout --detach 41e58676e476bb1d89e66551f1c0115a5b1e4573
+          git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin 1ae0ebfcd99fd50143ddb41373a7409f98c33b51
+          git -C /tmp/testagram-six/testagram-api checkout --detach 1ae0ebfcd99fd50143ddb41373a7409f98c33b51
+
+      - name: Verify every cloned repository against the immutable API source lock
+        env:
+          TESTAGRAM_API_SOURCE_REF: 1ae0ebfcd99fd50143ddb41373a7409f98c33b51
+        run: python3 tool/verify_source_lock.py /tmp/testagram-six
 
       - name: Run extracted six-repository integration verifier
         shell: bash
