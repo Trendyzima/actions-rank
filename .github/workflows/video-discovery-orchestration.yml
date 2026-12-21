@@ -183,7 +183,7 @@ jobs:
             echo "- Worker: metadata-only, no video bytes downloaded"
             echo "- Runtime: one bounded job; no persistent container or mounted volume"
             echo "- Container: --rm, non-root UID 10001, 1 CPU, 512 MiB RAM, 64 PIDs, 64 MiB tmpfs"
-            echo "- Disk: refuses new work at 80%; at 85% may remove only the exact unused Python worker image tag; never prunes volumes"
+            echo "- Disk: refuses new work at 80%; at 80% may remove only the exact unused Python worker image tag; never prunes volumes"
             echo "- Main D1 catalogue and existing scheduled Blogger sync remain authoritative"
             echo "- Existing video records are not deleted when InstaBox is idle or unavailable"
             if [[ -f main-result.json ]]; then
