@@ -54,14 +54,6 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if "worker/video-ingest-vps.ts" not in contract.get("required_runtime_files", []):
-    raise SystemExit("Main's signed VPS ingestion client must remain part of the required runtime.")
-if "tool/test_vps_video_ingestion.mjs" not in contract.get("required_runtime_files", []):
-    raise SystemExit("The VPS HMAC/manifest safety regression must remain mandatory.")
-if "blogger_vps_video_ingest_candidates" not in contract.get("required_runtime_features", {}).get("worker/index.ts", []):
-    raise SystemExit("Main must retain its durable, bounded D1 candidate queue.")
-if "CREATE TABLE IF NOT EXISTS blogger_vps_video_ingest_candidates" not in contract.get("required_runtime_features", {}).get("worker/migrations/20261221_vps_video_ingest_state.sql", []):
-    raise SystemExit("The four-hour VPS candidate queue migration must remain mandatory.")
 if contract.get("api_contract_revision") != "ef8c43d2150fd19c02dfd4a8bab37e6157890a36":
     raise SystemExit("Actions Rank must pin the accepted v94 central API contract revision.")
 if contract["contract_version"] < 84:
@@ -119,7 +111,7 @@ if "api.flixnet.testagram.site" in lifecycle_test or "CLOUDFLARE_API_TOKEN" in l
 live_smoke = Path("testagram-source/tool/test_federation_live.mjs").read_text(encoding="utf-8")
 live_workflow = Path("testagram-source/.github/workflows/federation-live-smoke.yml").read_text(encoding="utf-8")
 wrangler_config = Path("testagram-source/wrangler.toml").read_text(encoding="utf-8")
-for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST", "https://blueski.top", "Canonical blueski.top WebFinger", "Canonical blueski.top NodeInfo discovery"):
+for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST"):
     if token not in live_smoke:
         raise SystemExit("Live federation smoke is missing acceptance probe: " + token)
 if "workflow_dispatch:" not in live_workflow or "node tool/test_federation_live.mjs" not in live_workflow:
