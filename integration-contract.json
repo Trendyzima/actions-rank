@@ -2268,7 +2268,7 @@
   "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96",
   "video_discovery_orchestration": {
     "worker_repository": "Trendyzima/Testagram-backend-",
-    "worker_source_sha": "ef1cd1c6e655316e60e1e73ae2b914773d69a7a9",
+    "worker_source_sha": "ee84691ad0690a93fe04d17e21aec35bf0684f14",
     "worker_mode": "temporary-InstaBox-public-Blogger-metadata-scan",
     "schedule": "hourly at minute 17; workflow_dispatch also available",
     "main_source_endpoint": "GET /api/internal/video-discovery/sources",
