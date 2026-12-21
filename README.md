@@ -143,7 +143,7 @@ The Testagram Home feed uses automatic, cursor-based infinite scrolling: 30-post
 
 The v38 contract also requires one complete feature registry for the desktop rail and mobile navigation drawer, moderator-only moderation visibility, and public For You ranking for anonymous visitors. The main Testagram CI runs the navigation and public-ranking regressions as part of its UI suite.
 
-AI-triggered `feed-impulse` events run only the lightweight ten-minute ranking evaluator. The heavyweight cross-repository contract suite remains on pull requests, main pushes, its two-hour schedule and manual dispatch, preventing every Gemini annotation batch from launching the full six-repository test matrix.
+AI-triggered `feed-impulse` events run only the lightweight ten-minute ranking evaluator. The heavyweight cross-repository contract suite remains on pull requests, main pushes, its two-hour schedule and manual dispatch, preventing every Gemini annotation batch from launching the full eight-repository test matrix.
 
 ## Unified mixed-feed algorithm policy
 
