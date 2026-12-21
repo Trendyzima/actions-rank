@@ -1,5 +1,5 @@
 {
-  "contract_version": 95,
+  "contract_version": 96,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2283,6 +2283,22 @@
     "runs_transcoding_or_hls_dash": false,
     "hosts_federation": false,
     "offline_fallback": "Main serves verified D1 video metadata and Blogger-origin playback continues; defer new ingestion",
-    "conditional_feed_requests": true
+    "conditional_feed_requests": true,
+    "d1_candidate_queue_max_pending": 500,
+    "d1_candidate_queue_ttl_seconds": 14400,
+    "main_verification_batch_size": 10,
+    "main_verification_concurrency": 5,
+    "main_verification_timeout_seconds": 5,
+    "main_dispatch": {
+      "schedule": "one job per five-minute Main cron tick",
+      "durable_global_budget": "D1 rate_limits bucket, 6 jobs per rolling hour",
+      "max_jobs_per_hour": 6,
+      "per_blog_cooldown_seconds": 1800,
+      "durable_candidate_queue": "D1 metadata-only queue capped at 500 pending rows with four-hour TTL; VPS manifest is acknowledged only after queue commit",
+      "owner_verification": "candidate post must already exist in the same member's Blogger ownership ledger",
+      "provider_verification": "Main re-fetches the exact Blogger post using that member's own OAuth grant and checks the connected blog, public profile, canonical URL, LIVE status and native video classification",
+      "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
+      "disabled_until_configured": true
+    }
   }
 }
