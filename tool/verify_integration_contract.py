@@ -426,6 +426,25 @@ missing = sorted(prohibited - set(contract.get("prohibited_capabilities", [])))
 if missing:
     raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
+video_policy = contract.get("video_discovery_orchestration", {})
+if video_policy.get("worker_repository") != "Trendyzima/Testagram-backend-" or video_policy.get("worker_downloads_media_bytes") is not 0:
+    raise SystemExit("Video worker must remain metadata-only and use the dedicated Testagram-backend- repository.")
+video_workflow = Path(".github/workflows/video-discovery-orchestration.yml").read_text(encoding="utf-8")
+worker_sha = video_policy.get("worker_source_sha", "")
+if len(worker_sha) != 40 or worker_sha not in video_workflow:
+    raise SystemExit("Video discovery workflow must pin the exact worker source SHA.")
+for token in ("schedule:", "workflow_dispatch:", "VIDEO_INGESTION_TOKEN", "INSTABOX_VIDEO_WORKER_API_KEY",
+              "/api/internal/video-discovery/sources", "/api/internal/video-discovery/candidates",
+              "--cpus=1", "--memory=512m", "--pids-limit=64", "--read-only", "--tmpfs /tmp",
+              "--user 10001:10001", "--cap-drop ALL", "--security-opt no-new-privileges",
+              "--rm", "media_bytes_downloaded", "df -P", "docker image rm"):
+    if token not in video_workflow:
+        raise SystemExit("Video discovery workflow is missing a required safety control: " + token)
+if "docker system prune" in video_workflow or "--volumes" in video_workflow:
+    raise SystemExit("Video discovery cleanup must never prune Docker volumes.")
+if "VIDEO_INGESTION_TOKEN" in video_workflow.split("remote = ", 1)[-1]:
+    raise SystemExit("Main bearer token must never be forwarded to the InstaBox machine.")
+
 source = Path("testagram-source")
 for path in contract.get("required_companion_files", []):
     if not Path(path).is_file():
