@@ -33,7 +33,7 @@ if contract["contract_version"] < 63:
 if contract["contract_version"] < 85:
     raise SystemExit("Actions Rank contract v85 is required for the Blogger-only media authority.")
 if contract["contract_version"] < 94:
-    raise SystemExit("Actions Rank contract v94 is required for bounded VPS video-feed ingestion and federation isolation.")
+    raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion and federation isolation.")
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
@@ -41,6 +41,17 @@ if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("d
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
 if vps_ingestion.get("stores_video_binaries") is not False or vps_ingestion.get("hosts_federation") is not False:
     raise SystemExit("The VPS worker must never store video binaries or host federation.")
+if vps_ingestion.get("per_blog_cooldown_seconds") != 900 or vps_ingestion.get("max_jobs_per_hour") != 12:
+    raise SystemExit("The VPS worker hard ceiling must remain 12 jobs/hour and a 15-minute per-blog cooldown.")
+if vps_ingestion.get("d1_candidate_queue_max_pending") != 500 or vps_ingestion.get("d1_candidate_queue_ttl_seconds") != 14400:
+    raise SystemExit("Main's D1 candidate queue must be capped at 500 pending rows and expire after four hours.")
+if vps_ingestion.get("main_verification_batch_size") != 10 or vps_ingestion.get("main_verification_concurrency") != 5 or vps_ingestion.get("main_verification_timeout_seconds") != 5:
+    raise SystemExit("Main's Blogger verification batch must remain bounded to 10 candidates, concurrency five and five-second requests.")
+main_dispatch = vps_ingestion.get("main_dispatch", {})
+if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs per rolling hour" or main_dispatch.get("disabled_until_configured") is not True:
+    raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
+if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
+    raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
 if contract.get("api_contract_revision") != "ef8c43d2150fd19c02dfd4a8bab37e6157890a36":
     raise SystemExit("Actions Rank must pin the accepted v94 central API contract revision.")
 if contract["contract_version"] < 84:
