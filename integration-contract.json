@@ -2283,7 +2283,7 @@
     "memory_limit": "512 MiB",
     "pids_limit": 64,
     "tmpfs_limit": "64 MiB",
-    "disk_policy": "refuse new job at 80 percent; at 85 percent remove only the exact unused worker image tag; never prune volumes",
+    "disk_policy": "refuse new job at 80 percent; at or above 80 percent remove only the exact unused worker image tag and recheck; never prune volumes",
     "container_policy": "non-root UID 10001, read-only root, --rm, no persistent volume",
     "secret_policy": "InstaBox machine credential and VIDEO_INGESTION_TOKEN remain GitHub Actions secrets; neither is passed to the InstaBox container; no Google OAuth grants are provided",
     "fallback": "Main's existing scheduled Blogger sync remains authoritative when InstaBox is unavailable",
