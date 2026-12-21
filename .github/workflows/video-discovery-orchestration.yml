@@ -1,0 +1,191 @@
+name: Testagram temporary InstaBox video discovery
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      confirm_video_discovery:
+        description: "Run one bounded public Blogger video-discovery batch on InstaBox."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testagram-instabox-video-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.event_name == 'schedule' || inputs.confirm_video_discovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      INSTABOX_API_BASE_URL: ${{ vars.INSTABOX_API_BASE_URL || 'https://api.instabox.sh' }}
+      INSTABOX_MACHINE_ID: ${{ vars.INSTABOX_MACHINE_ID }}
+      MAIN_API_URL: ${{ vars.TESTAGRAM_MAIN_API_URL || 'https://api.blueski.top' }}
+      VIDEO_WORKER_SOURCE_SHA: ef1cd1c6e655316e60e1e73ae2b914773d69a7a9
+      INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+      VIDEO_INGESTION_TOKEN: ${{ secrets.VIDEO_INGESTION_TOKEN }}
+    steps:
+      - name: Checkout Actions Rank orchestration
+        uses: actions/checkout@v4
+      - name: Checkout pinned temporary video worker and InstaBox transport
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/Testagram-backend-
+          ref: ef1cd1c6e655316e60e1e73ae2b914773d69a7a9
+          path: video-worker
+          persist-credentials: false
+      - name: Validate operator configuration without exposing secrets
+        id: config
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${INSTABOX_API_KEY:-}" || -z "${VIDEO_INGESTION_TOKEN:-}" || -z "${INSTABOX_MACHINE_ID:-}" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::InstaBox video discovery is not configured. Set INSTABOX_API_KEY, VIDEO_INGESTION_TOKEN and INSTABOX_MACHINE_ID; no machine was contacted."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Fetch Main-authorized public Blogger sources
+        if: steps.config.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --connect-timeout 10 --max-time 30 \
+            -H "Authorization: Bearer $VIDEO_INGESTION_TOKEN" \
+            "$MAIN_API_URL/api/internal/video-discovery/sources" \
+            -o sources.json
+          jq -e '.schema == "testagram.video-discovery-sources.v1" and (.sources | type == "array" and length <= 20) and (.sources_count == (.sources | length))' sources.json >/dev/null
+          count="$(jq -r '.sources_count' sources.json)"
+          echo "source_count=$count" >> "$GITHUB_OUTPUT"
+          if [[ "$count" == "0" ]]; then
+            echo "::notice::Main has no eligible public Blogger sources; InstaBox was not woken."
+            exit 0
+          fi
+      - name: Inspect InstaBox lifecycle and wake only provider-idle machines
+        if: steps.config.outputs.enabled == 'true'
+        id: machine
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --connect-timeout 10 --max-time 30 \
+            -H "Authorization: Bearer $INSTABOX_API_KEY" \
+            "$INSTABOX_API_BASE_URL/v1/machines/$INSTABOX_MACHINE_ID" -o machine.json
+          if ! python3 video-worker/video-ingestion/instabox-machine-lifecycle.py < machine.json > lifecycle.json; then
+            echo "::notice::Machine state is not eligible for automatic wake; respecting operator/provider pause."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          action="$(jq -r '.action' lifecycle.json)"
+          case "$action" in
+            wake|start)
+              curl --silent --show-error --fail --connect-timeout 10 --max-time 45 \
+                -X POST -H "Authorization: Bearer $INSTABOX_API_KEY" \
+                -H "Idempotency-Key: testagram-video-discovery-$GITHUB_RUN_ID" \
+                -H "Content-Type: application/json" -d '{}' \
+                "$INSTABOX_API_BASE_URL/v1/machines/$INSTABOX_MACHINE_ID/$action" -o lifecycle-operation.json
+              ;;
+            none|wait) ;;
+            *) echo "::error::Unexpected InstaBox lifecycle action."; exit 1 ;;
+          esac
+          for attempt in $(seq 1 36); do
+            curl --silent --show-error --fail --connect-timeout 10 --max-time 30 \
+              -H "Authorization: Bearer $INSTABOX_API_KEY" \
+              "$INSTABOX_API_BASE_URL/v1/machines/$INSTABOX_MACHINE_ID" -o machine.json
+            state="$(jq -r '.state // empty' machine.json)"
+            if [[ "$state" == "running" ]]; then
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::InstaBox did not reach running state within the bounded wake window."
+          exit 1
+      - name: Run bounded metadata scanner inside a resource-limited disposable container
+        if: steps.config.outputs.enabled == 'true' && steps.machine.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import shlex
+          from pathlib import Path
+
+          sources = Path("sources.json").read_bytes()
+          if len(sources) > 64 * 1024:
+              raise SystemExit("Main source payload exceeds the worker's 64 KiB job limit.")
+          encoded = base64.b64encode(sources).decode("ascii")
+          sha = os.environ["VIDEO_WORKER_SOURCE_SHA"]
+          source_url = f"https://raw.githubusercontent.com/Trendyzima/Testagram-backend-/{sha}/video-ingestion/worker.py"
+          python_code = (
+              "import urllib.request; "
+              f"exec(compile(urllib.request.urlopen({source_url!r}, timeout=20).read(), "
+              "'worker.py', 'exec'))"
+          )
+          remote = "\n".join([
+              "set -eu",
+              "command -v docker >/dev/null 2>&1 || { echo 'docker unavailable' >&2; exit 69; }",
+              'docker_root="$(docker info --format "{{.DockerRootDir}}")"',
+              'disk_pct="$(df -P "$docker_root" | awk \'NR==2 {gsub("%","",$5); print $5}\')"',
+              'if [ -z "$disk_pct" ] || [ "$disk_pct" -ge 80 ]; then',
+              '  if [ -n "$disk_pct" ] && [ "$disk_pct" -ge 85 ] && [ -z "$(docker ps -aq --filter ancestor=python:3.12-alpine)" ]; then docker image rm python:3.12-alpine >/dev/null 2>&1 || true; fi',
+              '  printf \'{"ok":false,"error":"disk_pressure","disk_percent":%s}\\n\' "${disk_pct:-0}"',
+              "  exit 75",
+              "fi",
+              f"printf '%s' {shlex.quote(encoded)} | base64 -d | docker run --rm --pull=missing --network bridge --cpus=1 --memory=512m --pids-limit=64 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges -i python:3.12-alpine python -c {shlex.quote(python_code)}",
+              'disk_after="$(df -P "$docker_root" | awk \'NR==2 {gsub("%","",$5); print $5}\')"',
+              'if [ "$disk_after" -ge 85 ] && [ -z "$(docker ps -aq --filter ancestor=python:3.12-alpine)" ]; then docker image rm python:3.12-alpine >/dev/null 2>&1 || true; fi',
+          ])
+          Path("remote-command.json").write_text(json.dumps({"cmd": remote, "timeoutSeconds": 210}))
+          PY
+          payload_bytes="$(wc -c < remote-command.json | tr -d ' ')"
+          if (( payload_bytes > 65536 )); then
+            echo "::error::InstaBox machine-exec request exceeds the 64 KiB provider payload limit."
+            exit 1
+          fi
+          python3 -m py_compile video-worker/video-ingestion/instabox-exec.py
+          python3 video-worker/video-ingestion/instabox-exec.py "$INSTABOX_MACHINE_ID" 240 < remote-command.json > exec-result.json
+          jq -e '.exitCode == 0 and (.stdout | type == "string" and length > 0)' exec-result.json >/dev/null
+          jq -r '.stdout' exec-result.json > candidates.json
+          jq -e '.schema == "testagram.video-discovery-candidates.v1" and .media_bytes_downloaded == 0 and (.candidates | type == "array" and length <= 20)' candidates.json >/dev/null
+      - name: Submit candidate hints to Main for independent ownership and visibility verification
+        if: steps.config.outputs.enabled == 'true' && steps.machine.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidates="$(jq -r '.candidates_found' candidates.json)"
+          if [[ "$candidates" == "0" ]]; then
+            echo "::notice::No new public Blogger video candidates were found."
+            exit 0
+          fi
+          curl --silent --show-error --fail --connect-timeout 10 --max-time 90 \
+            -H "Authorization: Bearer $VIDEO_INGESTION_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data-binary @candidates.json \
+            "$MAIN_API_URL/api/internal/video-discovery/candidates" -o main-result.json
+          jq -e '.ok == true' main-result.json >/dev/null
+          echo "InstaBox sources=$(jq -r '.sources_requested' candidates.json), candidates=$candidates, feed_bytes=$(jq -r '.feed_bytes_read' candidates.json), Main matched=$(jq -r '.matchedBlogs' main-result.json), synced=$(jq -r '.syncedBlogs' main-result.json)."
+      - name: Publish bounded lifecycle and cleanup summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Temporary InstaBox video discovery"
+            echo
+            echo "- Worker: metadata-only, no video bytes downloaded"
+            echo "- Runtime: one bounded job; no persistent container or mounted volume"
+            echo "- Container: --rm, non-root UID 10001, 1 CPU, 512 MiB RAM, 64 PIDs, 64 MiB tmpfs"
+            echo "- Disk: refuses new work at 80%; at 85% may remove only the exact unused Python worker image tag; never prunes volumes"
+            echo "- Main D1 catalogue and existing scheduled Blogger sync remain authoritative"
+            echo "- Existing video records are not deleted when InstaBox is idle or unavailable"
+            if [[ -f main-result.json ]]; then
+              echo "- Main result: $(jq -c '{matchedBlogs,syncedBlogs}' main-result.json)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
