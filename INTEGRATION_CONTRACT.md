@@ -530,3 +530,12 @@ When attaching a newly uploaded video to a post, the composer carries the verifi
 Legacy Blogger-hosted videos continue to use Blogger's native editor, exact-post synchronization and native player; that path remains a first-class, separate publishing destination. D1 stores metadata and encrypted resumable-session capabilities only, never audiovisual bytes. Federation remains protocol-only: it may serialize verified public references but owns no YouTube OAuth, uploads, binary transfer, storage or proxying.
 
 Production acceptance remains incomplete until actual authenticated Android and desktop uploads, provider processing, channel ownership, visibility, retry/reload recovery, Blogger post attachment, unified-feed visibility and playback have been exercised.
+
+
+## Optional temporary InstaBox video discovery (v92)
+
+Actions Rank may schedule a bounded metadata-only Blogger feed scan on the isolated InstaBox worker in Testagram-backend-. The worker runs every 30 minutes or by explicit manual dispatch, scans at most 20 public Atom feeds, emits at most one video hint per blog, downloads zero video bytes, and exits. It is not a product API, database, public media server or always-on VPS.
+
+The worker source is pinned to ef1cd1c6e655316e60e1e73ae2b914773d69a7a9. Main supplies public feed URLs through its authenticated internal source endpoint and independently re-fetches each candidate through the member's existing Blogger grant before writing D1. The existing Main scheduled sync remains the fallback when InstaBox is stopped.
+
+The one-shot container is non-root, read-only, capped at 1 CPU / 512 MiB / 64 PIDs / 64 MiB tmpfs, and removed on exit. The workflow refuses to start new work at 80% disk usage; at 85% it may remove only the exact unused Python worker image tag. It never runs volume pruning or deletes persistent data. The InstaBox machine key and Main worker bearer token stay in GitHub Actions secrets and are never passed into the container.
