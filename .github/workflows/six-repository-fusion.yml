@@ -106,6 +106,6 @@ jobs:
           assert "not a separately deployed production service" in algorithm
           assert "Do not deploy a container, server, VPS" in algorithm
           notes = Path("repos/communitynotes/TESTAGRAM_INTEGRATION.md").read_text()
-          assert "never silently edit source posts" in notes
+          assert "never silently rewrite source posts" in notes
           print("PASS: eight immutable repository pins, one Main runtime, no VPS, and both legacy projects excluded.")
           PY
