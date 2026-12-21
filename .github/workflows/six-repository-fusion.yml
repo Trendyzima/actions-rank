@@ -93,8 +93,6 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version-file: repos/cdn/go.mod
-          cache: true
-          cache-dependency-path: repos/cdn/go.sum
 
       - name: Verify all nine immutable repository pins and ownership boundaries
         shell: bash
@@ -153,7 +151,7 @@ jobs:
       - name: Install and validate central API contracts and SDKs
         working-directory: repos/api
         run: |
-          npm ci --ignore-scripts
+          npm install --ignore-scripts --no-audit --no-fund
           npm run lint:openapi
           npm run typecheck
           npm test
@@ -175,7 +173,6 @@ jobs:
       - name: Run ActivityPub protocol conformance tests
         working-directory: repos/federation
         run: |
-          npm ci --ignore-scripts
           npm test
 
       - name: Run Blogger media range and cache compatibility tests
