@@ -37,6 +37,8 @@ The temporary InstaBox worker scans only public `blogspot.com` Atom feeds; custo
 
 ### InstaBox resource and lifecycle policy
 
+**No always-on VPS or general-purpose product runtime is introduced.** InstaBox is used only for optional, bounded metadata-discovery jobs; Main remains the sole production runtime.
+
 - Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack.
 - Wake only for real bounded jobs; no artificial keepalive probes or endless resume loops.
 - Enforce job deadlines, concurrency limits, download byte caps, CPU/memory limits, disk watermarks, per-job scratch directories, log rotation and cleanup on success, failure, timeout and restart.
