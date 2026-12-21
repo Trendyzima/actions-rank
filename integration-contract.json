@@ -23,8 +23,11 @@
     "Testagram API endpoints",
     "database migrations or direct database access",
     "scheduled publishing runtime",
-    "VPS or always-on deployment",
-    "production credentials or publishing secrets"
+    "production credentials or publishing secrets",
+    "general-purpose VPS or always-on product runtime",
+    "VPS permanent video-byte storage or relay",
+    "VPS federation hosting",
+    "VPS OAuth/session authority"
   ],
   "required_runtime_files": [
     "scripts/testagram_editorial_publish.py",
