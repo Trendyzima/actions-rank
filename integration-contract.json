@@ -2289,6 +2289,8 @@
     "fallback": "Main's existing scheduled Blogger sync remains authoritative when InstaBox is unavailable",
     "automation_enabled_by_default": false,
     "enable_schedule_only_after": "Main production endpoints, VIDEO_INGESTION_TOKEN, scoped InstaBox credentials and live worker acceptance are verified",
-    "machine_identity_guard": "Require metadata.testagramRole=video-worker (or labels.testagramRole=video-worker); fail closed before any wake/start if absent; never mutate machine labels from the workflow."
+    "machine_identity_guard": "Require metadata.testagramRole=video-worker (or labels.testagramRole=video-worker); fail closed before any wake/start if absent; never mutate machine labels from the workflow.",
+    "min_idle_pause_seconds": 120,
+    "max_idle_pause_seconds": 1800
   }
 }
