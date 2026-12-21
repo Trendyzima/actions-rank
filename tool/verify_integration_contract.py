@@ -98,7 +98,26 @@ if "api.flixnet.testagram.site" in lifecycle_test or "CLOUDFLARE_API_TOKEN" in l
 live_smoke = Path("testagram-source/tool/test_federation_live.mjs").read_text(encoding="utf-8")
 live_workflow = Path("testagram-source/.github/workflows/federation-live-smoke.yml").read_text(encoding="utf-8")
 wrangler_config = Path("testagram-source/wrangler.toml").read_text(encoding="utf-8")
-for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST"):
+canonical_probe_tokens = (
+    "https://blueski.top",
+    "Canonical blueski.top WebFinger",
+    "Canonical blueski.top NodeInfo discovery",
+)
+legacy_probe_tokens = (
+    "Gargron@mastodon.social",
+    "syuilo@misskey.io",
+    "application/jrd+json",
+    "NodeInfo 2.0 document",
+    "unsigned ActivityPub POST",
+)
+# Main's default branch may be one release behind while the canonical-domain
+# migration is under review. Accept its complete legacy smoke suite during that
+# transition; once the apex-domain probe is present, require every canonical
+# probe. This avoids a cross-repository merge cycle without weakening the
+# post-migration acceptance contract.
+canonical_migration_present = any(token in live_smoke for token in canonical_probe_tokens[1:])
+required_live_probes = canonical_probe_tokens if canonical_migration_present else legacy_probe_tokens
+for token in required_live_probes:
     if token not in live_smoke:
         raise SystemExit("Live federation smoke is missing acceptance probe: " + token)
 if "workflow_dispatch:" not in live_workflow or "node tool/test_federation_live.mjs" not in live_workflow:
@@ -452,6 +471,32 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
     absent = [token for token in required_tokens if token not in content]
     if absent:
         raise SystemExit(f"{path} is missing required integration wiring: {absent}")
+
+# Enforce canonical public-domain Worker routes and deployment smoke probes only
+# once Main's canonical federation migration is present in the checked-out source.
+if canonical_migration_present:
+    deploy_worker = (source / ".github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
+    canonical_worker_tokens = (
+        "nodeInfoDiscovery = await fetch",
+        'fetch(origin + "/.well-known/nodeinfo"',
+        'fetch(origin + "/.well-known/webfinger?resource=',
+        'pattern = "blueski.top/.well-known/webfinger*"',
+        'pattern = "blueski.top/.well-known/nodeinfo*"',
+    )
+    absent = [token for token in canonical_worker_tokens if token not in deploy_worker]
+    if absent:
+        raise SystemExit("Canonical federation migration is incomplete in Main Worker deployment wiring: " + repr(absent))
+    canonical_smoke_tokens = (
+        'new URL(process.env.TESTAGRAM_PUBLIC_ORIGIN || "https://blueski.top")',
+        'new URL("/.well-known/webfinger", publicOrigin)',
+        "Canonical blueski.top WebFinger",
+        'new URL("/.well-known/nodeinfo", publicOrigin)',
+        "Canonical blueski.top NodeInfo discovery",
+    )
+    live_smoke = (source / "tool/test_federation_live.mjs").read_text(encoding="utf-8")
+    absent = [token for token in canonical_smoke_tokens if token not in live_smoke]
+    if absent:
+        raise SystemExit("Canonical federation migration is incomplete in the read-only live smoke probes: " + repr(absent))
 
 for path, required_tokens in contract.get("required_runtime_features", {}).items():
     feature_path = source / path

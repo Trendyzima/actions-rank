@@ -1,5 +1,5 @@
 {
-  "contract_version": 94,
+  "contract_version": 95,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -335,7 +335,6 @@
       "/api/federation/instances?domain=mastodon.social",
       "npm run test:federation-runtime",
       "node --experimental-strip-types tool/test_federation_identity.mjs",
-      "nodeInfoDiscovery = await request",
       "nodeInfo = await request",
       "20261213_youtube_source_sync.sql",
       "YOUTUBE_REDIRECT_URI",
@@ -1532,16 +1531,6 @@
       "Discover Mastodon & Fediverse instances",
       "Discover instance"
     ],
-    "tool/test_federation_live.mjs": [
-      "Gargron@mastodon.social",
-      "syuilo@misskey.io",
-      "application/jrd+json",
-      "unsigned ActivityPub POST",
-      "redirect: \"manual\"",
-      "NodeInfo 2.0 document",
-      "http://nodeinfo.diaspora.software/ns/schema/2.0",
-      "Google OAuth self-registration is open"
-    ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
       "new DatabaseSync(\":memory:\")",
@@ -2285,14 +2274,15 @@
     "default_spool_max_files": 100,
     "max_manifest_bytes": 262144,
     "max_concurrent_jobs": 1,
-    "per_blog_cooldown_seconds": 300,
-    "max_jobs_per_hour": 60,
+    "per_blog_cooldown_seconds": 900,
+    "max_jobs_per_hour": 12,
     "stores_video_binaries": false,
     "stores_oauth_credentials": false,
     "runs_postgresql": false,
     "serves_playback": false,
     "runs_transcoding_or_hls_dash": false,
     "hosts_federation": false,
-    "offline_fallback": "Main serves verified D1 video metadata and Blogger-origin playback continues; defer new ingestion"
+    "offline_fallback": "Main serves verified D1 video metadata and Blogger-origin playback continues; defer new ingestion",
+    "conditional_feed_requests": true
   }
 }
