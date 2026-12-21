@@ -42,7 +42,7 @@ The temporary InstaBox worker scans only public `blogspot.com` Atom feeds; custo
 - Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack.
 - Wake only for real bounded jobs; no artificial keepalive probes or endless resume loops.
 - Enforce job deadlines, concurrency limits, download byte caps, CPU/memory limits, disk watermarks, per-job scratch directories, log rotation and cleanup on success, failure, timeout and restart.
-- Persist checkpoints and accepted metadata outside the worker before deleting scratch data. Never delete persistent databases, volumes or user media during cleanup.
+- Main persists accepted video metadata in D1; the worker stores no durable checkpoint, catalogue or media. Its one-shot container and 64 MiB temporary filesystem are removed after the job. Never delete persistent databases, volumes or user media during cleanup.
 - Allow provider auto-pause after each bounded batch. The orchestration runs hourly so even the default 30-minute idle policy can suspend the machine between jobs; it never wakes an operator-stopped machine. Disposable-machine deletion is allowed only after proving no durable state is stored on that machine.
 - Keep secrets in approved GitHub Actions/Worker secret stores. Never put InstaBox credentials, Google grants or service tokens in client code, logs or committed files.
 - Existing authentication, member-owned Blogger ownership and canonical production domains remain unchanged.
@@ -53,11 +53,11 @@ Prove duplicate-safe discovery; Main-side ownership and visibility enforcement; 
 
 **This repository owns:** GitHub Actions workflows coordinating the nine-repository build/test matrix, pinning source revisions, contract and integration checks, scheduling bounded video discovery, inspecting worker resource-policy outputs and running offline ranking/evaluation jobs. It does not host a product API or persistent service.
 
-**Video integration:** dispatch only when eligible blogs are due; prevent overlapping runs; bound wall-clock time and batch size; apply concurrency groups and cancellation rules; never print secrets; collect machine-readable cleanup/resource results; stop the InstaBox worker after a completed batch. Never send artificial health traffic to keep a machine awake.
+**Video integration:** dispatch only when eligible blogs are due; prevent overlapping runs; bound wall-clock time and batch size; apply concurrency groups and cancellation rules; never print secrets; collect machine-readable cleanup/resource results; remove the one-shot worker container after each batch and let the provider auto-pause the machine between hourly runs. Never send artificial health traffic to keep a machine awake.
 
 ---
 
-# Current binding media policy (v91)
+# Binding media policy retained from v91 (included in v92)
 
 Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only.
 
