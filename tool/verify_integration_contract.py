@@ -486,6 +486,17 @@ if canonical_migration_present:
     absent = [token for token in canonical_worker_tokens if token not in deploy_worker]
     if absent:
         raise SystemExit("Canonical federation migration is incomplete in Main Worker deployment wiring: " + repr(absent))
+    canonical_smoke_tokens = (
+        'new URL(process.env.TESTAGRAM_PUBLIC_ORIGIN || "https://blueski.top")',
+        'new URL("/.well-known/webfinger", publicOrigin)',
+        "Canonical blueski.top WebFinger",
+        'new URL("/.well-known/nodeinfo", publicOrigin)',
+        "Canonical blueski.top NodeInfo discovery",
+    )
+    live_smoke = (source / "tool/test_federation_live.mjs").read_text(encoding="utf-8")
+    absent = [token for token in canonical_smoke_tokens if token not in live_smoke]
+    if absent:
+        raise SystemExit("Canonical federation migration is incomplete in the read-only live smoke probes: " + repr(absent))
 
 for path, required_tokens in contract.get("required_runtime_features", {}).items():
     feature_path = source / path
