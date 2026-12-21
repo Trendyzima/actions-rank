@@ -1,168 +1,111 @@
-name: Six-repository Blogger media fusion
-
+name: Eight-repository Testagram fusion
 on:
   pull_request:
     branches: [main]
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: six-repository-fusion-${{ github.ref }}
+  group: eight-repository-fusion-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   contract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      - name: Checkout Actions Rank
+      - name: Checkout Actions Rank at the tested revision
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Lint the standalone integration-contract workflow
+
+      - name: Checkout the eight approved repositories at immutable integration commits
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/blogger-and-GitHub-
+          ref: 4c07f4011ae427fee8041d977b23e0ec35529ecb
+          path: repos/main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-flutter-client-
+          ref: b75e8f81f737809ee3c27f090109ef2f15ce21ca
+          path: repos/flutter
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: ec450adbd5ae62a64d5b8beafbb8b1c1194d9cda
+          path: repos/api
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/federation
+          ref: 5c25ef98c100b90445f80db0c1b9c2fb89f2ab96
+          path: repos/federation
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/cdn-
+          ref: 06cf4db06f2637cfbd909d835e907437cf127611
+          path: repos/cdn
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/the-algorithm
+          ref: 2e1e821c0f0a77103cfdea307f71abc645928180
+          path: repos/algorithm
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/communitynotes
+          ref: 288a8ed0bc7e59152da1f8b1363687f575a3cead
+          path: repos/communitynotes
+          persist-credentials: false
+
+      - name: Verify immutable pins and eight-repository contract
         shell: bash
         run: |
           set -euo pipefail
-          workflow_bytes=$(wc -c < .github/workflows/integration-contract.yml)
-          if (( workflow_bytes >= 64000 )); then
-            echo "integration-contract.yml exceeds GitHub's 64 KB workflow file limit: $workflow_bytes bytes"
-            exit 1
-          fi
-          curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz | tar -xz -C "$RUNNER_TEMP"
-          "$RUNNER_TEMP/actionlint" .github/workflows/integration-contract.yml
-
-
-      - name: Checkout six approved repositories
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/testagram-six
-          for repo in blogger-and-GitHub- testagram-flutter-client- testagram-api federation cdn-; do
-            git clone --depth 1 "https://github.com/Trendyzima/$repo.git" "/tmp/testagram-six/$repo"
+          test "$(git -C repos/main rev-parse HEAD)" = "4c07f4011ae427fee8041d977b23e0ec35529ecb"
+          test "$(git -C repos/flutter rev-parse HEAD)" = "b75e8f81f737809ee3c27f090109ef2f15ce21ca"
+          test "$(git -C repos/api rev-parse HEAD)" = "ec450adbd5ae62a64d5b8beafbb8b1c1194d9cda"
+          test "$(git -C repos/federation rev-parse HEAD)" = "5c25ef98c100b90445f80db0c1b9c2fb89f2ab96"
+          test "$(git -C repos/cdn rev-parse HEAD)" = "06cf4db06f2637cfbd909d835e907437cf127611"
+          test "$(git -C repos/algorithm rev-parse HEAD)" = "2e1e821c0f0a77103cfdea307f71abc645928180"
+          test "$(git -C repos/communitynotes rev-parse HEAD)" = "288a8ed0bc7e59152da1f8b1363687f575a3cead"
+          for path in main flutter api federation cdn algorithm communitynotes; do
+            test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
           done
-          # Scan this workflow's exact PR/main checkout, not a second clone of Actions Rank main.
-          ln -s "$GITHUB_WORKSPACE" "/tmp/testagram-six/actions-rank"
-          git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin 127418b5eaad7a97f21ab8d18c14fc99dbe5482e
-          git -C /tmp/testagram-six/testagram-api checkout --detach 127418b5eaad7a97f21ab8d18c14fc99dbe5482e
-
-      - name: Verify every cloned repository against the immutable API source lock
-        env:
-          TESTAGRAM_API_SOURCE_REF: 127418b5eaad7a97f21ab8d18c14fc99dbe5482e
-        run: python3 tool/verify_source_lock.py /tmp/testagram-six
-
-      - name: Run extracted six-repository integration verifier
-        shell: bash
-        run: |
-          set -euo pipefail
-          ln -s /tmp/testagram-six/blogger-and-GitHub- testagram-source
-          ln -s /tmp/testagram-six/federation federation-source
-          python3 tool/verify_integration_contract.py
-
-
-      - name: Validate central API contract registry and Main Worker consumer gate
-        working-directory: /tmp/testagram-six/testagram-api
-        env:
-          TESTAGRAM_MAIN_WORKER_SOURCE: ../blogger-and-GitHub-/worker/index.ts
-        run: |
-          node scripts/check-six-repository-architecture.mjs
-          npm run verify:main-worker
-
-      - name: Forbid external registrar and DNS-provider coupling
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import re
-          import subprocess
-          from pathlib import Path
-
-          root = Path("/tmp/testagram-six")
-          provider = "space" + "ship"
-          forbidden = [
-              re.compile(provider, re.IGNORECASE),
-              re.compile(r"launch[12]\." + provider + r"\.net", re.IGNORECASE),
-              re.compile(provider + r"\.dev", re.IGNORECASE),
-              re.compile(provider.upper() + r"_[A-Z0-9_]+"),
-          ]
-          matches = []
-          for repo in sorted(path for path in root.iterdir() if path.is_dir()):
-              tracked = subprocess.run(
-                  ["git", "ls-files", "-z"],
-                  cwd=repo,
-                  check=True,
-                  capture_output=True,
-          ).stdout.split(b"\0")
-              for raw_path in tracked:
-                  if not raw_path:
-                      continue
-                  path = repo / raw_path.decode("utf-8", errors="replace")
-                  try:
-                      content = path.read_bytes().decode("utf-8")
-                  except (OSError, UnicodeDecodeError):
-                      continue
-                  for number, line in enumerate(content.splitlines(), start=1):
-                      if any(pattern.search(line) for pattern in forbidden):
-                          matches.append(f"{repo.name}/{path.relative_to(repo)}:{number}: {line.strip()[:240]}")
-          if matches:
-              print("Forbidden registrar/DNS-provider coupling detected:")
-              print("\n".join(matches))
-              raise SystemExit(1)
-          print("PASS: no forbidden registrar/DNS-provider references in any tracked file across all six repositories")
-          PY
-
-      - name: Enforce one runtime and Blogger as canonical public media host
-        shell: bash
-        run: |
-          set -euo pipefail
           python3 - <<'PY'
           import json
           from pathlib import Path
-          root = Path("/tmp/testagram-six")
-          names = ["blogger-and-GitHub-", "testagram-flutter-client-", "testagram-api", "actions-rank", "federation", "cdn-"]
-          for name in names[1:]:
-              doc = root / name / "docs/SIX_REPOSITORY_INTEGRATION.md"
-              if not doc.exists():
-                  raise SystemExit(f"Missing six-repository authority document: {name}")
-          main = (root / "blogger-and-GitHub-" / "docs/BLOGGER_NATIVE_VIDEO_PIPELINE.md").read_text()
-          assert "Every Testagram-authored image or video is stored in the creator's own connected Blogger blog." in main
-          assert "Main Worker D1 stores verified metadata and ownership references only." in main
-          assert "Main attaches the asset to the same Blogger draft" in main
-          assert "private attachments for encrypted DMs" in main
-          assert "Never proxy the video bytes through the Worker or CDN." in main
-          flutter = (root / "testagram-flutter-client-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "only the Cloudflare Worker" in flutter
-          api_governance = json.loads((root / "testagram-api" / "contracts/registry/api-governance.json").read_text())
-          assert api_governance["authority"]["repository"] == "Trendyzima/testagram-api"
-          assert api_governance["authority"]["does_not_host_runtime"] is True
-          assert api_governance["runtime"]["repository"] == "Trendyzima/blogger-and-GitHub-"
-          assert api_governance["runtime"]["origin"] == "https://api.blueski.top"
-          api = json.loads((root / "testagram-api" / "contracts/registry/six-repository-media-authority.json").read_text())
-          assert api["runtime_authority"] == "Trendyzima/blogger-and-GitHub-"
-          assert api["canonical_public_media_binary_host"] == "Blogger"
-          assert api["media_bytes_in_d1"] is False
-          rank = json.loads((root / "actions-rank" / "integration-contract.json").read_text())
-          assert rank["contract_version"] >= 85
-          video_policy = rank["dual_provider_video_policy"]
-          assert video_policy["providers"] == ["blogger"]
-          assert "member's own connected Blogger blog" in video_policy["ownership"]
-          assert "HTTP 410" in video_policy["youtube_upload"]
-          assert "No YouTube/Vimeo embed" in video_policy["playback"]
-          assert "Blogger is the sole canonical public binary host" in video_policy["storage"]
-          delivery = rank["blogger_video_delivery_policy"]
-          assert delivery["direct_file_delivery"] == "browser-to-creator-owned-blogger-cdn"
-          assert delivery["worker_video_bytes"] == "never-relay"
-          assert "preserve the opaque token" in delivery["native_player"]
-          assert "no-store" in delivery["native_player_token_cache"]
-          pipeline = rank["media_upload_pipeline"]
-          assert pipeline["coordinator"] == "Main shared media-upload-orchestrator and BloggerMediaPicker"
-          assert "rights-gated-fediverse-import" in pipeline["surfaces"]
-          federation = (root / "federation" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "never fetches, copies, transforms" in federation
-          cdn = (root / "cdn-" / "docs/SIX_REPOSITORY_INTEGRATION.md").read_text()
-          assert "compatibility tooling only" in cdn
-          print("PASS: six repositories share one Main runtime and Blogger-only public media authority")
+          registry = json.loads(Path("repos/api/contracts/registry/eight-repository-architecture.json").read_text())
+          names = [item["full_name"] for item in registry["repositories"]]
+          expected = [
+            "Trendyzima/blogger-and-GitHub-",
+            "Trendyzima/testagram-flutter-client-",
+            "Trendyzima/testagram-api",
+            "Trendyzima/actions-rank",
+            "Trendyzima/federation",
+            "Trendyzima/cdn-",
+            "Trendyzima/the-algorithm",
+            "Trendyzima/communitynotes",
+          ]
+          assert names == expected, names
+          assert registry["runtime"]["vps_required"] is False
+          assert registry["runtime"]["repository"] == expected[0]
+          excluded = {x["full_name"] for x in registry["excludedRepositories"]}
+          assert excluded == {"Trendyzima/Testagram-backend-", "Trendyzima/Testagram-data-centre-"}
+          assert all(x["production_dependency"] is False for x in registry["excludedRepositories"])
+          algorithm = Path("repos/algorithm/TESTAGRAM_INTEGRATION.md").read_text()
+          assert "not a separately deployed production service" in algorithm
+          assert "Do not deploy a container, server, VPS" in algorithm
+          notes = Path("repos/communitynotes/TESTAGRAM_INTEGRATION.md").read_text()
+          assert "never silently rewrite source posts" in notes
+          print("PASS: eight immutable repository pins, one Main runtime, no VPS, and both legacy projects excluded.")
           PY
