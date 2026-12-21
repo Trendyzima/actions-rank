@@ -1,5 +1,12 @@
 # TESTAGRAM-ACTIONS-RANK — orchestration, CI and evaluation
 
+## Purpose in the Testagram ecosystem
+
+The GitHub Actions control plane for cross-repository CI, immutable source pinning, integration validation, bounded ingestion scheduling, worker resource guardrails and offline ranking evaluation.
+
+**Boundary:** It is automation and evaluation only. It does not host the app, APIs, databases, identity, member secrets or an always-on service.
+
+
 ## Testagram's current nine-repository architecture (owner-approved)
 
 This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
