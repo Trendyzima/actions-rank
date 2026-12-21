@@ -183,6 +183,8 @@ jobs:
         working-directory: repos/main
         run: |
           npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
           node tool/test-instabox-video-ingestion.mjs
           ln -s "$GITHUB_WORKSPACE" actions-rank-contract
           ln -s "$GITHUB_WORKSPACE/repos/federation" federation-protocol
