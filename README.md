@@ -69,7 +69,7 @@ Actions Rank now benchmarks one unified video candidate pool: provider identity 
 
 ## AI-assisted algorithm orchestration (v91)
 
-Gemini operates inside the authoritative Main Worker and annotates only bounded public post metadata. On a successful new annotation batch, Main can dispatch a privacy-minimized `feed-impulse` signal to this repository. GitHub Actions evaluates ranking quality on Main pushes, pull requests, a ten-minute cadence, manual dispatch, and AI-triggered `feed-impulse` events. Every cycle runs the synthetic mixed-media/provider-neutral quality benchmark plus Main's personalization, organic-feed, video Following/Latest and federation regressions. The signal carries aggregate counts and a model alias only—never post text, topic names, member IDs, private reading history, engagement histories, tokens or database access. Actions Rank reports and validates algorithm quality; Main remains responsible for immediate per-member feed ordering and all privacy/safety constraints. This is intentionally asynchronous and requires no VPS.
+Gemini operates inside the authoritative Main Worker and annotates only bounded public post metadata. On a successful new annotation batch, Main can dispatch a privacy-minimized `feed-impulse` signal to this repository. GitHub Actions evaluates ranking quality on Main pushes, pull requests, a ten-minute cadence, manual dispatch, and AI-triggered `feed-impulse` events. Every cycle runs the synthetic mixed-media/provider-neutral quality benchmark plus Main's personalization, organic-feed, video Following/Latest and federation regressions. The signal carries aggregate counts and a model alias only—never post text, topic names, member IDs, private reading history, engagement histories, tokens or database access. Actions Rank reports and validates algorithm quality; Main remains responsible for immediate per-member feed ordering and all privacy/safety constraints. This is intentionally asynchronous and requires no always-on VPS; the only optional machine use is the bounded metadata-only InstaBox worker.
 
 # Actions Rank — Testagram integration contract
 
@@ -89,7 +89,7 @@ The owner-directed integration set is exactly:
 5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub protocol primitives and conformance tests; Main owns production identity, persistence and delivery.
 6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin delivery compatibility specifications and regression fixtures only; no competing media origin, cache or proxy.
 
-**Repository-selection rule:** Use only these six exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Do not substitute similarly named legacy repositories, forks or unrelated services. Main remains the authoritative application repository, the only production application/runtime and source of truth. No VPS or always-on service is introduced. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+**Repository-selection rule:** Use the nine exact `Trendyzima/` repositories listed in the current architecture table above. Do not substitute similarly named legacy repositories, forks or unrelated services. Main remains the authoritative application repository, the only production application/runtime and source of truth. No always-on VPS or general-purpose product runtime is introduced; the optional InstaBox worker is restricted to bounded public Blogger metadata discovery. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
 
 **Change ownership:** Implement product/runtime changes in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; and Blogger-origin compatibility tests in CDN. Actions Rank, API, Federation and CDN must not become competing production runtimes or binary stores.
 
@@ -138,7 +138,7 @@ The runtime is not duplicated here. Pull-request, push, scheduled and manually d
 
 ## Non-negotiable boundaries
 
-- No VPS or always-on automation server.
+- No always-on VPS or general-purpose automation server; only the optional bounded InstaBox metadata worker may use temporary machine compute.
 - No user-facing navigation to Blogger; Blogger is backend only.
 - No new Testagram API endpoints or external feed fetcher.
 - No duplicate publishing workflow or duplicate production secrets in this repository.
