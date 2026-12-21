@@ -98,7 +98,7 @@ if "api.flixnet.testagram.site" in lifecycle_test or "CLOUDFLARE_API_TOKEN" in l
 live_smoke = Path("testagram-source/tool/test_federation_live.mjs").read_text(encoding="utf-8")
 live_workflow = Path("testagram-source/.github/workflows/federation-live-smoke.yml").read_text(encoding="utf-8")
 wrangler_config = Path("testagram-source/wrangler.toml").read_text(encoding="utf-8")
-for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST"):
+for token in ("Gargron@mastodon.social", "syuilo@misskey.io", "application/jrd+json", "NodeInfo 2.0 document", "unsigned ActivityPub POST", "https://blueski.top", "Canonical blueski.top WebFinger", "Canonical blueski.top NodeInfo discovery"):
     if token not in live_smoke:
         raise SystemExit("Live federation smoke is missing acceptance probe: " + token)
 if "workflow_dispatch:" not in live_workflow or "node tool/test_federation_live.mjs" not in live_workflow:
