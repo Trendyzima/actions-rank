@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   discover:
-    if: github.event_name == 'schedule' || inputs.confirm_video_discovery
+    if: (github.event_name == 'schedule' && vars.VIDEO_DISCOVERY_AUTOMATION_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.confirm_video_discovery)
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
