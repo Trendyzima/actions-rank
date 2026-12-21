@@ -201,10 +201,7 @@
     "tool/test_video_embed.mjs",
     "worker/actions-rank.ts",
     "tool/test_actions_rank_dispatch.mjs",
-    "src/feed-topic-ai.ts",
-    "worker/video-ingest-vps.ts",
-    "worker/migrations/20261221_vps_video_ingest_state.sql",
-    "tool/test_vps_video_ingestion.mjs"
+    "src/feed-topic-ai.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -295,8 +292,7 @@
       "npm run test:saved-searches",
       "npm run test:startup-rendering",
       "npm run test:video-embed",
-      "npm run test:video-embed",
-      "npm run test:vps-video-ingest"
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -349,18 +345,7 @@
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
       "npm run test:video-embed",
-      "fetch(origin + \"/.well-known/nodeinfo\"",
-      "fetch(origin + \"/.well-known/webfinger?resource=\"",
-      "pattern = \"blueski.top/.well-known/webfinger*\"",
-      "pattern = \"blueski.top/.well-known/nodeinfo*\"",
-      "npm run test:vps-video-ingest",
-      "20261221_vps_video_ingest_state.sql",
-      "blogger_vps_video_ingest_state",
-      "VIDEO_INGEST_ACCESS_CLIENT_ID",
-      "VIDEO_INGEST_ACCESS_CLIENT_SECRET",
-      "blogger_vps_video_ingest_candidates",
-      "SELECT id,user_id,blog_id,job_id,post_id,post_url,content_hash,status,attempts,retry_after,lease_token,lease_expires_at,expires_at",
-      "VPS secrets are configured but the D1 candidate queue migration is missing"
+      "nodeInfoDiscovery = await request"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -755,24 +740,6 @@
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
       "test_actor_domain_and_canonical_url_caps_are_enforced",
       "test_requested_result_limit_is_applied"
-    ],
-    "worker/index.ts": [
-      "dispatchVpsVideoIngestion(e)",
-      "blogger_vps_video_ingest_state",
-      "vps_video_ingest_global",
-      "last_dispatched_at",
-      "requestVpsVideoManifest",
-      "acknowledgeVpsVideoManifest",
-      "blogger_post_owners",
-      "isBloggerVideoPost",
-      "datetime('now','-15 minutes')",
-      "900*(1 << MIN(failure_count,2))",
-      "blogger_vps_video_ingest_candidates",
-      "processVpsVideoCandidates(e)",
-      "LIMIT 10",
-      "offset+=5",
-      "datetime('now','+4 hours')",
-      "VALUES('vps_video_ingest_global',?,1)"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
@@ -1438,13 +1405,6 @@
       "Discover Mastodon & Fediverse instances",
       "Discover instance"
     ],
-    "tool/test_federation_live.mjs": [
-      "new URL(process.env.TESTAGRAM_PUBLIC_ORIGIN || \"https://blueski.top\")",
-      "new URL(\"/.well-known/webfinger\", publicOrigin)",
-      "Canonical blueski.top WebFinger",
-      "new URL(\"/.well-known/nodeinfo\", publicOrigin)",
-      "Canonical blueski.top NodeInfo discovery"
-    ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
       "new DatabaseSync(\":memory:\")",
@@ -1619,23 +1579,6 @@
       "source,",
       "title:",
       "excerpt:"
-    ],
-    "worker/video-ingest-vps.ts": [
-      "VIDEO_INGEST_URL",
-      "ingest.blueski.top",
-      "CF-Access-Client-Id",
-      "CF-Access-Client-Secret",
-      "X-Testagram-Signature",
-      "MAX_MANIFEST_BYTES = 256 * 1024",
-      "MAX_TTL_MS = 4 * 60 * 60 * 1000",
-      "redirect: \"manual\"",
-      "validateVpsVideoManifest"
-    ],
-    "worker/migrations/20261221_vps_video_ingest_state.sql": [
-      "CREATE TABLE IF NOT EXISTS blogger_vps_video_ingest_state",
-      "CREATE TABLE IF NOT EXISTS blogger_vps_video_ingest_candidates",
-      "UNIQUE(user_id,blog_id,post_id,content_hash)",
-      "expires_at TEXT NOT NULL"
     ]
   },
   "required_scaling_files": [
