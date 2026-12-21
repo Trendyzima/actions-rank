@@ -1,4 +1,4 @@
-name: Eight-repository Testagram fusion
+name: Nine-repository Testagram fusion
 on:
   pull_request:
     branches: [main]
@@ -10,83 +10,98 @@ permissions:
   contents: read
 
 concurrency:
-  group: eight-repository-fusion-${{ github.ref }}
+  group: nine-repository-fusion-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   contract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Checkout Actions Rank at the tested revision
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Checkout the eight approved repositories at immutable integration commits
+      - name: Checkout Main webapp and production runtime
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: a170608933ead39bed2e1b229da2f750f59e9257
+          ref: d50459a4f09a047fb527fc973e3303b2d581bd8c
           path: repos/main
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout native Flutter client
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-flutter-client-
           ref: 809f849677dfd3ab1b12629a591a909512b714d7
           path: repos/flutter
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout canonical API contracts
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 57f99da03b486b05dd204bbd2638882a06615d1c
+          ref: b64ef0aa0cd0b68031c4b6b601bdf8a806ee5826
           path: repos/api
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout ActivityPub protocol library
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: 78aa8e312120c26616a75c9a242e739b4b8478b2
+          ref: cf3b0aa45e76e7feefd0678c0edbd3608bf6358a
           path: repos/federation
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout media compatibility suite
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/cdn-
-          ref: 3debdd9d178692e77bd5ddc22330df8ea6d6b6b8
+          ref: b9f52d75f03fc6e912cc427226a77c1b11064008
           path: repos/cdn
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout ranking research components
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/the-algorithm
-          ref: ce26170a6475da53ba9f179171dfd29306b7af5b
+          ref: 6de24e01cb3d8aea7b3be90b0cc364d89c3c51ad
           path: repos/algorithm
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout Community Notes research
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/communitynotes
           ref: f5eb2afa20a9d88a40a3cb21133dfa1b3f9ed42f
           path: repos/communitynotes
           persist-credentials: false
+      - name: Checkout bounded video-feed ingestion worker
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/Testagram-backend-
+          ref: 31cf14628733d6d03d6a7b97ae88f9c12eac9653
+          path: repos/video-worker
+          persist-credentials: false
 
-      - name: Verify immutable pins and eight-repository contract
+      - name: Verify immutable pins and nine-repository ownership
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "a170608933ead39bed2e1b229da2f750f59e9257"
+          test "$(git -C repos/main rev-parse HEAD)" = "d50459a4f09a047fb527fc973e3303b2d581bd8c"
           test "$(git -C repos/flutter rev-parse HEAD)" = "809f849677dfd3ab1b12629a591a909512b714d7"
-          test "$(git -C repos/api rev-parse HEAD)" = "57f99da03b486b05dd204bbd2638882a06615d1c"
-          test "$(git -C repos/federation rev-parse HEAD)" = "78aa8e312120c26616a75c9a242e739b4b8478b2"
-          test "$(git -C repos/cdn rev-parse HEAD)" = "3debdd9d178692e77bd5ddc22330df8ea6d6b6b8"
-          test "$(git -C repos/algorithm rev-parse HEAD)" = "ce26170a6475da53ba9f179171dfd29306b7af5b"
+          test "$(git -C repos/api rev-parse HEAD)" = "b64ef0aa0cd0b68031c4b6b601bdf8a806ee5826"
+          test "$(git -C repos/federation rev-parse HEAD)" = "cf3b0aa45e76e7feefd0678c0edbd3608bf6358a"
+          test "$(git -C repos/cdn rev-parse HEAD)" = "b9f52d75f03fc6e912cc427226a77c1b11064008"
+          test "$(git -C repos/algorithm rev-parse HEAD)" = "6de24e01cb3d8aea7b3be90b0cc364d89c3c51ad"
           test "$(git -C repos/communitynotes rev-parse HEAD)" = "f5eb2afa20a9d88a40a3cb21133dfa1b3f9ed42f"
+          test "$(git -C repos/video-worker rev-parse HEAD)" = "31cf14628733d6d03d6a7b97ae88f9c12eac9653"
           for path in main flutter api federation cdn algorithm communitynotes; do
             test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
           done
+          test -s repos/video-worker/README.md
           grep -q "push: false" repos/algorithm/.github/workflows/testagram-feed-container.yml
           ! grep -Eq "ghcr.io|docker/login-action" repos/algorithm/.github/workflows/testagram-feed-container.yml
           python3 - <<'PY'
           import json
           from pathlib import Path
-          registry = json.loads(Path("repos/api/contracts/registry/eight-repository-architecture.json").read_text())
+          registry = json.loads(Path("repos/api/contracts/registry/nine-repository-architecture.json").read_text())
           names = [item["full_name"] for item in registry["repositories"]]
           expected = [
             "Trendyzima/blogger-and-GitHub-",
@@ -97,17 +112,29 @@ jobs:
             "Trendyzima/cdn-",
             "Trendyzima/the-algorithm",
             "Trendyzima/communitynotes",
+            "Trendyzima/Testagram-backend-",
           ]
           assert names == expected, names
-          assert registry["runtime"]["vps_required"] is False
-          assert registry["runtime"]["repository"] == expected[0]
+          runtime = registry["runtime"]
+          assert runtime["vps_required"] is False
+          assert runtime["repository"] == expected[0]
+          worker = runtime["instabox_video_worker"]
+          assert worker["enabled"] is True
+          assert worker["repository"] == expected[8]
+          assert worker["persistent_state"] is False
+          assert worker["downloads_video_bytes"] is False
+          assert worker["owns_identity"] is False
+          assert worker["owns_database"] is False
+          assert worker["owns_public_api"] is False
           excluded = {x["full_name"] for x in registry["excludedRepositories"]}
-          assert excluded == {"Trendyzima/Testagram-backend-", "Trendyzima/Testagram-data-centre-"}
-          assert all(x["production_dependency"] is False for x in registry["excludedRepositories"])
+          assert excluded == {"Trendyzima/Testagram-data-centre-"}
           algorithm = Path("repos/algorithm/TESTAGRAM_INTEGRATION.md").read_text()
           assert "not a separately deployed production service" in algorithm
           assert "Do not deploy a container, server, VPS" in algorithm
           notes = Path("repos/communitynotes/TESTAGRAM_INTEGRATION.md").read_text()
           assert "never silently rewrite source posts" in notes
-          print("PASS: eight immutable repository pins, one Main runtime, no VPS, and both legacy projects excluded.")
+          worker_readme = Path("repos/video-worker/README.md").read_text()
+          assert "bounded Blogger video-feed metadata ingestion/injection worker" in worker_readme
+          assert "not a general backend" in worker_readme
+          print("PASS: nine immutable repositories, one Main runtime, member-owned Blogger media, bounded optional video worker, and Data Centre excluded.")
           PY
