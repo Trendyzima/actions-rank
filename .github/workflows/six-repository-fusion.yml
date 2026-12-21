@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 756e012bd04829251360d1bf228c0a34af4b5ad7
+          ref: 57f99da03b486b05dd204bbd2638882a06615d1c
           path: repos/api
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           test "$(git -C repos/main rev-parse HEAD)" = "a170608933ead39bed2e1b229da2f750f59e9257"
           test "$(git -C repos/flutter rev-parse HEAD)" = "809f849677dfd3ab1b12629a591a909512b714d7"
-          test "$(git -C repos/api rev-parse HEAD)" = "756e012bd04829251360d1bf228c0a34af4b5ad7"
+          test "$(git -C repos/api rev-parse HEAD)" = "57f99da03b486b05dd204bbd2638882a06615d1c"
           test "$(git -C repos/federation rev-parse HEAD)" = "78aa8e312120c26616a75c9a242e739b4b8478b2"
           test "$(git -C repos/cdn rev-parse HEAD)" = "3debdd9d178692e77bd5ddc22330df8ea6d6b6b8"
           test "$(git -C repos/algorithm rev-parse HEAD)" = "ce26170a6475da53ba9f179171dfd29306b7af5b"
