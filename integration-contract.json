@@ -2223,11 +2223,13 @@
       "acknowledgment": "D1 commit before authenticated VPS manifest deletion",
       "disabled_until_configured": true,
       "durable_candidate_queue": "D1 metadata-only queue capped at 500 pending rows with four-hour TTL; VPS manifest is acknowledged only after queue commit",
-      "verification": "Main processes at most 20 candidates per blog batch, concurrency five, five-second Blogger API timeout, and rechecks member ownership, public blog, canonical URL, LIVE status and native video classification before public-feed promotion"
+      "verification": "Main processes at most 20 candidates per blog batch, concurrency five, five-second Blogger API timeout, and rechecks member ownership, public blog, canonical URL, LIVE status and native video classification before public-feed promotion",
+      "max_jobs_per_hour": 6,
+      "per_blog_cooldown_seconds": 1800
     },
     "d1_candidate_queue_max_pending": 500,
     "d1_candidate_queue_ttl_seconds": 14400,
-    "main_verification_batch_size": 20,
+    "main_verification_batch_size": 10,
     "main_verification_concurrency": 5,
     "main_verification_timeout_seconds": 5
   }
