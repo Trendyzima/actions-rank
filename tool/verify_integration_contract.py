@@ -47,11 +47,13 @@ if vps_ingestion.get("conditional_feed_requests") is not True:
     raise SystemExit("The VPS worker must use Blogger ETag/Last-Modified conditional requests.")
 if vps_ingestion.get("d1_candidate_queue_max_pending") != 500 or vps_ingestion.get("d1_candidate_queue_ttl_seconds") != 14400:
     raise SystemExit("Main's D1 candidate queue must be capped at 500 pending rows and expire after four hours.")
-if vps_ingestion.get("main_verification_batch_size") != 20 or vps_ingestion.get("main_verification_concurrency") != 5 or vps_ingestion.get("main_verification_timeout_seconds") != 5:
+if vps_ingestion.get("main_verification_batch_size") != 10 or vps_ingestion.get("main_verification_concurrency") != 5 or vps_ingestion.get("main_verification_timeout_seconds") != 5:
     raise SystemExit("Main's Blogger verification batch must remain bounded to 20 candidates, concurrency five and five-second requests.")
 main_dispatch = vps_ingestion.get("main_dispatch", {})
-if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 12 jobs per rolling hour" or main_dispatch.get("disabled_until_configured") is not True:
-    raise SystemExit("Main must own the durable VPS budget and keep the optional lane disabled until configured.")
+if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs per rolling hour" or main_dispatch.get("disabled_until_configured") is not True:
+    raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
+if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
+    raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
 if "worker/video-ingest-vps.ts" not in contract.get("required_runtime_files", []):
     raise SystemExit("Main's signed VPS ingestion client must remain part of the required runtime.")
 if "tool/test_vps_video_ingestion.mjs" not in contract.get("required_runtime_files", []):
