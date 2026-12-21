@@ -408,6 +408,7 @@ allowed = {
     "tool/verify_integration_contract.py",
     "tool/verify_source_lock.py",
     ".github/workflows/six-repository-fusion.yml",
+    ".github/workflows/video-discovery-orchestration.yml",
     "docs/SIX_REPOSITORY_INTEGRATION.md",
     "docs/CAPACITY_AND_SOCIAL_QUALITY_EVALUATION.md",
 }
@@ -419,7 +420,7 @@ if unexpected:
 prohibited = {
     "production frontend", "worker runtime", "Testagram API endpoints",
     "database migrations or direct database access", "scheduled publishing runtime",
-    "VPS or always-on deployment", "production credentials or publishing secrets",
+    "always-on VPS or general-purpose product runtime", "Google OAuth, Blogger publishing, Main Worker or database secrets",
 }
 missing = sorted(prohibited - set(contract.get("prohibited_capabilities", [])))
 if missing:
@@ -698,4 +699,4 @@ if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-c
 
 print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated six-repository ownership.")
 print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
-print("No second production runtime, database, VPS, or credentials are introduced.")
+print("No always-on VPS or duplicate product runtime is introduced; InstaBox is limited to bounded metadata discovery.")
