@@ -39,7 +39,7 @@ The temporary InstaBox worker scans only public `blogspot.com` Atom feeds; custo
 
 **No always-on VPS or general-purpose product runtime is introduced.** InstaBox is used only for optional, bounded metadata-discovery jobs; Main remains the sole production runtime.
 
-- Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack.
+- Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack. Before enabling it, the operator must label the selected machine `testagramRole=video-worker`; the workflow reads that label and fails closed before any wake/start if it is absent. Do not use the metadata-update API casually: provider metadata updates replace the complete label set.
 - Wake only for real bounded jobs; no artificial keepalive probes or endless resume loops.
 - Enforce job deadlines, concurrency limits, download byte caps, CPU/memory limits, disk watermarks, per-job scratch directories, log rotation and cleanup on success, failure, timeout and restart.
 - Main persists accepted video metadata in D1; the worker stores no durable checkpoint, catalogue or media. Its one-shot container and 64 MiB temporary filesystem are removed after the job. Never delete persistent databases, volumes or user media during cleanup.
