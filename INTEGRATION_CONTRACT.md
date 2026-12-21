@@ -1,11 +1,21 @@
-> **Binding policy — contract v93:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v94:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
-## Version 93 — free-tier VPS containment and no-VPS target architecture
+## Version 94 — Blogger + Cloudflare + bounded VPS video-feed ingestion
+
+- The platform has three cooperating layers: each member's Blogger blog is the durable publishing/media origin; Main Worker/Pages and D1 are the product, identity, ownership, feed and federation authority; the Instabox VPS runs only the isolated video-feed metadata ingestion worker from repository nine.
+- The VPS worker reads public Blogger Atom feed metadata for a specific connected blog and returns candidate post IDs/metadata to Main. Main independently revalidates the exact member/blog/post and media before any D1/public-feed promotion.
+- The worker stores only bounded metadata manifests/job payloads/checksums, never video bytes, OAuth credentials, cookies, private content or playback URLs. Blogger remains the only durable binary media host; clients play directly from Blogger.
+- Scratch TTL is at most four hours and successful Main/D1 acknowledgment requires immediate authenticated deletion. Default scratch ceiling is 10 MiB/100 files, max manifest 256 KiB, one concurrent job, one fetch per blog per five minutes and 60 jobs/hour; operators must configure lower limits if the provider plan requires it.
+- Main remains available when the VPS sleeps or fails. Verified D1 video metadata and Blogger playback continue; only new ingestion is deferred. No keep-alive traffic, fake requests or wake loops may defeat provider free-tier terms.
+- Federation remains entirely on Main/Cloudflare: WebFinger, NodeInfo, actors, inbox/outbox, signing keys, persistence, remote fetch and delivery are never hosted on or routed through the VPS.
+- Actions Rank remains GitHub Actions-only evaluation; it does not use or operate the VPS. The historical full Go/PostgreSQL/Compose backend remains a non-production legacy stack.
+
+## Version 93 — historical free-tier VPS containment guidance (superseded by v94)
 
 - The Instabox Free-tier machine is not a host for the complete Testagram platform or the archived multi-service Compose stack. It may be used only as a short-lived, tightly bounded transitional bridge while the reported backend workload is inventoried and migrated.
 - Do not run PostgreSQL + the full Go API + object storage + media services + Prometheus/Grafana + CI/ranking on the free-tier host. Keep video bytes on member-owned Blogger origins and run CI/offline evaluation on ephemeral GitHub-hosted runners.
 - Measure provider CPU/RAM/disk/bandwidth quotas and real peak host telemetry before making any capacity claim. Preserve memory/disk headroom, cap concurrency/connections/queues, rotate logs, back up off-host and respect provider idle-pause limits. No keep-alive polling or repeated wake cycles.
-- This is transitional operational guidance only. The target architecture has no VPS production dependency; migrate and verify all required data, jobs and API consumers before decommissioning the machine.
+- Historical no-VPS guidance is superseded by v94's narrow metadata-only video-ingestion worker. It does not authorize the archived full-stack backend.
 
 ## Version 92 — nine-repository integration and no-VPS production boundary
 
