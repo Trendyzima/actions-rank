@@ -17,26 +17,30 @@ Gemini operates inside the authoritative Main Worker and annotates only bounded 
 > **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
 
 
-## Canonical six-repository Testagram scope
+## Canonical eight-repository Testagram scope
 
 This README belongs to the exact repository **`Trendyzima/actions-rank`**, permanently tagged **`TESTAGRAM-ACTIONS-RANK`**.
 
-The owner-directed integration set is exactly:
+The owner-directed integration set is exactly eight repositories:
 
-1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`:** sole production application, Worker/D1, member identity, authorization, Blogger publishing, media lifecycle and production deployment authority.
-2. **[Trendyzima/testagram-flutter-client-](https://github.com/Trendyzima/testagram-flutter-client-) — `TESTAGRAM-FLUTTER`:** native Android/mobile client, device UX and native Blogger playback; consumes Main APIs only.
-3. **[Trendyzima/testagram-api](https://github.com/Trendyzima/testagram-api) — `TESTAGRAM-API-CONTRACTS`:** versioned OpenAPI, schemas, SDKs and compatibility checks; no runtime gateway.
-4. **[Trendyzima/actions-rank](https://github.com/Trendyzima/actions-rank) — `TESTAGRAM-ACTIONS-RANK`:** immutable source pins and cross-repository CI assertions only; no product runtime.
-5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub protocol primitives and conformance tests; Main owns production identity, persistence and delivery.
-6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin delivery compatibility specifications and regression fixtures only; no competing media origin, cache or proxy.
+1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`:** sole production application, Cloudflare Worker/D1, identity, authorization, social graph, APIs, publishing, feeds, media lifecycle and deployment authority.
+2. **[Trendyzima/testagram-flutter-client-](https://github.com/Trendyzima/testagram-flutter-client-) — `TESTAGRAM-FLUTTER`:** native Android/mobile client; consumes Main APIs only.
+3. **[Trendyzima/testagram-api](https://github.com/Trendyzima/testagram-api) — `TESTAGRAM-API-CONTRACTS`:** canonical OpenAPI, schemas, SDKs, source pins and compatibility gates; no runtime.
+4. **[Trendyzima/actions-rank](https://github.com/Trendyzima/actions-rank) — `TESTAGRAM-ACTIONS-RANK`:** GitHub Actions orchestration, cross-repository CI and offline ranking evaluation; no product runtime.
+5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub/WebFinger protocol primitives; Main owns production routes and state.
+6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin compatibility specifications and regression fixtures; no media origin, cache or proxy.
+7. **[Trendyzima/the-algorithm](https://github.com/Trendyzima/the-algorithm) — `TESTAGRAM-ALGORITHM`:** ranking research and offline deterministic evaluation; no standalone runtime. AGPL-3.0 obligations must be reviewed before any source reuse.
+8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.
 
-**Repository-selection rule:** Use only these six exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Do not substitute similarly named legacy repositories, forks or unrelated services. Main remains the authoritative application repository, the only production application/runtime and source of truth. No VPS or always-on service is introduced. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+**Explicit exclusions:** `Trendyzima/Testagram-backend-` and `Trendyzima/Testagram-data-centre-` are not members of the eight-repository product architecture and must not be production dependencies, source-lock entries, API authorities or deployment targets.
 
-**Change ownership:** Implement product/runtime changes in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; and Blogger-origin compatibility tests in CDN. Actions Rank, API, Federation and CDN must not become competing production runtimes or binary stores.
+**Repository-selection rule:** Use only these eight exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Main remains the sole production runtime and source of truth. No VPS, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+
+**Change ownership:** Product/runtime changes belong in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; Blogger-origin compatibility tests in CDN; ranking research in The Algorithm; and note/scoring research in Community Notes. Actions Rank, API, Federation, CDN, The Algorithm and Community Notes must not become competing production runtimes or data stores.
 
 Before merging, inspect the complete diff, current base, immutable dependency pins and required CI. A successful companion workflow is not proof of a merged or deployed product. Production deployment, secrets, DNS and live provider acceptance remain separately gated.
 
-The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this owner-directed six-repository scope, the six repositories and their explicit responsibilities above take precedence.
+The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this owner-directed eight-repository scope, the eight repositories and their explicit responsibilities above take precedence.
 
 **Status: fused into Testagram's authoritative repository.**
 
