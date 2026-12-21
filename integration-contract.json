@@ -1531,13 +1531,6 @@
       "Discover Mastodon & Fediverse instances",
       "Discover instance"
     ],
-    "tool/test_federation_live.mjs": [
-      "new URL(process.env.TESTAGRAM_PUBLIC_ORIGIN || \"https://blueski.top\")",
-      "new URL(\"/.well-known/webfinger\", publicOrigin)",
-      "Canonical blueski.top WebFinger",
-      "new URL(\"/.well-known/nodeinfo\", publicOrigin)",
-      "Canonical blueski.top NodeInfo discovery"
-    ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
       "new DatabaseSync(\":memory:\")",
