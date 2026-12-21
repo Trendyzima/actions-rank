@@ -65,7 +65,7 @@ Gemini operates inside the authoritative Main Worker and annotates only bounded 
 > **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
 
 
-## Canonical six-repository Testagram scope
+## Historical six-repository baseline (superseded by the nine-repository architecture)
 
 This README belongs to the exact repository **`Trendyzima/actions-rank`**, permanently tagged **`TESTAGRAM-ACTIONS-RANK`**.
 
