@@ -64,7 +64,7 @@
 
 # Actions Rank integration contract
 
-**Machine-readable contract version: 93**
+**Machine-readable contract version: 94**
 
 ## Contract version 85 — Blogger-only video publishing and playback
 
