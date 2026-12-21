@@ -2270,7 +2270,7 @@
     "worker_repository": "Trendyzima/Testagram-backend-",
     "worker_source_sha": "ef1cd1c6e655316e60e1e73ae2b914773d69a7a9",
     "worker_mode": "temporary-InstaBox-public-Blogger-metadata-scan",
-    "schedule": "every 30 minutes; workflow_dispatch also available",
+    "schedule": "hourly at minute 17; workflow_dispatch also available",
     "main_source_endpoint": "GET /api/internal/video-discovery/sources",
     "main_candidate_endpoint": "POST /api/internal/video-discovery/candidates",
     "main_authority": "Main Worker revalidates connected blog ownership, Blogger grant, post identity and visibility; D1 remains durable catalogue",
