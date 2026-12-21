@@ -406,6 +406,7 @@ allowed = {
     "tool/test_feed_quality.mjs",
     "tool/test_actions_rank_orchestration.py",
     "tool/verify_integration_contract.py",
+    "tool/verify_source_lock.py",
     ".github/workflows/six-repository-fusion.yml",
     "docs/SIX_REPOSITORY_INTEGRATION.md",
     "docs/CAPACITY_AND_SOCIAL_QUALITY_EVALUATION.md",
