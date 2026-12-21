@@ -436,7 +436,7 @@ if len(worker_sha) != 40 or worker_sha not in video_workflow:
 for token in ("schedule:", "workflow_dispatch:", "VIDEO_INGESTION_TOKEN", "INSTABOX_VIDEO_WORKER_API_KEY",
               "/api/internal/video-discovery/sources", "/api/internal/video-discovery/candidates",
               "--cpus=1", "--memory=512m", "--pids-limit=64", "--read-only", "--tmpfs /tmp",
-              "--user 10001:10001", "--cap-drop ALL", "--security-opt no-new-privileges",
+              "--user 10001:10001", "--cap-drop ALL", "--security-opt no-new-privileges",\n              "metadata.testagramRole", "Refusing to wake or execute on an unverified machine.",
               "--rm", "media_bytes_downloaded", "df -P", "docker image rm"):
     if token not in video_workflow:
         raise SystemExit("Video discovery workflow is missing a required safety control: " + token)
