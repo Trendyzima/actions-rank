@@ -83,7 +83,7 @@ The runtime is not duplicated here. Pull-request, push, scheduled and manually d
 
 ## Non-negotiable boundaries
 
-- No VPS or always-on automation server.
+- No general-purpose VPS or always-on product backend/automation server. The only VPS exception is the isolated, bounded, metadata-only Blogger video-feed ingestion worker; it stores no video bytes and never hosts federation or ranking.
 - No user-facing navigation to Blogger; Blogger is backend only.
 - No new Testagram API endpoints or external feed fetcher.
 - No duplicate publishing workflow or duplicate production secrets in this repository.
