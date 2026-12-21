@@ -27,7 +27,7 @@ jobs:
       INSTABOX_API_BASE_URL: ${{ vars.INSTABOX_API_BASE_URL || 'https://api.instabox.sh' }}
       INSTABOX_MACHINE_ID: ${{ vars.INSTABOX_MACHINE_ID || secrets.INSTABOX_MACHINE_ID }}
       MAIN_API_URL: ${{ vars.TESTAGRAM_MAIN_API_URL || 'https://api.blueski.top' }}
-      VIDEO_WORKER_SOURCE_SHA: ee84691ad0690a93fe04d17e21aec35bf0684f14
+      VIDEO_WORKER_SOURCE_SHA: d5484d089497bb9b3d92775ea1e5de2602f22c92
       INSTABOX_API_KEY: ${{ secrets.INSTABOX_VIDEO_WORKER_API_KEY }}
       VIDEO_INGESTION_TOKEN: ${{ secrets.VIDEO_INGESTION_TOKEN }}
     steps:
@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: ee84691ad0690a93fe04d17e21aec35bf0684f14
+          ref: d5484d089497bb9b3d92775ea1e5de2602f22c92
           path: video-worker
           persist-credentials: false
       - name: Validate operator configuration without exposing secrets
