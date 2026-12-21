@@ -1,5 +1,5 @@
 {
-  "contract_version": 91,
+  "contract_version": 92,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -14,7 +14,9 @@
     "architecture documentation",
     "integration contract",
     "cross-repository runtime contract validation",
-    "federation protocol library and conformance tests"
+    "federation protocol library and conformance tests",
+    "bounded temporary InstaBox video-discovery orchestration",
+    "dispatch of an isolated metadata-only worker using a narrowly scoped machine-control credential"
   ],
   "prohibited_capabilities": [
     "production frontend",
@@ -22,8 +24,8 @@
     "Testagram API endpoints",
     "database migrations or direct database access",
     "scheduled publishing runtime",
-    "VPS or always-on deployment",
-    "production credentials or publishing secrets"
+    "always-on VPS or general-purpose product runtime",
+    "Google OAuth, Blogger publishing, Main Worker or database secrets"
   ],
   "required_runtime_files": [
     "scripts/testagram_editorial_publish.py",
@@ -2262,5 +2264,27 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96"
+  "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96",
+  "video_discovery_orchestration": {
+    "worker_repository": "Trendyzima/Testagram-backend-",
+    "worker_source_sha": "ef1cd1c6e655316e60e1e73ae2b914773d69a7a9",
+    "worker_mode": "temporary-InstaBox-public-Blogger-metadata-scan",
+    "schedule": "every 30 minutes; workflow_dispatch also available",
+    "main_source_endpoint": "GET /api/internal/video-discovery/sources",
+    "main_candidate_endpoint": "POST /api/internal/video-discovery/candidates",
+    "main_authority": "Main Worker revalidates connected blog ownership, Blogger grant, post identity and visibility; D1 remains durable catalogue",
+    "worker_downloads_media_bytes": 0,
+    "max_sources": 20,
+    "max_candidate_hints": 20,
+    "max_blog_syncs_per_submission": 4,
+    "max_runtime_seconds": 210,
+    "cpu_limit": "1 vCPU",
+    "memory_limit": "512 MiB",
+    "pids_limit": 64,
+    "tmpfs_limit": "64 MiB",
+    "disk_policy": "refuse new job at 80 percent; at 85 percent remove only the exact unused worker image tag; never prune volumes",
+    "container_policy": "non-root UID 10001, read-only root, --rm, no persistent volume",
+    "secret_policy": "InstaBox machine credential and VIDEO_INGESTION_TOKEN remain GitHub Actions secrets; neither is passed to the InstaBox container; no Google OAuth grants are provided",
+    "fallback": "Main's existing scheduled Blogger sync remains authoritative when InstaBox is unavailable"
+  }
 }
