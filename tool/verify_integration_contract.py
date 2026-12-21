@@ -477,7 +477,7 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
 if canonical_migration_present:
     deploy_worker = (source / ".github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
     canonical_worker_tokens = (
-        "canonicalNodeInfoDiscovery = await fetch",
+        "nodeInfoDiscovery = await fetch",
         'fetch(origin + "/.well-known/nodeinfo"',
         'fetch(origin + "/.well-known/webfinger?resource=',
         '"pattern": "blueski.top/.well-known/webfinger*"',
