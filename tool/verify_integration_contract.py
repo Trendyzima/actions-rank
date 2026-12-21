@@ -31,7 +31,18 @@ if contract["contract_version"] < 62:
 if contract["contract_version"] < 63:
     raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
 if contract["contract_version"] < 85:
-    raise SystemExit("Actions Rank contract v85 is required for the six-repository Blogger-only media authority.")
+    raise SystemExit("Actions Rank contract v85 is required for the Blogger-only media authority.")
+if contract["contract_version"] < 94:
+    raise SystemExit("Actions Rank contract v94 is required for bounded VPS video-feed ingestion and federation isolation.")
+vps_ingestion = contract.get("vps_video_ingestion", {})
+if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
+    raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
+if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
+    raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
+if vps_ingestion.get("stores_video_binaries") is not False or vps_ingestion.get("hosts_federation") is not False:
+    raise SystemExit("The VPS worker must never store video binaries or host federation.")
+if contract.get("api_contract_revision") != "ef8c43d2150fd19c02dfd4a8bab37e6157890a36":
+    raise SystemExit("Actions Rank must pin the accepted v94 central API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
 dual_video = contract.get("dual_provider_video_policy", {})
@@ -696,6 +707,6 @@ if saved_search_gate not in deploy_workflow[saved_search_verify_step:]:
 if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
     raise SystemExit("Testagram CI does not run saved search integration tests.")
 
-print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated six-repository ownership.")
+print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated nine-repository ownership.")
 print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
-print("No second production runtime, database, VPS, or credentials are introduced.")
+print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")

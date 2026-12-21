@@ -1,5 +1,5 @@
 {
-  "contract_version": 93,
+  "contract_version": 94,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2263,7 +2263,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96",
+  "api_contract_revision": "ef8c43d2150fd19c02dfd4a8bab37e6157890a36",
   "repository_count": 9,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2272,5 +2272,27 @@
   },
   "supporting_legacy_repositories": [
     "Trendyzima/Testagram-data-centre-"
-  ]
+  ],
+  "vps_video_ingestion": {
+    "repository": "Trendyzima/Testagram-backend-",
+    "source_path": "cmd/video-feed-ingest",
+    "role": "bounded Blogger video-feed metadata discovery and injection worker",
+    "authority": "Trendyzima/blogger-and-GitHub- Main Worker and Cloudflare D1",
+    "enabled_by_default": false,
+    "max_scratch_ttl_seconds": 14400,
+    "delete_after_main_ack": true,
+    "default_spool_max_bytes": 10485760,
+    "default_spool_max_files": 100,
+    "max_manifest_bytes": 262144,
+    "max_concurrent_jobs": 1,
+    "per_blog_cooldown_seconds": 300,
+    "max_jobs_per_hour": 60,
+    "stores_video_binaries": false,
+    "stores_oauth_credentials": false,
+    "runs_postgresql": false,
+    "serves_playback": false,
+    "runs_transcoding_or_hls_dash": false,
+    "hosts_federation": false,
+    "offline_fallback": "Main serves verified D1 video metadata and Blogger-origin playback continues; defer new ingestion"
+  }
 }
