@@ -2265,7 +2265,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96",
+  "api_contract_revision": "88a88fc9c20a536c8e01b2e0bb1acfd388e9c1bc",
   "video_discovery_orchestration": {
     "worker_repository": "Trendyzima/Testagram-backend-",
     "worker_source_sha": "efd700866d7af69ad7488645b811eec79d54c684",
@@ -2288,6 +2288,7 @@
     "secret_policy": "InstaBox machine credential and VIDEO_INGESTION_TOKEN remain GitHub Actions secrets; neither is passed to the InstaBox container; no Google OAuth grants are provided",
     "fallback": "Main's existing scheduled Blogger sync remains authoritative when InstaBox is unavailable",
     "automation_enabled_by_default": false,
-    "enable_schedule_only_after": "Main production endpoints, VIDEO_INGESTION_TOKEN, scoped InstaBox credentials and live worker acceptance are verified"
+    "enable_schedule_only_after": "Main production endpoints, VIDEO_INGESTION_TOKEN, scoped InstaBox credentials and live worker acceptance are verified",
+    "machine_identity_guard": "Require metadata.testagramRole=video-worker (or labels.testagramRole=video-worker); fail closed before any wake/start if absent; never mutate machine labels from the workflow."
   }
 }
