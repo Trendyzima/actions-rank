@@ -49,6 +49,11 @@ jobs:
           git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin 1ae0ebfcd99fd50143ddb41373a7409f98c33b51
           git -C /tmp/testagram-six/testagram-api checkout --detach 1ae0ebfcd99fd50143ddb41373a7409f98c33b51
 
+      - name: Verify every cloned repository against the immutable API source lock
+        env:
+          TESTAGRAM_API_SOURCE_REF: 1ae0ebfcd99fd50143ddb41373a7409f98c33b51
+        run: python3 tool/verify_source_lock.py /tmp/testagram-six
+
       - name: Run extracted six-repository integration verifier
         shell: bash
         run: |
