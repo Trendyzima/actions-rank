@@ -77,6 +77,10 @@ jobs:
           curl --silent --show-error --fail --connect-timeout 10 --max-time 30 \
             -H "Authorization: Bearer $INSTABOX_API_KEY" \
             "$INSTABOX_API_BASE_URL/v1/machines/$INSTABOX_MACHINE_ID" -o machine.json
+          if ! jq -e '(.metadata.testagramRole // .labels.testagramRole) == "video-worker"' machine.json >/dev/null; then
+            echo "::error::Configured InstaBox machine is not labelled testagramRole=video-worker. Refusing to wake or execute on an unverified machine."
+            exit 78
+          fi
           if ! python3 video-worker/video-ingestion/instabox-machine-lifecycle.py < machine.json > lifecycle.json; then
             echo "::notice::Machine state is not eligible for automatic wake; respecting operator/provider pause."
             echo "ready=false" >> "$GITHUB_OUTPUT"
