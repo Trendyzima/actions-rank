@@ -427,6 +427,10 @@ if missing:
     raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
 video_policy = contract.get("video_discovery_orchestration", {})
+if video_policy.get("min_idle_pause_seconds") != 120 or video_policy.get("max_idle_pause_seconds") != 1800:
+    raise SystemExit("InstaBox machine auto-pause must be bounded to 120–1800 seconds.")
+if "testagramRole=video-worker" not in video_policy.get("machine_identity_guard", ""):
+    raise SystemExit("InstaBox worker must require the dedicated video-worker machine label.")
 if video_policy.get("worker_repository") != "Trendyzima/Testagram-backend-" or video_policy.get("worker_downloads_media_bytes") != 0:
     raise SystemExit("Video worker must remain metadata-only and use the dedicated Testagram-backend- repository.")
 video_workflow = Path(".github/workflows/video-discovery-orchestration.yml").read_text(encoding="utf-8")
