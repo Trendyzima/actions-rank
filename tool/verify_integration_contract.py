@@ -472,6 +472,21 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
     if absent:
         raise SystemExit(f"{path} is missing required integration wiring: {absent}")
 
+# Enforce canonical public-domain Worker routes and deployment smoke probes only
+# once Main's canonical federation migration is present in the checked-out source.
+if canonical_migration_present:
+    deploy_worker = (source / ".github/workflows/deploy-worker.yml").read_text(encoding="utf-8")
+    canonical_worker_tokens = (
+        "nodeInfoDiscovery = await fetch",
+        'fetch(origin + "/.well-known/nodeinfo"',
+        'fetch(origin + "/.well-known/webfinger?resource=',
+        'pattern = "blueski.top/.well-known/webfinger*"',
+        'pattern = "blueski.top/.well-known/nodeinfo*"',
+    )
+    absent = [token for token in canonical_worker_tokens if token not in deploy_worker]
+    if absent:
+        raise SystemExit("Canonical federation migration is incomplete in Main Worker deployment wiring: " + repr(absent))
+
 for path, required_tokens in contract.get("required_runtime_features", {}).items():
     feature_path = source / path
     if not feature_path.is_file():
