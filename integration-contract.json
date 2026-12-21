@@ -2286,6 +2286,8 @@
     "disk_policy": "refuse new job at 80 percent; at 85 percent remove only the exact unused worker image tag; never prune volumes",
     "container_policy": "non-root UID 10001, read-only root, --rm, no persistent volume",
     "secret_policy": "InstaBox machine credential and VIDEO_INGESTION_TOKEN remain GitHub Actions secrets; neither is passed to the InstaBox container; no Google OAuth grants are provided",
-    "fallback": "Main's existing scheduled Blogger sync remains authoritative when InstaBox is unavailable"
+    "fallback": "Main's existing scheduled Blogger sync remains authoritative when InstaBox is unavailable",
+    "automation_enabled_by_default": false,
+    "enable_schedule_only_after": "Main production endpoints, VIDEO_INGESTION_TOKEN, scoped InstaBox credentials and live worker acceptance are verified"
   }
 }
