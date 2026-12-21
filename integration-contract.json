@@ -1,10 +1,11 @@
 {
-  "contract_version": 91,
+  "contract_version": 92,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
-    "testagram.site",
-    "www.testagram.site"
+    "blueski.top",
+    "www.blueski.top",
+    "api.blueski.top"
   ],
   "companion_role": "cross-repository-contract-and-ci",
   "runtime_owned_by_source": true,
@@ -2262,5 +2263,14 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96"
+  "api_contract_revision": "c812ef56e1345b4845d5754474864a810ff96b96",
+  "repository_count": 9,
+  "backend_migration_source": {
+    "repository": "Trendyzima/Testagram-backend-",
+    "status": "owner-reported-existing-Instabox-workload; migrate responsibilities before VPS retirement",
+    "target_runtime": false
+  },
+  "supporting_legacy_repositories": [
+    "Trendyzima/Testagram-data-centre-"
+  ]
 }
