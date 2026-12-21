@@ -344,7 +344,6 @@
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
       "npm run test:video-embed",
-      "pattern = \"blueski.top/.well-known/nodeinfo*\""
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
