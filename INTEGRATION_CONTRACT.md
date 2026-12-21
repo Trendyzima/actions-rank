@@ -1,3 +1,39 @@
+# Actions Rank — Testagram nine-repository integration contract (v92)
+
+This is the current cross-repository contract. It supersedes the older six-, seven- and eight-repository snapshots retained below as implementation history.
+
+## One product, nine independently governed repositories
+
+1. **Main — `Trendyzima/blogger-and-GitHub-`:** sole production webapp, Worker/API, identity, authorization, D1, member-owned Blogger publishing, feeds, social features and deployments.
+2. **Flutter — `Trendyzima/testagram-flutter-client-`:** native Android/mobile client consuming Main APIs; no backend or canonical media authority.
+3. **API — `Trendyzima/testagram-api`:** OpenAPI, JSON Schemas, SDKs, route registry, source locks and compatibility gates; no runtime.
+4. **Actions Rank — `Trendyzima/actions-rank`:** GitHub Actions orchestration, integration CI, bounded worker scheduling and offline ranking evaluation; no product runtime.
+5. **Federation — `Trendyzima/federation`:** ActivityPub/WebFinger protocol primitives and conformance; Main owns actors, authorization and durable state.
+6. **CDN compatibility — `Trendyzima/cdn-`:** Blogger-origin HTTP range/cache/playback compatibility tests; no media origin or storage service.
+7. **Algorithm — `Trendyzima/the-algorithm`:** AGPL-3.0 ranking research and offline evaluation only until reuse/deployment obligations are approved.
+8. **Community Notes — `Trendyzima/communitynotes`:** contextual-note methodology and offline evaluation; Main owns product records and moderation.
+9. **Video worker — `Trendyzima/Testagram-backend-`:** optional, isolated InstaBox worker for bounded public Blogger video-metadata discovery only; not a second backend.
+
+The repositories fuse through immutable source pins, versioned API/event contracts, Main-owned authorization and persistence, cross-repository CI and end-to-end tests. They are not nine user-facing applications or nine production runtimes.
+
+## Current production and ownership invariants
+
+- Main is the only production runtime and deploy authority. Production domains are `blueski.top`, `www.blueski.top` and `api.blueski.top`.
+- Each member publishes through their own connected Blogger blog. Preserve existing Google grants, blog IDs, post IDs and content ownership.
+- Authentication remains Main-owned and outside the optional video worker's scope.
+- The InstaBox worker scans only public `blogspot.com` Atom feeds, at most 20 feeds/100 entries per feed/1.2 MB per feed/24 MB total. It emits at most one candidate per blog and downloads zero video bytes.
+- Main independently revalidates connected-blog ownership, writable role, public visibility and canonical post/media data using the member's existing grant. Main writes the durable D1 catalogue and owns feed pagination.
+- Custom-domain Blogger blogs remain on Main's existing synchronization path; they are not sent to the temporary worker.
+- The worker uses a non-root, read-only, resource-limited `--rm` container. The job refuses new work at 80% disk use, may remove only its exact unused base image, and never prunes persistent volumes. Hourly scheduling allows the provider's default 30-minute idle auto-pause to suspend the machine between jobs.
+- No always-on VPS, public worker port, second database, media origin, Google OAuth grant in CI, or worker-held member secret is permitted. Main's scheduled Blogger sync remains the fallback.
+
+## Cross-repository release gate
+
+A fusion release is accepted only when each changed repository's CI passes, the source pins match the reviewed commits, Main ownership and privacy regressions pass, the worker tests and API schemas pass, and production verification confirms the intended behavior. README edits, PR creation and static source inspection alone do not prove a successful deployment.
+
+---
+
+## Historical versioned implementation notes
 > **Binding policy — contract v91:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
 ## Version 90 — provider-neutral mixed-media ranking and chronological video discovery
@@ -38,7 +74,7 @@
 - The legacy registered-media redirect endpoint may remain only for compatibility with older references; new feed entries must not depend on it.
 - Testagram CI and this contract require the direct-CDN parser regression, native token no-store regression, Blogger video discovery regression, and real Android/desktop provider acceptance to remain separate.
 
-# Actions Rank integration contract
+# Historical Actions Rank contract baseline
 
 **Machine-readable contract version: 91**
 
@@ -532,7 +568,7 @@ Legacy Blogger-hosted videos continue to use Blogger's native editor, exact-post
 Production acceptance remains incomplete until actual authenticated Android and desktop uploads, provider processing, channel ownership, visibility, retry/reload recovery, Blogger post attachment, unified-feed visibility and playback have been exercised.
 
 
-## Optional temporary InstaBox video discovery (v92)
+## Version 92 implementation details — optional temporary InstaBox video discovery
 
 Actions Rank may schedule a bounded metadata-only Blogger feed scan on the isolated InstaBox worker in Testagram-backend-. The worker runs hourly or by explicit manual dispatch, scans at most 20 public Atom feeds, emits at most one video hint per blog, downloads zero video bytes, and exits. It is not a product API, database, public media server or always-on VPS.
 
