@@ -1511,7 +1511,7 @@
     ],
     "tool/test_private_message_media_security.mjs": [
       "direct-message UI remains text-only until private attachment delivery is implemented",
-      "direct-message Worker accepts and stores text only, with server-side encryption at rest",
+      "direct-message Worker preserves legacy reads but rejects all new plaintext sends",
       "public image upload uses bounded, owner-authorized Mail2Blogger delivery rather than an undocumented Blogger upload API",
       "device and encryption primitives are not mistaken for a complete DM attachment protocol",
       "schema does not expose a partial private-message attachment table without the required protocol",
@@ -2210,8 +2210,8 @@
       "rights-gated-fediverse-import"
     ],
     "public_destination": "creator-owned Blogger blog; verify exact saved Blogger post and hosted media before attachment",
-    "private_destination": "private encrypted delivery only; public Blogger media is forbidden in private contexts",
-    "direct_messages": "remain text-only until an end-to-end encrypted attachment transport and recipient authorization are implemented",
+    "private_destination": "no private media delivery until a complete end-to-end encrypted attachment transport and recipient authorization are verified; public Blogger media is forbidden in private contexts",
+    "direct_messages": "new message sends are disabled with E2EE_NOT_READY; legacy encrypted history remains readable until verified client-side encryption and recipient authorization are implemented",
     "video": "Blogger-native editor handoff is not counted as binary upload until Blogger post/player reconciliation verifies the creator-owned video",
     "ranking_and_federation": "consume only verified, visibility-eligible post/media metadata; never become media binary storage",
     "required_tests": [
