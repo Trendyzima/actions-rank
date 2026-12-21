@@ -1,4 +1,11 @@
-> **Binding policy — contract v91:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v92:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+
+## Version 92 — nine-repository integration and no-VPS production boundary
+
+- The nine integrated repositories are Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, ranking research, Community Notes and the legacy backend migration source.
+- `Trendyzima/Testagram-backend-` is repository nine and the owner-reported current Instabox workload/source to inventory and migrate; it is not a target runtime. `Testagram-data-centre-` remains supporting/legacy.
+- Main remains the sole production runtime and authorization/data authority on Cloudflare. GitHub Actions uses ephemeral hosted runners for CI and offline evaluation. No VPS or persistent self-hosted production dependency is permitted.
+- Production domains are `blueski.top`, `www.blueski.top` and `api.blueski.top`.
 
 ## Version 90 — provider-neutral mixed-media ranking and chronological video discovery
 
