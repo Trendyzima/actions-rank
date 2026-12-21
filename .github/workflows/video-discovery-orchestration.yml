@@ -25,10 +25,10 @@ jobs:
     timeout-minutes: 12
     env:
       INSTABOX_API_BASE_URL: ${{ vars.INSTABOX_API_BASE_URL || 'https://api.instabox.sh' }}
-      INSTABOX_MACHINE_ID: ${{ vars.INSTABOX_MACHINE_ID }}
+      INSTABOX_MACHINE_ID: ${{ vars.INSTABOX_MACHINE_ID || secrets.INSTABOX_MACHINE_ID }}
       MAIN_API_URL: ${{ vars.TESTAGRAM_MAIN_API_URL || 'https://api.blueski.top' }}
       VIDEO_WORKER_SOURCE_SHA: ef1cd1c6e655316e60e1e73ae2b914773d69a7a9
-      INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+      INSTABOX_API_KEY: ${{ secrets.INSTABOX_VIDEO_WORKER_API_KEY }}
       VIDEO_INGESTION_TOKEN: ${{ secrets.VIDEO_INGESTION_TOKEN }}
     steps:
       - name: Checkout Actions Rank orchestration
@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           if [[ -z "${INSTABOX_API_KEY:-}" || -z "${VIDEO_INGESTION_TOKEN:-}" || -z "${INSTABOX_MACHINE_ID:-}" ]]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::InstaBox video discovery is not configured. Set INSTABOX_API_KEY, VIDEO_INGESTION_TOKEN and INSTABOX_MACHINE_ID; no machine was contacted."
+            echo "::notice::InstaBox video discovery is not configured. Set INSTABOX_VIDEO_WORKER_API_KEY, VIDEO_INGESTION_TOKEN and INSTABOX_MACHINE_ID; no machine was contacted."
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
