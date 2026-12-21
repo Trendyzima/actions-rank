@@ -23,7 +23,7 @@
 
 - The nine integrated repositories are Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, ranking research, Community Notes and the legacy backend migration source.
 - `Trendyzima/Testagram-backend-` is repository nine and the owner-reported current Instabox workload/source to inventory and migrate; it is not a target runtime. `Testagram-data-centre-` remains supporting/legacy.
-- Main remains the sole production runtime and authorization/data authority on Cloudflare. GitHub Actions uses ephemeral hosted runners for CI and offline evaluation. No VPS or persistent self-hosted production dependency is permitted.
+- Main remains the sole production runtime and authorization/data authority on Cloudflare. GitHub Actions uses ephemeral hosted runners for CI and offline evaluation. No general-purpose VPS backend or persistent self-hosted production dependency is permitted; the only VPS allowance is the separate optional, bounded InstaBox Blogger video-metadata worker.
 - Production domains are `blueski.top`, `www.blueski.top` and `api.blueski.top`.
 
 ## Version 90 — provider-neutral mixed-media ranking and chronological video discovery
