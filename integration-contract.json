@@ -769,7 +769,7 @@
       "900*(1 << MIN(failure_count,2))",
       "blogger_vps_video_ingest_candidates",
       "processVpsVideoCandidates(e)",
-      "LIMIT 20",
+      "LIMIT 10",
       "offset+=5",
       "datetime('now','+4 hours')",
       "VALUES('vps_video_ingest_global',?,1)"
@@ -2217,7 +2217,7 @@
     "conditional_feed_requests": true,
     "main_dispatch": {
       "schedule": "one job per five-minute Main cron tick",
-      "durable_global_budget": "D1 rate_limits bucket, 12 jobs per rolling hour",
+      "durable_global_budget": "D1 rate_limits bucket, 6 jobs per rolling hour",
       "owner_verification": "candidate post must already exist in the same member/blog Blogger ownership ledger",
       "provider_verification": "Main re-fetches exact Blogger post using that member's own OAuth grant and rechecks public blog, canonical URL, LIVE status and native video classification",
       "acknowledgment": "D1 commit before authenticated VPS manifest deletion",
