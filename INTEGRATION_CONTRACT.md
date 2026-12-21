@@ -24,6 +24,7 @@ The repositories fuse through immutable source pins, versioned API/event contrac
 - The InstaBox worker scans only public `blogspot.com` Atom feeds, at most 20 feeds/100 entries per feed/1.2 MB per feed/24 MB total. It emits at most one candidate per blog and downloads zero video bytes.
 - Main independently revalidates connected-blog ownership, writable role, public visibility and canonical post/media data using the member's existing grant. Main writes the durable D1 catalogue and owns feed pagination.
 - Custom-domain Blogger blogs remain on Main's existing synchronization path; they are not sent to the temporary worker.
+- Before any machine wake/start, the workflow requires the read-only machine label `metadata.testagramRole=video-worker` (or `labels.testagramRole=video-worker`) and fails closed if missing. It never mutates provider labels; the provider metadata-update API replaces the entire label set.
 - The worker uses a non-root, read-only, resource-limited `--rm` container. The job refuses new work at 80% disk use, may remove only its exact unused base image, and never prunes persistent volumes. Hourly scheduling allows the provider's default 30-minute idle auto-pause to suspend the machine between jobs.
 - No always-on VPS, public worker port, second database, media origin, Google OAuth grant in CI, or worker-held member secret is permitted. Main's scheduled Blogger sync remains the fallback.
 
