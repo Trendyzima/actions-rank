@@ -335,7 +335,6 @@
       "/api/federation/instances?domain=mastodon.social",
       "npm run test:federation-runtime",
       "node --experimental-strip-types tool/test_federation_identity.mjs",
-      "nodeInfoDiscovery = await fetch",
       "nodeInfo = await request",
       "20261213_youtube_source_sync.sql",
       "YOUTUBE_REDIRECT_URI",
