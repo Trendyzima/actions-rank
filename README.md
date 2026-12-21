@@ -1,5 +1,7 @@
 # Current binding media policy (v95)
 
+> Machine-readable integration contract is version 95.
+
 Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only.
 
 > Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v95 and is not an implementation instruction.
@@ -30,7 +32,8 @@ The owner-directed integration set is exactly nine repositories:
 5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub/WebFinger protocol primitives; Main owns production routes and state.
 6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin compatibility specifications and regression fixtures; no media origin, cache or proxy.
 7. **[Trendyzima/the-algorithm](https://github.com/Trendyzima/the-algorithm) — `TESTAGRAM-ALGORITHM`:** ranking research and offline deterministic evaluation; no standalone runtime. AGPL-3.0 obligations must be reviewed before any source reuse.
-8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.\n9. **[Trendyzima/Testagram-backend-](https://github.com/Trendyzima/Testagram-backend-) — `TESTAGRAM-BACKEND-MIGRATION-SOURCE`:** legacy Go/PostgreSQL source and owner-reported current Instabox workload; inventory and migrate required responsibilities before VPS retirement. Not a target runtime.
+8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.
+9. **[Trendyzima/Testagram-backend-](https://github.com/Trendyzima/Testagram-backend-) — `TESTAGRAM-BACKEND-MIGRATION-SOURCE`:** legacy Go/PostgreSQL source and owner-reported current Instabox workload; inventory and migrate required responsibilities before VPS retirement. Not a target runtime.
 
 **Supporting/legacy:** `Trendyzima/Testagram-data-centre-` remains pending responsibility and data reconciliation; do not delete it or treat it as a competing runtime. The backend is repository nine and supplies only the narrow video-feed metadata worker; its historical full-stack API/database services are not a target product runtime.
 
