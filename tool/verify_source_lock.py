@@ -31,17 +31,9 @@ for key, folder in checkout_map.items():
         )
     print(f"PASS: {key} source pin {actual}")
 
-expected_actions = repos["actions-rank"]["ref"]
-remote_line = subprocess.check_output(
-    ["git", "ls-remote", "https://github.com/Trendyzima/actions-rank.git", "refs/heads/main"],
-    text=True,
-).strip()
-actual_actions = remote_line.split()[0] if remote_line else ""
-if actual_actions != expected_actions:
-    raise SystemExit(
-        f"Stale source lock for actions-rank: expected {expected_actions}, main is {actual_actions or 'missing'}"
-    )
-print(f"PASS: actions-rank source pin {actual_actions}")
+# Actions Rank is the repository executing this workflow. Its PR/main candidate is
+# intentionally not compared with the accepted Actions Rank source pin; Main's
+# immutable Actions Rank checkout pin is checked by Main CI instead.
 
 expected_api = os.environ.get("TESTAGRAM_API_SOURCE_REF", "")
 actual_api = git_head(root / "testagram-api")
