@@ -449,7 +449,7 @@ if unexpected:
 prohibited = {
     "production frontend", "worker runtime", "Testagram API endpoints",
     "database migrations or direct database access", "scheduled publishing runtime",
-    "VPS or always-on deployment", "production credentials or publishing secrets",
+    "general-purpose VPS or always-on product runtime", "production credentials or publishing secrets",
 }
 missing = sorted(prohibited - set(contract.get("prohibited_capabilities", [])))
 if missing:
