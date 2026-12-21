@@ -53,6 +53,7 @@ jobs:
           fi
       - name: Fetch Main-authorized public Blogger sources
         if: steps.config.outputs.enabled == 'true'
+        id: sources
         shell: bash
         run: |
           set -euo pipefail
@@ -68,7 +69,7 @@ jobs:
             exit 0
           fi
       - name: Inspect InstaBox lifecycle and wake only provider-idle machines
-        if: steps.config.outputs.enabled == 'true'
+        if: steps.config.outputs.enabled == 'true' && steps.sources.outputs.source_count != '0'
         id: machine
         shell: bash
         run: |
@@ -107,7 +108,7 @@ jobs:
           echo "::error::InstaBox did not reach running state within the bounded wake window."
           exit 1
       - name: Run bounded metadata scanner inside a resource-limited disposable container
-        if: steps.config.outputs.enabled == 'true' && steps.machine.outputs.ready == 'true'
+        if: steps.config.outputs.enabled == 'true' && steps.sources.outputs.source_count != '0' && steps.machine.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
