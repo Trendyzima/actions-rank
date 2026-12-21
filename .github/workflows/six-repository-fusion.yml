@@ -1,4 +1,5 @@
-name: Eight-repository Testagram fusion
+name: Nine-repository Testagram fusion
+
 on:
   pull_request:
     branches: [main]
@@ -10,102 +11,192 @@ permissions:
   contents: read
 
 concurrency:
-  group: eight-repository-fusion-${{ github.ref }}
+  group: nine-repository-fusion-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   contract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - name: Checkout Actions Rank at the tested revision
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Checkout the eight approved repositories at immutable integration commits
+      - name: Checkout authoritative Main integration snapshot
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: 4c07f4011ae427fee8041d977b23e0ec35529ecb
+          ref: 307db7274aec3cb999f41aa8bad7dbe226b97e3f
           path: repos/main
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout Flutter client integration snapshot
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-flutter-client-
-          ref: b75e8f81f737809ee3c27f090109ef2f15ce21ca
+          ref: c28f1cdcb534c6c202f2ec0001efb490e7c4eeb5
           path: repos/flutter
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout canonical API contracts integration snapshot
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: ec450adbd5ae62a64d5b8beafbb8b1c1194d9cda
+          ref: c46d3064e8695d5234f4be325c7523b690ad27d9
           path: repos/api
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout ActivityPub protocol integration snapshot
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: 5c25ef98c100b90445f80db0c1b9c2fb89f2ab96
+          ref: 31d119760a9e54e4caddc28a3e575a3136c8a3db
           path: repos/federation
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout media compatibility integration snapshot
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/cdn-
-          ref: 06cf4db06f2637cfbd909d835e907437cf127611
+          ref: 5914f6dda3574d276736aff11b4a8c4cfc518ab5
           path: repos/cdn
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout ranking research snapshot
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/the-algorithm
-          ref: 2e1e821c0f0a77103cfdea307f71abc645928180
+          ref: fb67a53b08ec2227285213d59ba6aab81b06430f
           path: repos/algorithm
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Checkout community context research snapshot
+        uses: actions/checkout@v4
         with:
           repository: Trendyzima/communitynotes
-          ref: 288a8ed0bc7e59152da1f8b1363687f575a3cead
+          ref: 31916d869b215cec0bb3ec29c89305ac1bf9ed1e
           path: repos/communitynotes
           persist-credentials: false
+      - name: Checkout isolated InstaBox video worker snapshot
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/Testagram-backend-
+          ref: ee84691ad0690a93fe04d17e21aec35bf0684f14
+          path: repos/video-worker
+          persist-credentials: false
 
-      - name: Verify immutable pins and eight-repository contract
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Go for CDN compatibility
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: repos/cdn/go.mod
+          cache: true
+          cache-dependency-path: repos/cdn/go.sum
+
+      - name: Verify all nine immutable repository pins and ownership boundaries
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "4c07f4011ae427fee8041d977b23e0ec35529ecb"
-          test "$(git -C repos/flutter rev-parse HEAD)" = "b75e8f81f737809ee3c27f090109ef2f15ce21ca"
-          test "$(git -C repos/api rev-parse HEAD)" = "ec450adbd5ae62a64d5b8beafbb8b1c1194d9cda"
-          test "$(git -C repos/federation rev-parse HEAD)" = "5c25ef98c100b90445f80db0c1b9c2fb89f2ab96"
-          test "$(git -C repos/cdn rev-parse HEAD)" = "06cf4db06f2637cfbd909d835e907437cf127611"
-          test "$(git -C repos/algorithm rev-parse HEAD)" = "2e1e821c0f0a77103cfdea307f71abc645928180"
-          test "$(git -C repos/communitynotes rev-parse HEAD)" = "288a8ed0bc7e59152da1f8b1363687f575a3cead"
-          for path in main flutter api federation cdn algorithm communitynotes; do
-            test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
-          done
+          test "$(git -C repos/main rev-parse HEAD)" = "307db7274aec3cb999f41aa8bad7dbe226b97e3f"
+          test "$(git -C repos/flutter rev-parse HEAD)" = "c28f1cdcb534c6c202f2ec0001efb490e7c4eeb5"
+          test "$(git -C repos/api rev-parse HEAD)" = "c46d3064e8695d5234f4be325c7523b690ad27d9"
+          test "$(git -C repos/federation rev-parse HEAD)" = "31d119760a9e54e4caddc28a3e575a3136c8a3db"
+          test "$(git -C repos/cdn rev-parse HEAD)" = "5914f6dda3574d276736aff11b4a8c4cfc518ab5"
+          test "$(git -C repos/algorithm rev-parse HEAD)" = "fb67a53b08ec2227285213d59ba6aab81b06430f"
+          test "$(git -C repos/communitynotes rev-parse HEAD)" = "31916d869b215cec0bb3ec29c89305ac1bf9ed1e"
+          test "$(git -C repos/video-worker rev-parse HEAD)" = "ee84691ad0690a93fe04d17e21aec35bf0684f14"
           python3 - <<'PY'
           import json
           from pathlib import Path
-          registry = json.loads(Path("repos/api/contracts/registry/eight-repository-architecture.json").read_text())
-          names = [item["full_name"] for item in registry["repositories"]]
+
+          root = Path("repos")
+          registry = json.loads((root / "api/contracts/registry/nine-repository-architecture.json").read_text())
           expected = [
-            "Trendyzima/blogger-and-GitHub-",
-            "Trendyzima/testagram-flutter-client-",
-            "Trendyzima/testagram-api",
-            "Trendyzima/actions-rank",
-            "Trendyzima/federation",
-            "Trendyzima/cdn-",
-            "Trendyzima/the-algorithm",
-            "Trendyzima/communitynotes",
+              "Trendyzima/blogger-and-GitHub-",
+              "Trendyzima/testagram-flutter-client-",
+              "Trendyzima/testagram-api",
+              "Trendyzima/actions-rank",
+              "Trendyzima/federation",
+              "Trendyzima/cdn-",
+              "Trendyzima/the-algorithm",
+              "Trendyzima/communitynotes",
+              "Trendyzima/Testagram-backend-",
           ]
-          assert names == expected, names
-          assert registry["runtime"]["vps_required"] is False
+          assert [item["full_name"] for item in registry["repositories"]] == expected
           assert registry["runtime"]["repository"] == expected[0]
-          excluded = {x["full_name"] for x in registry["excludedRepositories"]}
-          assert excluded == {"Trendyzima/Testagram-backend-", "Trendyzima/Testagram-data-centre-"}
-          assert all(x["production_dependency"] is False for x in registry["excludedRepositories"])
-          algorithm = Path("repos/algorithm/TESTAGRAM_INTEGRATION.md").read_text()
-          assert "not a separately deployed production service" in algorithm
-          assert "Do not deploy a container, server, VPS" in algorithm
-          notes = Path("repos/communitynotes/TESTAGRAM_INTEGRATION.md").read_text()
-          assert "never silently rewrite source posts" in notes
-          print("PASS: eight immutable repository pins, one Main runtime, no VPS, and both legacy projects excluded.")
+          assert registry["runtime"]["vps_required"] is False
+          assert registry["runtime"]["productionDomains"] == ["blueski.top", "www.blueski.top", "api.blueski.top"]
+          worker = registry["runtime"]["instabox_video_worker"]
+          assert worker["enabled"] is True and worker["downloads_video_bytes"] is False
+          assert worker["persistent_state"] is False and worker["owns_database"] is False
+          assert worker["owns_identity"] is False and worker["owns_public_api"] is False
+          assert {x["full_name"] for x in registry["excludedRepositories"]} == {"Trendyzima/Testagram-data-centre-"}
+          lock = json.loads((root / "api/contracts/sources.lock.json").read_text())
+          assert len(lock["repositories"]) == 8
+          assert lock["repositories"]["video-worker"]["ref"] == "ee84691ad0690a93fe04d17e21aec35bf0684f14"
+          assert lock["repositories"]["main"]["candidateRef"] == "66d8ae373652b10f6fdb448fc69da850da2e2236"
+          for name in ("main", "flutter", "api", "federation", "cdn", "algorithm", "communitynotes", "video-worker"):
+              readme = (root / name / "README.md").read_text()
+              assert "Purpose in the Testagram ecosystem" in readme, name
+              assert "Testagram's current nine-repository architecture" in readme, name
+          assert "AGPL-3.0" in (root / "api/contracts/sources.lock.json").read_text()
+          assert "Apache-2.0" in (root / "api/contracts/sources.lock.json").read_text()
+          worker_readme = (root / "video-worker/README.md").read_text()
+          assert "not a second product backend" in worker_readme.lower()
+          assert "downloads zero video bytes" in worker_readme.lower() or "downloads no video bytes" in worker_readme.lower()
+          print("PASS: nine repository purposes, immutable source registry, single Main runtime, license boundaries and optional metadata-only InstaBox worker.")
           PY
+
+      - name: Install and validate central API contracts and SDKs
+        working-directory: repos/api
+        run: |
+          npm ci --ignore-scripts
+          npm run lint:openapi
+          npm run typecheck
+          npm test
+          npm run build:sdk
+          npm run audit:nine-repository
+          python3 -m unittest discover -s tests -p 'video_discovery_schema_test.py' -v
+      - name: Verify public Main Worker contract against the integration snapshot
+        working-directory: repos/api
+        env:
+          TESTAGRAM_MAIN_WORKER_SOURCE: ../main/worker/index.ts
+        run: npm run verify:main-worker
+
+      - name: Run bounded InstaBox worker tests and compile checks
+        working-directory: repos/video-worker
+        run: |
+          python3 -m py_compile video-ingestion/worker.py video-ingestion/test_worker.py
+          python3 -m unittest discover -s video-ingestion -p 'test_*.py' -v
+
+      - name: Run ActivityPub protocol conformance tests
+        working-directory: repos/federation
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
+      - name: Run Blogger media range and cache compatibility tests
+        working-directory: repos/cdn
+        run: go test ./...
+
+      - name: Run Main-side worker boundary and repository fusion regressions
+        working-directory: repos/main
+        run: |
+          npm ci --no-audit --no-fund
+          node tool/test-instabox-video-ingestion.mjs
+          ln -s "$GITHUB_WORKSPACE" actions-rank-contract
+          ln -s "$GITHUB_WORKSPACE/repos/federation" federation-protocol
+          ln -s "$GITHUB_WORKSPACE/repos/cdn" cdn-compat
+          node --experimental-strip-types tool/test_repository_fusion.mjs
+
+      - name: Summarize research-only and client-only boundaries
+        shell: bash
+        run: |
+          echo "Flutter remains a client and runs its own Android CI."
+          echo "the-algorithm remains AGPL-3.0 offline research only."
+          echo "communitynotes remains offline methodology/evaluation only until third-party asset terms are reviewed."
+          echo "Main alone owns production runtime, identity, D1, publishing, feeds and deployments."
+          echo "InstaBox is an optional hourly metadata worker; it stores no durable state and downloads zero video bytes."
