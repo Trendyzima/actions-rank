@@ -115,7 +115,8 @@ legacy_probe_tokens = (
 # transition; once the apex-domain probe is present, require every canonical
 # probe. This avoids a cross-repository merge cycle without weakening the
 # post-migration acceptance contract.
-required_live_probes = canonical_probe_tokens if "https://blueski.top" in live_smoke else legacy_probe_tokens
+canonical_migration_present = any(token in live_smoke for token in canonical_probe_tokens[1:])
+required_live_probes = canonical_probe_tokens if canonical_migration_present else legacy_probe_tokens
 for token in required_live_probes:
     if token not in live_smoke:
         raise SystemExit("Live federation smoke is missing acceptance probe: " + token)
