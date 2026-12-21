@@ -707,6 +707,6 @@ if saved_search_gate not in deploy_workflow[saved_search_verify_step:]:
 if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
     raise SystemExit("Testagram CI does not run saved search integration tests.")
 
-print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated six-repository ownership.")
+print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated nine-repository ownership.")
 print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
 print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")
