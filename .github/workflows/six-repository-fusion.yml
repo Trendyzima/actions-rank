@@ -46,8 +46,8 @@ jobs:
           done
           # Scan this workflow's exact PR/main checkout, not a second clone of Actions Rank main.
           ln -s "$GITHUB_WORKSPACE" "/tmp/testagram-six/actions-rank"
-          git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin 014b7af0da0986544de3097a2b9a51caa62759ca
-          git -C /tmp/testagram-six/testagram-api checkout --detach 014b7af0da0986544de3097a2b9a51caa62759ca
+          git -C /tmp/testagram-six/testagram-api fetch --depth=1 origin ce6621a6280db5e870c2b0d179ccf89cece9888e
+          git -C /tmp/testagram-six/testagram-api checkout --detach ce6621a6280db5e870c2b0d179ccf89cece9888e
 
       - name: Run extracted six-repository integration verifier
         shell: bash
