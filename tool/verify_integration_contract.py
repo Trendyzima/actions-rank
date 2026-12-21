@@ -8,7 +8,7 @@ readme = Path("README.md").read_text(encoding="utf-8")
 expected = {
     "source_repository": "Trendyzima/blogger-and-GitHub-",
     "source_branch": "main",
-    "production_domains": ["testagram.site", "www.testagram.site"],
+    "production_domains": ["blueski.top", "www.blueski.top", "api.blueski.top"],
     "companion_role": "cross-repository-contract-and-ci",
     "runtime_owned_by_source": True,
     "federation_repository": "Trendyzima/federation",
@@ -393,7 +393,7 @@ for path, tokens in contract.get("required_runtime_features", {}).items():
     if legacy_navigation_tokens.intersection(tokens):
         raise SystemExit(f"{path} still requires a user-facing Blogger destination.")
 
-for required in ("blogger-and-GitHub-", "No VPS", "No new Testagram API", "no duplicate"):
+for required in ("blogger-and-GitHub-", "no always-on VPS", "No new Testagram API", "no duplicate"):
     if required.lower() not in readme.lower():
         raise SystemExit(f"README is missing required ownership statement: {required}")
 
