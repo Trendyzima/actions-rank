@@ -17,11 +17,11 @@ Gemini operates inside the authoritative Main Worker and annotates only bounded 
 > **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
 
 
-## Canonical eight-repository Testagram scope
+## Canonical nine-repository Testagram scope
 
 This README belongs to the exact repository **`Trendyzima/actions-rank`**, permanently tagged **`TESTAGRAM-ACTIONS-RANK`**.
 
-The owner-directed integration set is exactly eight repositories:
+The owner-directed integration set is exactly nine repositories:
 
 1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`:** sole production application, Cloudflare Worker/D1, identity, authorization, social graph, APIs, publishing, feeds, media lifecycle and deployment authority.
 2. **[Trendyzima/testagram-flutter-client-](https://github.com/Trendyzima/testagram-flutter-client-) — `TESTAGRAM-FLUTTER`:** native Android/mobile client; consumes Main APIs only.
@@ -30,17 +30,17 @@ The owner-directed integration set is exactly eight repositories:
 5. **[Trendyzima/federation](https://github.com/Trendyzima/federation) — `TESTAGRAM-FEDERATION`:** ActivityPub/WebFinger protocol primitives; Main owns production routes and state.
 6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin compatibility specifications and regression fixtures; no media origin, cache or proxy.
 7. **[Trendyzima/the-algorithm](https://github.com/Trendyzima/the-algorithm) — `TESTAGRAM-ALGORITHM`:** ranking research and offline deterministic evaluation; no standalone runtime. AGPL-3.0 obligations must be reviewed before any source reuse.
-8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.
+8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.\n9. **[Trendyzima/Testagram-backend-](https://github.com/Trendyzima/Testagram-backend-) — `TESTAGRAM-BACKEND-MIGRATION-SOURCE`:** legacy Go/PostgreSQL source and owner-reported current Instabox workload; inventory and migrate required responsibilities before VPS retirement. Not a target runtime.
 
-**Explicit exclusions:** `Trendyzima/Testagram-backend-` and `Trendyzima/Testagram-data-centre-` are not members of the eight-repository product architecture and must not be production dependencies, source-lock entries, API authorities or deployment targets.
+**Supporting/legacy:** `Trendyzima/Testagram-data-centre-` remains pending responsibility and data reconciliation; do not delete it or treat it as a competing runtime. The backend is repository nine and a migration source, not a target runtime.
 
-**Repository-selection rule:** Use only these eight exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Main remains the sole production runtime and source of truth. No VPS, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+**Repository-selection rule:** Use these nine exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Main remains the sole production runtime and source of truth. No VPS, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
 
 **Change ownership:** Product/runtime changes belong in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; Blogger-origin compatibility tests in CDN; ranking research in The Algorithm; and note/scoring research in Community Notes. Actions Rank, API, Federation, CDN, The Algorithm and Community Notes must not become competing production runtimes or data stores.
 
 Before merging, inspect the complete diff, current base, immutable dependency pins and required CI. A successful companion workflow is not proof of a merged or deployed product. Production deployment, secrets, DNS and live provider acceptance remain separately gated.
 
-The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this owner-directed eight-repository scope, the eight repositories and their explicit responsibilities above take precedence.
+The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this owner-directed nine-repository scope, the nine repositories and their explicit responsibilities above take precedence.
 
 **Status: fused into Testagram's authoritative repository.**
 
@@ -143,7 +143,7 @@ The Testagram Home feed uses automatic, cursor-based infinite scrolling: 30-post
 
 The v38 contract also requires one complete feature registry for the desktop rail and mobile navigation drawer, moderator-only moderation visibility, and public For You ranking for anonymous visitors. The main Testagram CI runs the navigation and public-ranking regressions as part of its UI suite.
 
-AI-triggered `feed-impulse` events run only the lightweight ten-minute ranking evaluator. The heavyweight cross-repository contract suite remains on pull requests, main pushes, its two-hour schedule and manual dispatch, preventing every Gemini annotation batch from launching the full eight-repository test matrix.
+AI-triggered `feed-impulse` events run only the lightweight ten-minute ranking evaluator. The heavyweight cross-repository contract suite remains on pull requests, main pushes, its two-hour schedule and manual dispatch, preventing every Gemini annotation batch from launching the full nine-repository test matrix.
 
 ## Unified mixed-feed algorithm policy
 
