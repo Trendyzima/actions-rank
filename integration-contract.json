@@ -357,7 +357,10 @@
       "20261221_vps_video_ingest_state.sql",
       "blogger_vps_video_ingest_state",
       "VIDEO_INGEST_ACCESS_CLIENT_ID",
-      "VIDEO_INGEST_ACCESS_CLIENT_SECRET"
+      "VIDEO_INGEST_ACCESS_CLIENT_SECRET",
+      "blogger_vps_video_ingest_candidates",
+      "SELECT id,user_id,blog_id,job_id,post_id,post_url,content_hash,status,attempts,retry_after,lease_token,lease_expires_at,expires_at",
+      "VPS secrets are configured but the D1 candidate queue migration is missing"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
@@ -763,7 +766,13 @@
       "blogger_post_owners",
       "isBloggerVideoPost",
       "datetime('now','-15 minutes')",
-      "900*(1 << MIN(failure_count,2))"
+      "900*(1 << MIN(failure_count,2))",
+      "blogger_vps_video_ingest_candidates",
+      "processVpsVideoCandidates(e)",
+      "LIMIT 20",
+      "offset+=5",
+      "datetime('now','+4 hours')",
+      "VALUES('vps_video_ingest_global',?,1)"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
@@ -1621,6 +1630,12 @@
       "MAX_TTL_MS = 4 * 60 * 60 * 1000",
       "redirect: \"manual\"",
       "validateVpsVideoManifest"
+    ],
+    "worker/migrations/20261221_vps_video_ingest_state.sql": [
+      "CREATE TABLE IF NOT EXISTS blogger_vps_video_ingest_state",
+      "CREATE TABLE IF NOT EXISTS blogger_vps_video_ingest_candidates",
+      "UNIQUE(user_id,blog_id,post_id,content_hash)",
+      "expires_at TEXT NOT NULL"
     ]
   },
   "required_scaling_files": [
@@ -2206,7 +2221,14 @@
       "owner_verification": "candidate post must already exist in the same member/blog Blogger ownership ledger",
       "provider_verification": "Main re-fetches exact Blogger post using that member's own OAuth grant and rechecks public blog, canonical URL, LIVE status and native video classification",
       "acknowledgment": "D1 commit before authenticated VPS manifest deletion",
-      "disabled_until_configured": true
-    }
+      "disabled_until_configured": true,
+      "durable_candidate_queue": "D1 metadata-only queue capped at 500 pending rows with four-hour TTL; VPS manifest is acknowledged only after queue commit",
+      "verification": "Main processes at most 20 candidates per blog batch, concurrency five, five-second Blogger API timeout, and rechecks member ownership, public blog, canonical URL, LIVE status and native video classification before public-feed promotion"
+    },
+    "d1_candidate_queue_max_pending": 500,
+    "d1_candidate_queue_ttl_seconds": 14400,
+    "main_verification_batch_size": 20,
+    "main_verification_concurrency": 5,
+    "main_verification_timeout_seconds": 5
   }
 }
