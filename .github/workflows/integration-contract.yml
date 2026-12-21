@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, 'integration/**']
   schedule:
     # Reconcile all three repositories without a VPS; GitHub Actions may start a few minutes late.
     - cron: "23 */2 * * *"
