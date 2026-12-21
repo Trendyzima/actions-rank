@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Reconcile all three repositories without a VPS; GitHub Actions may start a few minutes late.
+    # Reconcile the nine-repository contract without a VPS; GitHub Actions may start a few minutes late.
     - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 127418b5eaad7a97f21ab8d18c14fc99dbe5482e
+          ref: ad643146d802236f90dfc4d0dbd9aa49dce9e480
           path: api-contracts
           persist-credentials: false
       - name: Validate central API catalogue and Main implementation
@@ -54,7 +54,7 @@ jobs:
         env:
           TESTAGRAM_MAIN_WORKER_SOURCE: ../testagram-source/worker/index.ts
         run: |
-          node scripts/check-six-repository-architecture.mjs
+          node scripts/check-eight-repository-architecture.mjs
           npm run verify:main-worker
       - name: Test Actions Rank AI event and GitHub Actions policy
         run: python3 tool/test_actions_rank_orchestration.py
@@ -245,5 +245,5 @@ jobs:
       - name: Verify NodeInfo 2.0 and public aggregate privacy
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
-      - name: Validate six-repository ownership and integration
+      - name: Validate nine-repository ownership and integration
         run: python3 tool/verify_integration_contract.py
