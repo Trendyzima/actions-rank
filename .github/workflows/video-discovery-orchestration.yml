@@ -2,7 +2,7 @@ name: Testagram temporary InstaBox video discovery
 
 on:
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       confirm_video_discovery:
