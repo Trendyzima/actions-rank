@@ -343,7 +343,7 @@
       "YOUTUBE_CLIENT_SECRET",
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
-      "npm run test:video-embed",
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy.yml": [
       "npm run test:deep-links"
