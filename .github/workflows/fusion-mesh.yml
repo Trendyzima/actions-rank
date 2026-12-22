@@ -69,7 +69,7 @@ jobs:
           REPOSITORY: ${{ matrix.repository }}
         run: |
           set -euo pipefail
-          python3 actions-rank/tool/verify_fusion_mesh_adapter.py \
+          python3 actions-rank/tests/verify_fusion_mesh_adapter.py \
             --node-id "$NODE_ID" \
             --repository "$REPOSITORY" \
             --source node-source
