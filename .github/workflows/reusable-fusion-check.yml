@@ -27,14 +27,14 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout caller repository at the triggering commit
         uses: actions/checkout@v4
@@ -77,8 +77,30 @@ jobs:
             --dispatch-action "$DISPATCH_ACTION" \
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
             --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
+
+  poll:
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout immutable Actions Rank ledger tooling
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/actions-rank
+          ref: ${{ inputs.orchestrator_ref }}
+          path: actions-rank
+          persist-credentials: false
+      - name: Checkout canonical API event and acknowledgment contracts
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: 4335c4600e64b180f029c4090fe5259199a114b1
+          path: api-contracts
+          persist-credentials: false
       - name: Poll immutable event ledger and commit repository-local acknowledgments
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         env:
           GH_TOKEN: ${{ github.token }}
           NODE_ID: ${{ inputs.node_id }}
