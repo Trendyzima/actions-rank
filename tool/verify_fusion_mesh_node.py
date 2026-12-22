@@ -37,6 +37,7 @@ def validate(
     ids = set(by_id)
     edges = registry.get("edges", [])
     connected: set[str] = set()
+    adjacency: dict[str, set[str]] = {node_id: set() for node_id in ids}
     for edge in edges:
         if not isinstance(edge, dict):
             errors.append("Every communication edge must be an object.")
@@ -46,10 +47,26 @@ def validate(
             errors.append(f"Invalid mesh edge: {source!r} -> {target!r}.")
         else:
             connected.update((source, target))
+            adjacency[source].add(target)
         if not edge.get("channel"):
             errors.append(f"Mesh edge {source!r} -> {target!r} has no channel.")
     if connected != ids:
         errors.append("Every registered node must participate in at least one communication edge.")
+    for origin in ids:
+        reached: set[str] = set()
+        pending = [origin]
+        while pending:
+            current = pending.pop()
+            if current in reached:
+                continue
+            reached.add(current)
+            pending.extend(adjacency.get(current, set()) - reached)
+        if reached != ids:
+            errors.append(
+                f"Directed mesh is not strongly connected from {origin}; "
+                "every node must be able to reach every other node."
+            )
+            break
 
     main = by_id.get("main", {})
     if main.get("role") != "sole-product-runtime-and-production-state-authority":
