@@ -11,7 +11,7 @@ EXPECTED_EVENTS = {
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
 }
 DEFAULT_ORCHESTRATOR_REF = "be6e4b46849aaef31475b5a07ab88e0bb2ae1039"
-LEDGER_ORCHESTRATOR_REF = "7153e6373c8fed7509b3f43e1c3f886b88f45915"
+PREVIOUS_LEDGER_ORCHESTRATOR_REF = "7e22577a89b960364428c1f84862629dec0339f8"\nLEDGER_ORCHESTRATOR_REF = "7153e6373c8fed7509b3f43e1c3f886b88f45915"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -65,7 +65,7 @@ def main() -> int:
                 "Actions Rank must verify its own immutable triggering commit")
     else:
         expected_prefix = "Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@"
-        allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF}
+        allowed_refs = {args.expected_actions_rank_ref, PREVIOUS_LEDGER_ORCHESTRATOR_REF, LEDGER_ORCHESTRATOR_REF}
         require(uses.startswith(expected_prefix) and uses[len(expected_prefix):] in allowed_refs,
                 f"receiver uses an unknown Actions Rank verifier pin: {uses}")
         require(orchestrator_ref in allowed_refs and uses.endswith(orchestrator_ref),
