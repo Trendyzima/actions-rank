@@ -1,40 +1,44 @@
 # Testagram fusion mesh event transport
 
-## Control plane
+## Nine-node control plane
 
-The canonical graph and event envelope live in `Trendyzima/testagram-api`. The fusion mesh has **nine receiver adapters**, one in each registered repository: Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, Algorithm, Community Notes and the bounded video-staging worker. The nine-node scheduled matrix verifies all nine adapters. Actions Rank owns reusable, read-only receiver validation and the optional event publisher. Main remains the only production runtime, identity, authorization, D1 and deployment authority.
+The canonical graph and event/receipt schemas live in `Trendyzima/testagram-api`. The mesh contains exactly nine repositories and nine receiver adapters: Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, Algorithm, Community Notes and bounded video staging.
 
-The receiver validates:
-- exact nine-node registry membership and strong directed connectivity;
-- caller repository identity and immutable receiver commit;
-- closed event fields, UUID event ID, allow-listed event type and producer;
-- full immutable producer commit, bounded contract version, timezone-aware timestamp and correlation ID;
-- exact match between GitHub's `repository_dispatch` action and the event's `event_type`.
+Actions Rank publishes immutable, metadata-only event records to its own public ledger at `mesh/events/{event_id}.json`. Each receiver polls that ledger on a scheduled workflow, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. The receiver never writes to another repository. Actions Rank reads the nine public receipt branches and reconciles the same event UUID and SHA-256 digest.
 
-Unknown fields—including secrets, cookies, OAuth grants and private content—are rejected. The optional `payload_ref` is never fetched or trusted by the receiver. Event data is metadata-only.
+Main remains the only production runtime, identity, authorization, D1 and deployment authority. A mesh event cannot deploy production, mutate production state, access Blogger credentials, or control the temporary video-staging VPS.
 
-## Delivery and retry
+## Secret-minimized permissions
 
-The receiver population is nine repositories; this is distinct from the number of direct outgoing graph edges for a particular producer. The current Actions Rank publisher selects its six direct outgoing neighbours from the pinned graph, not all nine nodes. This six-target route is a graph-topology detail, **not** a six-repository architecture or a six-adapter limit. Delivery is at-least-once with at most three attempts per target and bounded backoff. A successful dispatch response proves request acceptance only, not receiver completion.
+The event publisher uses only the Actions Rank workflow's automatically supplied repository-scoped `GITHUB_TOKEN` to append an immutable event to Actions Rank. Each receiver uses only its own automatically supplied `GITHUB_TOKEN`, with Contents write scoped to that receiver repository, to append its own acknowledgment branch record. The reconciler uses read-only access to inspect public ledger and receipt records.
 
-Receivers currently perform read-only conformance checks. Duplicate event deliveries can therefore safely repeat the same checks. `event_id` is included for traceability; this version does not claim a durable cross-run deduplication store. Any future state-changing consumer must add durable idempotency before it is enabled.
+The mesh does not require manually maintained `TESTAGRAM_MESH_APP_ID` or `TESTAGRAM_MESH_APP_PRIVATE_KEY`. This is not a claim that all Testagram integrations have zero secrets: Blogger OAuth and other product integrations retain their own separate security requirements.
 
-## Dispatch authority is deliberately gated
+## Event and acknowledgment invariants
 
-The publisher remains blocked until all of these conditions are true:
-1. All nine receiver adapters are merged and their repository-dispatch validation checks pass.
-2. The scoped GitHub App credentials are configured as `TESTAGRAM_MESH_APP_ID` and `TESTAGRAM_MESH_APP_PRIVATE_KEY`.
-3. A controlled end-to-end delivery test succeeds for the direct graph edges, including receiver acceptance and failure/retry behavior.
-4. Only then is the canonical API registry deliberately moved from its current `ci-control-plane-active-runtime-event-transport-not-implemented` status to the agreed active runtime-transport status.
+- Events are metadata-only, schema-versioned, UUID-addressed and immutable by unique path.
+- The SHA-256 digest is computed over canonical JSON (sorted keys, compact separators, UTF-8).
+- A receipt binds event UUID and digest to exactly one registered node and repository, with source, receiver and verifier commit SHAs.
+- Same event UUID plus same digest is an idempotent duplicate and does not create a second receipt.
+- Same event UUID with a different digest, or a different receiver identity, is a hard conflict.
+- Rejected receipts never count as accepted.
+- Reconciliation reports `complete` only for nine distinct accepted receipts with the same event UUID and digest. Missing receipts remain `pending`; conflicts fail closed.
+- Polling is scheduled and therefore eventual, not real-time. GitHub schedule delays are possible.
+- Event publication and acknowledgment writes are separate commits. A successful publisher run is not proof of receiver completion.
 
-The current App-based publisher is limited to the six direct recipients of Actions Rank's graph edges (Main, Flutter, Federation, CDN compatibility, Algorithm and Community Notes), with only `Contents: write` permission for `repository_dispatch`. It does not currently fan out to API contracts or video staging, nor does it prove nine-of-nine acknowledgments. The intended replacement is a secret-minimized pull-based event ledger with repository-scoped acknowledgments; do not activate the current publisher as a substitute for that design. No personal access token is used.
+## Controlled test while runtime remains inactive
 
-If any prerequisite is absent, the publisher records a visible `blocked` state and sends no event. It does not fall back to broad credentials, production API calls, D1 writes, Worker deployments, Blogger mutations or VPS control.
+The canonical registry remains `ci-control-plane-active-runtime-event-transport-not-implemented`. The publisher allows only an explicitly marked controlled test while that status remains inactive. Such a test exercises the ledger and receipts; it does not activate production runtime transport. Normal event publication remains blocked until a separate reviewed activation decision after evidence and security review.
 
-## Current status
+## Current delivery model
 
-- Nine receiver adapters and nine-node scheduled/read-only mesh sweep: implemented and previously passed CI.
-- Reusable receiver: validates repository identity and incoming event envelopes.
-- Current direct-edge publisher: six recipients only; blocked by the CI-only registry status and missing App configuration. Dispatch acceptance is not a receiver acknowledgment.
-- Nine-of-nine receiver acknowledgments: not yet implemented or demonstrated.
-- Production side effects: none; repository events cannot deploy production or write production data.
+- Publisher: Actions Rank `workflow_dispatch`, append-only event file, repository-scoped token.
+- Receivers: nine scheduled adapters, 15-minute polling cadence, repository-local acknowledgment branch.
+- Reconciler: scheduled read-only inspection of all nine branches; reports per-event pending/complete/conflict.
+- Retry: scheduled polling naturally retries missing events; duplicate event processing is idempotent.
+- No cross-repository write token, App private key, PAT, production deployment permission, production D1 permission or VPS control permission is used by this mesh.
+- The VPS remains limited to bounded temporary video ingestion/staging. Blogger remains the durable origin for member-published media.
+
+## Operational limitations before acceptance
+
+The controlled event must be published, all nine adapters must run successfully, and nine independently committed receipts must be fetched and reconciled for one exact event UUID and digest. The workflow changes and CI checks alone do not prove those runtime steps. Keep the registry inactive until the controlled test yields nine verified receipts and the evidence is reviewed.
