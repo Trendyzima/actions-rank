@@ -102,7 +102,7 @@ jobs:
           persist-credentials: false
       - name: Poll immutable event ledger and commit repository-local acknowledgments
         env:
-          GH_TOKEN: ${{ github.token }}
+          REPO_WRITE_TOKEN: ${{ github.token }}
           NODE_ID: ${{ inputs.node_id }}
           DECLARED_REPOSITORY: ${{ inputs.repository }}
           RECEIVER_COMMIT: ${{ github.sha }}
@@ -110,17 +110,33 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p event-inbox ack-out
-          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=testagram-mesh-events" > event-index.json; then
-            echo "Event ledger is not yet present; no events to acknowledge."
+          # The central ledger is public. Read it without the caller-scoped
+          # GITHUB_TOKEN; that token is reserved for writes to this repository.
+          curl --fail --silent --show-error \
+            "https://api.github.com/repos/Trendyzima/actions-rank/git/trees/testagram-mesh-events?recursive=1" \
+            -o event-tree.json
+          jq -e '.truncated == false' event-tree.json >/dev/null
+          jq -r '.tree[] | select(.type == "blob" and (.path | startswith("mesh/events/")) and (.path | endswith(".json"))) | .path' event-tree.json > event-paths.txt
+          if [[ ! -s event-paths.txt ]]; then
+            echo "::warning::The public immutable event ledger contains no event records; this receiver has not acknowledged an event."
+            {
+              echo "## Testagram mesh ledger poll"
+              echo
+              echo "**NOT VERIFIED — no event records were available to acknowledge.**"
+              echo
+              echo "- Receiver: `$NODE_ID` (`$GITHUB_REPOSITORY`)"
+              echo "- Runtime transport remains inactive."
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          jq -r '.[] | select(.type == "file" and (.name | endswith(".json"))) | .path' event-index.json > event-paths.txt
           processed=0
           while IFS= read -r event_path; do
             [[ -n "$event_path" ]] || continue
             event_name="$(basename "$event_path")"
             event_file="event-inbox/$event_name"
-            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=testagram-mesh-events" --jq '.content' | base64 --decode > "$event_file"
+            curl --fail --silent --show-error \
+              "https://raw.githubusercontent.com/Trendyzima/actions-rank/testagram-mesh-events/$event_path" \
+              -o "$event_file"
             event_id="$(jq -r '.event_id' "$event_file")"
             [[ "$event_name" == "$event_id.json" ]] || { echo "Ledger filename does not match event_id."; exit 1; }
             ack_file="ack-out/$event_id.json"
