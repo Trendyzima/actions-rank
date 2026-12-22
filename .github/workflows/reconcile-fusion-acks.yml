@@ -1,0 +1,86 @@
+name: Reconcile Testagram nine-repository acknowledgments
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      event_id:
+        description: Optional event UUID; blank reconciles all ledger events.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testagram-mesh-ack-reconciliation
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout immutable API contracts
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: 4335c4600e64b180f029c4090fe5259199a114b1
+          path: api-contracts
+          persist-credentials: false
+      - name: Checkout Actions Rank reconciliation tooling
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: actions-rank
+          persist-credentials: false
+      - name: Fetch ledger events and independently committed receiver receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_FILTER: ${{ inputs.event_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p events receipts
+          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=testagram-mesh-events" > event-index.json; then
+            echo "No event ledger exists yet."
+            exit 0
+          fi
+          jq -r '.[] | select(.type == "file" and (.name | endswith(".json"))) | .path' event-index.json > event-paths.txt
+          while IFS= read -r event_path; do
+            [[ -n "$event_path" ]] || continue
+            event_name="$(basename "$event_path")"
+            event_file="events/$event_name"
+            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=testagram-mesh-events" --jq '.content' | base64 --decode > "$event_file"
+            event_id="$(jq -r '.event_id' "$event_file")"
+            if [[ -n "$EVENT_FILTER" && "$EVENT_FILTER" != "$event_id" ]]; then continue; fi
+            ack_dir="receipts/$event_id"
+            mkdir -p "$ack_dir"
+            while IFS= read -r node; do
+              node_id="$(jq -r '.id' <<<"$node")"
+              repository="$(jq -r '.repository' <<<"$node")"
+              ack_path=".testagram/mesh/acks/$event_id.json"
+              if gh api "repos/$repository/contents/$ack_path?ref=testagram-mesh-acknowledgments" > receipt-response.json 2>/dev/null; then
+                jq -r '.content' receipt-response.json | base64 --decode > "$ack_dir/$node_id.json"
+              fi
+            done < <(jq -c '.nodes[]' api-contracts/contracts/registry/repository-fusion-mesh-v1.json)
+            python3 actions-rank/tool/mesh_ledger.py reconcile \
+              --event "$event_file" \
+              --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+              --ack-schema api-contracts/contracts/schemas/repository-acknowledgment-v1.schema.json \
+              --ack-dir "$ack_dir" \
+              --output "$ack_dir/reconciliation.json" | tee -a reconciliation-results.jsonl
+          done < event-paths.txt
+          {
+            echo "## Testagram nine-repository acknowledgment reconciliation"
+            echo
+            if [[ -s reconciliation-results.jsonl ]]; then
+              while IFS= read -r result; do
+                echo "- Event `$(jq -r '.event_id' <<<"$result")`: **$(jq -r '.status' <<<"$result")** — $(jq -r '.accepted_receivers' <<<"$result")/9 accepted; missing: $(jq -r '.missing_nodes | join(", ")' <<<"$result")"
+              done < reconciliation-results.jsonl
+            else
+              echo "No matching ledger events were found."
+            fi
+            echo
+            echo "A pending event is not a successful fusion event. Only nine distinct accepted receipts with identical event ID and digest count as complete."
+          } >> "$GITHUB_STEP_SUMMARY"

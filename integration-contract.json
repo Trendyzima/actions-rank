@@ -1788,7 +1788,10 @@
     ]
   },
   "required_companion_files": [
-    "tool/test_feed_quality.mjs"
+    "tool/test_feed_quality.mjs",
+    ".github/workflows/reconcile-fusion-acks.yml",
+    "tool/mesh_ledger.py",
+    "tests/test_mesh_ledger.py"
   ],
   "required_federation_activity_types": [
     "Create",

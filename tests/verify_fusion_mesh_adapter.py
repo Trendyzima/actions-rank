@@ -1,33 +1,26 @@
 #!/usr/bin/env python3
-"""Verify a repository's checked-in Testagram fusion event receiver."""
+"""Verify a repository's Testagram fusion event receiver and ledger permissions."""
 from __future__ import annotations
-
 import argparse
 import re
 import sys
 from pathlib import Path
 
 EXPECTED_EVENTS = {
-    "contract.released",
-    "repository.changed",
-    "compatibility.requested",
-    "compatibility.completed",
-    "evaluation.requested",
-    "evaluation.completed",
+    "contract.released", "repository.changed", "compatibility.requested",
+    "compatibility.completed", "evaluation.requested", "evaluation.completed",
 }
 DEFAULT_ORCHESTRATOR_REF = "be6e4b46849aaef31475b5a07ab88e0bb2ae1039"
-
+LEDGER_ORCHESTRATOR_REF = "3837c3d0b1d29bd5b7acdf6866ef9e743694fc43"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise SystemExit(message)
 
-
 def capture(pattern: str, content: str, label: str) -> str:
     match = re.search(pattern, content, flags=re.MULTILINE)
     require(match is not None, f"fusion receiver is missing {label}")
     return match.group(1).strip()
-
 
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -35,12 +28,12 @@ def main() -> int:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--expected-actions-rank-ref", default=DEFAULT_ORCHESTRATOR_REF)
+    parser.add_argument("--require-ledger", action="store_true")
     args = parser.parse_args()
 
     path = args.source / ".github/workflows/fusion-mesh-adapter.yml"
     require(path.is_file(), f"{args.repository} is missing {path.relative_to(args.source)}")
     content = path.read_text(encoding="utf-8")
-
     node_id = capture(r"^\s*node_id:\s*([^\s#]+)", content, "node_id")
     repository = capture(r"^\s*repository:\s*(Trendyzima/[^\s#]+)", content, "repository")
     require(node_id == args.node_id, f"receiver node_id mismatch: expected {args.node_id}, found {node_id}")
@@ -50,10 +43,18 @@ def main() -> int:
         require(trigger in content, f"receiver is missing the {trigger[:-1]} trigger")
     missing_events = sorted(event for event in EXPECTED_EVENTS if not re.search(rf"^\s*-\s*{re.escape(event)}\s*$", content, re.MULTILINE))
     require(not missing_events, "receiver is missing event types: " + ", ".join(missing_events))
-    require(re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", content) is not None,
-            "receiver must remain read-only (contents: read)")
-    require("contents: write" not in content and "secrets." not in content,
-            "receiver must not request write permissions or repository secrets")
+
+    read_only = re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", content) is not None
+    ledger_writer = re.search(r"(?m)^permissions:\s*\n\s+contents:\s*write\s*$", content) is not None
+    require(read_only or ledger_writer, "receiver must declare a single Contents permission level")
+    if args.require_ledger:
+        require(ledger_writer, "ledger receiver must use repository-scoped contents: write")
+        require("schedule:" in content and 'cron: "*/15 * * * *"' in content,
+                "ledger receiver must poll on the documented 15-minute schedule")
+    if ledger_writer:
+        require("schedule:" in content and "workflow_dispatch:" in content,
+                "ledger receiver must include scheduled polling and manual recovery")
+    require("secrets." not in content, "receiver must not require repository secrets")
 
     uses = capture(r"^\s*uses:\s*(.+)$", content, "reusable workflow")
     orchestrator_ref = capture(r"^\s*orchestrator_ref:\s*(.+)$", content, "orchestrator_ref")
@@ -63,17 +64,15 @@ def main() -> int:
         require(orchestrator_ref == "${{ github.sha }}",
                 "Actions Rank must verify its own immutable triggering commit")
     else:
-        expected_uses = (
-            "Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@"
-            + args.expected_actions_rank_ref
-        )
-        require(uses == expected_uses, f"receiver uses the wrong Actions Rank verifier: {uses}")
-        require(orchestrator_ref == args.expected_actions_rank_ref,
-                "receiver orchestrator_ref does not match the immutable Actions Rank verifier pin")
+        expected_prefix = "Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@"
+        allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF}
+        require(uses.startswith(expected_prefix) and uses[len(expected_prefix):] in allowed_refs,
+                f"receiver uses an unknown Actions Rank verifier pin: {uses}")
+        require(orchestrator_ref in allowed_refs and uses.endswith(orchestrator_ref),
+                "receiver orchestrator_ref does not match its immutable reusable-workflow pin")
 
-    print(f"PASS: {args.node_id} ({args.repository}) has the read-only, version-aligned fusion receiver.")
+    print(f"PASS: {args.node_id} ({args.repository}) has a version-aligned fusion receiver.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
