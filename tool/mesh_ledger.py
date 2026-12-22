@@ -51,6 +51,7 @@ def make_ack(args):
     require(event.get("schema_version") == 1, "Unsupported event schema.")
     require(event.get("event_type") in schema["properties"]["event_type"]["enum"], "Unknown event type.")
     require(event.get("producer") in schema["properties"]["producer"]["enum"], "Unknown producer.")
+    require(event.get("producer") == "actions-rank", "Central event ledger accepts only Actions Rank publisher events.")
     require(re.fullmatch(r"[a-f0-9]{40}", str(event.get("source_commit", ""))), "Invalid source commit.")
     require(str(uuid.UUID(event["event_id"])) == event["event_id"], "Event ID is not canonical UUID.")
     require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", str(event.get("contract_version", ""))), "Invalid contract version.")
