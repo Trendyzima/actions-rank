@@ -32,8 +32,8 @@ if contract["contract_version"] < 63:
     raise SystemExit("Actions Rank contract v63 is required to preserve all existing deployment ownership checks.")
 if contract["contract_version"] < 85:
     raise SystemExit("Actions Rank contract v85 is required for the Blogger-only media authority.")
-if contract["contract_version"] < 94:
-    raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion and federation isolation.")
+if contract["contract_version"] < 96:
+    raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
