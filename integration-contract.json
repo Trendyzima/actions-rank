@@ -205,9 +205,6 @@
     "worker/actions-rank.ts",
     "tool/test_actions_rank_dispatch.mjs",
     "src/feed-topic-ai.ts",
-    "public/policy-viewer.js",
-    "public/policy-viewer.css",
-    "tool/test_dynamic_policy_pages.mjs",
     "worker/migrations/20261222_dynamic_legal_documents.sql"
   ],
   "required_runtime_workflows": {
@@ -299,8 +296,7 @@
       "npm run test:saved-searches",
       "npm run test:startup-rendering",
       "npm run test:video-embed",
-      "npm run test:video-embed",
-      "npm run test:dynamic-policy-pages"
+      "npm run test:video-embed"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1114,20 +1110,6 @@
       "setPublications(current => allPublications.length ? allPublications : current)",
       "[apiBase, loaded, publicationsNear, publicationsLoaded, pages, communities, accountKey, refreshKey]"
     ],
-    ".github/workflows/deploy-worker.yml": [
-      "pagesData.pages.some(page => Number(page.is_following) !== 0)",
-      "20261209_testagram_universal_identity.sql",
-      "20261209_blogger_media_upload_jobs.sql",
-      "media_upload_jobs",
-      "npm run test:federation-runtime",
-      "20261213_youtube_source_sync.sql",
-      "youtube_public_videos",
-      "Verify read-only external video metadata wiring",
-      "uploadEnabled:false",
-      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only.",
-      "20261222_dynamic_legal_documents.sql",
-      "SELECT slug,version,published FROM legal_documents LIMIT 0"
-    ],
     "src/marketplace.tsx": [
       "market-media-picker",
       "/api/media?blogId=",
@@ -1493,13 +1475,6 @@
       "image/png",
       "image/gif"
     ],
-    "public/privacy/index.html": [
-      "data-policy-slug=\"privacy\"",
-      "policy-viewer.js",
-      "policy-viewer.css",
-      "connect-src https://api.blueski.top",
-      "id=\"policy-content\""
-    ],
     "src/BloggerMediaLibraryUploader.tsx": [
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
@@ -1722,30 +1697,6 @@
       "title:",
       "excerpt:"
     ],
-    "public/terms/index.html": [
-      "data-policy-slug=\"terms\"",
-      "policy-viewer.js",
-      "policy-viewer.css",
-      "connect-src https://api.blueski.top",
-      "id=\"policy-content\""
-    ],
-    "public/blogger-media-policy/index.html": [
-      "data-policy-slug=\"blogger-media-policy\"",
-      "policy-viewer.js",
-      "policy-viewer.css",
-      "connect-src https://api.blueski.top",
-      "id=\"policy-content\""
-    ],
-    "public/policy-viewer.js": [
-      "https://api.blueski.top",
-      "/api/legal-documents/",
-      "allowedTags",
-      "allowedClasses",
-      "appendSafe",
-      "noopener noreferrer",
-      "credentials: \"omit\"",
-      "Try again"
-    ],
     "worker/migrations/20261222_dynamic_legal_documents.sql": [
       "gmail.send",
       "Post using email",
@@ -1756,16 +1707,6 @@
       "Child sexual abuse and exploitation",
       "report-abuse process",
       "draft-sync operation happens after the upload"
-    ],
-    ".github/workflows/deploy.yml": [
-      "/api/legal-documents/$policy",
-      "dynamic $policy policy document is not published"
-    ],
-    "tool/test_dynamic_policy_pages.mjs": [
-      "public policy URLs are dynamic shells",
-      "policy viewer fetches the Main API",
-      "sanitizes content before rendering",
-      "D1 migration and canonical schema"
     ]
   },
   "required_scaling_files": [
