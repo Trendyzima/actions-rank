@@ -21,17 +21,19 @@ Receivers currently perform read-only conformance checks. Duplicate event delive
 
 ## Dispatch authority is deliberately gated
 
-The publisher remains blocked until both conditions are true:
-1. The canonical API registry is explicitly promoted from `proposed` to `active` after all nine receiver adapters have passed.
+The publisher remains blocked until all of these conditions are true:
+1. All nine receiver adapters are merged and their repository-dispatch validation checks pass.
 2. The scoped GitHub App credentials are configured as `TESTAGRAM_MESH_APP_ID` and `TESTAGRAM_MESH_APP_PRIVATE_KEY`.
+3. A controlled end-to-end delivery test succeeds for the direct graph edges, including receiver acceptance and failure/retry behavior.
+4. Only then is the canonical API registry deliberately moved from its current `ci-control-plane-active-runtime-event-transport-not-implemented` status to the agreed active runtime-transport status.
 
 The App must be installed only on the six direct recipients of Actions Rank's graph edges (Main, Flutter, Federation, CDN compatibility, Algorithm and Community Notes), with only `Contents: write` permission for `repository_dispatch`. It must not be installed on unrelated repositories. Credentials are never printed or committed. No personal access token is used.
 
-If either prerequisite is absent, the publisher records a visible `blocked` state and sends no event. It does not fall back to broad credentials, production API calls, D1 writes, Worker deployments, Blogger mutations or VPS control.
+If any prerequisite is absent, the publisher records a visible `blocked` state and sends no event. It does not fall back to broad credentials, production API calls, D1 writes, Worker deployments, Blogger mutations or VPS control.
 
 ## Current status
 
 - Nine-node scheduled/read-only mesh sweep: implemented.
 - Reusable receiver: validates both repository identity and incoming event envelopes.
-- Direct-edge publisher: implemented but blocked by the proposed registry and missing/unknown GitHub App configuration.
+- Direct-edge publisher: implemented but blocked by the explicit CI-only registry status, missing GitHub App configuration, and unverified end-to-end delivery.
 - Production side effects: none; repository events cannot deploy production or write production data.

@@ -60,7 +60,7 @@ jobs:
                 echo "Configure TESTAGRAM_MESH_APP_ID and TESTAGRAM_MESH_APP_PRIVATE_KEY for a GitHub App installed only on the six direct recipient repositories with Contents: write permission."
               fi
               if [[ "$REGISTRY_STATUS" != "active" ]]; then
-                echo "The canonical mesh registry is still '$REGISTRY_STATUS'; it must be explicitly promoted to active only after all receiver adapters are installed and verified."
+                echo "The canonical API registry reports '$REGISTRY_STATUS'. This is a CI-only control-plane status; live event delivery remains disabled until receiver installation, scoped App configuration, and end-to-end delivery verification are complete."
               fi
             } >> "$GITHUB_STEP_SUMMARY"
           fi
