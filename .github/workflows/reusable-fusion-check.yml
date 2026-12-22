@@ -15,6 +15,16 @@ on:
         description: Immutable full commit SHA of the Actions Rank reusable workflow.
         required: true
         type: string
+      event_payload:
+        description: JSON client_payload for a repository_dispatch event; empty for ordinary CI.
+        required: false
+        default: '{}'
+        type: string
+      dispatch_action:
+        description: GitHub repository_dispatch event type; empty for ordinary CI.
+        required: false
+        default: ''
+        type: string
     outputs:
       mesh_status:
         description: pass or fail for the registered node.
@@ -62,6 +72,8 @@ jobs:
           DECLARED_REPOSITORY: ${{ inputs.repository }}
           CALLER_REPOSITORY: ${{ github.repository }}
           SOURCE_COMMIT: ${{ github.sha }}
+          EVENT_PAYLOAD: ${{ inputs.event_payload }}
+          DISPATCH_ACTION: ${{ inputs.dispatch_action }}
         run: |
           set -euo pipefail
           [[ "${{ inputs.orchestrator_ref }}" =~ ^[a-f0-9]{40}$ ]]
@@ -70,5 +82,7 @@ jobs:
             --repository "$DECLARED_REPOSITORY" \
             --caller-repository "$CALLER_REPOSITORY" \
             --source-commit "$SOURCE_COMMIT" \
+            --event-payload "$EVENT_PAYLOAD" \
+            --dispatch-action "$DISPATCH_ACTION" \
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
             --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
