@@ -193,8 +193,10 @@ if policy_viewer_path.exists():
             raise SystemExit("Dynamic policy viewer is missing sanitizer or API behavior: " + token)
     if "20261222_dynamic_legal_documents.sql" not in deploy_workflow:
         raise SystemExit("Worker deployment must apply the dynamic legal documents migration.")
-    if "SELECT slug,version,published FROM legal_documents LIMIT 0" not in deploy_workflow:
-        raise SystemExit("Worker deployment must verify the legal document D1 schema.")
+    if "SELECT slug,version,published FROM legal_documents ORDER BY slug" not in deploy_workflow:
+        raise SystemExit("Worker deployment must query the legal document D1 schema after migration.")
+    if "SUM(CASE WHEN published=1 AND version='2026-12-22.1' AND length(content_html)>0" not in deploy_workflow:
+        raise SystemExit("Worker deployment must verify all approved published legal-document versions and content.")
     if "/api/legal-documents/$policy" not in Path("testagram-source/.github/workflows/deploy.yml").read_text(encoding="utf-8"):
         raise SystemExit("Pages release must wait for all live dynamic policy documents.")
     if "npm run test:dynamic-policy-pages" not in source_ci:
