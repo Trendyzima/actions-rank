@@ -150,6 +150,9 @@ jobs:
               --receiver-commit "$RECEIVER_COMMIT" \
               --verifier-commit "$VERIFIER_COMMIT" \
               --output "$ack_file"
+            # Use the caller-scoped token only for this repository's own
+            # acknowledgment branch; never use it to read other repositories.
+            export GH_TOKEN="$REPO_WRITE_TOKEN"
             ack_path=".testagram/mesh/acks/$event_id.json"
             if gh api "repos/$GITHUB_REPOSITORY/contents/$ack_path?ref=testagram-mesh-acknowledgments" > existing-ack.json 2>/dev/null; then
               existing="$(jq -r '.content' existing-ack.json | base64 --decode)"
