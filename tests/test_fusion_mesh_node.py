@@ -66,7 +66,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertTrue(any("full immutable" in error for error in self.validate(source_commit="main")))
 
     def test_missing_node_edge_fails(self):
-        self.registry["edges"] = self.registry["edges"][:-1]
+        self.registry["edges"] = [edge for edge in self.registry["edges"] if edge["from"] != "community-notes" and edge["to"] != "community-notes"]
         self.assertTrue(any("participate" in error for error in self.validate()))
 
     def test_open_event_schema_fails(self):
