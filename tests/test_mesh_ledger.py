@@ -38,8 +38,17 @@ ACK_SCHEMA = {
     "additionalProperties": False,
     "required": ACK_REQUIRED,
     "properties": {
+        "schema_version": {"const": 1},
+        "event_id": {"type": "string", "format": "uuid"},
+        "event_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "node_id": {"enum": [n[0] for n in NODES]},
         "repository": {"enum": [n[1] for n in NODES]},
+        "ack_status": {"enum": ["accepted", "rejected"]},
+        "received_at": {"type": "string", "format": "date-time"},
+        "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "receiver_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "verifier_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "correlation_id": {"type": "string"},
     },
 }
 REGISTRY = {
