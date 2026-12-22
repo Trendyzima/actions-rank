@@ -21,6 +21,8 @@ def build_event(
     contract_version: str,
     correlation_id: str,
 ) -> tuple[dict[str, Any], list[str]]:
+    if registry.get("status") != "active":
+        raise ValueError("Mesh registry is not active; event publication is blocked.")
     properties = schema.get("properties", {})
     producer_ids = set(properties.get("producer", {}).get("enum", []))
     if producer not in producer_ids:
