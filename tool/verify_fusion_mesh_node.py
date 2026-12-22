@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Read-only verifier for one node in the canonical Testagram fusion mesh."""
+"""Read-only verifier for Testagram mesh membership and repository events."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
 import re
+import uuid
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -89,12 +91,92 @@ def validate(
     return errors
 
 
+def validate_event(schema: dict[str, Any], payload: dict[str, Any], dispatch_action: str) -> list[str]:
+    """Validate an untrusted repository_dispatch envelope against the pinned schema."""
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return ["Repository dispatch client_payload must be a JSON object."]
+    properties = schema.get("properties", {})
+    allowed = set(properties)
+    required = set(schema.get("required", []))
+    unknown = set(payload) - allowed
+    missing = required - set(payload)
+    if unknown:
+        errors.append("Event contains fields not allowed by the closed schema: " + ", ".join(sorted(unknown)))
+    if missing:
+        errors.append("Event is missing required fields: " + ", ".join(sorted(missing)))
+    if unknown or missing:
+        return errors
+
+    if payload.get("schema_version") != 1:
+        errors.append("Event schema_version must equal 1.")
+    event_id = payload.get("event_id")
+    try:
+        parsed_id = uuid.UUID(str(event_id))
+        if str(parsed_id) != str(event_id).lower():
+            errors.append("Event event_id must be a canonical UUID.")
+    except (ValueError, TypeError, AttributeError):
+        errors.append("Event event_id must be a valid UUID.")
+
+    event_type = payload.get("event_type")
+    event_types = properties.get("event_type", {}).get("enum", [])
+    if event_type not in event_types:
+        errors.append("Event event_type is not allow-listed by the pinned schema.")
+    if dispatch_action and event_type != dispatch_action:
+        errors.append("repository_dispatch action does not match client_payload.event_type.")
+    if not dispatch_action:
+        errors.append("A repository dispatch must include its GitHub event action.")
+
+    producer = payload.get("producer")
+    if producer not in properties.get("producer", {}).get("enum", []):
+        errors.append("Event producer is not one of the nine registered mesh nodes.")
+    source_commit = payload.get("source_commit")
+    if not isinstance(source_commit, str) or not re.fullmatch(r"[a-f0-9]{40}", source_commit):
+        errors.append("Event source_commit must be a full immutable 40-character Git SHA.")
+
+    contract_version = payload.get("contract_version")
+    if (
+        not isinstance(contract_version, str)
+        or not 1 <= len(contract_version) <= 64
+        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", contract_version)
+    ):
+        errors.append("Event contract_version is invalid.")
+
+    occurred_at = payload.get("occurred_at")
+    if not isinstance(occurred_at, str):
+        errors.append("Event occurred_at must be an ISO-8601 date-time string.")
+    else:
+        try:
+            parsed_time = datetime.fromisoformat(occurred_at.replace("Z", "+00:00"))
+            if parsed_time.tzinfo is None:
+                errors.append("Event occurred_at must include a timezone.")
+        except ValueError:
+            errors.append("Event occurred_at must be a valid ISO-8601 date-time string.")
+
+    correlation_id = payload.get("correlation_id")
+    if (
+        not isinstance(correlation_id, str)
+        or not 16 <= len(correlation_id) <= 128
+        or not re.fullmatch(r"[A-Za-z0-9._:-]+", correlation_id)
+    ):
+        errors.append("Event correlation_id is invalid.")
+
+    payload_ref = payload.get("payload_ref")
+    if payload_ref is not None and (
+        not isinstance(payload_ref, str) or len(payload_ref) > 2048
+    ):
+        errors.append("Optional event payload_ref must be a string no longer than 2048 characters.")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--node-id", required=True)
     parser.add_argument("--repository", required=True)
     parser.add_argument("--caller-repository", required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--event-payload", default="{}")
+    parser.add_argument("--dispatch-action", default="")
     parser.add_argument("--registry", default="api-contracts/contracts/registry/repository-fusion-mesh-v1.json")
     parser.add_argument("--schema", default="api-contracts/contracts/schemas/repository-event-v1.schema.json")
     args = parser.parse_args()
@@ -109,17 +191,27 @@ def main() -> int:
         caller_repository=args.caller_repository,
         source_commit=args.source_commit,
     )
+    event_payload = json.loads(args.event_payload)
+    event_received = bool(args.dispatch_action or event_payload != {})
+    if event_received:
+        errors.extend(validate_event(schema, event_payload, args.dispatch_action))
+
     summary = [
         "## Testagram fusion mesh node verification",
         f"- Node: `{args.node_id}`",
         f"- Repository: `{args.repository}`",
         f"- Source commit: `{args.source_commit}`",
-        f"- Result: **{'FAIL' if errors else 'PASS'}**",
+        f"- Event received: **{'yes' if event_received else 'no (push/PR/scheduled conformance)'}**",
     ]
+    if event_received and isinstance(event_payload, dict):
+        summary.append(f"- Event ID: `{event_payload.get('event_id', 'invalid')}`")
+        summary.append(f"- Event type: `{event_payload.get('event_type', 'invalid')}`")
+        summary.append(f"- Producer: `{event_payload.get('producer', 'invalid')}`")
+    summary.append(f"- Result: **{'FAIL' if errors else 'PASS'}**")
     if errors:
         summary.extend(f"- Error: {error}" for error in errors)
     else:
-        summary.append("- Canonical nine-node graph, communication edges and closed event schema are valid.")
+        summary.append("- Canonical nine-node graph, immutable source and closed event contract are valid.")
     summary_text = "\n".join(summary) + "\n"
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -131,6 +223,8 @@ def main() -> int:
             handle.write(f"node_id={args.node_id}\n")
             handle.write(f"source_commit={args.source_commit}\n")
             handle.write(f"mesh_status={'fail' if errors else 'pass'}\n")
+            if event_received and isinstance(event_payload, dict):
+                handle.write(f"event_id={event_payload.get('event_id', '')}\n")
     print(summary_text)
     if errors:
         raise SystemExit(1)
