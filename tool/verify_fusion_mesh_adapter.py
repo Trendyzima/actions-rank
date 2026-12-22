@@ -50,6 +50,10 @@ def main() -> int:
         require(trigger in content, f"receiver is missing the {trigger[:-1]} trigger")
     missing_events = sorted(event for event in EXPECTED_EVENTS if not re.search(rf"^\s*-\s*{re.escape(event)}\s*$", content, re.MULTILINE))
     require(not missing_events, "receiver is missing event types: " + ", ".join(missing_events))
+    require("event_payload:" in content and "dispatch_action:" in content,
+            "receiver must forward the event payload and GitHub dispatch action")
+    require("github.event.client_payload" in content and "github.event.action" in content,
+            "receiver must pass the original untrusted dispatch envelope to the shared validator")
     require(re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", content) is not None,
             "receiver must remain read-only (contents: read)")
     require("contents: write" not in content and "secrets." not in content,
