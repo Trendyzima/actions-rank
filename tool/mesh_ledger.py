@@ -77,6 +77,48 @@ def make_ack(args):
     Path(args.output).write_text(json.dumps(ack, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"event_id": ack["event_id"], "event_digest": digest, "node_id": args.node_id}))
 
+def reconcile(args):
+    event = load(args.event)
+    registry, ack_schema = load(args.registry), load(args.ack_schema)
+    digest = hashlib.sha256(canonical(event)).hexdigest()
+    expected = {n["id"]: n["repository"] for n in registry["nodes"]}
+    accepted = {}
+    conflicts = []
+    for path in sorted(Path(args.ack_dir).glob("*.json")):
+        ack = load(path)
+        node = ack.get("node_id")
+        if node not in expected:
+            conflicts.append(f"unknown receiver in {path.name}: {node}")
+            continue
+        if node in accepted:
+            conflicts.append(f"duplicate receipt for node {node}")
+            continue
+        if ack.get("event_id") != event.get("event_id") or ack.get("event_digest") != digest:
+            conflicts.append(f"event ID or digest mismatch for node {node}")
+            continue
+        if ack.get("repository") != expected[node] or ack.get("ack_status") != "accepted":
+            conflicts.append(f"repository identity or acknowledgment status invalid for node {node}")
+            continue
+        if not set(ack_schema["required"]) <= set(ack):
+            conflicts.append(f"receipt schema incomplete for node {node}")
+            continue
+        accepted[node] = ack
+    missing = sorted(set(expected) - set(accepted))
+    result = {
+        "event_id": event["event_id"],
+        "event_digest": digest,
+        "expected_receivers": 9,
+        "accepted_receivers": len(accepted),
+        "missing_nodes": missing,
+        "conflicts": conflicts,
+        "status": "complete" if len(accepted) == 9 and not conflicts else "pending" if not conflicts else "conflict",
+    }
+    Path(args.output).write_text(json.dumps(result, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps(result, sort_keys=True))
+    if conflicts:
+        raise ValueError("Acknowledgment reconciliation found a conflict.")
+    return result
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="command", required=True)
@@ -89,6 +131,10 @@ def main():
     for name in ("event", "schema", "ack-schema", "registry", "node-id", "repository", "receiver-commit", "verifier-commit", "output"):
         a.add_argument("--" + name, required=True)
     a.set_defaults(func=make_ack)
+    r = sub.add_parser("reconcile")
+    for name in ("event", "registry", "ack-schema", "ack-dir", "output"):
+        r.add_argument("--" + name, required=True)
+    r.set_defaults(func=reconcile)
     args = p.parse_args()
     args.func(args)
 
