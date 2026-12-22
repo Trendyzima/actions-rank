@@ -1481,12 +1481,6 @@
       "image/png",
       "image/gif"
     ],
-    "public/privacy/index.html": [
-      "gmail.send",
-      "Post using email",
-      "does not use this permission to read your inbox",
-      "encrypted and is not shown again"
-    ],
     "src/BloggerMediaLibraryUploader.tsx": [
       "prepareBloggerMediaUpload",
       "verifyBloggerMediaUpload",
@@ -1708,6 +1702,12 @@
       "source,",
       "title:",
       "excerpt:"
+    ],
+    "worker/migrations/20261222_dynamic_legal_documents.sql": [
+      "gmail.send",
+      "Post using email",
+      "does not use this permission to read your inbox",
+      "encrypted and is not shown again"
     ]
   },
   "required_scaling_files": [
