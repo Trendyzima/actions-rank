@@ -53,6 +53,12 @@ def make_ack(args):
     require(event.get("producer") in schema["properties"]["producer"]["enum"], "Unknown producer.")
     require(re.fullmatch(r"[a-f0-9]{40}", str(event.get("source_commit", ""))), "Invalid source commit.")
     require(str(uuid.UUID(event["event_id"])) == event["event_id"], "Event ID is not canonical UUID.")
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", str(event.get("contract_version", ""))), "Invalid contract version.")
+    require(re.fullmatch(r"[A-Za-z0-9._:-]{16,128}", str(event.get("correlation_id", ""))), "Invalid correlation ID.")
+    parsed_time = datetime.fromisoformat(str(event.get("occurred_at", "")).replace("Z", "+00:00"))
+    require(parsed_time.tzinfo is not None, "Event timestamp must include a timezone.")
+    if "payload_ref" in event:
+        require(isinstance(event["payload_ref"], str) and len(event["payload_ref"]) <= 2048, "Invalid payload_ref.")
     digest = hashlib.sha256(canonical(event)).hexdigest()
     node_map = {n["id"]: n["repository"] for n in load(args.registry)["nodes"]}
     require(node_map.get(args.node_id) == args.repository, "Receiver identity does not match canonical registry.")
@@ -101,6 +107,20 @@ def reconcile(args):
             continue
         if not set(ack_schema["required"]) <= set(ack):
             conflicts.append(f"receipt schema incomplete for node {node}")
+            continue
+        if ack.get("schema_version") != 1 or not re.fullmatch(r"[a-f0-9]{64}", str(ack.get("event_digest", ""))):
+            conflicts.append(f"receipt version or digest invalid for node {node}")
+            continue
+        if not re.fullmatch(r"[a-f0-9]{40}", str(ack.get("source_commit", ""))) or not re.fullmatch(r"[a-f0-9]{40}", str(ack.get("receiver_commit", ""))) or not re.fullmatch(r"[a-f0-9]{40}", str(ack.get("verifier_commit", ""))):
+            conflicts.append(f"receipt commit reference invalid for node {node}")
+            continue
+        try:
+            if str(uuid.UUID(ack.get("event_id", ""))) != ack.get("event_id"):
+                raise ValueError("noncanonical UUID")
+            if datetime.fromisoformat(str(ack.get("received_at", "")).replace("Z", "+00:00")).tzinfo is None:
+                raise ValueError("timestamp lacks timezone")
+        except (ValueError, TypeError, AttributeError):
+            conflicts.append(f"receipt UUID or timestamp invalid for node {node}")
             continue
         accepted[node] = ack
     missing = sorted(set(expected) - set(accepted))
