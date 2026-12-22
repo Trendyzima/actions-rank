@@ -1,6 +1,6 @@
-# Current binding media policy (v95)
+# Current binding media policy (v96)
 
-> Machine-readable integration contract is version 95.
+> Machine-readable integration contract is version 96.
 
 Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only.
 
