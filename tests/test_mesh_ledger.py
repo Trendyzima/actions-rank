@@ -22,8 +22,14 @@ NODES = [
 EVENT_SCHEMA = {
     "required": ["schema_version", "event_id", "event_type", "producer", "source_commit", "contract_version", "occurred_at", "correlation_id"],
     "properties": {
-        "producer": {"enum": [n[0] for n in NODES]},
+        "schema_version": {"const": 1},
+        "event_id": {"type": "string", "format": "uuid"},
         "event_type": {"enum": ["repository.changed"]},
+        "producer": {"enum": [n[0] for n in NODES]},
+        "source_commit": {"pattern": "^[a-f0-9]{40}$"},
+        "contract_version": {"type": "string"},
+        "occurred_at": {"type": "string", "format": "date-time"},
+        "correlation_id": {"type": "string"},
     },
 }
 ACK_REQUIRED = ["schema_version", "event_id", "event_digest", "node_id", "repository", "ack_status", "received_at", "source_commit", "receiver_commit", "verifier_commit", "correlation_id"]
