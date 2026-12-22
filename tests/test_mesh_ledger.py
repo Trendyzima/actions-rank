@@ -95,6 +95,19 @@ class MeshLedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "transport is inactive"):
             create_event(args)
 
+    def test_non_actions_rank_ledger_producer_is_rejected(self):
+        event = dict(self.event)
+        event["producer"] = "federation"
+        bad_event = self.root / "bad-event.json"
+        bad_event.write_text(json.dumps(event))
+        with self.assertRaisesRegex(ValueError, "only Actions Rank"):
+            make_ack(Namespace(
+                event=str(bad_event), schema=str(self.root / "schema.json"),
+                ack_schema=str(self.root / "ack-schema.json"), registry=str(self.root / "registry.json"),
+                node_id="main", repository=dict(NODES)["main"], receiver_commit="b" * 40,
+                verifier_commit="c" * 40, output=str(self.root / "bad-ack.json"),
+            ))
+
     def test_event_is_metadata_only_and_uses_uuid(self):
         self.assertEqual(str(uuid.UUID(self.event["event_id"])), self.event["event_id"])
         self.assertEqual(self.event["producer"], "actions-rank")
