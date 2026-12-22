@@ -29,11 +29,11 @@ The publisher remains blocked until all of these conditions are true:
 
 The App must be installed only on the six direct recipients of Actions Rank's graph edges (Main, Flutter, Federation, CDN compatibility, Algorithm and Community Notes), with only `Contents: write` permission for `repository_dispatch`. It must not be installed on unrelated repositories. Credentials are never printed or committed. No personal access token is used.
 
-If either prerequisite is absent, the publisher records a visible `blocked` state and sends no event. It does not fall back to broad credentials, production API calls, D1 writes, Worker deployments, Blogger mutations or VPS control.
+If any prerequisite is absent, the publisher records a visible `blocked` state and sends no event. It does not fall back to broad credentials, production API calls, D1 writes, Worker deployments, Blogger mutations or VPS control.
 
 ## Current status
 
 - Nine-node scheduled/read-only mesh sweep: implemented.
 - Reusable receiver: validates both repository identity and incoming event envelopes.
-- Direct-edge publisher: implemented but blocked by the proposed registry and missing/unknown GitHub App configuration.
+- Direct-edge publisher: implemented but blocked by the explicit CI-only registry status, missing GitHub App configuration, and unverified end-to-end delivery.
 - Production side effects: none; repository events cannot deploy production or write production data.
