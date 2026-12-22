@@ -1,6 +1,13 @@
-> **Binding policy — contract v96:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v97:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
-> **Machine-readable contract version: 96**
+> **Machine-readable contract version: 97**
+
+## Version 97 — Dynamic Main-owned public policy documents
+
+- Privacy, Terms and Blogger Media Policy content is stored as versioned Main D1 `legal_documents` records and served only through the Main public read-only API.
+- GitHub Pages serves CSP-restricted shells with no embedded policy body text. The viewer fetches from `api.blueski.top`, sanitizes allowed HTML elements/classes/links and exposes a retry state.
+- The Worker release applies/verifies the versioned D1 migration only through the explicit operator-approved migration workflow. Pages release waits until all three published policy documents are readable from the live Worker.
+- The Main regression suite validates the shells, sanitizer, API contract and canonical migration; this contract no longer requires policy text to be embedded in public HTML.
 
 ## Version 96 — Blogger + Cloudflare + bounded VPS video-feed ingestion and canonical federation discovery
 

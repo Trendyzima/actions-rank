@@ -1,5 +1,5 @@
 {
-  "contract_version": 96,
+  "contract_version": 97,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -204,7 +204,8 @@
     "tool/test_video_embed.mjs",
     "worker/actions-rank.ts",
     "tool/test_actions_rank_dispatch.mjs",
-    "src/feed-topic-ai.ts"
+    "src/feed-topic-ai.ts",
+    "worker/migrations/20261222_dynamic_legal_documents.sql"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -868,7 +869,11 @@
       "ACTIONS_RANK_DISPATCH_TOKEN?:string",
       "dispatchActionsRankSignal(e.ACTIONS_RANK_DISPATCH_TOKEN",
       "\"actions-rank-ai-dispatch\",1,600,\"global\"",
-      "ROW_NUMBER() OVER(PARTITION BY cb.user_id"
+      "ROW_NUMBER() OVER(PARTITION BY cb.user_id",
+      "/api/legal-documents/",
+      "published=1",
+      "If-None-Match",
+      "stale-while-revalidate=3600"
     ],
     "docs/MEDIA_STORAGE.md": [
       "Each member uploads through their own connected, writable Blogger blog.",
@@ -917,7 +922,8 @@
       "idx_feed_topic_annotations_expiry",
       "CREATE TABLE IF NOT EXISTS user_feed_learning",
       "parent_reply_id",
-      "idx_social_comment_replies_parent_reply"
+      "idx_social_comment_replies_parent_reply",
+      "CREATE TABLE IF NOT EXISTS legal_documents"
     ],
     "tool/test_internal_post_navigation.mjs": [
       "Blogger URLs from notifications and quoted posts stay inside Testagram"
@@ -1103,18 +1109,6 @@
       "source_followed: Number(Boolean(page.is_following))",
       "setPublications(current => allPublications.length ? allPublications : current)",
       "[apiBase, loaded, publicationsNear, publicationsLoaded, pages, communities, accountKey, refreshKey]"
-    ],
-    ".github/workflows/deploy-worker.yml": [
-      "pagesData.pages.some(page => Number(page.is_following) !== 0)",
-      "20261209_testagram_universal_identity.sql",
-      "20261209_blogger_media_upload_jobs.sql",
-      "media_upload_jobs",
-      "npm run test:federation-runtime",
-      "20261213_youtube_source_sync.sql",
-      "youtube_public_videos",
-      "Verify read-only external video metadata wiring",
-      "uploadEnabled:false",
-      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
     ],
     "src/marketplace.tsx": [
       "market-media-picker",
@@ -1707,7 +1701,24 @@
       "gmail.send",
       "Post using email",
       "does not use this permission to read your inbox",
-      "encrypted and is not shown again"
+      "encrypted and is not shown again",
+      "does not crawl every Blogger account",
+      "Non-consensual intimate imagery",
+      "Child sexual abuse and exploitation",
+      "report-abuse process",
+      "draft-sync operation happens after the upload"
+    ],
+    ".github/workflows/deploy-worker.yml": [
+      "pagesData.pages.some(page => Number(page.is_following) !== 0)",
+      "20261209_testagram_universal_identity.sql",
+      "20261209_blogger_media_upload_jobs.sql",
+      "media_upload_jobs",
+      "npm run test:federation-runtime",
+      "20261213_youtube_source_sync.sql",
+      "youtube_public_videos",
+      "Verify read-only external video metadata wiring",
+      "uploadEnabled:false",
+      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
     ]
   },
   "required_scaling_files": [

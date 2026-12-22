@@ -34,6 +34,8 @@ if contract["contract_version"] < 85:
     raise SystemExit("Actions Rank contract v85 is required for the Blogger-only media authority.")
 if contract["contract_version"] < 96:
     raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
+if contract["contract_version"] < 97:
+    raise SystemExit("Actions Rank contract v97 is required for dynamic Main-owned public policy documents and guarded Pages delivery.")
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
@@ -153,6 +155,52 @@ if "tool/test_federation_media.mjs" not in contract.get("required_runtime_files"
 if "npm run test:federation-media" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
     raise SystemExit("Federated media privacy regression is not mandatory in Testagram CI.")
 source_ci = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
+# v97 accepts the current migration-backed policy source while the dynamic
+# viewer is under review. Once the viewer exists in the Main candidate, require
+# the complete shell, sanitizer, CI and deployment-gate wiring on that commit.
+policy_migration = Path("testagram-source/worker/migrations/20261222_dynamic_legal_documents.sql").read_text(encoding="utf-8")
+policy_content_tokens = (
+    "gmail.send",
+    "Post using email",
+    "does not use this permission to read your inbox",
+    "encrypted and is not shown again",
+    "does not crawl every Blogger account",
+    "Non-consensual intimate imagery",
+    "Child sexual abuse and exploitation",
+    "report-abuse process",
+    "draft-sync operation happens after the upload",
+)
+for token in policy_content_tokens:
+    if token not in policy_migration:
+        raise SystemExit("Main versioned legal-document migration is missing policy content: " + token)
+policy_viewer_path = Path("testagram-source/public/policy-viewer.js")
+if policy_viewer_path.exists():
+    policy_viewer = policy_viewer_path.read_text(encoding="utf-8")
+    policy_shells = {
+        "privacy": Path("testagram-source/public/privacy/index.html"),
+        "terms": Path("testagram-source/public/terms/index.html"),
+        "blogger-media-policy": Path("testagram-source/public/blogger-media-policy/index.html"),
+    }
+    for slug, path in policy_shells.items():
+        shell = path.read_text(encoding="utf-8")
+        for token in (f'data-policy-slug="{slug}"', "policy-viewer.js", "policy-viewer.css", "connect-src https://api.blueski.top"):
+            if token not in shell:
+                raise SystemExit(f"Dynamic policy shell {slug} is missing: " + token)
+        if re.search(r"<h1>Privacy Policy|<h1>Terms of Service|<h1>Blogger Media|Effective date:", shell):
+            raise SystemExit(f"Policy body text must not be embedded in dynamic shell: {slug}")
+    for token in ("allowedTags", "allowedClasses", "appendSafe", "noopener noreferrer", 'credentials: "omit"', "Try again", "https://api.blueski.top"):
+        if token not in policy_viewer:
+            raise SystemExit("Dynamic policy viewer is missing sanitizer or API behavior: " + token)
+    if "20261222_dynamic_legal_documents.sql" not in deploy_workflow:
+        raise SystemExit("Worker deployment must apply the dynamic legal documents migration.")
+    if "SELECT slug,version,published FROM legal_documents ORDER BY slug" not in deploy_workflow:
+        raise SystemExit("Worker deployment must query the legal document D1 schema after migration.")
+    if "SUM(CASE WHEN published=1 AND version='2026-12-22.1' AND length(content_html)>0" not in deploy_workflow:
+        raise SystemExit("Worker deployment must verify all approved published legal-document versions and content.")
+    if "/api/legal-documents/$policy" not in Path("testagram-source/.github/workflows/deploy.yml").read_text(encoding="utf-8"):
+        raise SystemExit("Pages release must wait for all live dynamic policy documents.")
+    if "npm run test:dynamic-policy-pages" not in source_ci:
+        raise SystemExit("Main Testagram CI must run dynamic public policy page regression tests.")
 if "npm run test:federation-media" not in source_ci:
     raise SystemExit("Authoritative Testagram CI is not running the outgoing federated media privacy regression.")
 
