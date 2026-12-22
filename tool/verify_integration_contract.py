@@ -447,6 +447,7 @@ allowed = {
     ".github/workflows/fusion-mesh.yml",
     ".github/workflows/fusion-mesh-adapter.yml",
     ".github/workflows/publish-fusion-event.yml",
+    "docs/FUSION_MESH_EVENT_TRANSPORT.md",
     "tool/verify_fusion_mesh_node.py",
     "tool/build_fusion_mesh_event.py",
     "tests/test_fusion_mesh_node.py",
