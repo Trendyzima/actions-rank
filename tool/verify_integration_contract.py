@@ -452,6 +452,7 @@ allowed = {
     "tool/build_fusion_mesh_event.py",
     "tests/test_fusion_mesh_node.py",
     "tests/test_fusion_mesh_event.py",
+    "tests/verify_fusion_mesh_adapter.py",
     ".github/workflows/feed-ranking-evaluation.yml",
     "tool/test_feed_quality.mjs",
     "tool/test_actions_rank_orchestration.py",
