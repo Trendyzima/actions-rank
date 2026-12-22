@@ -20,6 +20,7 @@ NODES = [
 ]
 
 EVENT_SCHEMA = {
+    "additionalProperties": False,
     "required": ["schema_version", "event_id", "event_type", "producer", "source_commit", "contract_version", "occurred_at", "correlation_id"],
     "properties": {
         "schema_version": {"const": 1},
@@ -34,6 +35,7 @@ EVENT_SCHEMA = {
 }
 ACK_REQUIRED = ["schema_version", "event_id", "event_digest", "node_id", "repository", "ack_status", "received_at", "source_commit", "receiver_commit", "verifier_commit", "correlation_id"]
 ACK_SCHEMA = {
+    "additionalProperties": False,
     "required": ACK_REQUIRED,
     "properties": {
         "node_id": {"enum": [n[0] for n in NODES]},
