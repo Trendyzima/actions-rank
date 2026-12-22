@@ -21,7 +21,7 @@ def fixtures():
         {"from": "actions-rank", "to": target, "channel": "test"}
         for target in ("main", "flutter", "federation", "cdn-compat", "algorithm", "community-notes")
     ]
-    registry = {"nodes": nodes, "edges": edges}
+    registry = {"status": "active", "nodes": nodes, "edges": edges}
     schema = {
         "properties": {
             "producer": {"enum": ids},
@@ -66,6 +66,12 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
     def test_registry_node_set_must_match_schema(self):
         self.registry["nodes"].pop()
         with self.assertRaisesRegex(ValueError, "exact nine-node"):
+            build_event(self.registry, self.schema, **self.args)
+
+
+    def test_proposed_registry_blocks_publication(self):
+        self.registry["status"] = "proposed"
+        with self.assertRaisesRegex(ValueError, "registry is not active"):
             build_event(self.registry, self.schema, **self.args)
 
     def test_producer_without_direct_edges_is_rejected(self):
