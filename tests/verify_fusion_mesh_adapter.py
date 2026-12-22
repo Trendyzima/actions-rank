@@ -11,7 +11,7 @@ EXPECTED_EVENTS = {
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
 }
 DEFAULT_ORCHESTRATOR_REF = "be6e4b46849aaef31475b5a07ab88e0bb2ae1039"
-LEDGER_ORCHESTRATOR_REF = "7e22577a89b960364428c1f84862629dec0339f8"
+LEDGER_ORCHESTRATOR_REF = "7153e6373c8fed7509b3f43e1c3f886b88f45915"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
