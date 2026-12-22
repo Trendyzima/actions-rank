@@ -88,7 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p event-inbox ack-out
-          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=main" > event-index.json; then
+          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=testagram-mesh-events" > event-index.json; then
             echo "Event ledger is not yet present; no events to acknowledge."
             exit 0
           fi
@@ -98,7 +98,7 @@ jobs:
             [[ -n "$event_path" ]] || continue
             event_name="$(basename "$event_path")"
             event_file="event-inbox/$event_name"
-            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=main" --jq '.content' | base64 --decode > "$event_file"
+            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=testagram-mesh-events" --jq '.content' | base64 --decode > "$event_file"
             event_id="$(jq -r '.event_id' "$event_file")"
             ack_file="ack-out/$event_id.json"
             python3 actions-rank/tool/mesh_ledger.py make-ack \
