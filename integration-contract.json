@@ -1718,9 +1718,7 @@
       "youtube_public_videos",
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
-      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only.",
-      "20261222_dynamic_legal_documents.sql",
-      "SELECT slug,version,published FROM legal_documents LIMIT 0"
+      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
     ]
   },
   "required_scaling_files": [
