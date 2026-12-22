@@ -4,13 +4,13 @@
 
 The canonical graph and event/receipt schemas live in `Trendyzima/testagram-api`. The mesh contains exactly nine repositories and nine receiver adapters: Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, Algorithm, Community Notes and bounded video staging.
 
-Actions Rank publishes immutable, metadata-only event records to its own public ledger at `mesh/events/{event_id}.json`. Each receiver polls that ledger on a scheduled workflow, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. The receiver never writes to another repository. Actions Rank reads the nine public receipt branches and reconciles the same event UUID and SHA-256 digest.
+Actions Rank publishes immutable, metadata-only event records to its isolated public ledger branch `testagram-mesh-events` at `mesh/events/{event_id}.json`. Each receiver polls that ledger on a scheduled workflow, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. The receiver never writes to another repository. Actions Rank reads the nine public receipt branches and reconciles the same event UUID and SHA-256 digest.
 
 Main remains the only production runtime, identity, authorization, D1 and deployment authority. A mesh event cannot deploy production, mutate production state, access Blogger credentials, or control the temporary video-staging VPS.
 
 ## Secret-minimized permissions
 
-The event publisher uses only the Actions Rank workflow's automatically supplied repository-scoped `GITHUB_TOKEN` to append an immutable event to Actions Rank. Each receiver uses only its own automatically supplied `GITHUB_TOKEN`, with Contents write scoped to that receiver repository, to append its own acknowledgment branch record. The reconciler uses read-only access to inspect public ledger and receipt records.
+The event publisher uses only the Actions Rank workflow's automatically supplied repository-scoped `GITHUB_TOKEN` to append an immutable event to the isolated Actions Rank ledger branch. Each receiver uses only its own automatically supplied `GITHUB_TOKEN`, with Contents write scoped to that receiver repository, to append its own acknowledgment branch record. The reconciler uses read-only access to inspect public ledger and receipt records.
 
 The mesh does not require manually maintained `TESTAGRAM_MESH_APP_ID` or `TESTAGRAM_MESH_APP_PRIVATE_KEY`. This is not a claim that all Testagram integrations have zero secrets: Blogger OAuth and other product integrations retain their own separate security requirements.
 
