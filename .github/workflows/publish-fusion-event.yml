@@ -32,23 +32,36 @@ jobs:
     outputs:
       ready: ${{ steps.credentials.outputs.ready }}
     steps:
-      - name: Check whether the scoped GitHub App credentials are configured
+      - name: Checkout canonical API mesh registry
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: 684aa92b93603a61ca7edea8b917c7f1f5e06435
+          path: api-contracts
+          persist-credentials: false
+      - name: Check whether the scoped GitHub App credentials and active registry are configured
         id: credentials
         env:
           APP_ID: ${{ secrets.TESTAGRAM_MESH_APP_ID }}
           APP_PRIVATE_KEY: ${{ secrets.TESTAGRAM_MESH_APP_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-          if [[ -n "$APP_ID" && -n "$APP_PRIVATE_KEY" ]]; then
+          REGISTRY_STATUS="$(python3 -c 'import json; print(json.load(open("api-contracts/contracts/registry/repository-fusion-mesh-v1.json"))["status"])')"
+          if [[ -n "$APP_ID" && -n "$APP_PRIVATE_KEY" && "$REGISTRY_STATUS" == "active" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "Scoped mesh App credentials are present; the publication gate may proceed."
+            echo "Scoped mesh App credentials and active registry are present; the publication gate may proceed."
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             {
               echo "## Fusion mesh event publication blocked"
               echo
-              echo "No events were sent. Configure TESTAGRAM_MESH_APP_ID and TESTAGRAM_MESH_APP_PRIVATE_KEY for a GitHub App installed only on the six direct recipient repositories with Contents: write permission."
-              echo "The mesh registry must also be explicitly promoted from proposed to active after all receivers are installed."
+              echo "No events were sent."
+              if [[ -z "$APP_ID" || -z "$APP_PRIVATE_KEY" ]]; then
+                echo "Configure TESTAGRAM_MESH_APP_ID and TESTAGRAM_MESH_APP_PRIVATE_KEY for a GitHub App installed only on the six direct recipient repositories with Contents: write permission."
+              fi
+              if [[ "$REGISTRY_STATUS" != "active" ]]; then
+                echo "The canonical mesh registry is still '$REGISTRY_STATUS'; it must be explicitly promoted to active only after all receiver adapters are installed and verified."
+              fi
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -73,6 +86,7 @@ jobs:
           path: api-contracts
           persist-credentials: false
       - name: Build schema-bound event and direct-recipient list
+        id: build
         env:
           EVENT_TYPE: ${{ github.event.inputs.event_type || 'repository.changed' }}
           SOURCE_COMMIT: ${{ github.sha }}
