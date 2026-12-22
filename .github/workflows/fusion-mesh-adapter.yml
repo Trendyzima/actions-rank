@@ -13,10 +13,12 @@ on:
       - compatibility.completed
       - evaluation.requested
       - evaluation.completed
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   node:
