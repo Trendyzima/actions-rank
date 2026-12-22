@@ -108,6 +108,16 @@ class MeshLedgerTests(unittest.TestCase):
                 verifier_commit="c" * 40, output=str(self.root / "bad-ack.json"),
             ))
 
+    def test_only_poll_job_receives_contents_write(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
+        verify = workflow.split("\n  poll:", 1)[0]
+        poll = workflow.split("\n  poll:", 1)[1]
+        self.assertIn("permissions:\\n  contents: read", workflow)
+        self.assertIn("permissions:\\n      contents: read", verify)
+        self.assertIn("if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}", poll)
+        self.assertIn("permissions:\\n      contents: write", poll)
+        self.assertNotIn("contents: write", verify)
+
     def test_event_is_metadata_only_and_uses_uuid(self):
         self.assertEqual(str(uuid.UUID(self.event["event_id"])), self.event["event_id"])
         self.assertEqual(self.event["producer"], "actions-rank")
