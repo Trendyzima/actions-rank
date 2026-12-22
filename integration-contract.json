@@ -1707,6 +1707,20 @@
       "Child sexual abuse and exploitation",
       "report-abuse process",
       "draft-sync operation happens after the upload"
+    ],
+    ".github/workflows/deploy-worker.yml": [
+      "pagesData.pages.some(page => Number(page.is_following) !== 0)",
+      "20261209_testagram_universal_identity.sql",
+      "20261209_blogger_media_upload_jobs.sql",
+      "media_upload_jobs",
+      "npm run test:federation-runtime",
+      "20261213_youtube_source_sync.sql",
+      "youtube_public_videos",
+      "Verify read-only external video metadata wiring",
+      "uploadEnabled:false",
+      "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only.",
+      "20261222_dynamic_legal_documents.sql",
+      "SELECT slug,version,published FROM legal_documents LIMIT 0"
     ]
   },
   "required_scaling_files": [
