@@ -20,6 +20,7 @@ NODES = [
 ]
 
 EVENT_SCHEMA = {
+    "additionalProperties": False,
     "required": ["schema_version", "event_id", "event_type", "producer", "source_commit", "contract_version", "occurred_at", "correlation_id"],
     "properties": {
         "schema_version": {"const": 1},
@@ -34,10 +35,20 @@ EVENT_SCHEMA = {
 }
 ACK_REQUIRED = ["schema_version", "event_id", "event_digest", "node_id", "repository", "ack_status", "received_at", "source_commit", "receiver_commit", "verifier_commit", "correlation_id"]
 ACK_SCHEMA = {
+    "additionalProperties": False,
     "required": ACK_REQUIRED,
     "properties": {
+        "schema_version": {"const": 1},
+        "event_id": {"type": "string", "format": "uuid"},
+        "event_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "node_id": {"enum": [n[0] for n in NODES]},
         "repository": {"enum": [n[1] for n in NODES]},
+        "ack_status": {"enum": ["accepted", "rejected"]},
+        "received_at": {"type": "string", "format": "date-time"},
+        "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "receiver_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "verifier_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "correlation_id": {"type": "string"},
     },
 }
 REGISTRY = {
@@ -107,6 +118,16 @@ class MeshLedgerTests(unittest.TestCase):
                 node_id="main", repository=dict(NODES)["main"], receiver_commit="b" * 40,
                 verifier_commit="c" * 40, output=str(self.root / "bad-ack.json"),
             ))
+
+    def test_only_poll_job_receives_contents_write(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
+        verify = workflow.split("\n  poll:", 1)[0]
+        poll = workflow.split("\n  poll:", 1)[1]
+        self.assertIn("permissions:\n  contents: read", workflow)
+        self.assertIn("permissions:\n      contents: read", verify)
+        self.assertIn("if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}", poll)
+        self.assertIn("permissions:\n      contents: write", poll)
+        self.assertNotIn("contents: write", verify)
 
     def test_event_is_metadata_only_and_uses_uuid(self):
         self.assertEqual(str(uuid.UUID(self.event["event_id"])), self.event["event_id"])

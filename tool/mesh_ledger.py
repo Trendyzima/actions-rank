@@ -46,6 +46,7 @@ def create_event(args):
 
 def make_ack(args):
     event, schema, ack_schema = load(args.event), load(args.schema), load(args.ack_schema)
+    require(schema.get("additionalProperties") is False, "Event schema must be closed.")
     require(set(event) <= set(schema["properties"]), "Event contains unknown fields.")
     require(set(schema["required"]) <= set(event), "Event is missing required fields.")
     require(event.get("schema_version") == 1, "Unsupported event schema.")
@@ -89,10 +90,16 @@ def reconcile(args):
     registry, ack_schema = load(args.registry), load(args.ack_schema)
     digest = hashlib.sha256(canonical(event)).hexdigest()
     expected = {n["id"]: n["repository"] for n in registry["nodes"]}
+    require(len(expected) == 9, "Reconciliation requires exactly nine registered receivers.")
+    ack_properties = ack_schema.get("properties", {})
+    require(ack_schema.get("additionalProperties") is False, "Acknowledgment schema must be closed.")
     accepted = {}
     conflicts = []
     for path in sorted(Path(args.ack_dir).glob("*.json")):
         ack = load(path)
+        if set(ack) - set(ack_properties):
+            conflicts.append(f"unknown acknowledgment fields in {path.name}")
+            continue
         node = ack.get("node_id")
         if node not in expected:
             conflicts.append(f"unknown receiver in {path.name}: {node}")
