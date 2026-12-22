@@ -100,6 +100,7 @@ jobs:
             event_file="event-inbox/$event_name"
             gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=testagram-mesh-events" --jq '.content' | base64 --decode > "$event_file"
             event_id="$(jq -r '.event_id' "$event_file")"
+            [[ "$event_name" == "$event_id.json" ]] || { echo "Ledger filename does not match event_id."; exit 1; }
             ack_file="ack-out/$event_id.json"
             python3 actions-rank/tool/mesh_ledger.py make-ack \
               --event "$event_file" \
@@ -117,7 +118,9 @@ jobs:
               old_digest="$(printf '%s' "$existing" | jq -r '.event_digest')"
               new_digest="$(jq -r '.event_digest' "$ack_file")"
               old_node="$(printf '%s' "$existing" | jq -r '.node_id')"
-              if [[ "$old_digest" != "$new_digest" || "$old_node" != "$NODE_ID" ]]; then
+              old_repository="$(printf '%s' "$existing" | jq -r '.repository')"
+              old_status="$(printf '%s' "$existing" | jq -r '.ack_status')"
+              if [[ "$old_digest" != "$new_digest" || "$old_node" != "$NODE_ID" || "$old_repository" != "$DECLARED_REPOSITORY" || "$old_status" != "accepted" ]]; then
                 echo "ACK CONFLICT: event_id $event_id already exists with a different digest or receiver identity."
                 exit 1
               fi
