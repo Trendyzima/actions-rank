@@ -69,9 +69,9 @@ jobs:
           REPOSITORY: ${{ matrix.repository }}
         run: |
           set -euo pipefail
-          python3 actions-rank/tool/verify_fusion_mesh_adapter.py \\
-            --node-id "$NODE_ID" \\
-            --repository "$REPOSITORY" \\
+          python3 actions-rank/tool/verify_fusion_mesh_adapter.py \
+            --node-id "$NODE_ID" \
+            --repository "$REPOSITORY" \
             --source node-source
       - name: Verify node registration and communication graph
         env:
