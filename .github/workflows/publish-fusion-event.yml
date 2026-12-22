@@ -1,12 +1,10 @@
-name: Publish Testagram fusion mesh events
+name: Publish immutable Testagram fusion ledger event
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       event_type:
-        description: Versioned event to publish to direct dependants.
+        description: Metadata-only event type to append to the public immutable ledger.
         required: true
         type: choice
         options:
@@ -17,164 +15,81 @@ on:
           - evaluation.requested
           - evaluation.completed
         default: repository.changed
+      controlled_test:
+        description: Required while runtime transport is inactive. This only creates a test ledger record.
+        required: true
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: fusion-mesh-publish-${{ github.run_id }}
+  group: testagram-immutable-ledger-publisher
   cancel-in-progress: false
 
 jobs:
-  preflight:
-    name: Check dispatch authority without exposing credentials
-    runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.credentials.outputs.ready }}
-    steps:
-      - name: Checkout canonical API mesh registry
-        uses: actions/checkout@v4
-        with:
-          repository: Trendyzima/testagram-api
-          ref: e76bbc3767588999dc5370919613e6a4a7d16874
-          path: api-contracts
-          persist-credentials: false
-      - name: Check whether the scoped GitHub App credentials and active registry are configured
-        id: credentials
-        env:
-          APP_ID: ${{ secrets.TESTAGRAM_MESH_APP_ID }}
-          APP_PRIVATE_KEY: ${{ secrets.TESTAGRAM_MESH_APP_PRIVATE_KEY }}
-        run: |
-          set -euo pipefail
-          REGISTRY_STATUS="$(python3 -c 'import json; print(json.load(open("api-contracts/contracts/registry/repository-fusion-mesh-v1.json"))["status"])')"
-          if [[ -n "$APP_ID" && -n "$APP_PRIVATE_KEY" && "$REGISTRY_STATUS" == "active" ]]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "Scoped mesh App credentials and active registry are present; the publication gate may proceed."
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            {
-              echo "## Fusion mesh event publication blocked"
-              echo
-              echo "No events were sent."
-              if [[ -z "$APP_ID" || -z "$APP_PRIVATE_KEY" ]]; then
-                echo "Configure TESTAGRAM_MESH_APP_ID and TESTAGRAM_MESH_APP_PRIVATE_KEY for a GitHub App installed only on the six direct recipient repositories with Contents: write permission."
-              fi
-              if [[ "$REGISTRY_STATUS" != "active" ]]; then
-                echo "The canonical API registry reports '$REGISTRY_STATUS'. This is a CI-only control-plane status; live event delivery remains disabled until receiver installation, scoped App configuration, and end-to-end delivery verification are complete."
-              fi
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
-
   publish:
-    name: Publish one immutable event to direct graph neighbours
-    needs: preflight
-    if: needs.preflight.outputs.ready == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
+    timeout-minutes: 5
     steps:
       - name: Checkout Actions Rank publisher
         uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
-      - name: Checkout immutable canonical API event contract
+      - name: Checkout canonical API event and acknowledgment contracts
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e76bbc3767588999dc5370919613e6a4a7d16874
+          ref: 4335c4600e64b180f029c4090fe5259199a114b1
           path: api-contracts
           persist-credentials: false
-      - name: Build schema-bound event and direct-recipient list
-        id: build
+      - name: Build one immutable event record
+        id: event
         env:
-          EVENT_TYPE: ${{ github.event.inputs.event_type || 'repository.changed' }}
+          EVENT_TYPE: ${{ inputs.event_type }}
+          CONTROLLED_TEST: ${{ inputs.controlled_test }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: actions-rank:${{ github.run_id }}:${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          python3 tool/build_fusion_mesh_event.py \
+          args=()
+          if [[ "$CONTROLLED_TEST" == "true" ]]; then args+=(--controlled-test); fi
+          mkdir -p mesh/events
+          python3 tool/mesh_ledger.py create-event \
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
             --schema api-contracts/contracts/schemas/repository-event-v1.schema.json \
-            --producer actions-rank \
             --source-commit "$SOURCE_COMMIT" \
-            --event-type "$EVENT_TYPE" \
-            --contract-version v1 \
             --correlation-id "$CORRELATION_ID" \
-            --event-output mesh-event.json \
-            --targets-output mesh-targets.txt
-          echo "event_type=$EVENT_TYPE" >> "$GITHUB_OUTPUT"
-      - name: Mint repository-scoped GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.TESTAGRAM_MESH_APP_ID }}
-          private-key: ${{ secrets.TESTAGRAM_MESH_APP_PRIVATE_KEY }}
-          owner: Trendyzima
-          repositories: |
-            blogger-and-GitHub-
-            testagram-flutter-client-
-            federation
-            cdn-
-            the-algorithm
-            communitynotes
-          permission-contents: write
-      - name: Dispatch to direct neighbours with bounded retries
+            --event-type "$EVENT_TYPE" \
+            --output mesh-event.json \
+            "${args[@]}"
+          event_id="$(jq -r '.event_id' mesh-event.json)"
+          echo "event_id=$event_id" >> "$GITHUB_OUTPUT"
+          cp mesh-event.json "mesh/events/$event_id.json"
+      - name: Append immutable event to Actions Rank ledger
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          EVENT_TYPE: ${{ steps.build.outputs.event_type }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ steps.event.outputs.event_id }}
         run: |
           set -euo pipefail
-          test -s mesh-event.json
-          test -s mesh-targets.txt
-          jq -n --arg event_type "$EVENT_TYPE" --slurpfile payload mesh-event.json \
-            '{event_type:$event_type,client_payload:$payload[0]}' > dispatch-request.json
-          failures=0
-          while IFS= read -r repository; do
-            [[ -n "$repository" ]] || continue
-            delivered=false
-            for attempt in 1 2 3; do
-              if gh api --method POST "repos/$repository/dispatches" --input dispatch-request.json >/dev/null 2>&1; then
-                echo "Delivered $EVENT_TYPE to $repository (attempt $attempt)."
-                delivered=true
-                break
-              fi
-              if [[ "$attempt" -lt 3 ]]; then
-                delay=$((2 ** attempt))
-                echo "Dispatch to $repository did not confirm; retrying in ${delay}s (bounded attempt $((attempt + 1))/3)."
-                sleep "$delay"
-              fi
-            done
-            if [[ "$delivered" != "true" ]]; then
-              echo "Dispatch to $repository failed after three bounded attempts."
-              failures=$((failures + 1))
-            fi
-          done < mesh-targets.txt
-          if [[ "$failures" -gt 0 ]]; then
-            echo "$failures direct recipient(s) did not acknowledge dispatch."
+          path="mesh/events/$EVENT_ID.json"
+          if gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" >/dev/null 2>&1; then
+            echo "Refusing to overwrite existing immutable event $EVENT_ID."
             exit 1
           fi
+          encoded="$(base64 --wrap=0 "$path")"
+          jq -n --arg message "mesh: append immutable event $EVENT_ID" --arg content "$encoded" --arg branch "main" '{message:$message,content:$content,branch:$branch}' > ledger-request.json
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$path" --input ledger-request.json >/dev/null
           {
-            echo "## Fusion mesh event published"
+            echo "## Immutable Testagram event published"
             echo
-            echo "- Event type: $EVENT_TYPE"
-            echo "- Event ID: $(jq -r '.event_id' mesh-event.json)"
-            echo "- Source commit: $GITHUB_SHA"
-            echo "- Delivery policy: at-least-once; bounded to three attempts per direct recipient."
-            echo "- Receivers perform schema validation and read-only conformance checks."
-          } >> "$GITHUB_STEP_SUMMARY"
-
-  blocked:
-    name: Report that dispatch authority is not configured
-    needs: preflight
-    if: needs.preflight.outputs.ready != 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Keep the event bus visibly blocked
-        run: |
-          {
-            echo "## Event bus status: blocked"
-            echo
-            echo "The receiver workflows can validate events, but no cross-repository dispatch token was minted and no event was sent."
-            echo "Configure the least-privilege GitHub App and activate the canonical registry only after all nine receiver adapters are merged."
+            echo "- Event ID: `$EVENT_ID`"
+            echo "- Event type: `$(jq -r '.event_type' "$path")`"
+            echo "- Producer: Actions Rank"
+            echo "- Source commit: `$(jq -r '.source_commit' "$path")`"
+            echo "- Ledger path: `$path`"
+            echo "- Delivery: scheduled pull by each registered repository; this step does not claim receiver completion."
+            echo "- Credentials: repository-scoped `GITHUB_TOKEN`; no manually maintained mesh App credentials."
           } >> "$GITHUB_STEP_SUMMARY"
