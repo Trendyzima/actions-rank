@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p events receipts
-          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=main" > event-index.json; then
+          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=testagram-mesh-events" > event-index.json; then
             echo "No event ledger exists yet."
             exit 0
           fi
@@ -51,7 +51,7 @@ jobs:
             [[ -n "$event_path" ]] || continue
             event_name="$(basename "$event_path")"
             event_file="events/$event_name"
-            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=main" --jq '.content' | base64 --decode > "$event_file"
+            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=testagram-mesh-events" --jq '.content' | base64 --decode > "$event_file"
             event_id="$(jq -r '.event_id' "$event_file")"
             if [[ -n "$EVENT_FILTER" && "$EVENT_FILTER" != "$event_id" ]]; then continue; fi
             ack_dir="receipts/$event_id"
