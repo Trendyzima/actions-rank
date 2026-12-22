@@ -15,7 +15,7 @@ EXPECTED_EVENTS = {
     "evaluation.requested",
     "evaluation.completed",
 }
-DEFAULT_ORCHESTRATOR_REF = "be6e4b46849aaef31475b5a07ab88e0bb2ae1039"
+DEFAULT_ORCHESTRATOR_REF = "be6e4b46849aaef31475b5a07ab88e0bb2ae1039"\nLEDGER_ORCHESTRATOR_REF = "3837c3d0b1d29bd5b7acdf6866ef9e743694fc43"
 
 
 def require(condition: bool, message: str) -> None:
@@ -34,7 +34,7 @@ def main() -> int:
     parser.add_argument("--node-id", required=True)
     parser.add_argument("--repository", required=True)
     parser.add_argument("--source", required=True, type=Path)
-    parser.add_argument("--expected-actions-rank-ref", default=DEFAULT_ORCHESTRATOR_REF)
+    parser.add_argument("--expected-actions-rank-ref", default=DEFAULT_ORCHESTRATOR_REF)\n    parser.add_argument("--require-ledger", action="store_true")
     args = parser.parse_args()
 
     path = args.source / ".github/workflows/fusion-mesh-adapter.yml"
@@ -71,7 +71,7 @@ def main() -> int:
         require(orchestrator_ref == args.expected_actions_rank_ref,
                 "receiver orchestrator_ref does not match the immutable Actions Rank verifier pin")
 
-    print(f"PASS: {args.node_id} ({args.repository}) has the read-only, version-aligned fusion receiver.")
+    print(f"PASS: {args.node_id} ({args.repository}) has a version-aligned fusion receiver.")
     return 0
 
 
