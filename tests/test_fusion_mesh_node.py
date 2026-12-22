@@ -1,6 +1,6 @@
 import unittest
 
-from tool.verify_fusion_mesh_node import validate
+from tool.verify_fusion_mesh_node import validate, validate_event
 
 
 def fixture():
@@ -76,6 +76,51 @@ class FusionMeshNodeTests(unittest.TestCase):
         ]
         errors = self.validate()
         self.assertTrue(any("strongly connected" in error for error in errors))
+
+
+    def event(self):
+        return {
+            "schema_version": 1,
+            "event_id": "2d7e6f2a-3c42-4a5b-8d6e-1a2b3c4d5e6f",
+            "event_type": "repository.changed",
+            "producer": "main",
+            "source_commit": "b" * 40,
+            "contract_version": "v1",
+            "occurred_at": "2026-12-22T00:00:00Z",
+            "correlation_id": "mesh-run:1234567890",
+        }
+
+    def test_valid_repository_dispatch_event_passes(self):
+        self.assertEqual(validate_event(self.schema, self.event(), "repository.changed"), [])
+
+    def test_dispatch_action_must_match_payload_event_type(self):
+        errors = validate_event(self.schema, self.event(), "compatibility.requested")
+        self.assertTrue(any("does not match" in error for error in errors))
+
+    def test_event_producer_must_be_registered(self):
+        payload = self.event()
+        payload["producer"] = "untrusted-repo"
+        self.assertTrue(any("producer is not" in error for error in validate_event(self.schema, payload, "repository.changed")))
+
+    def test_event_rejects_secret_or_unknown_fields(self):
+        payload = self.event()
+        payload["token"] = "must-never-be-accepted"
+        self.assertTrue(any("not allowed by the closed schema" in error for error in validate_event(self.schema, payload, "repository.changed")))
+
+    def test_event_requires_timezone_aware_timestamp(self):
+        payload = self.event()
+        payload["occurred_at"] = "2026-12-22T00:00:00"
+        self.assertTrue(any("timezone" in error for error in validate_event(self.schema, payload, "repository.changed")))
+
+    def test_event_requires_full_source_sha(self):
+        payload = self.event()
+        payload["source_commit"] = "main"
+        self.assertTrue(any("full immutable" in error for error in validate_event(self.schema, payload, "repository.changed")))
+
+    def test_event_id_must_be_uuid(self):
+        payload = self.event()
+        payload["event_id"] = "not-a-uuid"
+        self.assertTrue(any("valid UUID" in error for error in validate_event(self.schema, payload, "repository.changed")))
 
     def test_open_event_schema_fails(self):
         self.schema["additionalProperties"] = True
