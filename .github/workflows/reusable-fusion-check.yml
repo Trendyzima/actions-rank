@@ -1,0 +1,74 @@
+name: Reusable Testagram fusion mesh node gate
+
+on:
+  workflow_call:
+    inputs:
+      node_id:
+        description: Canonical node ID from the API fusion mesh registry.
+        required: true
+        type: string
+      repository:
+        description: Exact owner/repository name registered for this node.
+        required: true
+        type: string
+      orchestrator_ref:
+        description: Immutable full commit SHA of the Actions Rank reusable workflow.
+        required: true
+        type: string
+    outputs:
+      mesh_status:
+        description: pass or fail for the registered node.
+        value: ${{ jobs.verify.outputs.mesh_status }}
+      source_commit:
+        description: Immutable source commit checked for the caller repository.
+        value: ${{ jobs.verify.outputs.source_commit }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mesh_status: ${{ steps.verify.outputs.mesh_status }}
+      source_commit: ${{ steps.verify.outputs.source_commit }}
+    steps:
+      - name: Checkout caller repository at the triggering commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: caller
+          persist-credentials: false
+      - name: Checkout immutable Actions Rank verifier
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/actions-rank
+          ref: ${{ inputs.orchestrator_ref }}
+          path: actions-rank
+          persist-credentials: false
+      - name: Checkout canonical API event contract
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: 684aa92b93603a61ca7edea8b917c7f1f5e06435
+          path: api-contracts
+          persist-credentials: false
+      - name: Validate caller identity and immutable source
+        id: verify
+        env:
+          NODE_ID: ${{ inputs.node_id }}
+          DECLARED_REPOSITORY: ${{ inputs.repository }}
+          CALLER_REPOSITORY: ${{ github.repository }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "${{ inputs.orchestrator_ref }}" =~ ^[a-f0-9]{40}$ ]]
+          python3 actions-rank/tool/verify_fusion_mesh_node.py \
+            --node-id "$NODE_ID" \
+            --repository "$DECLARED_REPOSITORY" \
+            --caller-repository "$CALLER_REPOSITORY" \
+            --source-commit "$SOURCE_COMMIT" \
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json

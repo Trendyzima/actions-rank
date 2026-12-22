@@ -1,0 +1,79 @@
+name: Nine-repository fusion mesh sweep
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fusion-mesh-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mesh:
+    name: Verify ${{ matrix.node_id }} node
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node_id: main
+            repository: Trendyzima/blogger-and-GitHub-
+          - node_id: flutter
+            repository: Trendyzima/testagram-flutter-client-
+          - node_id: api-contracts
+            repository: Trendyzima/testagram-api
+          - node_id: actions-rank
+            repository: Trendyzima/actions-rank
+          - node_id: federation
+            repository: Trendyzima/federation
+          - node_id: cdn-compat
+            repository: Trendyzima/cdn-
+          - node_id: algorithm
+            repository: Trendyzima/the-algorithm
+          - node_id: community-notes
+            repository: Trendyzima/communitynotes
+          - node_id: video-staging
+            repository: Trendyzima/Testagram-backend-
+    steps:
+      - name: Checkout Actions Rank verifier
+        uses: actions/checkout@v4
+        with:
+          path: actions-rank
+          persist-credentials: false
+      - name: Checkout canonical API event contract
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: 684aa92b93603a61ca7edea8b917c7f1f5e06435
+          path: api-contracts
+          persist-credentials: false
+      - name: Checkout repository node
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: main
+          path: node-source
+          persist-credentials: false
+      - name: Verify node registration and communication graph
+        env:
+          NODE_ID: ${{ matrix.node_id }}
+          REPOSITORY: ${{ matrix.repository }}
+        run: |
+          set -euo pipefail
+          SOURCE_COMMIT="$(git -C node-source rev-parse HEAD)"
+          python3 actions-rank/tool/verify_fusion_mesh_node.py \
+            --node-id "$NODE_ID" \
+            --repository "$REPOSITORY" \
+            --caller-repository "$REPOSITORY" \
+            --source-commit "$SOURCE_COMMIT" \
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json

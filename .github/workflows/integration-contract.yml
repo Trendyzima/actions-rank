@@ -49,6 +49,17 @@ jobs:
           ref: 684aa92b93603a61ca7edea8b917c7f1f5e06435
           path: api-contracts
           persist-credentials: false
+      - name: Test reusable fusion mesh node verifier
+        run: python3 -m unittest tests.test_fusion_mesh_node -v
+      - name: Verify Actions Rank's own registered mesh node
+        run: |
+          python3 tool/verify_fusion_mesh_node.py \
+            --node-id actions-rank \
+            --repository Trendyzima/actions-rank \
+            --caller-repository Trendyzima/actions-rank \
+            --source-commit "$GITHUB_SHA" \
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
       - name: Validate central API catalogue and Main implementation
         working-directory: api-contracts
         env:
