@@ -49,8 +49,10 @@ jobs:
           ref: 684aa92b93603a61ca7edea8b917c7f1f5e06435
           path: api-contracts
           persist-credentials: false
-      - name: Test reusable fusion mesh node verifier
-        run: python3 -m unittest tests.test_fusion_mesh_node -v
+      - name: Test reusable fusion mesh node verifier and untrusted event envelopes
+        run: |
+          python3 -m unittest tests.test_fusion_mesh_node -v
+          python3 -m unittest tests.test_fusion_mesh_event -v
       - name: Verify Actions Rank's own registered mesh node
         run: |
           python3 tool/verify_fusion_mesh_node.py \
