@@ -42,11 +42,24 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p events receipts
-          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=testagram-mesh-events" > event-index.json; then
-            echo "No event ledger exists yet."
+          # Read the branch tree instead of probing a directory that may not
+          # exist yet. A missing mesh/events directory is an empty ledger, not
+          # evidence that reconciliation succeeded.
+          gh api "repos/Trendyzima/actions-rank/git/trees/testagram-mesh-events?recursive=1" > event-tree.json
+          jq -r '.tree[] | select(.type == "blob" and (.path | startswith("mesh/events/")) and (.path | endswith(".json"))) | .path' event-tree.json > event-paths.txt
+          if [[ ! -s event-paths.txt ]]; then
+            echo "::warning::No immutable event records exist on testagram-mesh-events; no receiver acknowledgments have been verified."
+            {
+              echo "## Testagram nine-repository acknowledgment reconciliation"
+              echo
+              echo "**NOT VERIFIED — no event records exist in the immutable ledger.**"
+              echo
+              echo "This run did not verify any receiver. Publish a controlled test event before treating reconciliation as operational."
+              echo
+              echo "Runtime transport remains inactive."
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          jq -r '.[] | select(.type == "file" and (.name | endswith(".json"))) | .path' event-index.json > event-paths.txt
           while IFS= read -r event_path; do
             [[ -n "$event_path" ]] || continue
             event_name="$(basename "$event_path")"
