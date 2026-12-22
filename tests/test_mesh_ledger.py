@@ -1,0 +1,145 @@
+import json
+import tempfile
+import unittest
+import uuid
+from argparse import Namespace
+from pathlib import Path
+
+from tool.mesh_ledger import create_event, make_ack, reconcile, canonical
+
+NODES = [
+    ("main", "Trendyzima/blogger-and-GitHub-"),
+    ("flutter", "Trendyzima/testagram-flutter-client-"),
+    ("api-contracts", "Trendyzima/testagram-api"),
+    ("actions-rank", "Trendyzima/actions-rank"),
+    ("federation", "Trendyzima/federation"),
+    ("cdn-compat", "Trendyzima/cdn-"),
+    ("algorithm", "Trendyzima/the-algorithm"),
+    ("community-notes", "Trendyzima/communitynotes"),
+    ("video-staging", "Trendyzima/Testagram-backend-"),
+]
+
+EVENT_SCHEMA = {
+    "required": ["schema_version", "event_id", "event_type", "producer", "source_commit", "contract_version", "occurred_at", "correlation_id"],
+    "properties": {
+        "producer": {"enum": [n[0] for n in NODES]},
+        "event_type": {"enum": ["repository.changed"]},
+    },
+}
+ACK_REQUIRED = ["schema_version", "event_id", "event_digest", "node_id", "repository", "ack_status", "received_at", "source_commit", "receiver_commit", "verifier_commit", "correlation_id"]
+ACK_SCHEMA = {
+    "required": ACK_REQUIRED,
+    "properties": {
+        "node_id": {"enum": [n[0] for n in NODES]},
+        "repository": {"enum": [n[1] for n in NODES]},
+    },
+}
+REGISTRY = {
+    "status": "ci-control-plane-active-runtime-event-transport-not-implemented",
+    "nodes": [{"id": n, "repository": r} for n, r in NODES],
+}
+
+class MeshLedgerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        for name, value in (("registry.json", REGISTRY), ("schema.json", EVENT_SCHEMA), ("ack-schema.json", ACK_SCHEMA)):
+            (self.root / name).write_text(json.dumps(value))
+        self.event_path = self.root / "event.json"
+        create_event(Namespace(
+            registry=str(self.root / "registry.json"),
+            schema=str(self.root / "schema.json"),
+            source_commit="a" * 40,
+            correlation_id="test-run:123456789012",
+            event_type="repository.changed",
+            output=str(self.event_path),
+            controlled_test=True,
+        ))
+        self.event = json.loads(self.event_path.read_text())
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write_ack(self, node_id, filename=None, digest_event=None):
+        repository = dict(NODES)[node_id]
+        path = self.root / (filename or f"{node_id}.json")
+        make_ack(Namespace(
+            event=str(self.event_path),
+            schema=str(self.root / "schema.json"),
+            ack_schema=str(self.root / "ack-schema.json"),
+            registry=str(self.root / "registry.json"),
+            node_id=node_id,
+            repository=repository,
+            receiver_commit="b" * 40,
+            verifier_commit="c" * 40,
+            output=str(path),
+        ))
+        return path
+
+    def test_inactive_registry_allows_only_explicit_controlled_test(self):
+        args = Namespace(
+            registry=str(self.root / "registry.json"),
+            schema=str(self.root / "schema.json"),
+            source_commit="a" * 40,
+            correlation_id="test-run:123456789012",
+            event_type="repository.changed",
+            output=str(self.root / "blocked.json"),
+            controlled_test=False,
+        )
+        with self.assertRaisesRegex(ValueError, "transport is inactive"):
+            create_event(args)
+
+    def test_event_is_metadata_only_and_uses_uuid(self):
+        self.assertEqual(str(uuid.UUID(self.event["event_id"])), self.event["event_id"])
+        self.assertEqual(self.event["producer"], "actions-rank")
+        self.assertNotIn("token", self.event)
+        self.assertNotIn("secret", self.event)
+
+    def test_nine_independent_receipts_reconcile_to_complete(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        for node_id, _ in NODES:
+            self.write_ack(node_id, str(ack_dir / f"{node_id}.json"))
+        result = reconcile(Namespace(
+            event=str(self.event_path),
+            registry=str(self.root / "registry.json"),
+            ack_schema=str(self.root / "ack-schema.json"),
+            ack_dir=str(ack_dir),
+            output=str(self.root / "result.json"),
+        ))
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["accepted_receivers"], 9)
+        self.assertEqual(result["missing_nodes"], [])
+
+    def test_missing_receipt_is_pending_not_complete(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        for node_id, _ in NODES[:-1]:
+            self.write_ack(node_id, str(ack_dir / f"{node_id}.json"))
+        result = reconcile(Namespace(
+            event=str(self.event_path),
+            registry=str(self.root / "registry.json"),
+            ack_schema=str(self.root / "ack-schema.json"),
+            ack_dir=str(ack_dir),
+            output=str(self.root / "result.json"),
+        ))
+        self.assertEqual(result["status"], "pending")
+        self.assertEqual(result["accepted_receivers"], 8)
+        self.assertEqual(result["missing_nodes"], ["video-staging"])
+
+    def test_duplicate_receiver_receipt_is_a_conflict(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        self.write_ack("main", str(ack_dir / "main-a.json"))
+        self.write_ack("main", str(ack_dir / "main-b.json"))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(
+                event=str(self.event_path),
+                registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"),
+                ack_dir=str(ack_dir),
+                output=str(self.root / "result.json"),
+            ))
+
+if __name__ == "__main__":
+    unittest.main()
