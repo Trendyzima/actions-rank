@@ -69,6 +69,14 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.registry["edges"] = [edge for edge in self.registry["edges"] if edge["from"] != "community-notes" and edge["to"] != "community-notes"]
         self.assertTrue(any("participate" in error for error in self.validate()))
 
+    def test_mesh_must_be_strongly_connected(self):
+        self.registry["edges"] = [
+            {"from": "main", "to": node_id, "channel": "one-way"}
+            for node_id in self.ids if node_id != "main"
+        ]
+        errors = self.validate()
+        self.assertTrue(any("strongly connected" in error for error in errors))
+
     def test_open_event_schema_fails(self):
         self.schema["additionalProperties"] = True
         self.assertTrue(any("closed JSON object" in error for error in self.validate()))
