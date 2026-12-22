@@ -12,37 +12,29 @@ on:
         required: true
         type: string
       orchestrator_ref:
-        description: Immutable full commit SHA of the Actions Rank reusable workflow.
+        description: Immutable full commit SHA of the Actions Rank reusable workflow and verifier.
         required: true
         type: string
       event_payload:
-        description: JSON client_payload for a repository_dispatch event; empty for ordinary CI.
+        description: JSON client_payload for legacy repository_dispatch validation; empty for ordinary CI.
         required: false
         default: '{}'
         type: string
       dispatch_action:
-        description: GitHub repository_dispatch event type; empty for ordinary CI.
+        description: Legacy GitHub repository_dispatch event type; empty for ordinary CI.
         required: false
         default: ''
         type: string
-    outputs:
-      mesh_status:
-        description: pass or fail for the registered node.
-        value: ${{ jobs.verify.outputs.mesh_status }}
-      source_commit:
-        description: Immutable source commit checked for the caller repository.
-        value: ${{ jobs.verify.outputs.source_commit }}
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      mesh_status: ${{ steps.verify.outputs.mesh_status }}
-      source_commit: ${{ steps.verify.outputs.source_commit }}
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Checkout caller repository at the triggering commit
         uses: actions/checkout@v4
@@ -58,15 +50,14 @@ jobs:
           ref: ${{ inputs.orchestrator_ref }}
           path: actions-rank
           persist-credentials: false
-      - name: Checkout canonical API event contract
+      - name: Checkout canonical API event and acknowledgment contracts
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e76bbc3767588999dc5370919613e6a4a7d16874
+          ref: 4335c4600e64b180f029c4090fe5259199a114b1
           path: api-contracts
           persist-credentials: false
       - name: Validate caller identity and immutable source
-        id: verify
         env:
           NODE_ID: ${{ inputs.node_id }}
           DECLARED_REPOSITORY: ${{ inputs.repository }}
@@ -86,3 +77,65 @@ jobs:
             --dispatch-action "$DISPATCH_ACTION" \
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
             --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
+      - name: Poll immutable event ledger and commit repository-local acknowledgments
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_ID: ${{ inputs.node_id }}
+          DECLARED_REPOSITORY: ${{ inputs.repository }}
+          RECEIVER_COMMIT: ${{ github.sha }}
+          VERIFIER_COMMIT: ${{ inputs.orchestrator_ref }}
+        run: |
+          set -euo pipefail
+          mkdir -p event-inbox ack-out
+          if ! gh api "repos/Trendyzima/actions-rank/contents/mesh/events?ref=main" > event-index.json; then
+            echo "Event ledger is not yet present; no events to acknowledge."
+            exit 0
+          fi
+          jq -r '.[] | select(.type == "file" and (.name | endswith(".json"))) | .path' event-index.json > event-paths.txt
+          processed=0
+          while IFS= read -r event_path; do
+            [[ -n "$event_path" ]] || continue
+            event_name="$(basename "$event_path")"
+            event_file="event-inbox/$event_name"
+            gh api "repos/Trendyzima/actions-rank/contents/$event_path?ref=main" --jq '.content' | base64 --decode > "$event_file"
+            event_id="$(jq -r '.event_id' "$event_file")"
+            ack_file="ack-out/$event_id.json"
+            python3 actions-rank/tool/mesh_ledger.py make-ack \
+              --event "$event_file" \
+              --schema api-contracts/contracts/schemas/repository-event-v1.schema.json \
+              --ack-schema api-contracts/contracts/schemas/repository-acknowledgment-v1.schema.json \
+              --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+              --node-id "$NODE_ID" \
+              --repository "$DECLARED_REPOSITORY" \
+              --receiver-commit "$RECEIVER_COMMIT" \
+              --verifier-commit "$VERIFIER_COMMIT" \
+              --output "$ack_file"
+            ack_path=".testagram/mesh/acks/$event_id.json"
+            if gh api "repos/$GITHUB_REPOSITORY/contents/$ack_path?ref=testagram-mesh-acknowledgments" > existing-ack.json 2>/dev/null; then
+              existing="$(jq -r '.content' existing-ack.json | base64 --decode)"
+              old_digest="$(printf '%s' "$existing" | jq -r '.event_digest')"
+              new_digest="$(jq -r '.event_digest' "$ack_file")"
+              old_node="$(printf '%s' "$existing" | jq -r '.node_id')"
+              if [[ "$old_digest" != "$new_digest" || "$old_node" != "$NODE_ID" ]]; then
+                echo "ACK CONFLICT: event_id $event_id already exists with a different digest or receiver identity."
+                exit 1
+              fi
+              echo "Idempotent duplicate: $event_id already acknowledged by $NODE_ID."
+            else
+              encoded="$(base64 --wrap=0 "$ack_file")"
+              jq -n --arg message "mesh: acknowledge event $event_id from $NODE_ID" --arg content "$encoded" --arg branch "testagram-mesh-acknowledgments" '{message:$message,content:$content,branch:$branch}' > ack-request.json
+              gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$ack_path" --input ack-request.json >/dev/null
+              echo "Committed independent acknowledgment for $event_id from $NODE_ID."
+            fi
+            processed=$((processed + 1))
+          done < event-paths.txt
+          {
+            echo "## Testagram mesh ledger poll"
+            echo
+            echo "- Receiver: `$NODE_ID` (`$GITHUB_REPOSITORY`)"
+            echo "- Events inspected: $processed"
+            echo "- Acknowledgment branch: `testagram-mesh-acknowledgments`"
+            echo "- Duplicate policy: same event ID + digest is idempotent; conflicting digest or receiver identity fails closed."
+            echo "- Scope: repository-local Contents write only; no production mutation or cross-repository write authority."
+          } >> "$GITHUB_STEP_SUMMARY"
