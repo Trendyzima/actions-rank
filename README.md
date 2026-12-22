@@ -1,8 +1,10 @@
-# Current binding media policy (v96)
+# Current binding media policy (v97)
 
-> Machine-readable integration contract is version 96.
+> Machine-readable integration contract is version 97.
 
 Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only.
+
+> v97 moves public privacy/terms/Blogger policy bodies into Main-owned versioned D1 documents. GitHub Pages serves only CSP-restricted shells; the Main Worker API is the sole public content source, the HTML viewer sanitizes returned markup, and Pages deployment is gated on all three published documents. The Actions Rank contract validates the D1 migration, viewer, tests and release gates.
 
 > Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v95 and is not an implementation instruction.
 
