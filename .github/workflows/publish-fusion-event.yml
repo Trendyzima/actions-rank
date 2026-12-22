@@ -80,7 +80,7 @@ jobs:
             exit 1
           fi
           encoded="$(base64 --wrap=0 "$path")"
-          jq -n --arg message "mesh: append immutable event $EVENT_ID" --arg content "$encoded" --arg branch "main" '{message:$message,content:$content,branch:$branch}' > ledger-request.json
+          jq -n --arg message "mesh: append immutable event $EVENT_ID" --arg content "$encoded" --arg branch "testagram-mesh-events" '{message:$message,content:$content,branch:$branch}' > ledger-request.json
           gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$path" --input ledger-request.json >/dev/null
           {
             echo "## Immutable Testagram event published"
