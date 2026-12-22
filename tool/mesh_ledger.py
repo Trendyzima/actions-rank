@@ -113,7 +113,7 @@ def reconcile(args):
         "conflicts": conflicts,
         "status": "complete" if len(accepted) == 9 and not conflicts else "pending" if not conflicts else "conflict",
     }
-    Path(args.output).write_text(json.dumps(result, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, sort_keys=True))
     if conflicts:
         raise ValueError("Acknowledgment reconciliation found a conflict.")
