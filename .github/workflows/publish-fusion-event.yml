@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           path="mesh/events/$EVENT_ID.json"
-          if gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" >/dev/null 2>&1; then
+          if gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=testagram-mesh-events" >/dev/null 2>&1; then
             echo "Refusing to overwrite existing immutable event $EVENT_ID."
             exit 1
           fi
