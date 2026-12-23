@@ -109,14 +109,16 @@ jobs:
           VERIFIER_COMMIT: ${{ inputs.orchestrator_ref }}
         run: |
           set -euo pipefail
-          mkdir -p event-inbox ack-out
-          # The central ledger is public. Read it without the caller-scoped
-          # GITHUB_TOKEN; that token is reserved for writes to this repository.
-          curl --fail --silent --show-error \
-            "https://api.github.com/repos/Trendyzima/actions-rank/git/trees/testagram-mesh-events?recursive=1" \
-            -o event-tree.json
-          jq -e '.truncated == false' event-tree.json >/dev/null
-          jq -r '.tree[] | select(.type == "blob" and (.path | startswith("mesh/events/")) and (.path | endswith(".json"))) | .path' event-tree.json > event-paths.txt
+          mkdir -p event-inbox ack-out event-ledger
+          # Fetch the immutable public ledger branch through Git transport.
+          # This avoids unauthenticated GitHub REST API rate limits (which
+          # previously returned HTTP 403 to concurrent repository receivers).
+          git -C event-ledger init
+          git -C event-ledger remote add origin https://github.com/Trendyzima/actions-rank.git
+          git -C event-ledger fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events
+          ledger_ref="$(git -C event-ledger rev-parse FETCH_HEAD)"
+          git -C event-ledger ls-tree -r --name-only "$ledger_ref" -- mesh/events \
+            | awk '/^mesh\/events\/.*\.json$/ { print }' > event-paths.txt
           if [[ ! -s event-paths.txt ]]; then
             echo "::warning::The public immutable event ledger contains no event records; this receiver has not acknowledged an event."
             {
@@ -134,9 +136,7 @@ jobs:
             [[ -n "$event_path" ]] || continue
             event_name="$(basename "$event_path")"
             event_file="event-inbox/$event_name"
-            curl --fail --silent --show-error \
-              "https://raw.githubusercontent.com/Trendyzima/actions-rank/testagram-mesh-events/$event_path" \
-              -o "$event_file"
+            git -C event-ledger show "$ledger_ref:$event_path" > "$event_file"
             event_id="$(jq -r '.event_id' "$event_file")"
             [[ "$event_name" == "$event_id.json" ]] || { echo "Ledger filename does not match event_id."; exit 1; }
             ack_file="ack-out/$event_id.json"
@@ -151,7 +151,7 @@ jobs:
               --verifier-commit "$VERIFIER_COMMIT" \
               --output "$ack_file"
             # Use the caller-scoped token only for this repository's own
-            # acknowledgment branch; never use it to read other repositories.
+            # acknowledgment branch; never use it to write to other repositories.
             export GH_TOKEN="$REPO_WRITE_TOKEN"
             ack_path=".testagram/mesh/acks/$event_id.json"
             if gh api "repos/$GITHUB_REPOSITORY/contents/$ack_path?ref=testagram-mesh-acknowledgments" > existing-ack.json 2>/dev/null; then
