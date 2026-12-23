@@ -44,6 +44,7 @@ ACK_SCHEMA = {
         "node_id": {"enum": [n[0] for n in NODES]},
         "repository": {"enum": [n[1] for n in NODES]},
         "ack_status": {"enum": ["accepted", "rejected"]},
+        "rejection_code": {"enum": ["unknown_event_type", "schema_mismatch", "producer_not_registered", "source_commit_invalid", "event_expired", "digest_mismatch", "duplicate_conflict", "repository_identity_mismatch"]},
         "received_at": {"type": "string", "format": "date-time"},
         "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
         "receiver_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
@@ -180,6 +181,76 @@ class MeshLedgerTests(unittest.TestCase):
                 ack_dir=str(ack_dir),
                 output=str(self.root / "result.json"),
             ))
+
+
+    def test_ack_source_commit_must_match_the_event(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        path = self.write_ack("main", str(ack_dir / "main.json"))
+        ack = json.loads(path.read_text())
+        ack["source_commit"] = "d" * 40
+        path.write_text(json.dumps(ack))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+
+    def test_ack_correlation_id_must_match_the_event(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        path = self.write_ack("main", str(ack_dir / "main.json"))
+        ack = json.loads(path.read_text())
+        ack["correlation_id"] = "other-correlation:123456"
+        path.write_text(json.dumps(ack))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+
+    def test_duplicate_is_detected_even_when_first_receipt_is_invalid(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        first = self.write_ack("main", str(ack_dir / "a-invalid.json"))
+        bad = json.loads(first.read_text())
+        bad["unexpected"] = "invalid-schema-field"
+        first.write_text(json.dumps(bad))
+        self.write_ack("main", str(ack_dir / "z-valid.json"))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+        result = json.loads((self.root / "result.json").read_text())
+        self.assertTrue(any("duplicate receipt for node main" in item for item in result["conflicts"]))
+
+    def test_accepted_receipt_cannot_carry_rejection_code(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        path = self.write_ack("main", str(ack_dir / "main.json"))
+        ack = json.loads(path.read_text())
+        ack["rejection_code"] = "digest_mismatch"
+        path.write_text(json.dumps(ack))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+
+
+    def test_malformed_json_receipt_is_a_conflict_not_a_crash(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        (ack_dir / "broken.json").write_text("{not-json")
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+        result = json.loads((self.root / "result.json").read_text())
+        self.assertTrue(any("unreadable acknowledgment" in item for item in result["conflicts"]))
+
+
+    def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
+        verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
+        self.assertIn('LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"', verifier)
+        self.assertIn("allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF}", verifier)
 
 if __name__ == "__main__":
     unittest.main()

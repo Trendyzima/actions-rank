@@ -94,24 +94,44 @@ def reconcile(args):
     ack_properties = ack_schema.get("properties", {})
     require(ack_schema.get("additionalProperties") is False, "Acknowledgment schema must be closed.")
     accepted = {}
+    seen_nodes = set()
     conflicts = []
     for path in sorted(Path(args.ack_dir).glob("*.json")):
-        ack = load(path)
-        if set(ack) - set(ack_properties):
-            conflicts.append(f"unknown acknowledgment fields in {path.name}")
+        try:
+            ack = load(path)
+        except (OSError, json.JSONDecodeError):
+            conflicts.append(f"unreadable acknowledgment in {path.name}")
+            continue
+        if not isinstance(ack, dict):
+            conflicts.append(f"acknowledgment is not an object in {path.name}")
             continue
         node = ack.get("node_id")
         if node not in expected:
             conflicts.append(f"unknown receiver in {path.name}: {node}")
             continue
-        if node in accepted:
+        # Count every receiver claim before validating the rest of the
+        # receipt. Malformed or schema-invalid duplicates must fail closed.
+        if node in seen_nodes:
             conflicts.append(f"duplicate receipt for node {node}")
+            continue
+        seen_nodes.add(node)
+        if set(ack) - set(ack_properties):
+            conflicts.append(f"unknown acknowledgment fields in {path.name}")
             continue
         if ack.get("event_id") != event.get("event_id") or ack.get("event_digest") != digest:
             conflicts.append(f"event ID or digest mismatch for node {node}")
             continue
         if ack.get("repository") != expected[node] or ack.get("ack_status") != "accepted":
             conflicts.append(f"repository identity or acknowledgment status invalid for node {node}")
+            continue
+        if ack.get("source_commit") != event.get("source_commit"):
+            conflicts.append(f"source commit mismatch for node {node}")
+            continue
+        if ack.get("correlation_id") != event.get("correlation_id"):
+            conflicts.append(f"correlation ID mismatch for node {node}")
+            continue
+        if "rejection_code" in ack:
+            conflicts.append(f"accepted receipt carries a rejection code for node {node}")
             continue
         if not set(ack_schema["required"]) <= set(ack):
             conflicts.append(f"receipt schema incomplete for node {node}")
