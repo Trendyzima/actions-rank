@@ -362,7 +362,7 @@ class MeshLedgerTests(unittest.TestCase):
             ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
             ack_dir.mkdir(parents=True)
             if node_id == "main":
-                (ack_dir / (self.event["event_id"] + ".json")).write_bytes(b"\\xff\\xfe")
+                (ack_dir / (self.event["event_id"] + ".json")).write_bytes(b"\xff\xfe")
             else:
                 self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
         summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
