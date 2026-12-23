@@ -5,7 +5,7 @@ import uuid
 from argparse import Namespace
 from pathlib import Path
 
-from tool.mesh_ledger import create_event, make_ack, reconcile, canonical
+from tool.mesh_ledger import create_event, make_ack, reconcile, reconcile_all, canonical
 
 NODES = [
     ("main", "Trendyzima/blogger-and-GitHub-"),
@@ -277,7 +277,6 @@ class MeshLedgerTests(unittest.TestCase):
 
 
     def test_central_reconciler_collects_nine_receipts_for_the_same_event(self):
-        from tool.reconcile_mesh_acknowledgments import reconcile_all
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
@@ -293,7 +292,6 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertEqual(summary["events"][0]["accepted_receivers"], 9)
 
     def test_central_reconciler_keeps_missing_receipts_pending(self):
-        from tool.reconcile_mesh_acknowledgments import reconcile_all
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
@@ -308,7 +306,6 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertEqual(summary["events"][0]["missing_nodes"], ["video-staging"])
 
     def test_central_reconciler_detects_duplicate_receipts_from_one_repository(self):
-        from tool.reconcile_mesh_acknowledgments import reconcile_all
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
@@ -325,7 +322,6 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertTrue(any("duplicate receipt for node main" in item for item in summary["events"][0]["conflicts"]))
 
     def test_central_reconciler_marks_unavailable_repository_unverified(self):
-        from tool.reconcile_mesh_acknowledgments import reconcile_all
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
@@ -342,17 +338,20 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertEqual(summary["events"][0]["repository_fetch_failures"][0]["node_id"], "video-staging")
 
     def test_reconciliation_workflow_is_read_only_and_runs_after_receiver_polls(self):
-        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reconcile-mesh-acknowledgments.yml").read_text()
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reconcile-fusion-acks.yml").read_text()
         self.assertIn('cron: "7,22,37,52 * * * *"', workflow)
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertIn("Fail on conflicting acknowledgments", workflow)
+        self.assertIn("git fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events", workflow)
+        self.assertIn("git fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-acknowledgments", workflow)
+        self.assertNotIn("raw.githubusercontent.com", workflow)
+        self.assertNotIn("api.github.com/repos/Trendyzima/actions-rank/git/trees", workflow)
         for node_id, repository in NODES:
             self.assertIn(f"{node_id}|{repository}", workflow)
 
 
     def test_central_reconciler_marks_invalid_utf8_ack_as_conflict(self):
-        from tool.reconcile_mesh_acknowledgments import reconcile_all
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
