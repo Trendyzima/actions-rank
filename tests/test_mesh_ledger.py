@@ -252,5 +252,28 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn('LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"', verifier)
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF}", verifier)
 
+
+    def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        (ack_dir / "bad-node.json").write_text(json.dumps({"node_id": []}))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+        result = json.loads((self.root / "result.json").read_text())
+        self.assertTrue(any("unknown receiver" in item for item in result["conflicts"]))
+
+    def test_non_object_receipt_is_a_conflict_not_a_crash(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        (ack_dir / "array.json").write_text(json.dumps(["not", "an", "ack"]))
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+        result = json.loads((self.root / "result.json").read_text())
+        self.assertTrue(any("not an object" in item for item in result["conflicts"]))
+
 if __name__ == "__main__":
     unittest.main()
