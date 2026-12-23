@@ -1,6 +1,13 @@
-> **Binding policy — contract v97:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v98:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
-> **Machine-readable contract version: 97**
+> **Machine-readable contract version: 98**
+
+## Version 98 — Current nine-repository mesh contract and runtime boundary
+
+- The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
+- The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
+- Only explicitly marked controlled test events may be created while runtime transport remains inactive. Normal production publication must fail closed.
+- Nine repository acknowledgments must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
 
 ## Version 97 — Dynamic Main-owned public policy documents
 
