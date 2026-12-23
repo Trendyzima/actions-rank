@@ -177,7 +177,7 @@ def read_fetch_failures(path):
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        node, separator, detail = line.partition("\\t")
+        node, separator, detail = line.partition("\t")
         if separator and node:
             failures[node] = detail or "acknowledgment branch could not be fetched"
     return failures
