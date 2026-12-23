@@ -183,8 +183,21 @@ def read_fetch_failures(path):
     return failures
 
 
-def reconcile_all(args):
-    """Read-only reconciliation across every event and all nine local receipt branches."""
+def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=None, output_dir=None,
+                  fetch_failures=None, event_id=None):
+    """Read-only reconciliation across every event and all nine local receipt branches.
+
+    Accept either the CLI Namespace or explicit paths so the same implementation
+    is directly testable without invoking a subprocess.
+    """
+    if isinstance(events_dir, argparse.Namespace):
+        args = events_dir
+    else:
+        args = argparse.Namespace(
+            events_dir=events_dir, ack_sources_dir=ack_sources_dir,
+            registry=registry, ack_schema=ack_schema, output_dir=output_dir,
+            fetch_failures=fetch_failures, event_id=event_id,
+        )
     registry = load(args.registry)
     nodes = registry.get("nodes", [])
     expected = {node["id"]: node["repository"] for node in nodes}
