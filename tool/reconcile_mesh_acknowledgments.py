@@ -167,16 +167,19 @@ def reconcile_all(
             "",
             f"**Overall status:** {overall}",
             "",
-            "| Event ID | Accepted | Expected | Missing | Conflicts | Fetch failures | Status |",
-            "|---|---:|---:|---:|---:|---:|---|",
+            "| Event ID | Accepted | Expected | Missing nodes | Conflicts | Fetch failures | Status |",
+            "|---|---:|---:|---|---|---:|---|",
         ]
         for report in event_reports:
+            missing = ", ".join(report.get("missing_nodes", [])) or "—"
+            conflicts = "; ".join(report.get("conflicts", [])) or "—"
             lines.append(
                 f"| {report['event_id']} | {report.get('accepted_receivers', 0)} | "
-                f"{report.get('expected_receivers', 9)} | {len(report.get('missing_nodes', []))} | "
-                f"{len(report.get('conflicts', []))} | {len(report.get('repository_fetch_failures', []))} | {report['status']} |"
+                f"{report.get('expected_receivers', 9)} | {missing} | {conflicts} | "
+                f"{len(report.get('repository_fetch_failures', []))} | {report['status']} |"
             )
-        step_summary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        with step_summary.open("a", encoding="utf-8") as stream:
+            stream.write("\n".join(lines) + "\n")
     return summary
 
 
