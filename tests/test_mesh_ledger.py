@@ -275,5 +275,78 @@ class MeshLedgerTests(unittest.TestCase):
         result = json.loads((self.root / "result.json").read_text())
         self.assertTrue(any("not an object" in item for item in result["conflicts"]))
 
+
+    def test_central_reconciler_collects_nine_receipts_for_the_same_event(self):
+        from tool.reconcile_mesh_acknowledgments import reconcile_all
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        event_path = events / (self.event["event_id"] + ".json")
+        event_path.write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "complete")
+        self.assertEqual(summary["events"][0]["accepted_receivers"], 9)
+
+    def test_central_reconciler_keeps_missing_receipts_pending(self):
+        from tool.reconcile_mesh_acknowledgments import reconcile_all
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES[:-1]:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "pending")
+        self.assertEqual(summary["events"][0]["missing_nodes"], ["video-staging"])
+
+    def test_central_reconciler_detects_duplicate_receipts_from_one_repository(self):
+        from tool.reconcile_mesh_acknowledgments import reconcile_all
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        main_ack_dir = sources / "main" / ".testagram" / "mesh" / "acks"
+        self.write_ack("main", str(main_ack_dir / "duplicate.json"))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "conflict")
+        self.assertTrue(any("duplicate receipt for node main" in item for item in summary["events"][0]["conflicts"]))
+
+    def test_central_reconciler_marks_unavailable_repository_unverified(self):
+        from tool.reconcile_mesh_acknowledgments import reconcile_all
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        failures = self.root / "fetch-failures.tsv"
+        failures.write_text("video-staging\tcould not fetch acknowledgment branch\n")
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output, failures)
+        self.assertEqual(summary["status"], "unverified")
+        self.assertEqual(summary["events"][0]["repository_fetch_failures"][0]["node_id"], "video-staging")
+
+    def test_reconciliation_workflow_is_read_only_and_runs_after_receiver_polls(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reconcile-mesh-acknowledgments.yml").read_text()
+        self.assertIn('cron: "7,22,37,52 * * * *"', workflow)
+        self.assertIn("permissions:\n  contents: read", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertIn("Fail on conflicting acknowledgments", workflow)
+
 if __name__ == "__main__":
     unittest.main()
