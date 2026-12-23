@@ -350,5 +350,24 @@ class MeshLedgerTests(unittest.TestCase):
         for node_id, repository in NODES:
             self.assertIn(f"{node_id}|{repository}", workflow)
 
+
+    def test_central_reconciler_marks_invalid_utf8_ack_as_conflict(self):
+        from tool.reconcile_mesh_acknowledgments import reconcile_all
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            if node_id == "main":
+                (ack_dir / (self.event["event_id"] + ".json")).write_bytes(b"\\xff\\xfe")
+            else:
+                self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "conflict")
+        self.assertTrue(any("unreadable acknowledgment" in item for item in summary["events"][0]["conflicts"]))
+
 if __name__ == "__main__":
     unittest.main()
