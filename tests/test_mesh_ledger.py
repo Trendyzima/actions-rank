@@ -5,7 +5,7 @@ import uuid
 from argparse import Namespace
 from pathlib import Path
 
-from tool.mesh_ledger import create_event, make_ack, reconcile, canonical
+from tool.mesh_ledger import create_event, make_ack, reconcile, reconcile_all, canonical
 
 NODES = [
     ("main", "Trendyzima/blogger-and-GitHub-"),
@@ -274,6 +274,100 @@ class MeshLedgerTests(unittest.TestCase):
                 output=str(self.root / "result.json")))
         result = json.loads((self.root / "result.json").read_text())
         self.assertTrue(any("not an object" in item for item in result["conflicts"]))
+
+
+    def test_central_reconciler_collects_nine_receipts_for_the_same_event(self):
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        event_path = events / (self.event["event_id"] + ".json")
+        event_path.write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "complete")
+        self.assertEqual(summary["events"][0]["accepted_receivers"], 9)
+
+    def test_central_reconciler_keeps_missing_receipts_pending(self):
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES[:-1]:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "pending")
+        self.assertEqual(summary["events"][0]["missing_nodes"], ["video-staging"])
+
+    def test_central_reconciler_detects_duplicate_receipts_from_one_repository(self):
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        main_ack_dir = sources / "main" / ".testagram" / "mesh" / "acks"
+        self.write_ack("main", str(main_ack_dir / "duplicate.json"))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "conflict")
+        self.assertTrue(any("duplicate receipt for node main" in item for item in summary["events"][0]["conflicts"]))
+
+    def test_central_reconciler_marks_unavailable_repository_unverified(self):
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        failures = self.root / "fetch-failures.tsv"
+        failures.write_text("video-staging\tcould not fetch acknowledgment branch\n")
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output, failures)
+        self.assertEqual(summary["status"], "unverified")
+        self.assertEqual(summary["events"][0]["repository_fetch_failures"][0]["node_id"], "video-staging")
+
+    def test_reconciliation_workflow_is_read_only_and_runs_after_receiver_polls(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reconcile-fusion-acks.yml").read_text()
+        self.assertIn('cron: "7,22,37,52 * * * *"', workflow)
+        self.assertIn("permissions:\n  contents: read", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertIn("Fail on conflicting acknowledgments", workflow)
+        self.assertIn('result["status"] in ("conflict", "unverified")', workflow)
+        self.assertIn("fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events", workflow)
+        self.assertIn("fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-acknowledgments", workflow)
+        self.assertNotIn("raw.githubusercontent.com", workflow)
+        self.assertNotIn("api.github.com/repos/Trendyzima/actions-rank/git/trees", workflow)
+        for node_id, repository in NODES:
+            self.assertIn(f"{node_id}|{repository}", workflow)
+
+
+    def test_central_reconciler_marks_invalid_utf8_ack_as_conflict(self):
+        events = self.root / "events"
+        sources = self.root / "ack-sources"
+        output = self.root / "reconciliation"
+        events.mkdir()
+        (events / (self.event["event_id"] + ".json")).write_text(json.dumps(self.event))
+        for node_id, _ in NODES:
+            ack_dir = sources / node_id / ".testagram" / "mesh" / "acks"
+            ack_dir.mkdir(parents=True)
+            if node_id == "main":
+                (ack_dir / (self.event["event_id"] + ".json")).write_bytes(b"\xff\xfe")
+            else:
+                self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
+        summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
+        self.assertEqual(summary["status"], "conflict")
+        self.assertTrue(any("unreadable acknowledgment" in item for item in summary["events"][0]["conflicts"]))
 
 if __name__ == "__main__":
     unittest.main()

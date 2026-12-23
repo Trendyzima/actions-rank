@@ -20,7 +20,7 @@ concurrency:
 jobs:
   reconcile:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout immutable API contracts
         uses: actions/checkout@v4
@@ -29,79 +29,102 @@ jobs:
           ref: 4335c4600e64b180f029c4090fe5259199a114b1
           path: api-contracts
           persist-credentials: false
+
       - name: Checkout Actions Rank reconciliation tooling
         uses: actions/checkout@v4
         with:
           ref: main
           path: actions-rank
           persist-credentials: false
-      - name: Fetch ledger events and independently committed receiver receipts
+
+      - name: Fetch immutable event ledger through Git transport
+        env:
+          EVENT_FILTER: ${{ inputs.event_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p event-ledger events
+          git -C event-ledger init
+          git -C event-ledger remote add origin https://github.com/Trendyzima/actions-rank.git
+          git -C event-ledger fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events
+          ledger_ref="$(git -C event-ledger rev-parse FETCH_HEAD)"
+          git -C event-ledger ls-tree -r --name-only "$ledger_ref" -- mesh/events > event-paths.txt
+          while IFS= read -r event_path; do
+            [[ "$event_path" == mesh/events/*.json ]] || continue
+            filename="$(basename "$event_path")"
+            event_id="${filename%.json}"
+            if [[ -n "$EVENT_FILTER" && "$EVENT_FILTER" != "$event_id" ]]; then continue; fi
+            git -C event-ledger show "$ledger_ref:$event_path" > "events/$filename"
+          done < event-paths.txt
+
+      - name: Fetch all nine repository-local acknowledgment branches through Git transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ack-sources
+          : > ack-fetch-failures.tsv
+          while IFS='|' read -r node_id repository; do
+            source="ack-sources/$node_id"
+            mkdir -p "$source"
+            git -C "$source" init
+            git -C "$source" remote add origin "https://github.com/$repository.git"
+            if ! git -C "$source" fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-acknowledgments; then
+              printf '%s\t%s\n' "$node_id" "could not fetch $repository acknowledgment branch" >> ack-fetch-failures.tsv
+              continue
+            fi
+            ack_ref="$(git -C "$source" rev-parse FETCH_HEAD)"
+            git -C "$source" ls-tree -r --name-only "$ack_ref" -- .testagram/mesh/acks > "$source/ack-paths.txt"
+            while IFS= read -r ack_path; do
+              [[ "$ack_path" == .testagram/mesh/acks/*.json ]] || continue
+              destination="$source/$ack_path"
+              mkdir -p "$(dirname "$destination")"
+              git -C "$source" show "$ack_ref:$ack_path" > "$destination"
+            done < "$source/ack-paths.txt"
+          done <<'REPOSITORIES'
+          main|Trendyzima/blogger-and-GitHub-
+          flutter|Trendyzima/testagram-flutter-client-
+          api-contracts|Trendyzima/testagram-api
+          actions-rank|Trendyzima/actions-rank
+          federation|Trendyzima/federation
+          cdn-compat|Trendyzima/cdn-
+          algorithm|Trendyzima/the-algorithm
+          community-notes|Trendyzima/communitynotes
+          video-staging|Trendyzima/Testagram-backend-
+          REPOSITORIES
+
+      - name: Reconcile every matching event against all nine receipt branches
         env:
           EVENT_FILTER: ${{ inputs.event_id }}
         run: |
-          set -euo pipefail
-          mkdir -p events receipts
-          # All cross-repository reads use public immutable branches without
-          # the Actions Rank repository-scoped GITHUB_TOKEN.
-          curl --fail --silent --show-error \
-            "https://api.github.com/repos/Trendyzima/actions-rank/git/trees/testagram-mesh-events?recursive=1" \
-            -o event-tree.json
-          jq -e '.truncated == false' event-tree.json >/dev/null
-          jq -r '.tree[] | select(.type == "blob" and (.path | startswith("mesh/events/")) and (.path | endswith(".json"))) | .path' event-tree.json > event-paths.txt
-          if [[ ! -s event-paths.txt ]]; then
-            echo "::warning::No immutable event records exist on testagram-mesh-events; no receiver acknowledgments have been verified."
-            {
-              echo "## Testagram nine-repository acknowledgment reconciliation"
-              echo
-              echo "**NOT VERIFIED — no event records exist in the immutable ledger.**"
-              echo
-              echo "This run did not verify any receiver. Publish a controlled test event before treating reconciliation as operational."
-              echo
-              echo "Runtime transport remains inactive."
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          while IFS= read -r event_path; do
-            [[ -n "$event_path" ]] || continue
-            event_name="$(basename "$event_path")"
-            event_file="events/$event_name"
-            curl --fail --silent --show-error \
-              "https://raw.githubusercontent.com/Trendyzima/actions-rank/testagram-mesh-events/$event_path" \
-              -o "$event_file"
-            event_id="$(jq -r '.event_id' "$event_file")"
-            [[ "$event_name" == "$event_id.json" ]] || { echo "Ledger filename does not match event_id."; exit 1; }
-            if [[ -n "$EVENT_FILTER" && "$EVENT_FILTER" != "$event_id" ]]; then continue; fi
-            ack_dir="receipts/$event_id"
-            mkdir -p "$ack_dir"
-            while IFS= read -r node; do
-              node_id="$(jq -r '.id' <<<"$node")"
-              repository="$(jq -r '.repository' <<<"$node")"
-              ack_path=".testagram/mesh/acks/$event_id.json"
-              receipt_url="https://raw.githubusercontent.com/$repository/testagram-mesh-acknowledgments/$ack_path"
-              receipt_status="$(curl --silent --show-error --output "$ack_dir/$node_id.json" --write-out '%{http_code}' "$receipt_url")"
-              case "$receipt_status" in
-                200) ;;
-                404) rm -f "$ack_dir/$node_id.json" ;;
-                *) echo "Unable to read public receipt for $node_id (HTTP $receipt_status)."; exit 1 ;;
-              esac
-            done < <(jq -c '.nodes[]' api-contracts/contracts/registry/repository-fusion-mesh-v1.json)
-            python3 actions-rank/tool/mesh_ledger.py reconcile \
-              --event "$event_file" \
-              --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
-              --ack-schema api-contracts/contracts/schemas/repository-acknowledgment-v1.schema.json \
-              --ack-dir "$ack_dir" \
-              --output "$ack_dir/reconciliation.json" | tee -a reconciliation-results.jsonl
-          done < event-paths.txt
-          {
-            echo "## Testagram nine-repository acknowledgment reconciliation"
-            echo
-            if [[ -s reconciliation-results.jsonl ]]; then
-              while IFS= read -r result; do
-                echo "- Event `$(jq -r '.event_id' <<<"$result")`: **$(jq -r '.status' <<<"$result")** — $(jq -r '.accepted_receivers' <<<"$result")/9 accepted; missing: $(jq -r '.missing_nodes | join(", ")' <<<"$result")"
-              done < reconciliation-results.jsonl
-            else
-              echo "No matching ledger events were found."
-            fi
-            echo
-            echo "A pending event is not a successful fusion event. Only nine distinct accepted receipts with identical event ID and digest count as complete."
-          } >> "$GITHUB_STEP_SUMMARY"
+          python3 actions-rank/tool/mesh_ledger.py reconcile-all \
+            --events-dir events \
+            --ack-sources-dir ack-sources \
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+            --ack-schema api-contracts/contracts/schemas/repository-acknowledgment-v1.schema.json \
+            --fetch-failures ack-fetch-failures.tsv \
+            --output-dir mesh-reconciliation \
+            --event-id "$EVENT_FILTER"
+
+      - name: Upload machine-readable reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testagram-mesh-ack-reconciliation-${{ github.run_id }}
+          path: mesh-reconciliation/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Fail on conflicting acknowledgments
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("mesh-reconciliation/summary.json")
+          if not report.exists():
+              raise SystemExit("No reconciliation report was produced.")
+          result = json.loads(report.read_text())
+          if result["status"] in ("conflict", "unverified"):
+              raise SystemExit("Conflicting acknowledgments or unreadable repository receipts were found; inspect the uploaded reconciliation artifact.")
+          print("Reconciliation status: " + result["status"])
+          PY
