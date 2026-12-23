@@ -99,7 +99,7 @@ def reconcile(args):
     for path in sorted(Path(args.ack_dir).glob("*.json")):
         try:
             ack = load(path)
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             conflicts.append(f"unreadable acknowledgment in {path.name}")
             continue
         if not isinstance(ack, dict):
