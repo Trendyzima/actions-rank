@@ -1,0 +1,118 @@
+name: Reconcile nine-repository mesh acknowledgments
+
+on:
+  # Receiver polls run at minutes 0, 15, 30 and 45. Reconcile seven minutes later.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testagram-mesh-ack-reconciliation
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Actions Rank reconciliation tooling
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout immutable acknowledgment schema and nine-node registry
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: 4335c4600e64b180f029c4090fe5259199a114b1
+          path: api-contracts
+          persist-credentials: false
+
+      - name: Fetch immutable event ledger through Git transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p event-ledger events
+          git -C event-ledger init
+          git -C event-ledger remote add origin https://github.com/Trendyzima/actions-rank.git
+          git -C event-ledger fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events
+          ledger_ref="$(git -C event-ledger rev-parse FETCH_HEAD)"
+          git -C event-ledger ls-tree -r --name-only "$ledger_ref" -- mesh/events > event-paths.txt
+          while IFS= read -r event_path; do
+            [[ "$event_path" == mesh/events/*.json ]] || continue
+            filename="$(basename "$event_path")"
+            git -C event-ledger show "$ledger_ref:$event_path" > "events/$filename"
+          done < event-paths.txt
+          test -d events
+
+      - name: Fetch all nine repository-local acknowledgment branches through Git transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ack-sources
+          : > ack-fetch-failures.tsv
+          while IFS='|' read -r node_id repository; do
+            source="ack-sources/$node_id"
+            mkdir -p "$source"
+            git -C "$source" init
+            git -C "$source" remote add origin "https://github.com/$repository.git"
+            if ! git -C "$source" fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-acknowledgments; then
+              printf '%s\t%s\n' "$node_id" "could not fetch $repository acknowledgment branch" >> ack-fetch-failures.tsv
+              continue
+            fi
+            ack_ref="$(git -C "$source" rev-parse FETCH_HEAD)"
+            git -C "$source" ls-tree -r --name-only "$ack_ref" -- .testagram/mesh/acks > "$source/ack-paths.txt"
+            while IFS= read -r ack_path; do
+              [[ "$ack_path" == .testagram/mesh/acks/*.json ]] || continue
+              destination="$source/$ack_path"
+              mkdir -p "$(dirname "$destination")"
+              git -C "$source" show "$ack_ref:$ack_path" > "$destination"
+            done < "$source/ack-paths.txt"
+          done <<'REPOSITORIES'
+          main|Trendyzima/blogger-and-GitHub-
+          flutter|Trendyzima/testagram-flutter-client-
+          api-contracts|Trendyzima/testagram-api
+          actions-rank|Trendyzima/actions-rank
+          federation|Trendyzima/federation
+          cdn-compat|Trendyzima/cdn-
+          algorithm|Trendyzima/the-algorithm
+          community-notes|Trendyzima/communitynotes
+          video-staging|Trendyzima/Testagram-backend-
+          REPOSITORIES
+
+      - name: Reconcile each event against every repository receipt
+        run: |
+          python3 tool/reconcile_mesh_acknowledgments.py \
+            --events-dir events \
+            --ack-sources-dir ack-sources \
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+            --ack-schema api-contracts/contracts/schemas/repository-acknowledgment-v1.schema.json \
+            --fetch-failures ack-fetch-failures.tsv \
+            --output-dir mesh-reconciliation
+
+      - name: Upload machine-readable reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testagram-mesh-ack-reconciliation-${{ github.run_id }}
+          path: mesh-reconciliation/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Fail on conflicting acknowledgments
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("mesh-reconciliation/summary.json")
+          if not report.exists():
+              raise SystemExit("No reconciliation report was produced.")
+          result = json.loads(report.read_text())
+          if result["status"] == "conflict":
+              raise SystemExit("Conflicting acknowledgments were found; inspect the uploaded reconciliation artifact.")
+          print("Reconciliation status: " + result["status"])
+          PY
