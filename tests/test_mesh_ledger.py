@@ -246,5 +246,11 @@ class MeshLedgerTests(unittest.TestCase):
         result = json.loads((self.root / "result.json").read_text())
         self.assertTrue(any("unreadable acknowledgment" in item for item in result["conflicts"]))
 
+
+    def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
+        verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
+        self.assertIn('LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"', verifier)
+        self.assertIn("allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF}", verifier)
+
 if __name__ == "__main__":
     unittest.main()
