@@ -94,6 +94,7 @@ def reconcile(args):
     ack_properties = ack_schema.get("properties", {})
     require(ack_schema.get("additionalProperties") is False, "Acknowledgment schema must be closed.")
     accepted = {}
+    seen_nodes = set()
     conflicts = []
     for path in sorted(Path(args.ack_dir).glob("*.json")):
         ack = load(path)
@@ -104,14 +105,26 @@ def reconcile(args):
         if node not in expected:
             conflicts.append(f"unknown receiver in {path.name}: {node}")
             continue
-        if node in accepted:
+        # Count every receipt claim before validating it. A malformed first
+        # receipt must not hide a second, potentially conflicting receipt.
+        if node in seen_nodes:
             conflicts.append(f"duplicate receipt for node {node}")
             continue
+        seen_nodes.add(node)
         if ack.get("event_id") != event.get("event_id") or ack.get("event_digest") != digest:
             conflicts.append(f"event ID or digest mismatch for node {node}")
             continue
         if ack.get("repository") != expected[node] or ack.get("ack_status") != "accepted":
             conflicts.append(f"repository identity or acknowledgment status invalid for node {node}")
+            continue
+        if ack.get("source_commit") != event.get("source_commit"):
+            conflicts.append(f"source commit mismatch for node {node}")
+            continue
+        if ack.get("correlation_id") != event.get("correlation_id"):
+            conflicts.append(f"correlation ID mismatch for node {node}")
+            continue
+        if "rejection_code" in ack:
+            conflicts.append(f"accepted receipt carries a rejection code for node {node}")
             continue
         if not set(ack_schema["required"]) <= set(ack):
             conflicts.append(f"receipt schema incomplete for node {node}")
