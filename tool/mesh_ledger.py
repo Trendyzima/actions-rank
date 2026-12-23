@@ -245,7 +245,7 @@ def reconcile_all(args):
 
         report_path = output_dir / f"{event_id}.json"
         try:
-            reconcile(Namespace(
+            reconcile(argparse.Namespace(
                 event=str(event_path), registry=args.registry, ack_schema=args.ack_schema,
                 ack_dir=str(ack_dir), output=str(report_path),
             ))
