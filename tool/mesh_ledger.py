@@ -106,7 +106,7 @@ def reconcile(args):
             conflicts.append(f"acknowledgment is not an object in {path.name}")
             continue
         node = ack.get("node_id")
-        if node not in expected:
+        if not isinstance(node, str) or node not in expected:
             conflicts.append(f"unknown receiver in {path.name}: {node}")
             continue
         # Count every receiver claim before validating the rest of the
