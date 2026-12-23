@@ -1,0 +1,10 @@
+{
+  "contract_version": "v1",
+  "correlation_id": "mesh-rollout-20261223-controlled-01",
+  "event_id": "f3b9c1a4-7e26-4d85-9a31-6c0e2f8b4d57",
+  "event_type": "compatibility.requested",
+  "occurred_at": "2026-12-23T08:49:35Z",
+  "producer": "actions-rank",
+  "schema_version": 1,
+  "source_commit": "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"
+}
