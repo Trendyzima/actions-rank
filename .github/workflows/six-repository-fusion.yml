@@ -27,56 +27,56 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: d50459a4f09a047fb527fc973e3303b2d581bd8c
+          ref: 9f7ca7d6d60908dace9fa4c6912eb9bbd1b1e8a6
           path: repos/main
           persist-credentials: false
       - name: Checkout native Flutter client
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-flutter-client-
-          ref: 809f849677dfd3ab1b12629a591a909512b714d7
+          ref: 8c959bd132d7e703d236a9ff80bd8ef736a84171
           path: repos/flutter
           persist-credentials: false
       - name: Checkout canonical API contracts
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: b753001204cb0da34037c3fdaac3e119c0f99406
+          ref: 7b4619505a28c8537439b92bc13c0e9e18db13fa
           path: repos/api
           persist-credentials: false
       - name: Checkout ActivityPub protocol library
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: cf3b0aa45e76e7feefd0678c0edbd3608bf6358a
+          ref: 7f99db196885226408d0a51bdb907436b6f9fda2
           path: repos/federation
           persist-credentials: false
       - name: Checkout media compatibility suite
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/cdn-
-          ref: b9f52d75f03fc6e912cc427226a77c1b11064008
+          ref: 370d00c494157b9a55d77db34e47b30be2d668dd
           path: repos/cdn
           persist-credentials: false
       - name: Checkout ranking research components
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/the-algorithm
-          ref: 6de24e01cb3d8aea7b3be90b0cc364d89c3c51ad
+          ref: 18efc91fa1cdf24721e497c7cb8932f9efe156e7
           path: repos/algorithm
           persist-credentials: false
       - name: Checkout Community Notes research
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/communitynotes
-          ref: f5eb2afa20a9d88a40a3cb21133dfa1b3f9ed42f
+          ref: 43e562a84307879f4e00941df59ce0c0ffbb0d76
           path: repos/communitynotes
           persist-credentials: false
       - name: Checkout bounded video-feed ingestion worker
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 31cf14628733d6d03d6a7b97ae88f9c12eac9653
+          ref: 6b6297cdea43f835ba3ce8cb96c6e8aee2d2d59a
           path: repos/video-worker
           persist-credentials: false
 
@@ -84,14 +84,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "d50459a4f09a047fb527fc973e3303b2d581bd8c"
-          test "$(git -C repos/flutter rev-parse HEAD)" = "809f849677dfd3ab1b12629a591a909512b714d7"
-          test "$(git -C repos/api rev-parse HEAD)" = "b753001204cb0da34037c3fdaac3e119c0f99406"
-          test "$(git -C repos/federation rev-parse HEAD)" = "cf3b0aa45e76e7feefd0678c0edbd3608bf6358a"
-          test "$(git -C repos/cdn rev-parse HEAD)" = "b9f52d75f03fc6e912cc427226a77c1b11064008"
-          test "$(git -C repos/algorithm rev-parse HEAD)" = "6de24e01cb3d8aea7b3be90b0cc364d89c3c51ad"
-          test "$(git -C repos/communitynotes rev-parse HEAD)" = "f5eb2afa20a9d88a40a3cb21133dfa1b3f9ed42f"
-          test "$(git -C repos/video-worker rev-parse HEAD)" = "31cf14628733d6d03d6a7b97ae88f9c12eac9653"
+          test "$(git -C repos/main rev-parse HEAD)" = "9f7ca7d6d60908dace9fa4c6912eb9bbd1b1e8a6"
+          test "$(git -C repos/flutter rev-parse HEAD)" = "8c959bd132d7e703d236a9ff80bd8ef736a84171"
+          test "$(git -C repos/api rev-parse HEAD)" = "7b4619505a28c8537439b92bc13c0e9e18db13fa"
+          test "$(git -C repos/federation rev-parse HEAD)" = "7f99db196885226408d0a51bdb907436b6f9fda2"
+          test "$(git -C repos/cdn rev-parse HEAD)" = "370d00c494157b9a55d77db34e47b30be2d668dd"
+          test "$(git -C repos/algorithm rev-parse HEAD)" = "18efc91fa1cdf24721e497c7cb8932f9efe156e7"
+          test "$(git -C repos/communitynotes rev-parse HEAD)" = "43e562a84307879f4e00941df59ce0c0ffbb0d76"
+          test "$(git -C repos/video-worker rev-parse HEAD)" = "6b6297cdea43f835ba3ce8cb96c6e8aee2d2d59a"
           for path in main flutter api federation cdn algorithm communitynotes; do
             test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
           done
