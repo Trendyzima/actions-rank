@@ -347,6 +347,8 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertIn("Fail on conflicting acknowledgments", workflow)
+        for node_id, repository in NODES:
+            self.assertIn(f"{node_id}|{repository}", workflow)
 
 if __name__ == "__main__":
     unittest.main()
