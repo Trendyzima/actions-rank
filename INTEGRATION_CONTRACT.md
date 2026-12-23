@@ -1,4 +1,4 @@
-> **Binding policy — contract v97:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v98:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
 > **Machine-readable contract version: 97**
 
