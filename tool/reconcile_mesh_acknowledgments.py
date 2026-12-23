@@ -62,7 +62,7 @@ def reconcile_all(
     for event_path in sorted(events_dir.glob("*.json")):
         try:
             event = read_json(event_path)
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             report = _event_error_report(event_path, expected, "event ledger record is unreadable")
             report_path = output_dir / f"{event_path.stem}.json"
             report_path.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
@@ -89,7 +89,7 @@ def reconcile_all(
                     try:
                         candidate = read_json(ack_path)
                         include = isinstance(candidate, dict) and candidate.get("event_id") == event_id
-                    except (OSError, json.JSONDecodeError):
+                    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                         include = False
                 if include:
                     relative = ack_path.relative_to(source_dir).as_posix().replace("/", "__")
