@@ -44,6 +44,7 @@ ACK_SCHEMA = {
         "node_id": {"enum": [n[0] for n in NODES]},
         "repository": {"enum": [n[1] for n in NODES]},
         "ack_status": {"enum": ["accepted", "rejected"]},
+        "rejection_code": {"enum": ["unknown_event_type", "schema_mismatch", "producer_not_registered", "source_commit_invalid", "event_expired", "digest_mismatch", "duplicate_conflict", "repository_identity_mismatch"]},
         "received_at": {"type": "string", "format": "date-time"},
         "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
         "receiver_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
@@ -211,7 +212,7 @@ class MeshLedgerTests(unittest.TestCase):
         ack_dir.mkdir()
         first = self.write_ack("main", str(ack_dir / "a-invalid.json"))
         bad = json.loads(first.read_text())
-        bad["event_digest"] = "0" * 64
+        bad["unexpected"] = "invalid-schema-field"
         first.write_text(json.dumps(bad))
         self.write_ack("main", str(ack_dir / "z-valid.json"))
         with self.assertRaisesRegex(ValueError, "conflict"):
@@ -232,6 +233,18 @@ class MeshLedgerTests(unittest.TestCase):
             reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
                 ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
                 output=str(self.root / "result.json")))
+
+
+    def test_malformed_json_receipt_is_a_conflict_not_a_crash(self):
+        ack_dir = self.root / "acks"
+        ack_dir.mkdir()
+        (ack_dir / "broken.json").write_text("{not-json")
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            reconcile(Namespace(event=str(self.event_path), registry=str(self.root / "registry.json"),
+                ack_schema=str(self.root / "ack-schema.json"), ack_dir=str(ack_dir),
+                output=str(self.root / "result.json")))
+        result = json.loads((self.root / "result.json").read_text())
+        self.assertTrue(any("unreadable acknowledgment" in item for item in result["conflicts"]))
 
 if __name__ == "__main__":
     unittest.main()
