@@ -97,20 +97,27 @@ def reconcile(args):
     seen_nodes = set()
     conflicts = []
     for path in sorted(Path(args.ack_dir).glob("*.json")):
-        ack = load(path)
-        if set(ack) - set(ack_properties):
-            conflicts.append(f"unknown acknowledgment fields in {path.name}")
+        try:
+            ack = load(path)
+        except (OSError, json.JSONDecodeError):
+            conflicts.append(f"unreadable acknowledgment in {path.name}")
+            continue
+        if not isinstance(ack, dict):
+            conflicts.append(f"acknowledgment is not an object in {path.name}")
             continue
         node = ack.get("node_id")
         if node not in expected:
             conflicts.append(f"unknown receiver in {path.name}: {node}")
             continue
-        # Count every receipt claim before validating it. A malformed first
-        # receipt must not hide a second, potentially conflicting receipt.
+        # Count every receiver claim before validating the rest of the
+        # receipt. Malformed or schema-invalid duplicates must fail closed.
         if node in seen_nodes:
             conflicts.append(f"duplicate receipt for node {node}")
             continue
         seen_nodes.add(node)
+        if set(ack) - set(ack_properties):
+            conflicts.append(f"unknown acknowledgment fields in {path.name}")
+            continue
         if ack.get("event_id") != event.get("event_id") or ack.get("event_digest") != digest:
             conflicts.append(f"event ID or digest mismatch for node {node}")
             continue
