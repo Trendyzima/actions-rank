@@ -144,13 +144,19 @@ class FusionMeshNodeTests(unittest.TestCase):
             r"repository:\s*Trendyzima/Testagram-data-centre-\s*\n\s*ref:\s*([a-f0-9]{40})",
             workflow,
         )
-        self.assertEqual(refs, ["5c1b54463e5cd3f100f037565d573fc723d8642c"], "Data Centre must be checked out at one immutable supporting-source commit")
+        self.assertEqual(refs, ["71994d86394a04eb946bcd314ab5e8496d5cab7a"], "Data Centre must be checked out at one immutable supporting-source commit")
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
         self.assertIn("ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE", workflow)
         self.assertIn("backend/services/video/README.md", workflow)
         self.assertIn("backend/services/media/README.md", workflow)
         self.assertIn("backend/services/video-worker/README.md", workflow)
+        self.assertIn("backend/services/notification/README.md", workflow)
+        self.assertIn("backend/services/platform/README.md", workflow)
+        self.assertIn("backend/services/worker/README.md", workflow)
+        self.assertIn("control-plane/README.md", workflow)
+        self.assertIn("android-node/README.md", workflow)
+        self.assertIn("node-agent/README.md", workflow)
 
     def test_reusable_verifier_uses_one_immutable_current_api_snapshot(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text(encoding="utf-8")
