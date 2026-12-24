@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 59d5cdb18ec2006cfd34ac3f4885842c78de5ebb
+          ref: 3fa56914e86e2130d2268826f3385050c6137b97
           path: api-contracts
           persist-credentials: false
       - name: Test reusable fusion mesh node verifier and untrusted event envelopes
@@ -77,14 +77,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: c7b13a454272bcb1dec79013122beb34bc7f1ec8
+          ref: b9edb345fbe577519bee1c5f4380b424e7629375
           path: federation-source
           persist-credentials: false
       - name: Verify immutable federation protocol pin
         shell: bash
         run: |
           set -euo pipefail
-          expected="c7b13a454272bcb1dec79013122beb34bc7f1ec8"
+          expected="b9edb345fbe577519bee1c5f4380b424e7629375"
           actual="$(git -C federation-source rev-parse HEAD)"
           [[ "$actual" == "$expected" ]] || { echo "Federation checkout is not the contract-pinned commit."; exit 1; }
       - name: Run Federation protocol and media-audience conformance suite
