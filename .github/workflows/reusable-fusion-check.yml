@@ -79,7 +79,7 @@ jobs:
             --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
 
   poll:
-    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'repository_dispatch' }}
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
