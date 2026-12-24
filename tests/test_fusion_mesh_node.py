@@ -6,7 +6,7 @@ from tool.verify_fusion_mesh_node import validate, validate_event
 
 
 def fixture():
-    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging"]
+    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"]
     repos = [
         "Trendyzima/blogger-and-GitHub-",
         "Trendyzima/testagram-flutter-client-",
@@ -17,6 +17,7 @@ def fixture():
         "Trendyzima/the-algorithm",
         "Trendyzima/communitynotes",
         "Trendyzima/Testagram-backend-",
+        "Trendyzima/Testagram-data-centre-",
     ]
     nodes = [{"id": node_id, "repository": repo, "role": "sole-product-runtime-and-production-state-authority" if node_id == "main" else "test-node"} for node_id, repo in zip(ids, repos)]
     edges = [{"from": ids[i], "to": ids[(i + 1) % len(ids)], "channel": "contract-test"} for i in range(len(ids))]
