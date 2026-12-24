@@ -510,6 +510,7 @@ allowed = {
     ".github/workflows/publish-fusion-event.yml",
     ".github/workflows/reconcile-fusion-acks.yml",
     "docs/FUSION_MESH_EVENT_TRANSPORT.md",
+    "docs/FUSION_MESH_RETENTION_POLICY.md",
     "tool/verify_fusion_mesh_node.py",
     "tool/build_fusion_mesh_event.py",
     "tool/mesh_ledger.py",
