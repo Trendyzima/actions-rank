@@ -578,3 +578,10 @@ When attaching a newly uploaded video to a post, the composer carries the verifi
 Legacy Blogger-hosted videos continue to use Blogger's native editor, exact-post synchronization and native player; that path remains a first-class, separate publishing destination. D1 stores metadata and encrypted resumable-session capabilities only, never audiovisual bytes. Federation remains protocol-only: it may serialize verified public references but owns no YouTube OAuth, uploads, binary transfer, storage or proxying.
 
 Production acceptance remains incomplete until actual authenticated Android and desktop uploads, provider processing, channel ownership, visibility, retry/reload recovery, Blogger post attachment, unified-feed visibility and playback have been exercised.
+
+
+## Ten-node scope clarification
+
+The product source lock contains nine core repositories. The fusion mesh contains ten registered nodes by adding `Trendyzima/Testagram-data-centre-` as a supporting data-lifecycle and migration-conformance participant. The nine-core workflow is a narrower compatibility snapshot; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
+
+Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md). Until archival, restore, integrity and security gates pass, ledger events and receipts are not pruned and production transport stays disabled.
