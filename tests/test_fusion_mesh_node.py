@@ -148,6 +148,9 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
         self.assertIn("ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE", workflow)
+        self.assertIn("backend/services/video/README.md", workflow)
+        self.assertIn("backend/services/media/README.md", workflow)
+        self.assertIn("backend/services/video-worker/README.md", workflow)
 
     def test_reusable_verifier_uses_one_immutable_current_api_snapshot(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text(encoding="utf-8")
