@@ -177,7 +177,7 @@ jobs:
           {
             echo "## Testagram mesh ledger poll"
             echo
-            echo "- Receiver: `$NODE_ID` (`$GITHUB_REPOSITORY`)"
+            echo "- Receiver: ${NODE_ID} (${GITHUB_REPOSITORY})"
             echo "- Events inspected: $processed"
             echo "- Acknowledgment branch: testagram-mesh-acknowledgments"
             echo "- Duplicate policy: same event ID + digest is idempotent; conflicting digest or receiver identity fails closed."
