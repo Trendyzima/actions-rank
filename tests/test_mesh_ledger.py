@@ -251,7 +251,12 @@ class MeshLedgerTests(unittest.TestCase):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
         self.assertIn('LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"', verifier)
         self.assertIn('DEFAULT_ORCHESTRATOR_REF = "0df8f526b59511f9b6d70eb5320ae718b95c7755"', verifier)
-        self.assertIn('allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF, "0ea2dbe0bcd87fa60d08cd55d2d316522e4c5f07"}', verifier)
+        self.assertIn('parser.add_argument("--require-current-verifier"', verifier)
+        self.assertIn("if not args.require_current_verifier:", verifier)
+        self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
+        mesh_workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text()
+        self.assertIn("--require-current-verifier", mesh_workflow)
+        self.assertIn("ref: 8d1b69d43c768787ff09ce7476152a5f308cde1d", mesh_workflow)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
