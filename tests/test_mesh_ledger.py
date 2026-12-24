@@ -257,6 +257,8 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
         mesh_workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text()
         self.assertIn("--require-current-verifier", mesh_workflow)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 1371be298408215a2d704818cfee45ab590dc890"), 10)
+        self.assertIn("node_id: data-centre", mesh_workflow)
         for path in (
             ".github/workflows/fusion-mesh.yml",
             ".github/workflows/reusable-fusion-check.yml",
