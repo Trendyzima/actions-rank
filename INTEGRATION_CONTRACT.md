@@ -1,6 +1,12 @@
-> **Binding policy — contract v100:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v101:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
-> **Machine-readable contract version: 100**
+> **Machine-readable contract version: 101**
+
+## Version 101 — Reconciled ten-node API contract and cross-repository pin alignment
+
+- The central API contract revision is pinned to `db4403374e8059e3baad1b9a3e7f8caa7225ee8c`, which records the ten-node registry and updated acknowledgment tests.
+- Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
+- The evidence remains CI/control-plane only. Production event transport is not implemented; retention/archival acceptance and a separate activation review remain mandatory.
 
 ## Version 100 — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
 

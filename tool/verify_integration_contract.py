@@ -47,6 +47,8 @@ if contract["contract_version"] < 96:
     raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
 if contract["contract_version"] < 100:
     raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
+if contract["contract_version"] < 101:
+    raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
@@ -65,7 +67,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "92cbb63fdc6447dd4ce3a7f74bee0f4049e1cc56":
+if contract.get("api_contract_revision") != "db4403374e8059e3baad1b9a3e7f8caa7225ee8c":
     raise SystemExit("Actions Rank must pin the latest accepted central API fusion-mesh contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
