@@ -8,7 +8,7 @@
 - The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
 - Only explicitly marked controlled test events may be created while runtime transport remains inactive. Normal production publication must fail closed.
 - `Trendyzima/Testagram-data-centre-` is the tenth supporting integration repository, not a tenth product runtime. It preserves historical source and participates in read-only boundary conformance; its receiver may write only its own metadata acknowledgment branch.
-- The standalone Data Centre PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, node agents and historical realtime Worker remain archive-only. Blogger is the durable member-owned media origin; Main/Cloudflare owns production state.
+- The standalone Data Centre PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, notification/platform APIs, VPS node-control-plane, Android removable-storage node, Linux node-agent/maintenance worker and historical realtime Worker remain archive-only. Blogger is the durable member-owned media origin; Main/Cloudflare owns production state.
 - Ten integration receiver acknowledgments—nine core repositories plus the supporting Data Centre node—must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
 
 ## Version 97 — Dynamic Main-owned public policy documents
