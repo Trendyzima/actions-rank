@@ -304,7 +304,7 @@ class MeshLedgerTests(unittest.TestCase):
             self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
         summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
         self.assertEqual(summary["status"], "complete")
-        self.assertEqual(summary["events"][0]["accepted_receivers"], 9)
+        self.assertEqual(summary["events"][0]["accepted_receivers"], 10)
 
     def test_central_reconciler_keeps_missing_receipts_pending(self):
         events = self.root / "events"
@@ -318,7 +318,7 @@ class MeshLedgerTests(unittest.TestCase):
             self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
         summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
         self.assertEqual(summary["status"], "pending")
-        self.assertEqual(summary["events"][0]["missing_nodes"], ["video-staging"])
+        self.assertEqual(summary["events"][0]["missing_nodes"], ["data-centre"])
 
     def test_central_reconciler_detects_duplicate_receipts_from_one_repository(self):
         events = self.root / "events"
