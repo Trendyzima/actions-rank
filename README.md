@@ -218,3 +218,7 @@ Version 78 also pins the primary post-composer upload path: byte-transfer progre
 - `.github/workflows/fusion-mesh.yml` is the authoritative **ten-node CI/control-plane sweep**. It verifies nine core repositories plus the supporting Data Centre node against the ten-node API registry.
 - `.github/workflows/reconcile-fusion-acks.yml` reconciles repository-local acknowledgments for controlled CI events. Successful acknowledgments do not activate production event transport.
 - Production event transport remains disabled until the retention/archive and security activation gates in [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md) pass.
+
+## Reviewed immutable API source pin
+
+The ten-node mesh, acknowledgment reconciler and nine-core compatibility snapshot consume the reviewed API contract snapshot `a5747a99cef045f0e4f606ea431f56876be4e846`. This is an immutable commit selected by Main's v101 source-lock update; it is a descendant of the earlier `db440...` snapshot through `34235...`. It is intentionally not a floating `main` reference. Advance it only through a reviewed source-lock change and passing contract/mesh checks.
