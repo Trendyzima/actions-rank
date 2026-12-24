@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           test "$(git -C repos/main rev-parse HEAD)" = "f093e68944db11a78966366529617c26e6bd1c06"
           test "$(git -C repos/flutter rev-parse HEAD)" = "25ab686166cfbe190eca3c952746051f7fd0af6b"
-          test "$(git -C repos/api rev-parse HEAD)" = "2d55ca7b549e23ecbdde8f803525ec8e6e0dcf76"
+          test "$(git -C repos/api rev-parse HEAD)" = "6322429bf516cca7e0a32fce0f0e57bc9f3ca601"
           test "$(git -C repos/federation rev-parse HEAD)" = "7f99db196885226408d0a51bdb907436b6f9fda2"
           test "$(git -C repos/cdn rev-parse HEAD)" = "c34025ead4d9f3937cb5be739b928f3d66697262"
           test "$(git -C repos/algorithm rev-parse HEAD)" = "18efc91fa1cdf24721e497c7cb8932f9efe156e7"
