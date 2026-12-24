@@ -41,7 +41,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: d7b4f906ed3add483cc4ad7a6a2d34699d9dcfe7
+          ref: d47602cd66e87fcda505c80b6489b0ca70d15a99
           path: repos/api
           persist-credentials: false
       - name: Checkout ActivityPub protocol library
@@ -134,7 +134,8 @@ jobs:
           supporting = registry["supportingIntegrationRepositories"]
           assert len(supporting) == 1
           assert supporting[0]["full_name"] == "Trendyzima/Testagram-data-centre-"
-          assert "read-only CI checks" in supporting[0]["integration_policy"]
+          assert "Actions Rank validates immutable source pins" in supporting[0]["integration_policy"]
+          assert "no production runtime" in supporting[0]["runtime_boundary"]
           algorithm = Path("repos/algorithm/TESTAGRAM_INTEGRATION.md").read_text()
           assert "not a separately deployed production service" in algorithm
           assert "Do not deploy a container, server, VPS" in algorithm
