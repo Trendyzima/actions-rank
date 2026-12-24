@@ -1,5 +1,5 @@
 {
-  "contract_version": 99,
+  "contract_version": 100,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2269,16 +2269,13 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "d7b4f906ed3add483cc4ad7a6a2d34699d9dcfe7",
+  "api_contract_revision": "3ed14b292e6eeff5c19397bcbc9204e63bc415fc",
   "repository_count": 9,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
     "status": "owner-reported-existing-Instabox-workload; migrate responsibilities before VPS retirement",
     "target_runtime": false
   },
-  "supporting_legacy_repositories": [
-    "Trendyzima/Testagram-data-centre-"
-  ],
   "vps_video_ingestion": {
     "repository": "Trendyzima/Testagram-backend-",
     "source_path": "cmd/video-feed-ingest",
@@ -2317,5 +2314,25 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     }
+  },
+  "core_repository_count": 9,
+  "integration_repository_count": 10,
+  "repository_count_scope": "core product repositories only; supporting integration repository is counted separately",
+  "mesh_node_count": 10,
+  "mesh_status": "ci-control-plane-active-runtime-event-transport-not-implemented",
+  "mesh_acknowledgment_branch": "testagram-mesh-acknowledgments",
+  "supporting_integration_repositories": [
+    "Trendyzima/Testagram-data-centre-"
+  ],
+  "data_centre_integration": {
+    "repository": "Trendyzima/Testagram-data-centre-",
+    "node_id": "data-centre",
+    "role": "historical-source-archive-and-read-only-boundary-conformance",
+    "production_runtime": false,
+    "independent_database": false,
+    "identity_authority": false,
+    "durable_media_origin": false,
+    "public_api": false,
+    "acknowledgment_branch": "testagram-mesh-acknowledgments"
   }
 }

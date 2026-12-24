@@ -58,6 +58,18 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
+assert contract_data["contract_version"] == 100
+assert contract_data["repository_count"] == 9 and contract_data["core_repository_count"] == 9
+assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
+assert contract_data["supporting_integration_repositories"] == ["Trendyzima/Testagram-data-centre-"]
+assert "supporting_legacy_repositories" not in contract_data
+assert contract_data["data_centre_integration"]["production_runtime"] is False
+assert contract_data["data_centre_integration"]["acknowledgment_branch"] == "testagram-mesh-acknowledgments"
+assert "tenth supporting integration repository" in readme.lower()
+assert "ten integration receiver acknowledgments" in human.lower()
+mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
+assert "exactly ten" in mesh_transport and "data-centre" in mesh_transport
+assert "5e4670a3-09e3-4425-af24-438b44161a51" in mesh_transport
 assert contract_data["federation_commit"] == "b9edb345fbe577519bee1c5f4380b424e7629375"
 assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]

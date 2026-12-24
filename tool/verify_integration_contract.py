@@ -20,6 +20,17 @@ for key, value in expected.items():
         raise SystemExit(f"Invalid integration contract field: {key}")
 if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
     raise SystemExit("Integration contract version must be a positive integer.")
+if contract.get("repository_count") != 9 or contract.get("core_repository_count") != 9:
+    raise SystemExit("Testagram must retain exactly nine core product repositories.")
+if contract.get("integration_repository_count") != 10 or contract.get("mesh_node_count") != 10:
+    raise SystemExit("The integration control plane must contain ten nodes: nine core plus one supporting.")
+if contract.get("supporting_integration_repositories") != ["Trendyzima/Testagram-data-centre-"]:
+    raise SystemExit("Data Centre must be the sole tenth supporting integration repository.")
+data_centre = contract.get("data_centre_integration", {})
+if data_centre.get("node_id") != "data-centre" or data_centre.get("production_runtime") is not False:
+    raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
+if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
+    raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
 # CI must execute the regression that prevents automatic remote media loads.
 if contract["contract_version"] < 60:
@@ -34,8 +45,8 @@ if contract["contract_version"] < 85:
     raise SystemExit("Actions Rank contract v85 is required for the Blogger-only media authority.")
 if contract["contract_version"] < 96:
     raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
-if contract["contract_version"] < 99:
-    raise SystemExit("Actions Rank contract v99 is required for the current nine-repository API mesh registry and guarded Main-owned policy delivery.")
+if contract["contract_version"] < 100:
+    raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
@@ -54,8 +65,8 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "d7b4f906ed3add483cc4ad7a6a2d34699d9dcfe7":
-    raise SystemExit("Actions Rank must pin the accepted central API fusion-mesh contract revision.")
+if contract.get("api_contract_revision") != "3ed14b292e6eeff5c19397bcbc9204e63bc415fc":
+    raise SystemExit("Actions Rank must pin the latest accepted central API fusion-mesh contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
 dual_video = contract.get("dual_provider_video_policy", {})
@@ -824,6 +835,6 @@ if saved_search_gate not in deploy_workflow[saved_search_verify_step:]:
 if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
     raise SystemExit("Testagram CI does not run saved search integration tests.")
 
-print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and coordinated nine-repository ownership.")
+print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and nine-core plus one supporting ten-node ownership.")
 print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
 print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")
