@@ -127,7 +127,7 @@ class MeshLedgerTests(unittest.TestCase):
         poll = workflow.split("\n  poll:", 1)[1]
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("permissions:\n      contents: read", verify)
-        self.assertIn("if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}", poll)
+        self.assertIn("if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'repository_dispatch' }}", poll)
         self.assertIn("permissions:\n      contents: write", poll)
         self.assertNotIn("contents: write", verify)
 
