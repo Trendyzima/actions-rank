@@ -4,7 +4,7 @@ from tool.build_fusion_mesh_event import build_event
 
 
 def fixtures():
-    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging"]
+    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"]
     repos = [
         "Trendyzima/blogger-and-GitHub-",
         "Trendyzima/testagram-flutter-client-",
@@ -15,11 +15,12 @@ def fixtures():
         "Trendyzima/the-algorithm",
         "Trendyzima/communitynotes",
         "Trendyzima/Testagram-backend-",
+        "Trendyzima/Testagram-data-centre-",
     ]
     nodes = [{"id": node_id, "repository": repo} for node_id, repo in zip(ids, repos)]
     edges = [
         {"from": "actions-rank", "to": target, "channel": "test"}
-        for target in ("main", "flutter", "federation", "cdn-compat", "algorithm", "community-notes")
+        for target in ("main", "flutter", "federation", "cdn-compat", "algorithm", "community-notes", "data-centre")
     ]
     registry = {"status": "active", "nodes": nodes, "edges": edges}
     schema = {
@@ -47,9 +48,10 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
         self.assertEqual(event["schema_version"], 1)
         self.assertEqual(event["producer"], "actions-rank")
         self.assertEqual(len(event["event_id"]), 36)
-        self.assertEqual(len(recipients), 6)
+        self.assertEqual(len(recipients), 7)
         self.assertNotIn("Trendyzima/testagram-api", recipients)
         self.assertNotIn("Trendyzima/Testagram-backend-", recipients)
+        self.assertIn("Trendyzima/Testagram-data-centre-", recipients)
 
     def test_unknown_producer_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Producer is not registered"):
@@ -65,7 +67,7 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
 
     def test_registry_node_set_must_match_schema(self):
         self.registry["nodes"].pop()
-        with self.assertRaisesRegex(ValueError, "exact nine-node"):
+        with self.assertRaisesRegex(ValueError, "exact ten-node"):
             build_event(self.registry, self.schema, **self.args)
 
 
