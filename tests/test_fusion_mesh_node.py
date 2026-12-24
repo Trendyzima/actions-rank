@@ -141,7 +141,7 @@ class FusionMeshNodeTests(unittest.TestCase):
     def test_data_centre_is_read_only_pinned_supporting_source(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
         refs = re.findall(
-            r"repository:\\s*Trendyzima/Testagram-data-centre-\\s*\\n\\s*ref:\\s*([a-f0-9]{40})",
+            r"repository:\s*Trendyzima/Testagram-data-centre-\s*\n\s*ref:\s*([a-f0-9]{40})",
             workflow,
         )
         self.assertEqual(refs, ["bdf5bb013db2a744b176aed43bc839a8e8cded93"], "Data Centre must be checked out at one immutable supporting-source commit")
