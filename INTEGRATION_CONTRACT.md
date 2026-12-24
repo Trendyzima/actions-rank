@@ -1,13 +1,15 @@
-> **Binding policy — contract v99:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v100:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
 
-> **Machine-readable contract version: 99**
+> **Machine-readable contract version: 100**
 
-## Version 99 — Current nine-repository mesh contract and runtime boundary
+## Version 100 — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
 
 - The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
 - The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
 - Only explicitly marked controlled test events may be created while runtime transport remains inactive. Normal production publication must fail closed.
-- Nine repository acknowledgments must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
+- `Trendyzima/Testagram-data-centre-` is the tenth supporting integration repository, not a tenth product runtime. It preserves historical source and participates in read-only boundary conformance; its receiver may write only its own metadata acknowledgment branch.
+- The standalone Data Centre PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, node agents and historical realtime Worker remain archive-only. Blogger is the durable member-owned media origin; Main/Cloudflare owns production state.
+- Ten integration receiver acknowledgments—nine core repositories plus the supporting Data Centre node—must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
 
 ## Version 97 — Dynamic Main-owned public policy documents
 
