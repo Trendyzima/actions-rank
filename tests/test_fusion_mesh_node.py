@@ -1,4 +1,6 @@
 import unittest
+import re
+from pathlib import Path
 
 from tool.verify_fusion_mesh_node import validate, validate_event
 
@@ -133,6 +135,18 @@ class FusionMeshNodeTests(unittest.TestCase):
     def test_secret_fields_are_rejected(self):
         self.schema["properties"]["token"] = {"type": "string"}
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
+
+
+    def test_reusable_verifier_uses_one_immutable_current_api_snapshot(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text(encoding="utf-8")
+        refs = re.findall(
+            r"repository:\\s*Trendyzima/testagram-api\\s*\\n\\s*ref:\\s*([a-f0-9]{40})",
+            workflow,
+        )
+        self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
+        self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
+        self.assertEqual(refs[0], "8d1b69d43c768787ff09ce7476152a5f308cde1d", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertNotRegex(workflow, r"repository:\\s*Trendyzima/testagram-api\\s*\\n\\s*ref:\\s*(?:main|master)")
 
 
 if __name__ == "__main__":
