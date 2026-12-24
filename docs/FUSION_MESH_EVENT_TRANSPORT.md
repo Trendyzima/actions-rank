@@ -6,7 +6,7 @@ The canonical graph and event/receipt schemas live in `Trendyzima/testagram-api`
 
 Actions Rank publishes immutable, metadata-only event records to its isolated public ledger branch `testagram-mesh-events` at `mesh/events/{event_id}.json`. Each receiver validates membership in a read-only job, then a separate scheduled/manual polling job receives `Contents: write`, polls that ledger, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. Pull-request and push conformance jobs remain read-only. A receiver never writes to another repository. Actions Rank reads all ten public receipt branches and reconciles the same event UUID and SHA-256 digest.
 
-Main remains the only production runtime, identity, authorization, D1 and deployment authority. A mesh event cannot deploy production, mutate production state, access Blogger credentials, or control the temporary video-staging VPS. Data Centre preserves historical source and runs boundary checks only; its standalone database, media and video services are archive-only.
+Main remains the only production runtime, identity, authorization, D1 and deployment authority. A mesh event cannot deploy production, mutate production state, access Blogger credentials, or control the temporary video-staging VPS. Data Centre preserves historical source and runs boundary checks only; its standalone database, media, video, notification, platform, node-control-plane, Android storage-node and maintenance-worker services are archive-only.
 
 ## Secret-minimized permissions
 
