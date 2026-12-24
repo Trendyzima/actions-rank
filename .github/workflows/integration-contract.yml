@@ -91,7 +91,7 @@ jobs:
           video = (root / 'backend/services/video-worker/README.md').read_text()
           boundary = (root / 'docs/DATA_CENTRE_INTEGRATION.md').read_text()
           assert 'historical source archive' in readme
-          assert 'nine core repositories' in readme and 'tenth integration participant' in readme
+          assert 'nine core product repositories' in readme and 'tenth integration participant' in readme
           assert 'not deployed' in media and 'not a production delivery path' in media
           assert 'Backend native authentication' in realtime and 'Neon writes' in realtime and 'not Testagram end-to-end encryption' in realtime
           assert 'FFmpeg processing' in video
