@@ -210,3 +210,11 @@ Version 77 hardens the shared media and profile workflows: Blogger photo transfe
 
 
 Version 78 also pins the primary post-composer upload path: byte-transfer progress is visible during both explicit photo upload and publish-time photo upload, while Blogger verification remains a distinct stage. Completing one YouTube video upload removes only that local file and preserves other selected media.
+
+
+## Workflow scope and event-transport status
+
+- `.github/workflows/nine-repository-fusion.yml` is a **nine-core compatibility snapshot**. It validates the nine-core product source lock and intentionally does not represent the complete ten-node integration mesh; it is not the ten-node acceptance gate.
+- `.github/workflows/fusion-mesh.yml` is the authoritative **ten-node CI/control-plane sweep**. It verifies nine core repositories plus the supporting Data Centre node against the ten-node API registry.
+- `.github/workflows/reconcile-fusion-acks.yml` reconciles repository-local acknowledgments for controlled CI events. Successful acknowledgments do not activate production event transport.
+- Production event transport remains disabled until the retention/archive and security activation gates in [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md) pass.
