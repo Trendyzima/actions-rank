@@ -92,9 +92,12 @@ jobs:
           test "$(git -C repos/algorithm rev-parse HEAD)" = "de0d8b6b7aa5ff985fc141e6ad9cfb2a092a2cd0"
           test "$(git -C repos/communitynotes rev-parse HEAD)" = "1691ccf876a4e3021503b32fad99002a188b49c9"
           test "$(git -C repos/video-worker rev-parse HEAD)" = "eca7e0378b8b5c3fc226f3f381a350b4aaa15f9c"
-          for path in main flutter api federation cdn algorithm communitynotes; do
+          for path in main flutter api cdn algorithm communitynotes; do
             test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
           done
+          # The runtime protocol checkout is Main's integrated package pin (b9ed); its current-main integration guide is verified by the separate fusion-mesh adapter at c7b13.
+          test -s repos/federation/README.md
+          test -s repos/federation/src/index.js
           test -s repos/video-worker/README.md
           grep -q "push: false" repos/algorithm/.github/workflows/testagram-feed-container.yml
           ! grep -Eq "ghcr.io|docker/login-action" repos/algorithm/.github/workflows/testagram-feed-container.yml
