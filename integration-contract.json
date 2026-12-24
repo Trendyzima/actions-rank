@@ -1852,7 +1852,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "c7b13a454272bcb1dec79013122beb34bc7f1ec8",
+  "federation_commit": "b9edb345fbe577519bee1c5f4380b424e7629375",
   "federation_signature_profile": {
     "algorithms": [
       "rsa-v1_5-sha256",
@@ -2269,7 +2269,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "59d5cdb18ec2006cfd34ac3f4885842c78de5ebb",
+  "api_contract_revision": "3fa56914e86e2130d2268826f3385050c6137b97",
   "repository_count": 9,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
