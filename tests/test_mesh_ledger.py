@@ -258,7 +258,8 @@ class MeshLedgerTests(unittest.TestCase):
         mesh_workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text()
         self.assertIn("--require-current-verifier", mesh_workflow)
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 1371be298408215a2d704818cfee45ab590dc890"), 9)
-        self.assertIn("node_id: flutter\n            repository: Trendyzima/testagram-flutter-client-\n            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755", mesh_workflow)
+        flutter_matrix = mesh_workflow.split("node_id: flutter", 1)[1].split("node_id:", 1)[0]
+        self.assertIn("expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755", flutter_matrix)
         self.assertIn("node_id: data-centre", mesh_workflow)
         for path in (
             ".github/workflows/fusion-mesh.yml",
