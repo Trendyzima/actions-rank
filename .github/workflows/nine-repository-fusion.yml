@@ -41,14 +41,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 59d5cdb18ec2006cfd34ac3f4885842c78de5ebb
+          ref: 3fa56914e86e2130d2268826f3385050c6137b97
           path: repos/api
           persist-credentials: false
       - name: Checkout ActivityPub protocol library
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: c7b13a454272bcb1dec79013122beb34bc7f1ec8
+          ref: b9edb345fbe577519bee1c5f4380b424e7629375
           path: repos/federation
           persist-credentials: false
       - name: Checkout media compatibility suite
@@ -86,8 +86,8 @@ jobs:
           set -euo pipefail
           test "$(git -C repos/main rev-parse HEAD)" = "f8a98b77f6846ea452c6b5ecc4b50e45fbe6a365"
           test "$(git -C repos/flutter rev-parse HEAD)" = "eeb2ad0ede150e9ebe32a24fe8ae6724d6ccee5b"
-          test "$(git -C repos/api rev-parse HEAD)" = "59d5cdb18ec2006cfd34ac3f4885842c78de5ebb"
-          test "$(git -C repos/federation rev-parse HEAD)" = "c7b13a454272bcb1dec79013122beb34bc7f1ec8"
+          test "$(git -C repos/api rev-parse HEAD)" = "3fa56914e86e2130d2268826f3385050c6137b97"
+          test "$(git -C repos/federation rev-parse HEAD)" = "b9edb345fbe577519bee1c5f4380b424e7629375"
           test "$(git -C repos/cdn rev-parse HEAD)" = "9358fc6e16db87c3ddfd9b81db2eb1a2b58b6133"
           test "$(git -C repos/algorithm rev-parse HEAD)" = "de0d8b6b7aa5ff985fc141e6ad9cfb2a092a2cd0"
           test "$(git -C repos/communitynotes rev-parse HEAD)" = "1691ccf876a4e3021503b32fad99002a188b49c9"
