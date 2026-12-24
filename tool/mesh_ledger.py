@@ -22,10 +22,10 @@ def require(condition, message):
 
 def create_event(args):
     registry, schema = load(args.registry), load(args.schema)
-    require(len(registry.get("nodes", [])) == 9, "Registry must contain exactly nine nodes.")
+    require(len(registry.get("nodes", [])) == 10, "Registry must contain exactly ten nodes.")
     ids = {n["id"] for n in registry["nodes"]}
     repos = {n["repository"] for n in registry["nodes"]}
-    require(len(ids) == len(repos) == 9, "Registry node and repository identities must be unique.")
+    require(len(ids) == len(repos) == 10, "Registry node and repository identities must be unique.")
     require(set(schema["properties"]["producer"]["enum"]) == ids, "Event producer allow-list differs from registry.")
     require(registry.get("status") == "active" or args.controlled_test,
             "Runtime transport is inactive; only an explicit controlled test event may be published.")
@@ -91,7 +91,7 @@ def reconcile(args):
     registry, ack_schema = load(args.registry), load(args.ack_schema)
     digest = hashlib.sha256(canonical(event)).hexdigest()
     expected = {n["id"]: n["repository"] for n in registry["nodes"]}
-    require(len(expected) == 9, "Reconciliation requires exactly nine registered receivers.")
+    require(len(expected) == 10, "Reconciliation requires exactly ten registered receivers.")
     ack_properties = ack_schema.get("properties", {})
     require(ack_schema.get("additionalProperties") is False, "Acknowledgment schema must be closed.")
     accepted = {}
@@ -156,11 +156,11 @@ def reconcile(args):
     result = {
         "event_id": event["event_id"],
         "event_digest": digest,
-        "expected_receivers": 9,
+        "expected_receivers": 10,
         "accepted_receivers": len(accepted),
         "missing_nodes": missing,
         "conflicts": conflicts,
-        "status": "complete" if len(accepted) == 9 and not conflicts else "pending" if not conflicts else "conflict",
+        "status": "complete" if len(accepted) == 10 and not conflicts else "pending" if not conflicts else "conflict",
     }
     Path(args.output).write_text(json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, sort_keys=True))
@@ -185,7 +185,7 @@ def read_fetch_failures(path):
 
 def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=None, output_dir=None,
                   fetch_failures=None, event_id=None):
-    """Read-only reconciliation across every event and all nine local receipt branches.
+    """Read-only reconciliation across every event and all ten local receipt branches.
 
     Accept either the CLI Namespace or explicit paths so the same implementation
     is directly testable without invoking a subprocess.
@@ -201,8 +201,8 @@ def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=No
     registry = load(args.registry)
     nodes = registry.get("nodes", [])
     expected = {node["id"]: node["repository"] for node in nodes}
-    require(len(nodes) == 9 and len(expected) == 9 and len(set(expected.values())) == 9,
-            "Reconciliation requires nine unique registered receivers.")
+    require(len(nodes) == 10 and len(expected) == 10 and len(set(expected.values())) == 10,
+            "Reconciliation requires ten unique registered receivers.")
     failures = read_fetch_failures(getattr(args, "fetch_failures", None))
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -216,7 +216,7 @@ def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=No
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             report = {
                 "event_id": event_path.stem, "event_digest": None,
-                "expected_receivers": 9, "accepted_receivers": 0,
+                "expected_receivers": 10, "accepted_receivers": 0,
                 "missing_nodes": sorted(expected),
                 "conflicts": ["event ledger record is unreadable"],
                 "repository_fetch_failures": [], "status": "conflict",
@@ -229,7 +229,7 @@ def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=No
         if not isinstance(event_id, str) or event_path.stem != event_id:
             report = {
                 "event_id": event_path.stem, "event_digest": None,
-                "expected_receivers": 9, "accepted_receivers": 0,
+                "expected_receivers": 10, "accepted_receivers": 0,
                 "missing_nodes": sorted(expected),
                 "conflicts": ["event ID does not match its ledger filename"],
                 "repository_fetch_failures": [], "status": "conflict",
@@ -296,7 +296,7 @@ def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=No
             {
                 "event_id": report["event_id"], "event_digest": report.get("event_digest"),
                 "accepted_receivers": report.get("accepted_receivers", 0),
-                "expected_receivers": report.get("expected_receivers", 9),
+                "expected_receivers": report.get("expected_receivers", 10),
                 "missing_nodes": report.get("missing_nodes", []),
                 "conflicts": report.get("conflicts", []),
                 "repository_fetch_failures": report.get("repository_fetch_failures", []),
@@ -308,7 +308,7 @@ def reconcile_all(events_dir, ack_sources_dir=None, registry=None, ack_schema=No
     summary_path = __import__("os").environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         lines = [
-            "## Testagram nine-repository acknowledgment reconciliation", "",
+            "## Testagram ten-repository acknowledgment reconciliation", "",
             f"**Overall status:** {overall}", "",
             "| Event ID | Accepted | Expected | Missing nodes | Conflicts | Fetch failures | Status |",
             "|---|---:|---:|---|---|---:|---|",
