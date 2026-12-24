@@ -21,7 +21,7 @@ assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation mus
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
 assert "Contract v94" in readme, "README must describe the current v94 integration contract"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
-assert "ref: b9edb345fbe577519bee1c5f4380b424e7629375" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
+assert "ref: c7b13a454272bcb1dec79013122beb34bc7f1ec8" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
@@ -58,7 +58,7 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["federation_commit"] == "b9edb345fbe577519bee1c5f4380b424e7629375"
+assert contract_data["federation_commit"] == "c7b13a454272bcb1dec79013122beb34bc7f1ec8"
 assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
