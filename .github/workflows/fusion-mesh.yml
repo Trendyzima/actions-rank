@@ -55,7 +55,6 @@ jobs:
           - node_id: data-centre
             repository: Trendyzima/Testagram-data-centre-
             expected_actions_rank_ref: 1371be298408215a2d704818cfee45ab590dc890
-            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
