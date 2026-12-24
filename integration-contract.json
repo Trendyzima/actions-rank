@@ -1,5 +1,5 @@
 {
-  "contract_version": 98,
+  "contract_version": 99,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -223,7 +223,7 @@
     ".github/workflows/weekly-intelligence.yml": [
       "schedule:",
       "scripts/testagram_weekly_intelligence.py",
-      "upload-artifact@v4"
+      "upload-artifact@"
     ],
     ".github/workflows/testagram-automation-tests.yml": [
       "scripts/testagram_editorial_publish.py",
