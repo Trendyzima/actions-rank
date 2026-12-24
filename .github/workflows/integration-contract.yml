@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: a47e53658e6fe65f49c3252679a7ab040ffdc250
+          ref: 5c1b54463e5cd3f100f037565d573fc723d8642c
           path: data-centre-source
           persist-credentials: false
       - name: Enforce Data Centre extraction boundary
@@ -89,6 +89,8 @@ jobs:
           media = (root / 'cloudflare/media-worker/README.md').read_text()
           realtime = (root / 'realtime/README.md').read_text()
           video = (root / 'backend/services/video-worker/README.md').read_text()
+          video_platform = (root / 'backend/services/video/README.md').read_text()
+          media_service = (root / 'backend/services/media/README.md').read_text()
           boundary = (root / 'docs/DATA_CENTRE_INTEGRATION.md').read_text()
           realtime_readme = (root / 'realtime/README.md').read_text()
           realtime_wrangler = (root / 'realtime/wrangler.toml').read_text()
@@ -106,8 +108,10 @@ jobs:
           assert 'not a product runtime' in boundary
           assert 'realtime.testagram.site' in boundary and 'has been removed' in boundary
           assert 'FFmpeg processing' in video
+          for archived in (video, video_platform, media_service):
+              assert 'ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE' in archived
           assert 'Backend native authentication' in realtime and 'Neon writes' in realtime and 'not Testagram end-to-end encryption' in realtime
-          print('PASS: Data Centre source is supporting-only; legacy realtime route is disabled; storage writes remain retired; CI is dry-run only.')
+          print('PASS: Data Centre source is supporting-only; standalone media/video services are archived; realtime route is disabled; storage writes remain retired; CI is dry-run only.')
           PY
       - name: Checkout federation protocol library (public read-only)
         uses: actions/checkout@v4
