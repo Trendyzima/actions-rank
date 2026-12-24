@@ -37,8 +37,8 @@ def build_event(
         raise ValueError("Correlation ID is invalid.")
 
     nodes = {node["id"]: node["repository"] for node in registry.get("nodes", [])}
-    if set(nodes) != producer_ids or len(nodes) != 9:
-        raise ValueError("Registry nodes do not match the exact nine-node event producer allow-list.")
+    if set(nodes) != producer_ids or len(nodes) != 10:
+        raise ValueError("Registry nodes do not match the exact ten-node event producer allow-list.")
     recipients = sorted({
         nodes[edge["to"]]
         for edge in registry.get("edges", [])
