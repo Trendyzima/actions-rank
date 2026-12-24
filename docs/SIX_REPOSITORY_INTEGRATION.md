@@ -1,10 +1,10 @@
-> **HISTORICAL / SUPERSEDED — NOT THE CURRENT INTEGRATION SCOPE.** This filename is retained for repository history only. Testagram now has nine integrated repositories. The current architecture, source pins and ownership boundaries are defined by `integration-contract.json`, `INTEGRATION_CONTRACT.md`, and the central API registry in `Trendyzima/testagram-api/contracts/registry/nine-repository-architecture.json`. Do not use the six-repository list below to determine current runtime ownership or deployment.
+> **HISTORICAL / SUPERSEDED — NOT THE CURRENT INTEGRATION SCOPE.** This filename is retained for repository history only. Testagram now has ten integrated nodes: nine core repositories plus the supporting Data Centre node. The current architecture, source pins and ownership boundaries are defined by `integration-contract.json`, `INTEGRATION_CONTRACT.md`, and the central API registry in `Trendyzima/testagram-api/contracts/registry/repository-fusion-mesh-v1.json`. Do not use the six-repository list below to determine current runtime ownership or deployment.
 
 # Historical six-repository Actions Rank boundary
 
 This document records the former six-repository scope. Its enduring boundary remains: Actions Rank is GitHub Actions orchestration, immutable contract validation and offline evaluation only. It is not a production API, identity authority, database, media origin, ingestion service or product runtime.
 
-## Current nine-repository scope
+## Current ten-node fusion mesh (nine core plus one supporting node)
 
 1. `Trendyzima/blogger-and-GitHub-` — sole production webapp and Main Worker/Pages/D1 runtime; identity, authorization, product data, feeds, media metadata and releases.
 2. `Trendyzima/testagram-flutter-client-` — Android/native client; consumes Main APIs.
@@ -15,6 +15,7 @@ This document records the former six-repository scope. Its enduring boundary rem
 7. `Trendyzima/the-algorithm` — ranking research and deterministic/offline evaluation; no standalone public ranker.
 8. `Trendyzima/communitynotes` — contextual-note methodology and scoring research; Main owns product records and moderation.
 9. `Trendyzima/Testagram-backend-` — optional bounded Blogger video-feed metadata ingestion/injection and staging worker only; not a general backend, identity authority, database or media origin.
+10. `Trendyzima/Testagram-data-centre-` — supporting data-lifecycle, migration, retention, deletion, recovery, privacy and resource-boundary conformance; no production runtime.
 
 ## Current ownership boundaries
 
