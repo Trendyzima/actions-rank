@@ -256,7 +256,15 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
         mesh_workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text()
         self.assertIn("--require-current-verifier", mesh_workflow)
-        self.assertIn("ref: 8d1b69d43c768787ff09ce7476152a5f308cde1d", mesh_workflow)
+        for path in (
+            ".github/workflows/fusion-mesh.yml",
+            ".github/workflows/reusable-fusion-check.yml",
+            ".github/workflows/publish-fusion-event.yml",
+            ".github/workflows/reconcile-fusion-acks.yml",
+            ".github/workflows/nine-repository-fusion.yml",
+        ):
+            workflow = (Path(__file__).resolve().parents[1] / path).read_text()
+            self.assertIn("ref: 8d1b69d43c768787ff09ce7476152a5f308cde1d", workflow, path)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
