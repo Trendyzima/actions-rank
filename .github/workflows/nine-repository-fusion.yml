@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: f8a98b77f6846ea452c6b5ecc4b50e45fbe6a365
+          ref: aab9deb8d397a1fa8aa189bb2dc0d6851ef39375
           path: repos/main
           persist-credentials: false
       - name: Checkout native Flutter client
@@ -84,7 +84,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "f8a98b77f6846ea452c6b5ecc4b50e45fbe6a365"
+          test "$(git -C repos/main rev-parse HEAD)" = "aab9deb8d397a1fa8aa189bb2dc0d6851ef39375"
           test "$(git -C repos/flutter rev-parse HEAD)" = "eeb2ad0ede150e9ebe32a24fe8ae6724d6ccee5b"
           test "$(git -C repos/api rev-parse HEAD)" = "3fa56914e86e2130d2268826f3385050c6137b97"
           test "$(git -C repos/federation rev-parse HEAD)" = "b9edb345fbe577519bee1c5f4380b424e7629375"
