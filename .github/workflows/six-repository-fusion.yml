@@ -27,21 +27,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: 9f7ca7d6d60908dace9fa4c6912eb9bbd1b1e8a6
+          ref: f093e68944db11a78966366529617c26e6bd1c06
           path: repos/main
           persist-credentials: false
       - name: Checkout native Flutter client
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-flutter-client-
-          ref: 8c959bd132d7e703d236a9ff80bd8ef736a84171
+          ref: 25ab686166cfbe190eca3c952746051f7fd0af6b
           path: repos/flutter
           persist-credentials: false
       - name: Checkout canonical API contracts
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 7b4619505a28c8537439b92bc13c0e9e18db13fa
+          ref: 01c95a7edc81b1eb1dad9874c889bb86d51ff197
           path: repos/api
           persist-credentials: false
       - name: Checkout ActivityPub protocol library
@@ -55,7 +55,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/cdn-
-          ref: 370d00c494157b9a55d77db34e47b30be2d668dd
+          ref: c34025ead4d9f3937cb5be739b928f3d66697262
           path: repos/cdn
           persist-credentials: false
       - name: Checkout ranking research components
@@ -76,7 +76,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 6b6297cdea43f835ba3ce8cb96c6e8aee2d2d59a
+          ref: 8021af4850f47278d2f34f51c84555e54438d137
           path: repos/video-worker
           persist-credentials: false
 
@@ -84,14 +84,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "9f7ca7d6d60908dace9fa4c6912eb9bbd1b1e8a6"
-          test "$(git -C repos/flutter rev-parse HEAD)" = "8c959bd132d7e703d236a9ff80bd8ef736a84171"
-          test "$(git -C repos/api rev-parse HEAD)" = "7b4619505a28c8537439b92bc13c0e9e18db13fa"
+          test "$(git -C repos/main rev-parse HEAD)" = "f093e68944db11a78966366529617c26e6bd1c06"
+          test "$(git -C repos/flutter rev-parse HEAD)" = "25ab686166cfbe190eca3c952746051f7fd0af6b"
+          test "$(git -C repos/api rev-parse HEAD)" = "01c95a7edc81b1eb1dad9874c889bb86d51ff197"
           test "$(git -C repos/federation rev-parse HEAD)" = "7f99db196885226408d0a51bdb907436b6f9fda2"
-          test "$(git -C repos/cdn rev-parse HEAD)" = "370d00c494157b9a55d77db34e47b30be2d668dd"
+          test "$(git -C repos/cdn rev-parse HEAD)" = "c34025ead4d9f3937cb5be739b928f3d66697262"
           test "$(git -C repos/algorithm rev-parse HEAD)" = "18efc91fa1cdf24721e497c7cb8932f9efe156e7"
           test "$(git -C repos/communitynotes rev-parse HEAD)" = "43e562a84307879f4e00941df59ce0c0ffbb0d76"
-          test "$(git -C repos/video-worker rev-parse HEAD)" = "6b6297cdea43f835ba3ce8cb96c6e8aee2d2d59a"
+          test "$(git -C repos/video-worker rev-parse HEAD)" = "8021af4850f47278d2f34f51c84555e54438d137"
           for path in main flutter api federation cdn algorithm communitynotes; do
             test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
           done
