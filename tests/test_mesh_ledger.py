@@ -137,7 +137,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertNotIn("token", self.event)
         self.assertNotIn("secret", self.event)
 
-    def test_nine_independent_receipts_reconcile_to_complete(self):
+    def test_ten_independent_receipts_reconcile_to_complete(self):
         ack_dir = self.root / "acks"
         ack_dir.mkdir()
         for node_id, _ in NODES:
