@@ -26,9 +26,13 @@ The mesh does not require manually maintained `TESTAGRAM_MESH_APP_ID` or `TESTAG
 - Polling is scheduled and therefore eventual, not real-time. GitHub schedule delays are possible.
 - Event publication and acknowledgment writes are separate commits. A successful publisher run is not proof of receiver completion.
 
-## Controlled test while runtime remains inactive
+## Controlled test evidence (2026-12-23); production transport remains inactive
 
-The canonical registry remains `ci-control-plane-active-runtime-event-transport-not-implemented`. The publisher allows only an explicitly marked controlled test while that status remains inactive. Such a test exercises the ledger and receipts; it does not activate production runtime transport. Normal event publication remains blocked until a separate reviewed activation decision after evidence and security review.
+The controlled event `f3b9c1a4-7e26-4d85-9a31-6c0e2f8b4d57` was published with correlation ID `mesh-rollout-20261223-controlled-01` and source commit `3cdcbffe6a049ef1ecac5516897b6c0b48865db9`. Nine repository-local acknowledgment files were subsequently fetched from the nine `testagram-mesh-acknowledgments` branches. Each reported `accepted` and carried the same event ID, SHA-256 digest `9c4e63f09db83fd0cee8566992c87f3b17ab6bedfc8994e2d5aacd3984d389b6`, and correlation ID, with a distinct registered node and repository.
+
+This is evidence that the controlled ledger and receiver acknowledgment path produced nine matching receipts. It is not evidence that the scheduled reconciliation workflow itself was executed successfully, that retention/archival is accepted, or that production runtime event transport is active. The API registry records those distinctions explicitly.
+
+The canonical status remains `ci-control-plane-active-runtime-event-transport-not-implemented`. Production activation remains disabled pending automated reconciliation evidence, tested retention/archival, operational alerting and a separate security/activation review. No workflow in this control plane may deploy production, mutate D1, access member credentials, or control the video-staging VPS.
 
 ## Current delivery model
 
@@ -39,6 +43,6 @@ The canonical registry remains `ci-control-plane-active-runtime-event-transport-
 - No cross-repository write token, App private key, PAT, production deployment permission, production D1 permission or VPS control permission is used by this mesh.
 - The VPS remains limited to bounded temporary video ingestion/staging. Blogger remains the durable origin for member-published media.
 
-## Operational limitations before acceptance
+## Remaining acceptance requirements
 
-The controlled event must be published, all nine adapters must run successfully, and nine independently committed receipts must be fetched and reconciled for one exact event UUID and digest. The workflow changes and CI checks alone do not prove those runtime steps. Keep the registry inactive until the controlled test yields nine verified receipts and the evidence is reviewed.
+The controlled receipt evidence is complete at the file level, but automated reconciliation workflow execution and retention/archival acceptance remain outstanding. Keep production transport inactive until those are demonstrated and reviewed. CI green status, a successful publisher run, or nine receipt files alone must never be treated as production transport activation.
