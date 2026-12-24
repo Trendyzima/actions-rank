@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: 4a1d2dab2f8e3053ff3ed39b1690f0c23cfb63b6
+          ref: bdf5bb013db2a744b176aed43bc839a8e8cded93
           path: data-centre-source
           persist-credentials: false
       - name: Enforce Data Centre extraction boundary
@@ -90,15 +90,24 @@ jobs:
           realtime = (root / 'realtime/README.md').read_text()
           video = (root / 'backend/services/video-worker/README.md').read_text()
           boundary = (root / 'docs/DATA_CENTRE_INTEGRATION.md').read_text()
+          realtime_readme = (root / 'realtime/README.md').read_text()
+          realtime_wrangler = (root / 'realtime/wrangler.toml').read_text()
+          worker_ci = (root / '.github/workflows/cloudflare-workers-ci.yml').read_text()
+          retired_media_workflow = (root / '.github/workflows/media-provider-staging-acceptance.yml').read_text()
           assert 'historical source archive' in readme
           assert 'nine core product repositories' in readme and 'tenth integration participant' in readme
           assert 'not deployed' in media and 'not a production delivery path' in media
-          assert 'Backend native authentication' in realtime and 'Neon writes' in realtime and 'not Testagram end-to-end encryption' in realtime
-          assert 'FFmpeg processing' in video
+          assert 'ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE' in realtime_readme
+          assert 'realtime.testagram.site' not in realtime_wrangler and 'routes =' not in realtime_wrangler
+          assert 'dry-run' in worker_ci and 'wrangler@4 deploy --dry-run' in worker_ci
+          assert 'if: false' in retired_media_workflow
           assert 'maximum four-hour TTL' in boundary
           assert 'Data Centre does not run or own that VPS worker' in boundary
           assert 'not a product runtime' in boundary
-          print('PASS: Data Centre docs and historical services conform to the supporting-only, Main-owned runtime boundary.')
+          assert 'realtime.testagram.site' in boundary and 'has been removed' in boundary
+          assert 'FFmpeg processing' in video
+          assert 'Backend native authentication' in realtime and 'Neon writes' in realtime and 'not Testagram end-to-end encryption' in realtime
+          print('PASS: Data Centre source is supporting-only; legacy realtime route is disabled; storage writes remain retired; CI is dry-run only.')
           PY
       - name: Checkout federation protocol library (public read-only)
         uses: actions/checkout@v4
