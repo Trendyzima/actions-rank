@@ -12,7 +12,7 @@ expected = {
     "companion_role": "cross-repository-contract-and-ci",
     "runtime_owned_by_source": True,
     "federation_repository": "Trendyzima/federation",
-    "federation_commit": "c7b13a454272bcb1dec79013122beb34bc7f1ec8",
+    "federation_commit": "b9edb345fbe577519bee1c5f4380b424e7629375",
     "federation_role": "activitypub-protocol-library-and-conformance-tests",
 }
 for key, value in expected.items():
@@ -54,7 +54,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "59d5cdb18ec2006cfd34ac3f4885842c78de5ebb":
+if contract.get("api_contract_revision") != "3fa56914e86e2130d2268826f3385050c6137b97":
     raise SystemExit("Actions Rank must pin the accepted central API fusion-mesh contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
