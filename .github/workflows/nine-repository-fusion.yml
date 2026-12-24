@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: 6f0a8919eb189da01e4736ed740ad658becdabc1
+          ref: fa904f37a3a442b7998b3faccc3fece97973d659
           path: repos/main
           persist-credentials: false
       - name: Checkout native Flutter client
@@ -41,7 +41,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: b12e7ecfdcfe21741b9db9f856fb6b4e8e398870
+          ref: 891fa4cb0431d80ed82c9cd3b931b1f881d2b273
           path: repos/api
           persist-credentials: false
       - name: Checkout ActivityPub protocol library
@@ -84,9 +84,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "6f0a8919eb189da01e4736ed740ad658becdabc1"
+          test "$(git -C repos/main rev-parse HEAD)" = "fa904f37a3a442b7998b3faccc3fece97973d659"
           test "$(git -C repos/flutter rev-parse HEAD)" = "4fbb1134245b06f32b3c198ffa1bec2d86627068"
-          test "$(git -C repos/api rev-parse HEAD)" = "b12e7ecfdcfe21741b9db9f856fb6b4e8e398870"
+          test "$(git -C repos/api rev-parse HEAD)" = "891fa4cb0431d80ed82c9cd3b931b1f881d2b273"
           test "$(git -C repos/federation rev-parse HEAD)" = "9244c147d76d43953c04afaaeda7b23edc46ca79"
           test "$(git -C repos/cdn rev-parse HEAD)" = "a0b8ccd3ffee8bd2eb19aca5955f9361f821d893"
           test "$(git -C repos/algorithm rev-parse HEAD)" = "aae5d15fe15f2492eafd825d65778ee1dea45d02"
