@@ -6,7 +6,7 @@ from tool.verify_fusion_mesh_node import validate, validate_event
 
 
 def fixture():
-    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging"]
+    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"]
     repos = [
         "Trendyzima/blogger-and-GitHub-",
         "Trendyzima/testagram-flutter-client-",
@@ -17,6 +17,7 @@ def fixture():
         "Trendyzima/the-algorithm",
         "Trendyzima/communitynotes",
         "Trendyzima/Testagram-backend-",
+        "Trendyzima/Testagram-data-centre-",
     ]
     nodes = [{"id": node_id, "repository": repo, "role": "sole-product-runtime-and-production-state-authority" if node_id == "main" else "test-node"} for node_id, repo in zip(ids, repos)]
     edges = [{"from": ids[i], "to": ids[(i + 1) % len(ids)], "channel": "contract-test"} for i in range(len(ids))]
@@ -137,6 +138,20 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
 
 
+    def test_data_centre_is_read_only_pinned_supporting_source(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+        refs = re.findall(
+            r"repository:\s*Trendyzima/Testagram-data-centre-\s*\n\s*ref:\s*([a-f0-9]{40})",
+            workflow,
+        )
+        self.assertEqual(refs, ["5c1b54463e5cd3f100f037565d573fc723d8642c"], "Data Centre must be checked out at one immutable supporting-source commit")
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
+        self.assertIn("ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE", workflow)
+        self.assertIn("backend/services/video/README.md", workflow)
+        self.assertIn("backend/services/media/README.md", workflow)
+        self.assertIn("backend/services/video-worker/README.md", workflow)
+
     def test_reusable_verifier_uses_one_immutable_current_api_snapshot(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text(encoding="utf-8")
         refs = re.findall(
@@ -145,7 +160,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         )
         self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
         self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
-        self.assertEqual(refs[0], "d7b4f906ed3add483cc4ad7a6a2d34699d9dcfe7", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertEqual(refs[0], "3ed14b292e6eeff5c19397bcbc9204e63bc415fc", "the reusable verifier must consume the current audited API registry and schemas")
         self.assertNotRegex(workflow, r"repository:\s*Trendyzima/testagram-api\s*\n\s*ref:\s*(?:main|master)")
 
 
