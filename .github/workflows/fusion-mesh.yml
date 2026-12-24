@@ -75,7 +75,7 @@ jobs:
             --node-id "$NODE_ID" \
             --repository "$REPOSITORY" \
             --source node-source \
-            --expected-actions-rank-ref 1371be298408215a2d704818cfee45ab590dc890 \
+            --expected-actions-rank-ref 0df8f526b59511f9b6d70eb5320ae718b95c7755 \
             --require-ledger \
             --require-current-verifier
       - name: Verify node registration and communication graph
