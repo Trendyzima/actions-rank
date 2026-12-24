@@ -38,7 +38,7 @@ The canonical status remains `ci-control-plane-active-runtime-event-transport-no
 
 - Publisher: Actions Rank `workflow_dispatch`, append-only event file, repository-scoped token.
 - Receivers: ten scheduled adapters, 15-minute polling cadence, repository-local acknowledgment branch.
-- Reconciler: scheduled read-only inspection of all nine branches; reports per-event pending/complete/conflict.
+- Reconciler: scheduled read-only inspection of all ten branches; reports per-event pending/complete/conflict.
 - Retry: scheduled polling naturally retries missing events; duplicate event processing is idempotent.
 - No cross-repository write token, App private key, PAT, production deployment permission, production D1 permission or VPS control permission is used by this mesh.
 - The VPS remains limited to bounded temporary video ingestion/staging. Blogger remains the durable origin for member-published media.
