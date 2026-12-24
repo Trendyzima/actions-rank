@@ -1,6 +1,15 @@
 name: Reconcile Testagram ten-node acknowledgments
 
 on:
+  push:
+    branches:
+      - main
+      - testagram-mesh-events
+    paths:
+      - ".github/workflows/reconcile-fusion-acks.yml"
+      - ".github/workflows/fusion-mesh.yml"
+      - "mesh/events/**"
+      - "tool/mesh_ledger.py"
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
