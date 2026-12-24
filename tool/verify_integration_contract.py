@@ -54,7 +54,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "f64f63ed3eee7ff1bc55f2b1297995b12669fe2e":
+if contract.get("api_contract_revision") != "fb27fdbe42c7f0b82e1349124a36ee7dcc783476":
     raise SystemExit("Actions Rank must pin the accepted central API fusion-mesh contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
