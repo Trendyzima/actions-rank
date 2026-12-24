@@ -2,7 +2,7 @@
 
 ## Ten-node CI control plane
 
-The canonical graph and event/receipt schemas live in `Trendyzima/testagram-api`. The integration mesh has ten nodes: nine core product repositories—Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, Algorithm, Community Notes and bounded video staging—plus `Trendyzima/Testagram-data-centre-` as the tenth supporting source/conformance repository. Data Centre is not a tenth product runtime.
+The canonical graph and event/receipt schemas live in `Trendyzima/testagram-api`. The integration mesh has exactly ten nodes: nine core product repositories—Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, Algorithm, Community Notes and bounded video staging—plus `Trendyzima/Testagram-data-centre-` as the tenth supporting source/conformance repository. Data Centre is not a tenth product runtime.
 
 Actions Rank publishes immutable, metadata-only event records to its isolated public ledger branch `testagram-mesh-events` at `mesh/events/{event_id}.json`. Each receiver validates membership in a read-only job, then a separate scheduled/manual polling job receives `Contents: write`, polls that ledger, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. Pull-request and push conformance jobs remain read-only. A receiver never writes to another repository. Actions Rank reads all ten public receipt branches and reconciles the same event UUID and SHA-256 digest.
 
