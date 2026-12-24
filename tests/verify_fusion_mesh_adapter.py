@@ -29,6 +29,8 @@ def main() -> int:
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--expected-actions-rank-ref", default=DEFAULT_ORCHESTRATOR_REF)
     parser.add_argument("--require-ledger", action="store_true")
+    parser.add_argument("--require-current-verifier", action="store_true",
+                        help="reject legacy verifier pins; use for live main-branch mesh sweeps")
     args = parser.parse_args()
 
     path = args.source / ".github/workflows/fusion-mesh-adapter.yml"
@@ -65,7 +67,9 @@ def main() -> int:
                 "Actions Rank must verify its own immutable triggering commit")
     else:
         expected_prefix = "Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@"
-        allowed_refs = {args.expected_actions_rank_ref, LEDGER_ORCHESTRATOR_REF, "0ea2dbe0bcd87fa60d08cd55d2d316522e4c5f07"}
+        allowed_refs = {args.expected_actions_rank_ref}
+        if not args.require_current_verifier:
+            allowed_refs.update({LEDGER_ORCHESTRATOR_REF, "0ea2dbe0bcd87fa60d8cd55d2d316522e4c5f07"})
         require(uses.startswith(expected_prefix) and uses[len(expected_prefix):] in allowed_refs,
                 f"receiver uses an unknown Actions Rank verifier pin: {uses}")
         require(orchestrator_ref in allowed_refs and uses.endswith(orchestrator_ref),
