@@ -12,7 +12,7 @@ expected = {
     "companion_role": "cross-repository-contract-and-ci",
     "runtime_owned_by_source": True,
     "federation_repository": "Trendyzima/federation",
-    "federation_commit": "b9edb345fbe577519bee1c5f4380b424e7629375",
+    "federation_commit": "c7b13a454272bcb1dec79013122beb34bc7f1ec8",
     "federation_role": "activitypub-protocol-library-and-conformance-tests",
 }
 for key, value in expected.items():
