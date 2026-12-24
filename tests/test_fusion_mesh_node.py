@@ -144,7 +144,7 @@ class FusionMeshNodeTests(unittest.TestCase):
             r"repository:\s*Trendyzima/Testagram-data-centre-\s*\n\s*ref:\s*([a-f0-9]{40})",
             workflow,
         )
-        self.assertEqual(refs, ["bdf5bb013db2a744b176aed43bc839a8e8cded93"], "Data Centre must be checked out at one immutable supporting-source commit")
+        self.assertEqual(refs, ["24cfee6e420d4dda688f8e9f38866e6d1ebad2e9"], "Data Centre must be checked out at one immutable supporting-source commit")
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
         self.assertIn("ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE", workflow)
@@ -157,7 +157,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         )
         self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
         self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
-        self.assertEqual(refs[0], "2d73bebd2a7112b4a4e566c5db494b185a9b083e", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertEqual(refs[0], "8c9979c3e64b812d2b7957cb3c8864e221c207b9", "the reusable verifier must consume the current audited API registry and schemas")
         self.assertNotRegex(workflow, r"repository:\s*Trendyzima/testagram-api\s*\n\s*ref:\s*(?:main|master)")
 
 
