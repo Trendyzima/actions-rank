@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 8d1b69d43c768787ff09ce7476152a5f308cde1d
+          ref: 3fa56914e86e2130d2268826f3385050c6137b97
           path: api-contracts
           persist-credentials: false
       - name: Build one immutable event record

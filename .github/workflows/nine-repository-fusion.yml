@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: daf98ec56d62a6e76cd2a26e245501c044a401a3
+          ref: aab9deb8d397a1fa8aa189bb2dc0d6851ef39375
           path: repos/main
           persist-credentials: false
       - name: Checkout native Flutter client
@@ -41,14 +41,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 8d1b69d43c768787ff09ce7476152a5f308cde1d
+          ref: 3fa56914e86e2130d2268826f3385050c6137b97
           path: repos/api
           persist-credentials: false
       - name: Checkout ActivityPub protocol library
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: 371bf67b738aa17e4e3df8610da45ceb842d08df
+          ref: b9edb345fbe577519bee1c5f4380b424e7629375
           path: repos/federation
           persist-credentials: false
       - name: Checkout media compatibility suite
@@ -84,17 +84,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C repos/main rev-parse HEAD)" = "daf98ec56d62a6e76cd2a26e245501c044a401a3"
+          test "$(git -C repos/main rev-parse HEAD)" = "aab9deb8d397a1fa8aa189bb2dc0d6851ef39375"
           test "$(git -C repos/flutter rev-parse HEAD)" = "eeb2ad0ede150e9ebe32a24fe8ae6724d6ccee5b"
-          test "$(git -C repos/api rev-parse HEAD)" = "8d1b69d43c768787ff09ce7476152a5f308cde1d"
-          test "$(git -C repos/federation rev-parse HEAD)" = "371bf67b738aa17e4e3df8610da45ceb842d08df"
+          test "$(git -C repos/api rev-parse HEAD)" = "3fa56914e86e2130d2268826f3385050c6137b97"
+          test "$(git -C repos/federation rev-parse HEAD)" = "b9edb345fbe577519bee1c5f4380b424e7629375"
           test "$(git -C repos/cdn rev-parse HEAD)" = "9358fc6e16db87c3ddfd9b81db2eb1a2b58b6133"
           test "$(git -C repos/algorithm rev-parse HEAD)" = "de0d8b6b7aa5ff985fc141e6ad9cfb2a092a2cd0"
           test "$(git -C repos/communitynotes rev-parse HEAD)" = "1691ccf876a4e3021503b32fad99002a188b49c9"
           test "$(git -C repos/video-worker rev-parse HEAD)" = "eca7e0378b8b5c3fc226f3f381a350b4aaa15f9c"
-          for path in main flutter api federation cdn algorithm communitynotes; do
+          for path in main flutter api cdn algorithm communitynotes; do
             test -s "repos/$path/TESTAGRAM_INTEGRATION.md"
           done
+          # The runtime protocol checkout is Main's integrated package pin (b9ed); its current-main integration guide is verified by the separate fusion-mesh adapter at c7b13.
+          test -s repos/federation/README.md
+          test -s repos/federation/src/index.js
           test -s repos/video-worker/README.md
           grep -q "push: false" repos/algorithm/.github/workflows/testagram-feed-container.yml
           ! grep -Eq "ghcr.io|docker/login-action" repos/algorithm/.github/workflows/testagram-feed-container.yml
