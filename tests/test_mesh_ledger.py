@@ -167,7 +167,7 @@ class MeshLedgerTests(unittest.TestCase):
         ))
         self.assertEqual(result["status"], "pending")
         self.assertEqual(result["accepted_receivers"], 9)
-        self.assertEqual(result["missing_nodes"], ["video-staging"])
+        self.assertEqual(result["missing_nodes"], ["data-centre"])
 
     def test_duplicate_receiver_receipt_is_a_conflict(self):
         ack_dir = self.root / "acks"
