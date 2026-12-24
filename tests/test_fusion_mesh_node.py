@@ -138,6 +138,17 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
 
 
+    def test_data_centre_is_read_only_pinned_supporting_source(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+        refs = re.findall(
+            r"repository:\\s*Trendyzima/Testagram-data-centre-\\s*\\n\\s*ref:\\s*([a-f0-9]{40})",
+            workflow,
+        )
+        self.assertEqual(refs, ["bdf5bb013db2a744b176aed43bc839a8e8cded93"], "Data Centre must be checked out at one immutable supporting-source commit")
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
+        self.assertIn("ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE", workflow)
+
     def test_reusable_verifier_uses_one_immutable_current_api_snapshot(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text(encoding="utf-8")
         refs = re.findall(
@@ -146,7 +157,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         )
         self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
         self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
-        self.assertEqual(refs[0], "635596ba997158befa7021064a5662bb6357d1b8", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertEqual(refs[0], "2d73bebd2a7112b4a4e566c5db494b185a9b083e", "the reusable verifier must consume the current audited API registry and schemas")
         self.assertNotRegex(workflow, r"repository:\s*Trendyzima/testagram-api\s*\n\s*ref:\s*(?:main|master)")
 
 
