@@ -17,6 +17,7 @@ NODES = [
     ("algorithm", "Trendyzima/the-algorithm"),
     ("community-notes", "Trendyzima/communitynotes"),
     ("video-staging", "Trendyzima/Testagram-backend-"),
+    ("data-centre", "Trendyzima/Testagram-data-centre-"),
 ]
 
 EVENT_SCHEMA = {
@@ -149,7 +150,7 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(self.root / "result.json"),
         ))
         self.assertEqual(result["status"], "complete")
-        self.assertEqual(result["accepted_receivers"], 9)
+        self.assertEqual(result["accepted_receivers"], 10)
         self.assertEqual(result["missing_nodes"], [])
 
     def test_missing_receipt_is_pending_not_complete(self):
@@ -165,8 +166,8 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(self.root / "result.json"),
         ))
         self.assertEqual(result["status"], "pending")
-        self.assertEqual(result["accepted_receivers"], 8)
-        self.assertEqual(result["missing_nodes"], ["video-staging"])
+        self.assertEqual(result["accepted_receivers"], 9)
+        self.assertEqual(result["missing_nodes"], ["data-centre"])
 
     def test_duplicate_receiver_receipt_is_a_conflict(self):
         ack_dir = self.root / "acks"
@@ -264,7 +265,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/nine-repository-fusion.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: d7b4f906ed3add483cc4ad7a6a2d34699d9dcfe7", workflow, path)
+            self.assertIn("ref: 4d77f8d67742d94af9de882a75212853319d22b7", workflow, path)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
@@ -290,7 +291,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertTrue(any("not an object" in item for item in result["conflicts"]))
 
 
-    def test_central_reconciler_collects_nine_receipts_for_the_same_event(self):
+    def test_central_reconciler_collects_ten_receipts_for_the_same_event(self):
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
