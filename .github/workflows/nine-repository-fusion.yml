@@ -131,6 +131,10 @@ jobs:
           assert worker["owns_public_api"] is False
           excluded = {x["full_name"] for x in registry["excludedRepositories"]}
           assert excluded == {"Trendyzima/Testagram-data-centre-"}
+          supporting = registry["supportingIntegrationRepositories"]
+          assert len(supporting) == 1
+          assert supporting[0]["full_name"] == "Trendyzima/Testagram-data-centre-"
+          assert "read-only CI checks" in supporting[0]["integration_policy"]
           algorithm = Path("repos/algorithm/TESTAGRAM_INTEGRATION.md").read_text()
           assert "not a separately deployed production service" in algorithm
           assert "Do not deploy a container, server, VPS" in algorithm
@@ -139,5 +143,5 @@ jobs:
           worker_readme = Path("repos/video-worker/README.md").read_text()
           assert "bounded Blogger video-feed metadata ingestion/injection worker" in worker_readme
           assert "not a general backend" in worker_readme
-          print("PASS: nine immutable repositories, one Main runtime, member-owned Blogger media, bounded optional video worker, and Data Centre excluded.")
+          print("PASS: nine core repositories plus one supporting Data Centre integration node; one Main runtime, member-owned Blogger media, bounded optional video worker.")
           PY
