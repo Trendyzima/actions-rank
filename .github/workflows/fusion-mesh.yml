@@ -27,24 +27,33 @@ jobs:
         include:
           - node_id: main
             repository: Trendyzima/blogger-and-GitHub-
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: flutter
             repository: Trendyzima/testagram-flutter-client-
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: api-contracts
             repository: Trendyzima/testagram-api
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: actions-rank
             repository: Trendyzima/actions-rank
           - node_id: federation
             repository: Trendyzima/federation
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: cdn-compat
             repository: Trendyzima/cdn-
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: algorithm
             repository: Trendyzima/the-algorithm
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: community-notes
             repository: Trendyzima/communitynotes
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: video-staging
             repository: Trendyzima/Testagram-backend-
+            expected_actions_rank_ref: 0df8f526b59511f9b6d70eb5320ae718b95c7755
           - node_id: data-centre
             repository: Trendyzima/Testagram-data-centre-
+            expected_actions_rank_ref: 1371be298408215a2d704818cfee45ab590dc890
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
@@ -75,7 +84,7 @@ jobs:
             --node-id "$NODE_ID" \
             --repository "$REPOSITORY" \
             --source node-source \
-            --expected-actions-rank-ref 8d2d8b152f28d6419103bcfafe7e25483c2a5a72 \
+            --expected-actions-rank-ref "${{ matrix.expected_actions_rank_ref }}" \
             --require-ledger \
             --require-current-verifier
       - name: Verify node registration and communication graph
