@@ -4,7 +4,7 @@
 
 The canonical graph and event/receipt schemas live in `Trendyzima/testagram-api`. The mesh contains exactly nine repositories and nine receiver adapters: Main, Flutter, API contracts, Actions Rank, Federation, CDN compatibility, Algorithm, Community Notes and bounded video staging.
 
-Actions Rank publishes immutable, metadata-only event records to its isolated public ledger branch `testagram-mesh-events` at `mesh/events/{event_id}.json`. Each receiver validates membership in a read-only job, then a separate scheduled/manual polling job receives `Contents: write`, polls that ledger, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. Pull-request and push conformance jobs remain read-only. The receiver never writes to another repository. Actions Rank reads the nine public receipt branches and reconciles the same event UUID and SHA-256 digest.
+Actions Rank publishes immutable, metadata-only event records to its isolated public ledger branch `testagram-mesh-events` at `mesh/events/{event_id}.json`. Each receiver validates membership in a read-only job, then a separate scheduled/manual polling job receives `Contents: write`, polls that ledger, validates the event against the pinned API schema and commits its own receipt to its own `testagram-mesh-acknowledgments` branch. Pull-request and push conformance jobs remain read-only. The receiver never writes to another repository. The tenth node is Data Centre, a read-only data-lifecycle and migration/resilience conformance participant; it is not a production data runtime. Actions Rank reads all ten public receipt branches and reconciles the same event UUID and SHA-256 digest.
 
 Main remains the only production runtime, identity, authorization, D1 and deployment authority. A mesh event cannot deploy production, mutate production state, access Blogger credentials, or control the temporary video-staging VPS.
 
@@ -22,7 +22,7 @@ The mesh does not require manually maintained `TESTAGRAM_MESH_APP_ID` or `TESTAG
 - Same event UUID plus same digest is an idempotent duplicate and does not create a second receipt.
 - Same event UUID with a different digest, or a different receiver identity, is a hard conflict.
 - Rejected receipts never count as accepted.
-- Reconciliation reports `complete` only for nine distinct accepted receipts with the same event UUID and digest. Missing receipts remain `pending`; conflicts fail closed.
+- Reconciliation reports `complete` only for ten distinct accepted receipts with the same event UUID and digest. Missing receipts remain `pending`; conflicts fail closed.
 - Polling is scheduled and therefore eventual, not real-time. GitHub schedule delays are possible.
 - Event publication and acknowledgment writes are separate commits. A successful publisher run is not proof of receiver completion.
 
@@ -37,7 +37,7 @@ The canonical status remains `ci-control-plane-active-runtime-event-transport-no
 ## Current delivery model
 
 - Publisher: Actions Rank `workflow_dispatch`, append-only event file, repository-scoped token.
-- Receivers: nine scheduled adapters, 15-minute polling cadence, repository-local acknowledgment branch.
+- Receivers: ten scheduled adapters, 15-minute polling cadence, repository-local acknowledgment branch.
 - Reconciler: scheduled read-only inspection of all nine branches; reports per-event pending/complete/conflict.
 - Retry: scheduled polling naturally retries missing events; duplicate event processing is idempotent.
 - No cross-repository write token, App private key, PAT, production deployment permission, production D1 permission or VPS control permission is used by this mesh.
