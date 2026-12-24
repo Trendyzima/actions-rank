@@ -269,7 +269,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/nine-repository-fusion.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: db4403374e8059e3baad1b9a3e7f8caa7225ee8c", workflow, path)
+            self.assertIn("ref: a5747a99cef045f0e4f606ea431f56876be4e846", workflow, path)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
