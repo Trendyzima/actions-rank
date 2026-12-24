@@ -1,4 +1,4 @@
-# Current binding media policy (v97)
+# Current binding media policy (v98)
 
 > Machine-readable integration contract is version 97.
 
