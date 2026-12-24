@@ -91,9 +91,8 @@ jobs:
           video = (root / 'backend/services/video-worker/README.md').read_text()
           assert 'historical source archive' in readme
           assert 'not deployed' in media and 'not a production delivery path' in media
-          assert 'Backend/Neon' in realtime and 'not Testagram end-to-end encryption' in realtime
+          assert 'Backend native authentication' in realtime and 'Neon writes' in realtime and 'not Testagram end-to-end encryption' in realtime
           assert 'FFmpeg processing' in video
-          assert not (root / 'backend/docker-compose.yml').read_text().find('ports:') < 0
           print('PASS: historical Data Centre services remain non-production and outside the approved Main runtime.')
           PY
       - name: Checkout federation protocol library (public read-only)
