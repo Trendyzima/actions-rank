@@ -251,7 +251,7 @@ class MeshLedgerTests(unittest.TestCase):
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
         self.assertIn('LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"', verifier)
-        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "0df8f526b59511f9b6d70eb5320ae718b95c7755"', verifier)
+        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "1371be298408215a2d704818cfee45ab590dc890"', verifier)
         self.assertIn('parser.add_argument("--require-current-verifier"', verifier)
         self.assertIn("if not args.require_current_verifier:", verifier)
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
