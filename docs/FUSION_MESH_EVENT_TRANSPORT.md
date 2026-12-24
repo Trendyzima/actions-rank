@@ -30,7 +30,7 @@ The mesh does not require manually maintained `TESTAGRAM_MESH_APP_ID` or `TESTAG
 
 The controlled event `f3b9c1a4-7e26-4d85-9a31-6c0e2f8b4d57` was published with correlation ID `mesh-rollout-20261223-controlled-01` and source commit `3cdcbffe6a049ef1ecac5516897b6c0b48865db9`. Nine repository-local acknowledgment files were subsequently fetched from the nine `testagram-mesh-acknowledgments` branches. Each reported `accepted` and carried the same event ID, SHA-256 digest `9c4e63f09db83fd0cee8566992c87f3b17ab6bedfc8994e2d5aacd3984d389b6`, and correlation ID, with a distinct registered node and repository.
 
-This is evidence that the controlled ledger and receiver acknowledgment path produced nine matching receipts. It is not evidence that the scheduled reconciliation workflow itself was executed successfully, that retention/archival is accepted, or that production runtime event transport is active. The API registry records those distinctions explicitly.
+This is evidence that the controlled ledger and receiver acknowledgment path produced nine matching receipts. The scheduled read-only reconciler then ran successfully in Actions Rank run `51481898288` at source commit `f91ecc2d23ff12afa66280a361d741e2db5ecacb`. Its machine-readable result was `complete`: one event checked, nine accepted receipts, zero missing nodes, zero conflicts, zero pending events and zero unverified events. This confirms automated reconciliation for the controlled event. It does not establish retention/archival acceptance or production runtime event-transport activation. The API registry records those distinctions explicitly.
 
 The canonical status remains `ci-control-plane-active-runtime-event-transport-not-implemented`. Production activation remains disabled pending automated reconciliation evidence, tested retention/archival, operational alerting and a separate security/activation review. No workflow in this control plane may deploy production, mutate D1, access member credentials, or control the video-staging VPS.
 
@@ -45,4 +45,4 @@ The canonical status remains `ci-control-plane-active-runtime-event-transport-no
 
 ## Remaining acceptance requirements
 
-The controlled receipt evidence is complete at the file level, but automated reconciliation workflow execution and retention/archival acceptance remain outstanding. Keep production transport inactive until those are demonstrated and reviewed. CI green status, a successful publisher run, or nine receipt files alone must never be treated as production transport activation.
+The controlled receipt evidence and automated read-only reconciliation are complete for this event. Retention/archival acceptance, operational alerting and a separate security/activation review remain outstanding. Keep production transport inactive until those requirements are demonstrated and reviewed. CI green status, a successful publisher run, or nine receipt files alone must never be treated as production transport activation.
