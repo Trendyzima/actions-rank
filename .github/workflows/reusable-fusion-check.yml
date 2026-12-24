@@ -126,7 +126,7 @@ jobs:
               echo
               echo "**NOT VERIFIED — no event records were available to acknowledge.**"
               echo
-              echo "- Receiver: `$NODE_ID` (`$GITHUB_REPOSITORY`)"
+              echo "- Receiver: ${NODE_ID} (${GITHUB_REPOSITORY})"
               echo "- Runtime transport remains inactive."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -177,9 +177,9 @@ jobs:
           {
             echo "## Testagram mesh ledger poll"
             echo
-            echo "- Receiver: `$NODE_ID` (`$GITHUB_REPOSITORY`)"
+            echo "- Receiver: ${NODE_ID} (${GITHUB_REPOSITORY})"
             echo "- Events inspected: $processed"
-            echo "- Acknowledgment branch: `testagram-mesh-acknowledgments`"
+            echo "- Acknowledgment branch: testagram-mesh-acknowledgments"
             echo "- Duplicate policy: same event ID + digest is idempotent; conflicting digest or receiver identity fails closed."
             echo "- Scope: repository-local Contents write only; no production mutation or cross-repository write authority."
           } >> "$GITHUB_STEP_SUMMARY"
