@@ -90,6 +90,7 @@ jobs:
           algorithm|Trendyzima/the-algorithm
           community-notes|Trendyzima/communitynotes
           video-staging|Trendyzima/Testagram-backend-
+          data-centre|Trendyzima/Testagram-data-centre-
           REPOSITORIES
 
       - name: Reconcile every matching event against all ten receipt branches
