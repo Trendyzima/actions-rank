@@ -117,7 +117,7 @@ jobs:
           for archived in (video, video_platform, media_service, notification, platform, maintenance_worker, control_plane, android_node, node_agent):
               assert 'ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE' in archived
           assert 'Backend native authentication' in realtime and 'Neon writes' in realtime and 'not Testagram end-to-end encryption' in realtime
-          assert 'node-control-plane' in readme and 'Android removable-storage node' in readme
+          assert 'node-control-plane' in boundary and 'Android removable-storage node' in boundary
           print('PASS: Data Centre is supporting-only; standalone media, notification, platform, node and realtime services are archive-only; no independent runtime is activated.')
           PY
       - name: Checkout federation protocol library (public read-only)
