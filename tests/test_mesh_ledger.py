@@ -17,6 +17,7 @@ NODES = [
     ("algorithm", "Trendyzima/the-algorithm"),
     ("community-notes", "Trendyzima/communitynotes"),
     ("video-staging", "Trendyzima/Testagram-backend-"),
+    ("data-centre", "Trendyzima/Testagram-data-centre-"),
 ]
 
 EVENT_SCHEMA = {
@@ -136,7 +137,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertNotIn("token", self.event)
         self.assertNotIn("secret", self.event)
 
-    def test_nine_independent_receipts_reconcile_to_complete(self):
+    def test_ten_independent_receipts_reconcile_to_complete(self):
         ack_dir = self.root / "acks"
         ack_dir.mkdir()
         for node_id, _ in NODES:
@@ -149,7 +150,7 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(self.root / "result.json"),
         ))
         self.assertEqual(result["status"], "complete")
-        self.assertEqual(result["accepted_receivers"], 9)
+        self.assertEqual(result["accepted_receivers"], 10)
         self.assertEqual(result["missing_nodes"], [])
 
     def test_missing_receipt_is_pending_not_complete(self):
@@ -165,7 +166,7 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(self.root / "result.json"),
         ))
         self.assertEqual(result["status"], "pending")
-        self.assertEqual(result["accepted_receivers"], 8)
+        self.assertEqual(result["accepted_receivers"], 9)
         self.assertEqual(result["missing_nodes"], ["video-staging"])
 
     def test_duplicate_receiver_receipt_is_a_conflict(self):
@@ -264,7 +265,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/nine-repository-fusion.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: d7b4f906ed3add483cc4ad7a6a2d34699d9dcfe7", workflow, path)
+            self.assertIn("ref: 2d73bebd2a7112b4a4e566c5db494b185a9b083e", workflow, path)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
@@ -290,7 +291,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertTrue(any("not an object" in item for item in result["conflicts"]))
 
 
-    def test_central_reconciler_collects_nine_receipts_for_the_same_event(self):
+    def test_central_reconciler_collects_ten_receipts_for_the_same_event(self):
         events = self.root / "events"
         sources = self.root / "ack-sources"
         output = self.root / "reconciliation"
@@ -303,7 +304,7 @@ class MeshLedgerTests(unittest.TestCase):
             self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
         summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
         self.assertEqual(summary["status"], "complete")
-        self.assertEqual(summary["events"][0]["accepted_receivers"], 9)
+        self.assertEqual(summary["events"][0]["accepted_receivers"], 10)
 
     def test_central_reconciler_keeps_missing_receipts_pending(self):
         events = self.root / "events"
@@ -317,7 +318,7 @@ class MeshLedgerTests(unittest.TestCase):
             self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
         summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
         self.assertEqual(summary["status"], "pending")
-        self.assertEqual(summary["events"][0]["missing_nodes"], ["video-staging"])
+        self.assertEqual(summary["events"][0]["missing_nodes"], ["data-centre"])
 
     def test_central_reconciler_detects_duplicate_receipts_from_one_repository(self):
         events = self.root / "events"
