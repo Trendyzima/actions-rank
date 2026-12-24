@@ -24,8 +24,8 @@ def validate(
     errors: list[str] = []
     nodes = registry.get("nodes", [])
     by_id = {node.get("id"): node for node in nodes if isinstance(node, dict)}
-    if len(nodes) != 9 or len(by_id) != 9:
-        errors.append("Canonical registry must contain exactly nine unique repository nodes.")
+    if len(nodes) != 10 or len(by_id) != 10:
+        errors.append("Canonical registry must contain exactly ten unique integration nodes.")
     node = by_id.get(node_id)
     if not node:
         errors.append(f"Unknown fusion mesh node: {node_id}")
@@ -85,7 +85,7 @@ def validate(
         errors.append("Event source_commit must require a full immutable Git SHA.")
     producer_ids = set(properties.get("producer", {}).get("enum", []))
     if producer_ids != ids:
-        errors.append("Event producer allow-list must match the exact nine registered node IDs.")
+        errors.append("Event producer allow-list must match the exact ten registered node IDs.")
     if any(name in properties for name in ("token", "secret", "private_content", "oauth_grant", "cookie")):
         errors.append("Event schema must not define secret or private-content payload fields.")
     return errors
@@ -129,7 +129,7 @@ def validate_event(schema: dict[str, Any], payload: dict[str, Any], dispatch_act
 
     producer = payload.get("producer")
     if producer not in properties.get("producer", {}).get("enum", []):
-        errors.append("Event producer is not one of the nine registered mesh nodes.")
+        errors.append("Event producer is not one of the ten registered integration nodes.")
     source_commit = payload.get("source_commit")
     if not isinstance(source_commit, str) or not re.fullmatch(r"[a-f0-9]{40}", source_commit):
         errors.append("Event source_commit must be a full immutable 40-character Git SHA.")
@@ -211,7 +211,7 @@ def main() -> int:
     if errors:
         summary.extend(f"- Error: {error}" for error in errors)
     else:
-        summary.append("- Canonical nine-node graph, immutable source and closed event contract are valid.")
+        summary.append("- Canonical ten-node integration graph, immutable source and closed event contract are valid.")
     summary_text = "\n".join(summary) + "\n"
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
