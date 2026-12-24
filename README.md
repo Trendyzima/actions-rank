@@ -21,11 +21,11 @@ Gemini operates inside the authoritative Main Worker and annotates only bounded 
 > **Repository tag: `TESTAGRAM-ACTIONS-RANK`** — read-only cross-repository integration contract and CI guard. It does not own the production ranking runtime or publish content.
 
 
-## Canonical nine-repository Testagram scope
+## Canonical nine-core plus one supporting Testagram integration repository
 
 This README belongs to the exact repository **`Trendyzima/actions-rank`**, permanently tagged **`TESTAGRAM-ACTIONS-RANK`**.
 
-The owner-directed integration set is exactly nine repositories:
+The core product set is exactly nine repositories, and the supporting Data Centre source/conformance repository is the tenth integration participant. The CI mesh contains ten nodes; only the nine core repositories own product/client/protocol responsibilities:
 
 1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`:** sole production application, Cloudflare Worker/D1, identity, authorization, social graph, APIs, publishing, feeds, media lifecycle and deployment authority.
 2. **[Trendyzima/testagram-flutter-client-](https://github.com/Trendyzima/testagram-flutter-client-) — `TESTAGRAM-FLUTTER`:** native Android/mobile client; consumes Main APIs only.
@@ -37,15 +37,15 @@ The owner-directed integration set is exactly nine repositories:
 8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.
 9. **[Trendyzima/Testagram-backend-](https://github.com/Trendyzima/Testagram-backend-) — `TESTAGRAM-BACKEND-MIGRATION-SOURCE`:** legacy Go/PostgreSQL source and owner-reported current Instabox workload; inventory and migrate required responsibilities before VPS retirement. Not a target runtime.
 
-**Supporting/legacy:** `Trendyzima/Testagram-data-centre-` remains pending responsibility and data reconciliation; do not delete it or treat it as a competing runtime. The backend is repository nine and supplies only the narrow video-feed metadata worker; its historical full-stack API/database services are not a target product runtime.
+**Tenth supporting integration repository:** `Trendyzima/Testagram-data-centre-` preserves historical media/video/realtime source for forensic comparison and participates in the ten-node Actions Rank CI mesh through an immutable source pin, read-only boundary checks and its own metadata-only acknowledgment branch. Its independent PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, node agents and historical realtime Worker are archive-only—not production APIs, databases, media origins or runtimes. Do not delete its source history or treat it as a competing system. The backend remains core repository nine and supplies only the bounded Blogger video-feed metadata worker; its historical full-stack API/database services are not a target product runtime.
 
-**Repository-selection rule:** Use these nine exact `Trendyzima/` repositories for the owner-directed Testagram fusion. Main remains the sole production runtime and source of truth. No general-purpose VPS backend, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. The only VPS exception is the bounded metadata-only Blogger video-ingestion worker; federation and playback never depend on it. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+**Repository-selection rule:** Use the nine exact `Trendyzima/` core repositories for product/runtime fusion and include `Trendyzima/Testagram-data-centre-` as the tenth supporting integration node. Main remains the sole production runtime and source of truth. No general-purpose VPS backend, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. The only VPS exception is the bounded metadata-only Blogger video-ingestion worker; federation and playback never depend on it. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
 
 **Change ownership:** Product/runtime changes belong in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; Blogger-origin compatibility tests in CDN; ranking research in The Algorithm; and note/scoring research in Community Notes. Actions Rank, API, Federation, CDN, The Algorithm and Community Notes must not become competing production runtimes or data stores.
 
 Before merging, inspect the complete diff, current base, immutable dependency pins and required CI. A successful companion workflow is not proof of a merged or deployed product. Production deployment, secrets, DNS and live provider acceptance remain separately gated.
 
-The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this owner-directed nine-repository scope, the nine repositories and their explicit responsibilities above take precedence.
+The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this nine-core plus one supporting-repository scope, the nine core repositories and Data Centre's explicitly limited supporting role above take precedence.
 
 **Status: fused into Testagram's authoritative repository.**
 
