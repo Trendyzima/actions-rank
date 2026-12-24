@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: 24cfee6e420d4dda688f8e9f38866e6d1ebad2e9
+          ref: a47e53658e6fe65f49c3252679a7ab040ffdc250
           path: data-centre-source
           persist-credentials: false
       - name: Enforce Data Centre extraction boundary
