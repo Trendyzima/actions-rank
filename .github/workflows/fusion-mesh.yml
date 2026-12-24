@@ -1,4 +1,4 @@
-name: Nine-repository fusion mesh sweep
+name: Ten-node Testagram fusion mesh sweep
 
 on:
   pull_request:
@@ -43,6 +43,8 @@ jobs:
             repository: Trendyzima/communitynotes
           - node_id: video-staging
             repository: Trendyzima/Testagram-backend-
+          - node_id: data-centre
+            repository: Trendyzima/Testagram-data-centre-
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
@@ -73,6 +75,7 @@ jobs:
             --node-id "$NODE_ID" \
             --repository "$REPOSITORY" \
             --source node-source \
+            --expected-actions-rank-ref 1371be298408215a2d704818cfee45ab590dc890 \
             --require-ledger \
             --require-current-verifier
       - name: Verify node registration and communication graph
