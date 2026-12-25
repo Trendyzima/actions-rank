@@ -828,7 +828,8 @@ for token in ("owner-scoped", "UNIQUE(user_id, query_key)", "user_id=?"):
         raise SystemExit("Saved search ownership regression coverage is missing: " + token)
 saved_search_apply_step = deploy_workflow.find("      - name: Apply saved searches schema")
 saved_search_verify_step = deploy_workflow.find("      - name: Verify saved searches schema")
-saved_search_gate = "${{ (github.event_name == 'push' || inputs.apply_d1_migrations) && (github.event_name == 'push' || !inputs.audit_only) }}"
+# Production Worker deployment is manual-only; D1 migrations require an explicit workflow_dispatch input and cannot run in audit-only mode.
+saved_search_gate = "${{ github.event_name == 'workflow_dispatch' && inputs.apply_d1_migrations && !inputs.audit_only }}"
 if saved_search_apply_step < 0 or saved_search_verify_step < 0:
     raise SystemExit("Saved search schema apply/verification steps are missing.")
 if saved_search_gate not in deploy_workflow[saved_search_apply_step:saved_search_verify_step]:
