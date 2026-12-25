@@ -20,8 +20,8 @@ for key, value in expected.items():
         raise SystemExit(f"Invalid integration contract field: {key}")
 if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
     raise SystemExit("Integration contract version must be a positive integer.")
-if contract.get("repository_count") != 9 or contract.get("core_repository_count") != 9:
-    raise SystemExit("Testagram must retain exactly nine core product repositories.")
+if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 9:
+    raise SystemExit("Testagram must integrate all ten repositories: nine product-source repositories plus one supporting conformance repository.")
 if contract.get("integration_repository_count") != 10 or contract.get("mesh_node_count") != 10:
     raise SystemExit("The integration control plane must contain ten nodes: nine core plus one supporting.")
 if contract.get("supporting_integration_repositories") != ["Trendyzima/Testagram-data-centre-"]:
@@ -49,6 +49,8 @@ if contract["contract_version"] < 100:
     raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
 if contract["contract_version"] < 101:
     raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
+if contract["contract_version"] < 102:
+    raise SystemExit("Actions Rank contract v102 is required for the ten-repository Blogger-binary and Cloudflare-metadata integration boundary.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
@@ -90,8 +92,8 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "2de0095fc29717222ae730db667e3a93b7a5a25c":
-    raise SystemExit("Actions Rank must pin the latest accepted central API fusion-mesh contract revision.")
+if contract.get("api_contract_revision") != "b553459e99e5d0a2c84d27b2eb7287ec7861c159":
+    raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
 dual_video = contract.get("dual_provider_video_policy", {})
@@ -902,6 +904,6 @@ if saved_search_gate not in deploy_workflow[saved_search_verify_step:]:
 if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-ci.yml").read_text(encoding="utf-8"):
     raise SystemExit("Testagram CI does not run saved search integration tests.")
 
-print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and nine-core plus one supporting ten-node ownership.")
+print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and ten integrated repository ownership.")
 print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
 print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")
