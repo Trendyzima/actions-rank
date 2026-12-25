@@ -617,6 +617,28 @@ if playback_schema.get("$id", "").startswith("https://api.blueski.top/") is Fals
     raise SystemExit("Blogger playback schema must use the canonical Blueski API origin and Blogger provider.")
 if "api.testagram.site" in json.dumps([asset_schema, status_schema, playback_schema]):
     raise SystemExit("Legacy testagram.site schema origins must not remain in Blogger media contracts.")
+algorithm_source = Path("algorithm-source")
+algorithm_doc = (algorithm_source / "docs/fresh-platform-integration.md").read_text(encoding="utf-8")
+for token in ("Main Worker and Cloudflare D1 are the sole identity", "Blogger remains the media binary origin", "never downloads, stores, transforms or serves image/video bytes"):
+    if token not in algorithm_doc:
+        raise SystemExit("Algorithm offline-evaluation boundary is incomplete: " + token)
+community_source = Path("community-notes-source")
+community_doc = (community_source / "README.md").read_text(encoding="utf-8")
+for token in ("Blogger media binaries", "Cloudflare D1 own authorization and media metadata", "does not fetch, store, proxy or transform media bytes"):
+    if token not in community_doc:
+        raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
+video_worker_source = Path("video-worker-source")
+video_worker = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
+video_worker_tests = (video_worker_source / "cmd/video-feed-ingest/main_test.go").read_text(encoding="utf-8")
+video_worker_doc = (video_worker_source / "docs/architecture/native-media-lifecycle.md").read_text(encoding="utf-8")
+for token in ("maxFeedBytes", "maxManifest", "maxJobTTL", "FeedBaseURL", "http.MethodGet", "xml.Unmarshal"):
+    if token not in video_worker:
+        raise SystemExit("Bounded Blogger metadata ingestion implementation is incomplete: " + token)
+for token in ("TestFeedParserReturnsOnlyVideoMetadata", "TestManifestJSONHasNoMediaBytesOrOAuthSecrets", "maxJobTTL"):
+    if token not in video_worker_tests:
+        raise SystemExit("Video staging metadata-only regression is missing: " + token)
+if "HISTORICAL / SUPERSEDED" not in video_worker_doc or "must never download video bytes" not in video_worker_doc:
+    raise SystemExit("Legacy Backend media runtime must remain historical and the VPS worker metadata-only.")
 data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
 for token in ("tenth integrated supporting repository", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
     if token not in data_centre_doc:
