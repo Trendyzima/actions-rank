@@ -1,8 +1,16 @@
-> **Binding policy — contract v101:** Testagram-authored video is published only through each member's own Blogger blog and Blogger's native editor. YouTube is read-only external metadata/link discovery only and never an upload, embed, player, iframe, fallback or canonical media destination. No fixed source ratio is permitted. Main is the only live runtime and ranking authority; Actions Rank is asynchronous GitHub Actions evaluation only. Historical version notes that mention YouTube upload/embed or fixed ratios are audit history and are superseded by v90.
+> **Binding policy — contract v107:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 101**
+> **Machine-readable contract version: 107**
 
-## Version 101 — Reconciled ten-node API contract and cross-repository pin alignment
+## Version 107 — Blogger binary origin, Cloudflare metadata and ten-repository source integration
+
+- The central API contract is pinned to `31e7ab5049fd4067aee2532a0243c65bfee8c5a5`; the registry enumerates all ten integrated repositories.
+- Each creator's own Blogger blog is the binary origin for authored public images and videos. Main Worker and D1 own authorization, metadata, verified URLs, provider IDs, MIME, size, dimensions, duration, hashes, visibility and lifecycle.
+- The Worker never stores, caches, streams, transforms or relays complete media payloads. A bounded `Range: bytes=0-63` sample is allowed only for signature/range verification and is discarded immediately; all playback bytes and seek ranges go directly from the client to Blogger.
+- The API asset contract requires `storage_provider: blogger`; Flutter rejects Cloudflare metadata endpoints as media byte origins. Native Blogger player tokens remain opaque and no-store.
+- The Main CI checks all ten source repositories. All ten repository adapters use the immutable reusable verifier release `2dc808f30b15a59946f9df9b1e7410e56afd1ced`; the ten-node sweep requires ten matching acknowledgments. This is CI/control-plane integration only, not a production runtime event bus.
+
+## Version 101 — Historical ten-node API contract and cross-repository pin alignment
 
 - The central API contract revision is pinned to `db4403374e8059e3baad1b9a3e7f8caa7225ee8c`, which records the ten-node registry and updated acknowledgment tests.
 - Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
