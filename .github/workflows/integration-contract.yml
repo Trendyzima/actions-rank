@@ -309,5 +309,42 @@ jobs:
       - name: Verify NodeInfo 2.0 and public aggregate privacy
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
+      - name: Checkout pinned Flutter media URL contract source
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-flutter-client-
+          ref: 145d30be3ee069ff762aa51032f8930e282c8dd6
+          path: flutter-source
+          persist-credentials: false
+      - name: Checkout pinned CDN compatibility source
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/cdn-
+          ref: 686fb68b2c98c7a8b0543f14b39d8d5a16465183
+          path: cdn-compat-source
+          persist-credentials: false
+      - name: Checkout pinned Algorithm offline evaluation source
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/the-algorithm
+          ref: 33afde22acf02ddc82f2d948da69c17d7ad879f9
+          path: algorithm-source
+          persist-credentials: false
+      - name: Checkout pinned Community Notes research source
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/communitynotes
+          ref: 3e77ae489f4ea7420dda290f027c3e6d38166364
+          path: community-notes-source
+          persist-credentials: false
+      - name: Checkout pinned bounded video metadata worker source
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/Testagram-backend-
+          ref: 7d7bb5738d1cd302fcb820f594eb2ed35c80ede0
+          path: video-worker-source
+          persist-credentials: false
+      - name: Link API contract source for ten-repository verification
+        run: ln -s api-contracts api-contracts-source
       - name: Validate nine-core ownership and ten-node integration
         run: python3 tool/verify_integration_contract.py
