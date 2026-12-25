@@ -1,6 +1,12 @@
-> **Binding policy — contract v107:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v108:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 107**
+> **Machine-readable contract version: 108**
+
+## Version 108 — Upload transport versus media storage and direct playback
+
+- Main may transiently forward selected image uploads through Mail2Blogger to the creator's own Blogger blog; no image bytes are persisted in Cloudflare. Video binaries upload directly in the Blogger native editor.
+- The Worker may issue a bounded 64-byte signature/range probe, immediately discarded. It never serves or relays playback bytes; all playback and seek ranges go directly to Blogger.
+- The ten-repository CI mesh, canonical API contract and metadata-only D1 ownership remain unchanged.
 
 ## Version 107 — Blogger binary origin, Cloudflare metadata and ten-repository source integration
 
