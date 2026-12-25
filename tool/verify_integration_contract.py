@@ -49,6 +49,29 @@ if contract["contract_version"] < 100:
     raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
 if contract["contract_version"] < 101:
     raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
+integrated = contract.get("integrated_repositories", [])
+if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
+    raise SystemExit("The integrated source architecture must register ten unique repositories.")
+main_nodes = [item for item in integrated if item.get("production_runtime") is True]
+if len(main_nodes) != 1 or main_nodes[0].get("full_name") != "Trendyzima/blogger-and-GitHub-":
+    raise SystemExit("Main must remain the only product runtime in the ten-repository architecture.")
+if not any(item.get("id") == "data-centre" and item.get("full_name") == "Trendyzima/Testagram-data-centre-" and item.get("production_runtime") is False for item in integrated):
+    raise SystemExit("Data Centre must be integrated as a non-runtime tenth repository.")
+media_authority = contract.get("blogger_cloudflare_media_authority", {})
+for key, expected_value in {
+    "binary_provider": "member-owned-blogger",
+    "metadata_provider": "cloudflare-d1",
+    "metadata_database": "flixnet-social",
+    "d1_stores_binary": False,
+    "worker_relays_media_bytes": False,
+    "worker_redirects_verified_blogger_references": True,
+    "media_byte_cache": False,
+    "private_media_allowed": False,
+    "permanent_r2_b2_vps_origin": False,
+    "member_blog_ownership_required": True,
+}.items():
+    if media_authority.get(key) != expected_value:
+        raise SystemExit("Blogger/Cloudflare media authority invariant drifted: " + key)
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
@@ -542,6 +565,46 @@ if missing:
     raise SystemExit("Contract omits prohibited capabilities: " + ", ".join(missing))
 
 source = Path("testagram-source")
+flutter_source = Path("flutter-source")
+cdn_source = Path("cdn-compat-source")
+data_centre_source = Path("data-centre-source")
+for relative in contract.get("required_media_boundary_files", []):
+    path = Path(relative)
+    if not path.is_file():
+        raise SystemExit("Ten-repository media-boundary source is missing: " + relative)
+main_worker_media = (source / "worker/index.ts").read_text(encoding="utf-8")
+media_route_start = main_worker_media.find('if(p.startsWith("/media/")')
+media_route_end = main_worker_media.find('if(p==="/api/upload"', media_route_start)
+if media_route_start < 0 or media_route_end <= media_route_start:
+    raise SystemExit("Main Worker verified Blogger media redirect route is missing.")
+media_route = main_worker_media[media_route_start:media_route_end]
+for token in ("storage_provider", "parseBloggerMediaUrl(asset.media_url)", "parseBloggerNativeVideoEmbedUrl(asset.media_url)", "status:302", "location:target.href"):
+    if token not in media_route:
+        raise SystemExit("Main Worker Blogger media route is missing direct-origin behavior: " + token)
+for token in ("await fetch(", "upstream.body", "proxyBloggerVideo"):
+    if token in media_route:
+        raise SystemExit("Main Worker must not relay Blogger media bytes: " + token)
+main_schema = (source / "worker/schema.sql").read_text(encoding="utf-8")
+if "storage_provider TEXT NOT NULL DEFAULT 'blogger' CHECK(storage_provider='blogger')" not in main_schema:
+    raise SystemExit("D1 media catalogue must constrain media binary authority to Blogger.")
+flutter_url = (flutter_source / "lib/features/feed/feed_media_url.dart").read_text(encoding="utf-8")
+flutter_tests = (flutter_source / "test/features/feed/feed_media_url_test.dart").read_text(encoding="utf-8")
+for token in ("blogger.googleusercontent.com", "bp.blogspot.com", "uri.scheme != 'https'"):
+    if token not in flutter_url:
+        raise SystemExit("Flutter direct Blogger media URL validation is missing: " + token)
+if "api.blueski.top/media/" not in flutter_tests:
+    raise SystemExit("Flutter must reject Cloudflare metadata endpoints as media binary origins.")
+if "storage_provider" not in (flutter_source / "test/core/main_blogger_api_test.dart").read_text(encoding="utf-8"):
+    raise SystemExit("Flutter Main API tests must verify Blogger storage metadata responses.")
+cdn_doc = (cdn_source / "docs/origin-storage-contract.md").read_text(encoding="utf-8")
+for token in ("Blogger is the only canonical binary host", "Cloudflare D1 stores media metadata and verified references only", "never relay video bytes"):
+    if token not in cdn_doc:
+        raise SystemExit("CDN compatibility boundary is incomplete: " + token)
+data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
+for token in ("tenth integrated supporting repository", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
+    if token not in data_centre_doc:
+        raise SystemExit("Data Centre conformance boundary is incomplete: " + token)
+
 for path in contract.get("required_companion_files", []):
     if not Path(path).is_file():
         raise SystemExit("Actions Rank companion file is missing: " + path)
