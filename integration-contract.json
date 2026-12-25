@@ -2423,7 +2423,9 @@
     "media_byte_cache": false,
     "private_media_allowed": false,
     "permanent_r2_b2_vps_origin": false,
-    "member_blog_ownership_required": true
+    "member_blog_ownership_required": true,
+    "worker_transiently_forwards_image_uploads_to_member_blogger": true,
+    "video_binary_upload_path": "member-owned-blogger-native-editor"
   },
   "required_media_boundary_files": [
     "testagram-source/worker/index.ts",
