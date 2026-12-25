@@ -602,6 +602,21 @@ cdn_doc = (cdn_source / "docs/origin-storage-contract.md").read_text(encoding="u
 for token in ("Blogger is the only canonical binary host", "Cloudflare D1 stores media metadata and verified references only", "never relay video bytes"):
     if token not in cdn_doc:
         raise SystemExit("CDN compatibility boundary is incomplete: " + token)
+api_contracts = Path("api-contracts-source")
+asset_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-asset-v1.schema.json").read_text(encoding="utf-8"))
+status_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-upload-status-v1.schema.json").read_text(encoding="utf-8"))
+playback_schema = json.loads((api_contracts / "contracts/schemas/blogger-video-playback-v1.schema.json").read_text(encoding="utf-8"))
+api_architecture = json.loads((api_contracts / "contracts/registry/ten-repository-architecture.json").read_text(encoding="utf-8"))
+if len(api_architecture.get("repositories", [])) != 10:
+    raise SystemExit("Central API registry must enumerate all ten integrated repositories.")
+if "storage_provider" not in asset_schema.get("required", []) or asset_schema.get("properties", {}).get("storage_provider", {}).get("const") != "blogger":
+    raise SystemExit("Central media asset schema must require Blogger as the binary provider.")
+if status_schema.get("$id", "").startswith("https://api.blueski.top/") is False:
+    raise SystemExit("Blogger upload-status schema must use the canonical Blueski API schema origin.")
+if playback_schema.get("$id", "").startswith("https://api.blueski.top/") is False or playback_schema.get("properties", {}).get("provider", {}).get("const") != "blogger":
+    raise SystemExit("Blogger playback schema must use the canonical Blueski API origin and Blogger provider.")
+if "api.testagram.site" in json.dumps([asset_schema, status_schema, playback_schema]):
+    raise SystemExit("Legacy testagram.site schema origins must not remain in Blogger media contracts.")
 data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
 for token in ("tenth integrated supporting repository", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
     if token not in data_centre_doc:
