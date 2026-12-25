@@ -1,5 +1,5 @@
 {
-  "contract_version": 101,
+  "contract_version": 102,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -205,7 +205,8 @@
     "worker/actions-rank.ts",
     "tool/test_actions_rank_dispatch.mjs",
     "src/feed-topic-ai.ts",
-    "worker/migrations/20261222_dynamic_legal_documents.sql"
+    "worker/migrations/20261222_dynamic_legal_documents.sql",
+    "docs/CLOUDFLARE_TEN_REPOSITORY_BLUEPRINT.md"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -2269,8 +2270,8 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "2de0095fc29717222ae730db667e3a93b7a5a25c",
-  "repository_count": 9,
+  "api_contract_revision": "b553459e99e5d0a2c84d27b2eb7287ec7861c159",
+  "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
     "status": "owner-reported-existing-Instabox-workload; migrate responsibilities before VPS retirement",
@@ -2317,7 +2318,7 @@
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
-  "repository_count_scope": "core product repositories only; supporting integration repository is counted separately",
+  "repository_count_scope": "all ten integrated source repositories, including the supporting Data Centre conformance repository; nine repositories contribute product/runtime source and one contributes supporting conformance only",
   "mesh_node_count": 10,
   "mesh_status": "ci-control-plane-active-runtime-event-transport-not-implemented",
   "mesh_acknowledgment_branch": "testagram-mesh-acknowledgments",
@@ -2334,5 +2335,106 @@
     "durable_media_origin": false,
     "public_api": false,
     "acknowledgment_branch": "testagram-mesh-acknowledgments"
-  }
+  },
+  "integrated_repository_count": 10,
+  "integrated_repositories": [
+    {
+      "id": "main",
+      "full_name": "Trendyzima/blogger-and-GitHub-",
+      "role": "sole product runtime, identity, authorization, Cloudflare D1 metadata, Blogger publishing and production release",
+      "production_runtime": true
+    },
+    {
+      "id": "flutter",
+      "full_name": "Trendyzima/testagram-flutter-client-",
+      "role": "Android client consuming Main APIs and verified Blogger media URLs",
+      "production_runtime": false
+    },
+    {
+      "id": "api-contracts",
+      "full_name": "Trendyzima/testagram-api",
+      "role": "canonical OpenAPI, schemas, SDKs, route inventory and compatibility contracts",
+      "production_runtime": false
+    },
+    {
+      "id": "actions-rank",
+      "full_name": "Trendyzima/actions-rank",
+      "role": "GitHub Actions orchestration, immutable source pins and offline evaluation",
+      "production_runtime": false
+    },
+    {
+      "id": "federation",
+      "full_name": "Trendyzima/federation",
+      "role": "ActivityPub/WebFinger protocol library and conformance",
+      "production_runtime": false
+    },
+    {
+      "id": "cdn-compat",
+      "full_name": "Trendyzima/cdn-",
+      "role": "Blogger-origin delivery compatibility fixtures and diagnostics only",
+      "production_runtime": false
+    },
+    {
+      "id": "algorithm",
+      "full_name": "Trendyzima/the-algorithm",
+      "role": "ranking research and offline deterministic evaluation",
+      "production_runtime": false
+    },
+    {
+      "id": "community-notes",
+      "full_name": "Trendyzima/communitynotes",
+      "role": "notes/scoring research and offline evaluation; Main owns product records",
+      "production_runtime": false
+    },
+    {
+      "id": "video-worker",
+      "full_name": "Trendyzima/Testagram-backend-",
+      "role": "optional bounded four-hour metadata-only Blogger video-feed ingestion/staging; no binaries or product API",
+      "production_runtime": false
+    },
+    {
+      "id": "data-centre",
+      "full_name": "Trendyzima/Testagram-data-centre-",
+      "role": "historical source inventory and offline lifecycle/privacy/resource-boundary conformance only",
+      "production_runtime": false
+    }
+  ],
+  "blogger_cloudflare_media_authority": {
+    "binary_provider": "member-owned-blogger",
+    "metadata_provider": "cloudflare-d1",
+    "metadata_database": "flixnet-social",
+    "metadata_fields": [
+      "owner_id",
+      "blog_id",
+      "blogger_post_id",
+      "media_url",
+      "mime_type",
+      "byte_count",
+      "dimensions",
+      "duration",
+      "content_hash",
+      "visibility",
+      "verification_status",
+      "lifecycle_state"
+    ],
+    "d1_stores_binary": false,
+    "worker_relays_media_bytes": false,
+    "worker_redirects_verified_blogger_references": true,
+    "media_byte_cache": false,
+    "private_media_allowed": false,
+    "permanent_r2_b2_vps_origin": false,
+    "member_blog_ownership_required": true
+  },
+  "required_media_boundary_files": [
+    "testagram-source/worker/index.ts",
+    "testagram-source/worker/schema.sql",
+    "testagram-source/tests/media_proxy_test.py",
+    "testagram-source/docs/CLOUDFLARE_TEN_REPOSITORY_BLUEPRINT.md",
+    "flutter-source/lib/features/feed/feed_media_url.dart",
+    "flutter-source/test/features/feed/feed_media_url_test.dart",
+    "flutter-source/test/core/main_blogger_api_test.dart",
+    "cdn-compat-source/docs/origin-storage-contract.md",
+    "data-centre-source/docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md",
+    "data-centre-source/scripts/validate-blogger-cloudflare-media-boundary.sh"
+  ]
 }
