@@ -105,7 +105,7 @@ jobs:
           worker_ci = (root / '.github/workflows/cloudflare-workers-ci.yml').read_text()
           retired_media_workflow = (root / '.github/workflows/media-provider-staging-acceptance.yml').read_text()
           assert 'historical source archive' in readme
-          assert 'nine core product repositories' in readme and 'tenth integration participant' in readme
+          assert 'nine core product repositories' in readme and 'tenth supporting integration participant' in readme
           assert 'not deployed' in media and 'not a production delivery path' in media
           assert 'ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE' in realtime_readme
           assert 'realtime.testagram.site' not in realtime_wrangler and 'routes =' not in realtime_wrangler
