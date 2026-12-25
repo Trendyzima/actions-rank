@@ -634,7 +634,7 @@ for token in ("Main Worker and Cloudflare D1 are the sole identity", "Blogger re
         raise SystemExit("Algorithm offline-evaluation boundary is incomplete: " + token)
 community_source = Path("community-notes-source")
 community_doc = (community_source / "README.md").read_text(encoding="utf-8")
-for token in ("Blogger media binaries", "Cloudflare D1 own authorization and media metadata", "does not fetch, store, proxy or transform media bytes"):
+for token in ("Blogger media binaries", "Cloudflare D1 own authorization and media metadata", "does not fetch, store, proxy or transform those bytes"):
     if token not in community_doc:
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
