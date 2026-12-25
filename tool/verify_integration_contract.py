@@ -51,6 +51,10 @@ if contract["contract_version"] < 101:
     raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
 if contract["contract_version"] < 102:
     raise SystemExit("Actions Rank contract v102 is required for the ten-repository Blogger-binary and Cloudflare-metadata integration boundary.")
+if contract["contract_version"] < 103:
+    raise SystemExit("Actions Rank contract v103 is required for the Blueski API schema origin and complete API/media contract integration.")
+if contract["contract_version"] < 104:
+    raise SystemExit("Actions Rank contract v104 is required for the current ten-repository source lock and Data Centre pin validation.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
@@ -92,7 +96,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "b553459e99e5d0a2c84d27b2eb7287ec7861c159":
+if contract.get("api_contract_revision") != "a3a3b70b2b51f92345287194b8beb17f6a048d44":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
