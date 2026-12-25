@@ -58,7 +58,7 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 107
+assert contract_data["contract_version"] == 108
 assert contract_data["api_contract_revision"] == "31e7ab5049fd4067aee2532a0243c65bfee8c5a5"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
