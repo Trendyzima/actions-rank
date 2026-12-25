@@ -116,6 +116,7 @@ jobs:
             "Trendyzima/the-algorithm",
             "Trendyzima/communitynotes",
             "Trendyzima/Testagram-backend-",
+            "Trendyzima/Testagram-data-centre-",
           ]
           assert names == expected, names
           runtime = registry["runtime"]
@@ -130,7 +131,7 @@ jobs:
           assert worker["owns_database"] is False
           assert worker["owns_public_api"] is False
           excluded = {x["full_name"] for x in registry["excludedRepositories"]}
-          assert excluded == {"Trendyzima/Testagram-data-centre-"}
+          assert excluded == set(), excluded
           supporting = registry["supportingIntegrationRepositories"]
           assert len(supporting) == 1
           assert supporting[0]["full_name"] == "Trendyzima/Testagram-data-centre-"
