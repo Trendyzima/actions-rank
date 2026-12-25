@@ -57,6 +57,8 @@ if contract["contract_version"] < 104:
     raise SystemExit("Actions Rank contract v104 is required for the current ten-repository source lock and Data Centre pin validation.")
 if contract["contract_version"] < 105:
     raise SystemExit("Actions Rank contract v105 is required for the latest central ten-repository API validation commit.")
+if contract["contract_version"] < 108:
+    raise SystemExit("Actions Rank contract v108 is required for the upload-only Blogger image transport and direct playback distinction.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
@@ -72,6 +74,8 @@ for key, expected_value in {
     "metadata_database": "flixnet-social",
     "d1_stores_binary": False,
     "worker_relays_media_bytes": False,
+    "worker_transiently_forwards_image_uploads_to_member_blogger": True,
+    "video_binary_upload_path": "member-owned-blogger-native-editor",
     "worker_redirects_verified_blogger_references": True,
     "media_byte_cache": False,
     "private_media_allowed": False,
