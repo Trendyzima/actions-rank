@@ -1,5 +1,5 @@
 {
-  "contract_version": 105,
+  "contract_version": 106,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2270,7 +2270,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "5433c34eb436576fa41ad9a2165fc994bf235bcd",
+  "api_contract_revision": "b1421becd93a327bffcdadcf5aee8cd85035cba7",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
