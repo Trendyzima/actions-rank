@@ -1,5 +1,5 @@
 {
-  "contract_version": 102,
+  "contract_version": 103,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2270,7 +2270,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "b553459e99e5d0a2c84d27b2eb7287ec7861c159",
+  "api_contract_revision": "7ba37579bdee16f838e365c7103aeb95ee40263c",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2435,6 +2435,12 @@
     "flutter-source/test/core/main_blogger_api_test.dart",
     "cdn-compat-source/docs/origin-storage-contract.md",
     "data-centre-source/docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md",
-    "data-centre-source/scripts/validate-blogger-cloudflare-media-boundary.sh"
+    "data-centre-source/scripts/validate-blogger-cloudflare-media-boundary.sh",
+    "api-contracts-source/contracts/registry/ten-repository-architecture.json",
+    "api-contracts-source/contracts/sources.lock.json",
+    "api-contracts-source/contracts/schemas/blogger-media-asset-v1.schema.json",
+    "api-contracts-source/contracts/schemas/blogger-media-upload-status-v1.schema.json",
+    "api-contracts-source/contracts/schemas/blogger-video-playback-v1.schema.json",
+    "api-contracts-source/scripts/check-main-worker-contract.mjs"
   ]
 }
