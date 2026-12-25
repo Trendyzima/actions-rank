@@ -2441,6 +2441,11 @@
     "api-contracts-source/contracts/schemas/blogger-media-asset-v1.schema.json",
     "api-contracts-source/contracts/schemas/blogger-media-upload-status-v1.schema.json",
     "api-contracts-source/contracts/schemas/blogger-video-playback-v1.schema.json",
-    "api-contracts-source/scripts/check-main-worker-contract.mjs"
+    "api-contracts-source/scripts/check-main-worker-contract.mjs",
+    "algorithm-source/docs/fresh-platform-integration.md",
+    "community-notes-source/README.md",
+    "video-worker-source/cmd/video-feed-ingest/main.go",
+    "video-worker-source/cmd/video-feed-ingest/main_test.go",
+    "video-worker-source/docs/architecture/native-media-lifecycle.md"
   ]
 }
