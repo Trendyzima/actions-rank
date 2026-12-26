@@ -143,8 +143,9 @@ def validate_event(schema: dict[str, Any], payload: dict[str, Any], dispatch_act
         errors.append("Event contract_version is invalid.")
 
     occurred_at = payload.get("occurred_at")
-    if not isinstance(occurred_at, str):
-        errors.append("Event occurred_at must be an ISO-8601 date-time string.")
+    occurred_at_max = int(properties.get("occurred_at", {}).get("maxLength", 128))
+    if not isinstance(occurred_at, str) or len(occurred_at) > occurred_at_max:
+        errors.append("Event occurred_at must be a bounded ISO-8601 date-time string.")
     else:
         try:
             parsed_time = datetime.fromisoformat(occurred_at.replace("Z", "+00:00"))
