@@ -21,7 +21,7 @@ assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation mus
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
 assert "Contract v94" in readme, "README must describe the current v94 integration contract"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
-assert "ref: b9edb345fbe577519bee1c5f4380b424e7629375" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
+assert "ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
@@ -58,8 +58,8 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 108
-assert contract_data["api_contract_revision"] == "31e7ab5049fd4067aee2532a0243c65bfee8c5a5"
+assert contract_data["contract_version"] == 109
+assert contract_data["api_contract_revision"] == "5609f9d9e281b6b707f8621c6bb674f1326b8f69"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
 assert contract_data["supporting_integration_repositories"] == ["Trendyzima/Testagram-data-centre-"]
@@ -71,7 +71,7 @@ assert "ten integration receiver acknowledgments" in human.lower()
 mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
 assert "exactly ten" in mesh_transport and "data-centre" in mesh_transport
 assert "5e4670a3-09e3-4425-af24-438b44161a51" in mesh_transport
-assert contract_data["federation_commit"] == "b9edb345fbe577519bee1c5f4380b424e7629375"
+assert contract_data["federation_commit"] == "2029e9f90b5f6f3f39cececf1650f2f8622a1786"
 assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
