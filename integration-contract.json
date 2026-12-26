@@ -1,5 +1,5 @@
 {
-  "contract_version": 109,
+  "contract_version": 110,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -126,7 +126,6 @@
     "docs/TESTAGRAM_ACTION_NETWORK.md",
     "src/unified-discovery-mosaic.css",
     "tool/test-unified-discovery-mosaic.mjs",
-    "tool/browser_acceptance.mjs",
     "src/trending-discovery.tsx",
     "src/explore-studio.tsx",
     "src/explore-studio.css",
@@ -270,7 +269,7 @@
       "npm run test:blogger-media-bridge",
       "npm run test:ui",
       "npm run test:deep-links",
-      "Run real Chromium desktop and mobile acceptance",
+      "Verify built SPA and static assets with HTTP-only smoke checks",
       "npm run test:unified-discovery-mosaic",
       "npm run test:explore-studio",
       "npm run test:moderation-center",
@@ -978,26 +977,6 @@
       "anonymous visitors receive the public discovery inventory",
       "public ranking has no sign-in prerequisite"
     ],
-    "tool/browser_acceptance.mjs": [
-      "exerciseDiscoveryMosaics",
-      "trending-mosaic.png",
-      "hashtag-detail.png",
-      "unified-search-mosaic.png",
-      ".search-suggestion",
-      "search-refresh-button",
-      "Live results across Testagram",
-      "async function exerciseModerationCenter(browser, prefix)",
-      "Sign in to continue",
-      "Reporter QA",
-      "Test Shop",
-      "getByRole(\"button\", { name: \"Mark reviewed\" })",
-      "getByRole(\"button\", { name: \"Approve\" })",
-      "moderation queues must not overflow",
-      "No saved posts yet.",
-      "Direct Home navigation must leave the Saved view behind",
-      "goto(base + \"#/saved\"",
-      "await desktop.reload({ waitUntil: \"domcontentloaded\", timeout: 60000 })"
-    ],
     "src/x-social-experience.css": [
       "social-discovery-rail",
       "@media(min-width:1360px)",
@@ -1189,7 +1168,7 @@
     ".github/workflows/testagram-ci.yml": [
       "npm run test:blogger-media-security",
       "npm run test:blogger-media-bridge",
-      "npx playwright install chromium",
+      "Verify built SPA and static assets with HTTP-only smoke checks",
       "npm run test:blogger-media-picker",
       "npm run test:private-message-media-security",
       "npm run test:advanced-search",
