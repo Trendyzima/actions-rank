@@ -268,7 +268,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/reconcile-fusion-acks.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: c271b06df4b2903973ffde45ea03c43fc22b5f89", workflow, path)
+            self.assertIn("ref: 6a7c8624e4c7f7da3f24b29dfb2c915ab4fa7ddc", workflow, path)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
