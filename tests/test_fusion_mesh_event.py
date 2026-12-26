@@ -1,6 +1,7 @@
 import unittest
 
 from tool.build_fusion_mesh_event import build_event
+from tool.verify_fusion_mesh_node import validate_event
 
 
 def fixtures():
@@ -80,6 +81,60 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
         self.registry["edges"] = [edge for edge in self.registry["edges"] if edge["from"] != "actions-rank"]
         with self.assertRaisesRegex(ValueError, "no direct recipients"):
             build_event(self.registry, self.schema, **self.args)
+
+
+class FusionMeshPayloadReferenceTests(unittest.TestCase):
+    def setUp(self):
+        self.schema = {
+            "required": ["schema_version", "event_id", "event_type", "producer", "source_commit", "contract_version", "occurred_at", "correlation_id"],
+            "properties": {
+                "schema_version": {"const": 1},
+                "event_id": {"format": "uuid"},
+                "event_type": {"enum": ["repository.changed"]},
+                "producer": {"enum": ["main"]},
+                "source_commit": {"pattern": "^[a-f0-9]{40}$"},
+                "contract_version": {"pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+                "occurred_at": {"format": "date-time", "maxLength": 64},
+                "correlation_id": {"pattern": "^[A-Za-z0-9._:-]+$"},
+                "payload_ref": {
+                    "type": "string",
+                    "maxLength": 188,
+                    "pattern": "^blueski:[A-Za-z0-9._:-]{1,180}$",
+                },
+            },
+        }
+        self.event = {
+            "schema_version": 1,
+            "event_id": "00000000-0000-4000-8000-000000000000",
+            "event_type": "repository.changed",
+            "producer": "main",
+            "source_commit": "a" * 40,
+            "contract_version": "1",
+            "occurred_at": "2026-12-26T00:00:00Z",
+            "correlation_id": "github:Trendyzima:main:123456",
+        }
+
+    def test_opaque_metadata_reference_is_allowed(self):
+        event = {**self.event, "payload_ref": "blueski:asset:abc123"}
+        self.assertEqual(validate_event(self.schema, event, "repository.changed"), [])
+
+    def test_public_media_url_and_data_uri_are_rejected(self):
+        for value in (
+            "https://blogger.googleusercontent.com/media/photo.jpg",
+            "data:image/png;base64,AAAA",
+        ):
+            with self.subTest(value=value):
+                event = {**self.event, "payload_ref": value}
+                errors = validate_event(self.schema, event, "repository.changed")
+                self.assertTrue(any("opaque Blueski metadata reference" in error for error in errors))
+
+    def test_payload_reference_is_optional(self):
+        self.assertEqual(validate_event(self.schema, self.event, "repository.changed"), [])
+
+    def test_oversized_timestamp_is_rejected(self):
+        event = {**self.event, "occurred_at": "2026-12-26T00:00:00Z" + ("x" * 100)}
+        errors = validate_event(self.schema, event, "repository.changed")
+        self.assertTrue(any("bounded ISO-8601" in error for error in errors))
 
 
 if __name__ == "__main__":

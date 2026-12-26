@@ -1,6 +1,12 @@
-> **Binding policy — contract v108:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v109:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 108**
+> **Machine-readable contract version: 109**
+
+## Version 109 — Blueski D1 metadata authority and GitHub push orchestration
+
+- The canonical production metadata database is `blueski-core`; `flixnet-social` is not the production D1 binding.
+- Repository pushes invoke a read-only reusable ten-node workflow hosted in Main. Main pins the Actions Rank verifier by immutable commit and validates the exact producer commit plus the ten-node mesh using only producer ID, commit SHA and contract version. Actions Rank remains contract-only and offline-evaluation focused.
+- GitHub Actions remains a repository control plane, not a per-member event bus. Public media binaries stay in each member's Blogger blog; D1 stores metadata only. No public-media R2/KV/Queue fallback is introduced.
 
 ## Version 108 — Upload transport versus media storage and direct playback
 

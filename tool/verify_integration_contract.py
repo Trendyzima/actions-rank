@@ -59,6 +59,8 @@ if contract["contract_version"] < 105:
     raise SystemExit("Actions Rank contract v105 is required for the latest central ten-repository API validation commit.")
 if contract["contract_version"] < 108:
     raise SystemExit("Actions Rank contract v108 is required for the upload-only Blogger image transport and direct playback distinction.")
+if contract["contract_version"] < 109:
+    raise SystemExit("Actions Rank contract v109 is required for the Blueski-owned blueski-core metadata database.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
@@ -71,7 +73,7 @@ media_authority = contract.get("blogger_cloudflare_media_authority", {})
 for key, expected_value in {
     "binary_provider": "member-owned-blogger",
     "metadata_provider": "cloudflare-d1",
-    "metadata_database": "flixnet-social",
+    "metadata_database": "blueski-core",
     "d1_stores_binary": False,
     "worker_relays_media_bytes": False,
     "worker_transiently_forwards_image_uploads_to_member_blogger": True,
