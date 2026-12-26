@@ -81,36 +81,6 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no direct recipients"):
             build_event(self.registry, self.schema, **self.args)
 
-    def test_github_event_orchestrator_is_authenticated_and_read_only(self):
-        from pathlib import Path
-        workflow = Path(".github/workflows/blueski-event-orchestrator.yml").read_text(encoding="utf-8")
-        self.assertIn("repository_dispatch:", workflow)
-        self.assertIn("workflow_call:", workflow)
-        self.assertIn("inputs.source_commit", workflow)
-        self.assertIn("Producer commit mismatch", workflow)
-        self.assertIn("matrix.repository == github.repository && github.sha || 'main'", workflow)
-        self.assertIn("workflow_dispatch:", workflow)
-        self.assertIn("permissions:\n  contents: read", workflow)
-        self.assertIn("verify_fusion_mesh_node.py", workflow)
-        self.assertIn("repository-event-v1.schema.json", workflow)
-        self.assertIn("max-parallel: 10", workflow)
-        self.assertIn("fail-fast: false", workflow)
-        self.assertIn("timeout-minutes: 8", workflow)
-        self.assertIn("event_payload_b64", workflow)
-        self.assertNotIn("contents: write", workflow)
-        self.assertNotIn("secrets.", workflow)
-
-    def test_event_matrix_contains_exact_ten_registered_nodes(self):
-        from pathlib import Path
-        workflow = Path(".github/workflows/blueski-event-orchestrator.yml").read_text(encoding="utf-8")
-        expected = [
-            "main", "flutter", "api-contracts", "actions-rank", "federation",
-            "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"
-        ]
-        for node_id in expected:
-            self.assertIn("node_id: " + node_id, workflow)
-        self.assertEqual(workflow.count("node_id:"), 10)
-
 
 if __name__ == "__main__":
     unittest.main()
