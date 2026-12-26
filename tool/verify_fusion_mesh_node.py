@@ -162,10 +162,14 @@ def validate_event(schema: dict[str, Any], payload: dict[str, Any], dispatch_act
         errors.append("Event correlation_id is invalid.")
 
     payload_ref = payload.get("payload_ref")
-    if payload_ref is not None and (
-        not isinstance(payload_ref, str) or len(payload_ref) > 2048
-    ):
-        errors.append("Optional event payload_ref must be a string no longer than 2048 characters.")
+    payload_ref_schema = properties.get("payload_ref", {})
+    if payload_ref is not None:
+        if not isinstance(payload_ref, str) or len(payload_ref) > int(payload_ref_schema.get("maxLength", 2048)):
+            errors.append("Optional event payload_ref exceeds the canonical schema length or is not a string.")
+        else:
+            payload_ref_pattern = payload_ref_schema.get("pattern")
+            if payload_ref_pattern and not re.fullmatch(payload_ref_pattern, payload_ref):
+                errors.append("Optional event payload_ref must be an opaque Blueski metadata reference, never a URL or media locator.")
     return errors
 
 
