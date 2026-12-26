@@ -82,7 +82,7 @@ assert "no YouTube upload" in media_boundary and "playback fallback" in media_bo
 adapter = (root / ".github/workflows/fusion-mesh-adapter.yml").read_text()
 assert "main-push-verification:" in adapter
 assert "if: github.event_name == 'push'" in adapter
-assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@06face348d85d38c41df7fdc7c54589d950050cc" in adapter
+assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@138682ede5d987a2653e91bb53b36e2eaf63a3ef" in adapter
 assert "producer: actions-rank" in adapter
 assert "source_commit: ${{ github.sha }}" in adapter
 push_job = adapter.split("main-push-verification:", 1)[1]
