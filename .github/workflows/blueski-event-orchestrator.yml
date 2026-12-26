@@ -3,6 +3,21 @@ name: Blueski event webhook orchestration
 on:
   repository_dispatch:
     types: [contract.released, repository.changed, compatibility.requested, compatibility.completed, evaluation.requested, evaluation.completed]
+  workflow_call:
+    inputs:
+      producer:
+        description: Registered mesh producer ID for the calling repository.
+        required: true
+        type: string
+      source_commit:
+        description: Exact immutable commit SHA that triggered this call.
+        required: true
+        type: string
+      contract_version:
+        description: Producer event contract version.
+        required: false
+        default: "1"
+        type: string
   workflow_dispatch:
     inputs:
       event_payload:
@@ -30,13 +45,15 @@ jobs:
     outputs:
       event_id: ${{ steps.validate.outputs.event_id }}
       event_type: ${{ steps.validate.outputs.event_type }}
+      producer: ${{ steps.validate.outputs.producer }}
+      source_commit: ${{ steps.validate.outputs.source_commit }}
       event_payload_b64: ${{ steps.validate.outputs.event_payload_b64 }}
       dispatch_action: ${{ steps.validate.outputs.dispatch_action }}
     steps:
       - name: Checkout immutable event verifier
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: 20de7d32aac6a4b74dd9136b3968c3af0b760b39
           path: actions-rank
           persist-credentials: false
       - name: Checkout canonical event contract
@@ -53,15 +70,42 @@ jobs:
           CLIENT_PAYLOAD: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload) || '' }}
           MANUAL_PAYLOAD: ${{ inputs.event_payload }}
           DISPATCH_ACTION: ${{ github.event.action || inputs.dispatch_action }}
-          SOURCE_COMMIT: ${{ github.sha }}
+          PRODUCER: ${{ inputs.producer }}
+          PRODUCER_SOURCE_COMMIT: ${{ inputs.source_commit }}
+          CONTRACT_VERSION: ${{ inputs.contract_version }}
+          SOURCE_COMMIT: 20de7d32aac6a4b74dd9136b3968c3af0b760b39
         run: |
           set -euo pipefail
-          if [[ "$EVENT_NAME" == "repository_dispatch" ]]; then payload="$CLIENT_PAYLOAD"; else payload="$MANUAL_PAYLOAD"; fi
+          if [[ "$EVENT_NAME" == "repository_dispatch" ]]; then
+            payload="$CLIENT_PAYLOAD"
+          elif [[ "$EVENT_NAME" == "workflow_call" ]]; then
+            payload="$(python3 - "$PRODUCER" "$PRODUCER_SOURCE_COMMIT" "$CONTRACT_VERSION" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" <<'PY'
+          import datetime, json, sys, uuid
+          producer, source_commit, contract_version, repository, run_id = sys.argv[1:]
+          event = {
+            "schema_version": 1,
+            "event_id": str(uuid.uuid4()),
+            "event_type": "repository.changed",
+            "producer": producer,
+            "source_commit": source_commit,
+            "contract_version": contract_version,
+            "occurred_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+            "correlation_id": f"github:{repository}:{run_id}",
+          }
+          print(json.dumps(event, separators=(",", ":")))
+          PY
+          )"
+            DISPATCH_ACTION="repository.changed"
+          else
+            payload="$MANUAL_PAYLOAD"
+          fi
           python3 actions-rank/tool/verify_fusion_mesh_node.py --node-id actions-rank --repository Trendyzima/actions-rank --caller-repository Trendyzima/actions-rank --source-commit "$SOURCE_COMMIT" --event-payload "$payload" --dispatch-action "$DISPATCH_ACTION" --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
           event_id="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["event_id"])' "$payload")"
           event_type="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["event_type"])' "$payload")"
+          producer="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["producer"])' "$payload")"
+          source_commit="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["source_commit"])' "$payload")"
           payload_b64="$(printf '%s' "$payload" | base64 --wrap=0)"
-          { echo "event_id=$event_id"; echo "event_type=$event_type"; echo "event_payload_b64=$payload_b64"; echo "dispatch_action=$DISPATCH_ACTION"; } >> "$GITHUB_OUTPUT"
+          { echo "event_id=$event_id"; echo "event_type=$event_type"; echo "producer=$producer"; echo "source_commit=$source_commit"; echo "event_payload_b64=$payload_b64"; echo "dispatch_action=$DISPATCH_ACTION"; } >> "$GITHUB_OUTPUT"
 
   verify-mesh:
     name: Verify event compatibility on ${{ matrix.node_id }}
@@ -102,7 +146,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ matrix.repository }}
-          ref: main
+          ref: ${{ matrix.repository == github.repository && github.sha || 'main' }}
           path: node-source
           persist-credentials: false
       - name: Verify node identity, event schema and receiver registration
@@ -110,10 +154,16 @@ jobs:
           NODE_ID: ${{ matrix.node_id }}
           REPOSITORY: ${{ matrix.repository }}
           EVENT_PAYLOAD_B64: ${{ needs.validate.outputs.event_payload_b64 }}
+          EVENT_PRODUCER: ${{ needs.validate.outputs.producer }}
+          EVENT_SOURCE_COMMIT: ${{ needs.validate.outputs.source_commit }}
           DISPATCH_ACTION: ${{ needs.validate.outputs.dispatch_action }}
         run: |
           set -euo pipefail
           actual_commit="$(git -C node-source rev-parse HEAD)"
+          if [[ "$NODE_ID" == "$EVENT_PRODUCER" && "$actual_commit" != "$EVENT_SOURCE_COMMIT" ]]; then
+            echo "Producer commit mismatch: event=$EVENT_SOURCE_COMMIT checkout=$actual_commit" >&2
+            exit 1
+          fi
           EVENT_PAYLOAD="$(base64 --decode <<< "$EVENT_PAYLOAD_B64")"
           python3 actions-rank/tool/verify_fusion_mesh_node.py \
             --node-id "$NODE_ID" \
