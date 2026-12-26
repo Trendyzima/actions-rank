@@ -5,7 +5,7 @@
 ## Version 109 — Blueski D1 metadata authority and GitHub push orchestration
 
 - The canonical production metadata database is `blueski-core`; `flixnet-social` is not the production D1 binding.
-- Repository pushes invoke a read-only reusable ten-node workflow hosted in Main. Main pins the Actions Rank verifier by immutable commit and validates the exact producer commit plus the ten-node mesh using only producer ID, commit SHA and contract version. Actions Rank remains contract-only and offline-evaluation focused.
+- Repository pushes invoke a read-only reusable ten-node workflow hosted in Main. Main pins the Actions Rank verifier by immutable commit and validates the exact producer commit plus the ten-node mesh using only producer ID, commit SHA and contract version. The existing `fusion-mesh-adapter.yml` adds a read-only push caller to Main; Actions Rank remains contract-only and offline-evaluation focused, with no duplicate runtime workflow.
 - GitHub Actions remains a repository control plane, not a per-member event bus. Public media binaries stay in each member's Blogger blog; D1 stores metadata only. No public-media R2/KV/Queue fallback is introduced.
 
 ## Version 108 — Upload transport versus media storage and direct playback
