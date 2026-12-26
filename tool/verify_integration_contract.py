@@ -45,8 +45,8 @@ if contract["contract_version"] < 85:
     raise SystemExit("Actions Rank contract v85 is required for the Blogger-only media authority.")
 if contract["contract_version"] < 96:
     raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
-if contract["contract_version"] < 100:
-    raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
+if contract["contract_version"] < 109:
+    raise SystemExit("Actions Rank contract v109 is required for the current greenfield ten-organ API governance and contract release.")
 if contract["contract_version"] < 101:
     raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
 if contract["contract_version"] < 102:
@@ -102,7 +102,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "31e7ab5049fd4067aee2532a0243c65bfee8c5a5":
+if contract.get("api_contract_revision") != "5609f9d9e281b6b707f8621c6bb674f1326b8f69":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
