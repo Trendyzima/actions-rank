@@ -1,6 +1,10 @@
-> **Binding policy — contract v109:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v110:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 109**
+> **Machine-readable contract version: 110**
+
+## Version 110 — HTTP-only frontend validation and no-browser CI
+
+Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest, icon and service worker using local HTTP requests only. Playwright/Chromium browser automation is not a required CI or release gate. Cloudflare preview verification runs only when deployable Worker/frontend source or configuration changes; documentation and workflow-only changes do not wait for a preview build.
 
 ## Version 109 — Blueski D1 metadata authority and GitHub push orchestration
 
