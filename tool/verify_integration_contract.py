@@ -59,8 +59,8 @@ if contract["contract_version"] < 105:
     raise SystemExit("Actions Rank contract v105 is required for the latest central ten-repository API validation commit.")
 if contract["contract_version"] < 108:
     raise SystemExit("Actions Rank contract v108 is required for the upload-only Blogger image transport and direct playback distinction.")
-if contract["contract_version"] < 109:
-    raise SystemExit("Actions Rank contract v109 is required for the Blueski-owned blueski-core metadata database.")
+if contract["contract_version"] < 110:
+    raise SystemExit("Actions Rank contract v110 is required for HTTP-only frontend validation and the Blueski-owned blueski-core metadata database.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
@@ -282,7 +282,6 @@ if "node --experimental-strip-types tool/test_social_feed_ranking.mjs" not in co
 mosaic_files = {
     "src/unified-discovery-mosaic.css",
     "tool/test-unified-discovery-mosaic.mjs",
-    "tool/browser_acceptance.mjs",
 }
 missing_mosaic_files = sorted(mosaic_files - set(contract.get("required_runtime_files", [])))
 if missing_mosaic_files:
@@ -295,20 +294,21 @@ for path, tokens in {
     "src/main.tsx": ['import "./unified-discovery-mosaic.css";', 'className="search-result-groups"', 'onClick={()=>openHashtag(tag)}'],
     "src/unified-discovery-mosaic.css": [".trending-topic-list", ".hashtag-topic-grid", ".search-result-groups", "prefers-reduced-motion:reduce"],
     "tool/test-unified-discovery-mosaic.mjs": ["Trending, Hashtags and Search share one responsive theme layer"],
-    "tool/browser_acceptance.mjs": ["exerciseDiscoveryMosaics", '.search-suggestion'],
 }.items():
     missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
     if missing:
         raise SystemExit(f"Unified discovery mosaic contract missing {path}: {missing}")
-if "Run real Chromium desktop and mobile acceptance" not in mosaic_workflow:
-    raise SystemExit("Desktop/mobile Chromium acceptance is not required by the shared frontend CI contract.")
+if "Verify built SPA and static assets with HTTP-only smoke checks" not in mosaic_workflow:
+    raise SystemExit("Main CI must include HTTP-only SPA and static-asset smoke checks.")
+if "Run real Chromium desktop and mobile acceptance" in mosaic_workflow:
+    raise SystemExit("Browser automation must not be required by the shared frontend CI contract.")
 lively_features = {
     "src/main.tsx": ["lastRefresh=Date.now()", "refreshing={refreshing}", "onRefresh={()=>void refresh()}"],
     "src/trending-discovery.tsx": ["Trends for you. What’s moving right now?", "mediaPreviews", "trending-topic-media", "Catching up with the community"],
     "src/hashtag-discovery.tsx": ["Find your next rabbit hole.", "hashtag-topic-signal", "hashtag-remote-post", 'mediaType.startsWith("image/")', "previous: number"],
     "src/unified-discovery-mosaic.css": [".trending-live-dot", ".hashtag-live-dot", ".trending-topic-media", ".hashtag-topic-signal", ".hashtag-remote-post", "@keyframes discovery-pulse"],
     "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the visible two-minute refresh clock"],
-    ".github/workflows/testagram-ci.yml": ["npx playwright install chromium"],
+    ".github/workflows/testagram-ci.yml": ["Verify built SPA and static assets with HTTP-only smoke checks"],
 }
 for path, tokens in lively_features.items():
     missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
@@ -318,7 +318,6 @@ search_refresh_features = {
     "src/main.tsx": ["searchRefreshKey", "setSearchRefreshKey", "search-refresh-button", "↻ Refresh results", "[page,query,accountUser?.id,searchRefreshKey,routeRevision]"],
     "src/unified-discovery-mosaic.css": [".search-summary-actions", ".search-refresh-button"],
     "tool/test-unified-discovery-mosaic.mjs": ["Unified Search must refresh its own API results, not only the shared feed", "Search should offer a visible manual refresh action", "Search refreshes, query changes and browser history restoration must rerun the active query"],
-    "tool/browser_acceptance.mjs": ["search-refresh-button", "Live results across Testagram"],
 }
 for path, tokens in search_refresh_features.items():
     missing = [token for token in tokens if token not in mosaic_features.get(path, [])]
