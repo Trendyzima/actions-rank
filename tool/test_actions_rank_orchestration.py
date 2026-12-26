@@ -59,7 +59,7 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
 assert contract_data["contract_version"] == 109
-assert contract_data["api_contract_revision"] == "5609f9d9e281b6b707f8621c6bb674f1326b8f69"
+assert contract_data["api_contract_revision"] == "a032aee3620a5ea77ec9d98115016b5d17433f97"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
 assert contract_data["supporting_integration_repositories"] == ["Trendyzima/Testagram-data-centre-"]
