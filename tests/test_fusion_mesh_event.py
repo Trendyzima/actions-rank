@@ -85,6 +85,10 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
         from pathlib import Path
         workflow = Path(".github/workflows/blueski-event-orchestrator.yml").read_text(encoding="utf-8")
         self.assertIn("repository_dispatch:", workflow)
+        self.assertIn("workflow_call:", workflow)
+        self.assertIn("inputs.source_commit", workflow)
+        self.assertIn("Producer commit mismatch", workflow)
+        self.assertIn("matrix.repository == github.repository && github.sha || 'main'", workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("verify_fusion_mesh_node.py", workflow)
