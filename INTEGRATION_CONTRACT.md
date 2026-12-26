@@ -20,7 +20,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 
 ## Version 107 — Blogger binary origin, Cloudflare metadata and ten-repository source integration
 
-- The central API contract is pinned to `c271b06df4b2903973ffde45ea03c43fc22b5f89`; the registry enumerates all ten integrated repositories.
+- The central API contract is pinned to `6a7c8624e4c7f7da3f24b29dfb2c915ab4fa7ddc`; the registry enumerates all ten integrated repositories.
 - Each creator's own Blogger blog is the binary origin for authored public images and videos. Main Worker and D1 own authorization, metadata, verified URLs, provider IDs, MIME, size, dimensions, duration, hashes, visibility and lifecycle. During image upload only, Main may transiently forward selected image bytes through Mail2Blogger to the creator's own blog; it does not persist them. Video binaries upload directly in Blogger's native editor. For playback, a bounded 64-byte signature/range probe is discarded immediately and all playback bytes/seek ranges go directly from the client to Blogger.
 - The Worker never stores, caches, streams, transforms or relays complete media payloads. A bounded `Range: bytes=0-63` sample is allowed only for signature/range verification and is discarded immediately; all playback bytes and seek ranges go directly from the client to Blogger.
 - The API asset contract requires `storage_provider: blogger`; Flutter rejects Cloudflare metadata endpoints as media byte origins. Native Blogger player tokens remain opaque and no-store.
