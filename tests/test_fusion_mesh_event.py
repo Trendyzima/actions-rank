@@ -94,7 +94,7 @@ class FusionMeshPayloadReferenceTests(unittest.TestCase):
                 "producer": {"enum": ["main"]},
                 "source_commit": {"pattern": "^[a-f0-9]{40}$"},
                 "contract_version": {"pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
-                "occurred_at": {"format": "date-time"},
+                "occurred_at": {"format": "date-time", "maxLength": 64},
                 "correlation_id": {"pattern": "^[A-Za-z0-9._:-]+$"},
                 "payload_ref": {
                     "type": "string",
@@ -130,6 +130,11 @@ class FusionMeshPayloadReferenceTests(unittest.TestCase):
 
     def test_payload_reference_is_optional(self):
         self.assertEqual(validate_event(self.schema, self.event, "repository.changed"), [])
+
+    def test_oversized_timestamp_is_rejected(self):
+        event = {**self.event, "occurred_at": "2026-12-26T00:00:00Z" + ("x" * 100)}
+        errors = validate_event(self.schema, event, "repository.changed")
+        self.assertTrue(any("bounded ISO-8601" in error for error in errors))
 
 
 if __name__ == "__main__":
