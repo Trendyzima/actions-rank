@@ -5,7 +5,7 @@
 ## Version 109 — Blueski D1 metadata authority and GitHub push orchestration
 
 - The canonical production metadata database is `blueski-core`; `flixnet-social` is not the production D1 binding.
-- Repository pushes invoke a read-only reusable ten-node workflow hosted in Main. Main pins the Actions Rank verifier by immutable commit and validates the exact producer commit plus the ten-node mesh using only producer ID, commit SHA and contract version. Actions Rank remains contract-only and offline-evaluation focused.
+- Repository pushes invoke a read-only reusable ten-node workflow hosted in Main. Main pins the Actions Rank verifier by immutable commit and validates the exact producer commit plus the ten-node mesh using only producer ID, commit SHA and contract version. The existing `fusion-mesh-adapter.yml` adds a read-only push caller to Main; Actions Rank remains contract-only and offline-evaluation focused, with no duplicate runtime workflow.
 - GitHub Actions remains a repository control plane, not a per-member event bus. Public media binaries stay in each member's Blogger blog; D1 stores metadata only. No public-media R2/KV/Queue fallback is introduced.
 
 ## Version 108 — Upload transport versus media storage and direct playback
@@ -16,7 +16,7 @@
 
 ## Version 107 — Blogger binary origin, Cloudflare metadata and ten-repository source integration
 
-- The central API contract is pinned to `31e7ab5049fd4067aee2532a0243c65bfee8c5a5`; the registry enumerates all ten integrated repositories.
+- The central API contract is pinned to `c271b06df4b2903973ffde45ea03c43fc22b5f89`; the registry enumerates all ten integrated repositories.
 - Each creator's own Blogger blog is the binary origin for authored public images and videos. Main Worker and D1 own authorization, metadata, verified URLs, provider IDs, MIME, size, dimensions, duration, hashes, visibility and lifecycle. During image upload only, Main may transiently forward selected image bytes through Mail2Blogger to the creator's own blog; it does not persist them. Video binaries upload directly in Blogger's native editor. For playback, a bounded 64-byte signature/range probe is discarded immediately and all playback bytes/seek ranges go directly from the client to Blogger.
 - The Worker never stores, caches, streams, transforms or relays complete media payloads. A bounded `Range: bytes=0-63` sample is allowed only for signature/range verification and is discarded immediately; all playback bytes and seek ranges go directly from the client to Blogger.
 - The API asset contract requires `storage_provider: blogger`; Flutter rejects Cloudflare metadata endpoints as media byte origins. Native Blogger player tokens remain opaque and no-store.

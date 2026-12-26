@@ -59,7 +59,7 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
 assert contract_data["contract_version"] == 109
-assert contract_data["api_contract_revision"] == "a032aee3620a5ea77ec9d98115016b5d17433f97"
+assert contract_data["api_contract_revision"] == "c271b06df4b2903973ffde45ea03c43fc22b5f89"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
@@ -78,3 +78,12 @@ assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
 assert "Blogger" in media_boundary and "read-only external metadata" in media_boundary
 assert "no YouTube upload" in media_boundary and "playback fallback" in media_boundary, "external YouTube must remain metadata-only without upload or playback"
+
+adapter = (root / ".github/workflows/fusion-mesh-adapter.yml").read_text()
+assert "main-push-verification:" in adapter
+assert "if: github.event_name == 'push'" in adapter
+assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@b7bad18b28b8e810430d1a5dfe2801c47e90b6f0" in adapter
+assert "producer: actions-rank" in adapter
+assert "source_commit: ${{ github.sha }}" in adapter
+push_job = adapter.split("main-push-verification:", 1)[1]
+assert "permissions:\n      contents: read" in push_job
