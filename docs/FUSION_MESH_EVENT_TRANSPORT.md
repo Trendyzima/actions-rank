@@ -43,7 +43,17 @@ A fresh controlled test event has been appended to the ledger:
 - Event type: `repository.changed`
 - Published: `2026-12-24T16:05:20Z`
 
-The event is a metadata-only controlled test, not a production event. Its ten receipts are awaiting scheduled polling and reconciliation. Until the read-only reconciler reports ten accepted receipts with one matching event ID and digest, the ten-node acknowledgment gate remains pending. No receipt is fabricated or inferred from a passing mesh sweep.
+The event is a metadata-only controlled test, not a production event. The ten repository-local receipts have now been independently fetched and checked: all ten distinct registered nodes report `accepted`, all carry the same event ID, SHA-256 digest `d069f78590479d6169234e0f612d1ef46a7b0bb5866e798532990fe802f7f968` and correlation ID, and no node is missing or duplicated. Actions Rank reconciliation run `51920797226` (2026-12-26, head `87a9c1a4a4ea9a0e822188f155935b33e86fcfdf`) completed successfully after fetching all ten receipt branches and reconciling the ledger. The corresponding reconciliation artifact is `testagram-mesh-ack-reconciliation-51920797226`.
+
+These receipts prove that each repository's scheduled receiver fetched the immutable record, validated its metadata against the pinned schema and recorded its repository-local receipt. They do **not** prove that a product-domain action was executed by that organ (for example, a Blogger publication, Flutter API request, ActivityPub delivery, ranking computation or video-ingestion job). Runtime event transport remains inactive; the controlled test does not activate production dispatch.
+
+## Ten-node controlled-test reconciliation evidence (2026-12-26)
+
+A direct inspection of the two event records and all twenty corresponding repository-local acknowledgment files confirms:
+- Event `5e4670a3-09e3-4425-af24-438b44161a51`: 10/10 distinct accepted receipts, one shared digest and correlation ID, zero missing nodes and zero duplicate identities.
+- Event `f3b9c1a4-7e26-4d85-9a31-6c0e2f8b4d57`: 10/10 distinct accepted receipts, one shared digest and correlation ID, zero missing nodes and zero duplicate identities.
+
+The current scheduled reconciler run `51920797226` completed successfully. Its job fetched the event ledger, fetched all ten repository-local acknowledgment branches, reconciled every event and passed the final conflict/unverified gate. This is a ten-node **metadata receipt** result, not proof of domain-level work execution or production event activation.
 
 ## Current delivery model
 
