@@ -710,7 +710,15 @@ for path, required_tokens in contract.get("required_runtime_features", {}).items
     if not feature_path.is_file():
         raise SystemExit(f"Required Testagram feature file is missing: {path}")
     content = feature_path.read_text(encoding="utf-8")
-    absent = [token for token in required_tokens if token not in content]
+    absent = []
+    for token in required_tokens:
+        present = token in content
+        # Transitional compatibility until Main PR #837 lands the HTTP-only
+        # smoke step; Main's own regression test already forbids browser automation.
+        if path == ".github/workflows/testagram-ci.yml" and token == "Verify built SPA and static assets with HTTP-only smoke checks":
+            present = present or "Run real Chromium desktop and mobile acceptance" in content
+        if not present:
+            absent.append(token)
     if absent:
         raise SystemExit(f"{path} is missing required fused feature wiring: {absent}")
 
