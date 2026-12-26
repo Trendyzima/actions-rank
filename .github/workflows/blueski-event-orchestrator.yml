@@ -78,7 +78,7 @@ jobs:
           set -euo pipefail
           if [[ "$EVENT_NAME" == "repository_dispatch" ]]; then
             payload="$CLIENT_PAYLOAD"
-          elif [[ "$EVENT_NAME" == "workflow_call" ]]; then
+          elif [[ -n "$PRODUCER" ]]; then
             payload="$(python3 - "$PRODUCER" "$PRODUCER_SOURCE_COMMIT" "$CONTRACT_VERSION" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" <<'PY'
           import datetime, json, sys, uuid
           producer, source_commit, contract_version, repository, run_id = sys.argv[1:]
