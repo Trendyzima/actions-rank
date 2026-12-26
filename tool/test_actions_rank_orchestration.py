@@ -78,3 +78,12 @@ assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
 assert "Blogger" in media_boundary and "read-only external metadata" in media_boundary
 assert "no YouTube upload" in media_boundary and "playback fallback" in media_boundary, "external YouTube must remain metadata-only without upload or playback"
+
+adapter = (root / ".github/workflows/fusion-mesh-adapter.yml").read_text()
+assert "main-push-verification:" in adapter
+assert "if: github.event_name == 'push'" in adapter
+assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@c3ce932254c93369ce4b32c6f95c2b360cf918c8" in adapter
+assert "producer: actions-rank" in adapter
+assert "source_commit: ${{ github.sha }}" in adapter
+push_job = adapter.split("main-push-verification:", 1)[1]
+assert "permissions:\n      contents: read" in push_job
