@@ -1,0 +1,165 @@
+name: Blueski event webhook orchestration
+
+on:
+  repository_dispatch:
+    types: [contract.released, repository.changed, compatibility.requested, compatibility.completed, evaluation.requested, evaluation.completed]
+  workflow_dispatch:
+    inputs:
+      event_payload:
+        description: Complete versioned, privacy-minimized repository event JSON.
+        required: true
+        type: string
+      dispatch_action:
+        description: Event type from the canonical event contract.
+        required: true
+        type: choice
+        options: [contract.released, repository.changed, compatibility.requested, compatibility.completed, evaluation.requested, evaluation.completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blueski-event-${{ github.event.client_payload.event_id || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate event envelope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      event_id: ${{ steps.validate.outputs.event_id }}
+      event_type: ${{ steps.validate.outputs.event_type }}
+      event_payload: ${{ steps.validate.outputs.event_payload }}
+      dispatch_action: ${{ steps.validate.outputs.dispatch_action }}
+    steps:
+      - name: Checkout canonical event contract
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: main
+          path: api-contracts
+          persist-credentials: false
+      - name: Validate dispatch envelope against canonical schema
+        id: validate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload) || '' }}
+          MANUAL_PAYLOAD: ${{ inputs.event_payload }}
+          DISPATCH_ACTION: ${{ github.event.action || inputs.dispatch_action }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "repository_dispatch" ]]; then payload="$CLIENT_PAYLOAD"; else payload="$MANUAL_PAYLOAD"; fi
+          python3 - "$payload" "$DISPATCH_ACTION" api-contracts/contracts/schemas/repository-event-v1.schema.json <<'PY'
+          import datetime, json, re, sys, uuid
+          payload, action, schema_path = sys.argv[1:]
+          schema = json.load(open(schema_path, encoding="utf-8"))
+          event = json.loads(payload)
+          if set(event) - set(schema["properties"]):
+              raise SystemExit("event contains fields outside the canonical privacy-minimized schema")
+          missing = sorted(set(schema["required"]) - set(event))
+          if missing:
+              raise SystemExit("event is missing required fields: " + ", ".join(missing))
+          if event["schema_version"] != 1:
+              raise SystemExit("unsupported event schema_version")
+          if event["event_type"] != action or event["event_type"] not in schema["properties"]["event_type"]["enum"]:
+              raise SystemExit("dispatch action does not match canonical event_type")
+          try: uuid.UUID(event["event_id"])
+          except Exception: raise SystemExit("event_id must be a UUID")
+          if event["producer"] not in schema["properties"]["producer"]["enum"]:
+              raise SystemExit("producer is not registered in the canonical mesh")
+          if not re.fullmatch(r"[a-f0-9]{40}", event["source_commit"]):
+              raise SystemExit("source_commit must be a full immutable commit SHA")
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", event["contract_version"]):
+              raise SystemExit("invalid contract_version")
+          if not re.fullmatch(r"[A-Za-z0-9._:-]{16,128}", event["correlation_id"]):
+              raise SystemExit("invalid correlation_id")
+          try: datetime.datetime.fromisoformat(event["occurred_at"].replace("Z", "+00:00"))
+          except Exception: raise SystemExit("occurred_at must be an ISO-8601 timestamp")
+          print("event envelope valid")
+          PY
+          event_id="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["event_id"])' "$payload")"
+          event_type="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["event_type"])' "$payload")"
+          {
+            echo "event_id=$event_id"
+            echo "event_type=$event_type"
+            echo "event_payload<<BLUESKI_EVENT"
+            printf '%s\n' "$payload"
+            echo "BLUESKI_EVENT"
+            echo "dispatch_action=$DISPATCH_ACTION"
+          } >> "$GITHUB_OUTPUT"
+
+  verify-mesh:
+    name: Verify event compatibility on ${{ matrix.node_id }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {node_id: main, repository: Trendyzima/blogger-and-GitHub-}
+          - {node_id: flutter, repository: Trendyzima/testagram-flutter-client-}
+          - {node_id: api-contracts, repository: Trendyzima/testagram-api}
+          - {node_id: actions-rank, repository: Trendyzima/actions-rank}
+          - {node_id: federation, repository: Trendyzima/federation}
+          - {node_id: cdn-compat, repository: Trendyzima/cdn-}
+          - {node_id: algorithm, repository: Trendyzima/the-algorithm}
+          - {node_id: community-notes, repository: Trendyzima/communitynotes}
+          - {node_id: video-staging, repository: Trendyzima/Testagram-backend-}
+          - {node_id: data-centre, repository: Trendyzima/Testagram-data-centre-}
+    steps:
+      - name: Checkout immutable Actions Rank verifier
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/actions-rank
+          ref: 20de7d32aac6a4b74dd9136b3968c3af0b760b39
+          path: actions-rank
+          persist-credentials: false
+      - name: Checkout canonical event schema
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: main
+          path: api-contracts
+          persist-credentials: false
+      - name: Checkout registered node
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: main
+          path: node-source
+          persist-credentials: false
+      - name: Verify node identity, event schema and receiver registration
+        env:
+          NODE_ID: ${{ matrix.node_id }}
+          REPOSITORY: ${{ matrix.repository }}
+          EVENT_PAYLOAD: ${{ needs.validate.outputs.event_payload }}
+          DISPATCH_ACTION: ${{ needs.validate.outputs.dispatch_action }}
+        run: |
+          set -euo pipefail
+          actual_commit="$(git -C node-source rev-parse HEAD)"
+          python3 actions-rank/tool/verify_fusion_mesh_node.py \
+            --node-id "$NODE_ID" \
+            --repository "$REPOSITORY" \
+            --caller-repository "$REPOSITORY" \
+            --source-commit "$actual_commit" \
+            --event-payload "$EVENT_PAYLOAD" \
+            --dispatch-action "$DISPATCH_ACTION" \
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
+          if [[ "$NODE_ID" != "actions-rank" ]]; then
+            test -f node-source/.github/workflows/fusion-mesh-adapter.yml
+          fi
+      - name: Record event correlation
+        run: |
+          {
+            echo "## Blueski event compatibility"
+            echo
+            echo "Event ID: ${{ needs.validate.outputs.event_id }}"
+            echo "Event type: ${{ needs.validate.outputs.event_type }}"
+            echo "Node: ${{ matrix.node_id }}"
+            echo "Repository: ${{ matrix.repository }}"
+            echo "Scope: read-only contract verification; no user data or production mutation."
+          } >> "$GITHUB_STEP_SUMMARY"
