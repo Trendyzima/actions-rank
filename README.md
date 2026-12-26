@@ -4,7 +4,7 @@
 
 Testagram-authored videos are Blogger-only: each member uses their own connected Blogger blog and its native editor. Main verifies the exact owner-scoped draft and player before publication. YouTube is optional read-only external metadata/link discovery only; it is never an upload destination, embed, iframe, player, fallback or canonical media host. No fixed Blogger/YouTube/Fediverse exposure ratio is permitted. Main owns live ranking and publication; Actions Rank evaluates asynchronously through GitHub Actions only.
 
-> v97 moves public privacy/terms/Blogger policy bodies into Main-owned versioned D1 documents. GitHub Pages serves only CSP-restricted shells; the Main Worker API is the sole public content source, the HTML viewer sanitizes returned markup, and Pages deployment is gated on all three published documents. The Actions Rank contract validates the D1 migration, viewer, tests and release gates.
+> v97 moves public privacy/terms/Blogger policy bodies into Main-owned versioned D1 documents. GitHub Pages serves only CSP-restricted shells; the Main Worker API is the sole public content source, the HTML viewer sanitizes returned markup, and Pages deployment is gated on all three published documents. The Actions Rank contract validates the Main-owned D1 document schema, viewer, tests and release gates.
 
 > Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v95 and is not an implementation instruction.
 
@@ -25,7 +25,7 @@ Gemini operates inside the authoritative Main Worker and annotates only bounded 
 
 This README belongs to the exact repository **`Trendyzima/actions-rank`**, permanently tagged **`TESTAGRAM-ACTIONS-RANK`**.
 
-The core product set is exactly nine repositories, and the supporting Data Centre source/conformance repository is the tenth integration participant. The CI mesh contains ten nodes; only the nine core repositories own product/client/protocol responsibilities:
+The platform comprises ten integrated repositories. Nine own product, client, protocol or evaluation responsibilities; Data Centre is the tenth supporting conformance organ. The CI mesh covers all ten:
 
 1. **[Trendyzima/blogger-and-GitHub-](https://github.com/Trendyzima/blogger-and-GitHub-) — `TESTAGRAM-MAIN`:** sole production application, Cloudflare Worker/D1, identity, authorization, social graph, APIs, publishing, feeds, media lifecycle and deployment authority.
 2. **[Trendyzima/testagram-flutter-client-](https://github.com/Trendyzima/testagram-flutter-client-) — `TESTAGRAM-FLUTTER`:** native Android/mobile client; consumes Main APIs only.
@@ -35,17 +35,17 @@ The core product set is exactly nine repositories, and the supporting Data Centr
 6. **[Trendyzima/cdn-](https://github.com/Trendyzima/cdn-) — `TESTAGRAM-CDN-COMPAT`:** Blogger-origin compatibility specifications and regression fixtures; no media origin, cache or proxy.
 7. **[Trendyzima/the-algorithm](https://github.com/Trendyzima/the-algorithm) — `TESTAGRAM-ALGORITHM`:** ranking research and offline deterministic evaluation; no standalone runtime. AGPL-3.0 obligations must be reviewed before any source reuse.
 8. **[Trendyzima/communitynotes](https://github.com/Trendyzima/communitynotes) — `TESTAGRAM-COMMUNITY-NOTES`:** note/rating/scoring research and offline evaluation; Main owns product records and authorization. Review Apache-2.0 and third-party artifact notices before reuse.
-9. **[Trendyzima/Testagram-backend-](https://github.com/Trendyzima/Testagram-backend-) — `TESTAGRAM-BACKEND-MIGRATION-SOURCE`:** legacy Go/PostgreSQL source and owner-reported current Instabox workload; inventory and migrate required responsibilities before VPS retirement. Not a target runtime.
+9. **[Trendyzima/Testagram-backend-](https://github.com/Trendyzima/Testagram-backend-) — `TESTAGRAM-VIDEO-STAGING`:** bounded optional Blogger video-feed metadata staging worker; archived standalone Go/PostgreSQL services are not part of the new platform. Not a general backend.
 
 **Tenth supporting integration repository:** `Trendyzima/Testagram-data-centre-` preserves historical media/video/realtime source for forensic comparison and participates in the ten-node Actions Rank CI mesh through an immutable source pin, read-only boundary checks and its own metadata-only acknowledgment branch. Its independent PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, PostgreSQL notification/platform APIs, VPS node-control-plane, Android removable-storage node, Linux node-agent/maintenance worker and historical realtime Worker are archive-only—not production APIs, databases, media origins, compute/storage nodes or runtimes. Do not delete its source history or treat it as a competing system. The backend remains core repository nine and supplies only the bounded Blogger video-feed metadata worker; its historical full-stack API/database services are not a target product runtime.
 
-**Repository-selection rule:** Use the nine exact `Trendyzima/` core repositories for product/runtime fusion and include `Trendyzima/Testagram-data-centre-` as the tenth supporting integration node. Main remains the sole production runtime and source of truth. No general-purpose VPS backend, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. The only VPS exception is the bounded metadata-only Blogger video-ingestion worker; federation and playback never depend on it. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
+**Repository-selection rule:** All ten integrated `Trendyzima/` repositories participate in the platform. Nine own product, client, protocol or evaluation responsibilities; `Trendyzima/Testagram-data-centre-` is the tenth supporting conformance organ. Main remains the sole production runtime and source of truth. No general-purpose VPS backend, persistent self-hosted production runner, second backend, database, identity authority or media origin is introduced. The only VPS exception is the bounded metadata-only Blogger video-ingestion worker; federation and playback never depend on it. Blogger remains each member's canonical public media host; each member publishes through their own connected Blogger blog.
 
 **Change ownership:** Product/runtime changes belong in Main; native client changes in Flutter; versioned schemas and SDK contracts in API; cross-repository assertions and immutable source pins in Actions Rank; protocol-only changes in Federation; Blogger-origin compatibility tests in CDN; ranking research in The Algorithm; and note/scoring research in Community Notes. Actions Rank, API, Federation, CDN, The Algorithm and Community Notes must not become competing production runtimes or data stores.
 
 Before merging, inspect the complete diff, current base, immutable dependency pins and required CI. A successful companion workflow is not proof of a merged or deployed product. Production deployment, secrets, DNS and live provider acceptance remain separately gated.
 
-The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this nine-core plus one supporting-repository scope, the nine core repositories and Data Centre's explicitly limited supporting role above take precedence.
+The canonical ownership policy is maintained in [Main's repository ownership document](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY-OWNERSHIP.md). If an old branch or document conflicts with this ten-organ scope, the ten-repository registry and Data Centre's explicitly limited supporting role above take precedence.
 
 **Status: fused into Testagram's authoritative repository.**
 
@@ -150,7 +150,7 @@ The Testagram Home feed uses automatic, cursor-based infinite scrolling: 30-post
 
 The v38 contract also requires one complete feature registry for the desktop rail and mobile navigation drawer, moderator-only moderation visibility, and public For You ranking for anonymous visitors. The main Testagram CI runs the navigation and public-ranking regressions as part of its UI suite.
 
-AI-triggered `feed-impulse` events run only the lightweight ten-minute ranking evaluator. The heavyweight cross-repository contract suite remains on pull requests, main pushes, its two-hour schedule and manual dispatch, preventing every Gemini annotation batch from launching the full nine-repository test matrix.
+AI-triggered `feed-impulse` events run only the lightweight ten-minute ranking evaluator. The heavyweight cross-repository contract suite remains on pull requests, main pushes, its two-hour schedule and manual dispatch, preventing every Gemini annotation batch from launching the full ten-node integration suite.
 
 ## Unified mixed-feed algorithm policy
 
@@ -164,7 +164,7 @@ Testagram is **X.com-first**: Home and Following timelines, a prominent composer
 Version 62 makes the signed inbound/outbound federation lifecycle a mandatory Testagram CI and pre-deployment gate. The test uses an in-memory SQLite D1 adapter and mocked remote endpoints, verifies RSA signatures in both directions, checks Follow/Accept/Undo state transitions, duplicate suppression and a recoverable 503 retry, and never touches production data or credentials.
 
 
-Version 63 preserves all existing deployment ownership and D1 migration checks while adding the signed federation runtime test as a pre-deployment gate. No prior deployment requirements are replaced.
+Version 63 preserves deployment ownership and D1 schema checks while adding the signed federation runtime test as a pre-deployment gate. No prior deployment requirements are replaced.
 
 
 Version 64 adds mandatory owner-scoped verification of Blogger media imports, immediate promotion of verified Blogger copies in the same federated card, and NodeInfo 2.0 identity/privacy regression coverage. All version 63 signed federation lifecycle and Worker deployment ownership gates remain in force.
@@ -194,7 +194,7 @@ The latest authoritative Testagram mainline revision also binds the YouTube OAut
 The version 72 contract adds structured X-style search operators to the unified Explore surface and verifies Mastodon-compatible ActivityStreams hashtag export/import validation. The Worker remains the owner of topic follows, mutes and ranking; Federation remains protocol-only; Actions Rank validates the integration without becoming a runtime.
 
 
-Contract version 72 adds owner-scoped saved search persistence and Explore controls, with D1 uniqueness/cascade tests, a gated migration and cross-repository API/UI wiring validation.
+Contract version 72 adds owner-scoped saved search persistence and Explore controls, with D1 uniqueness/cascade tests, a schema gate and cross-repository API/UI wiring validation.
 
 
 The federation signature contract pins the protocol library to `7020bc4e1185d978b1ad7419e9f64d0c0b974585`: RSA and Ed25519 RFC 9421 support, digest-free Authorized Fetch GET signatures, and mandatory body-bound `Content-Digest` on POST delivery. Actions Rank validates the protocol/runtime boundary but does not operate a federation service.
