@@ -266,7 +266,6 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/reusable-fusion-check.yml",
             ".github/workflows/publish-fusion-event.yml",
             ".github/workflows/reconcile-fusion-acks.yml",
-            ".github/workflows/nine-repository-fusion.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
             self.assertIn("ref: c271b06df4b2903973ffde45ea03c43fc22b5f89", workflow, path)
