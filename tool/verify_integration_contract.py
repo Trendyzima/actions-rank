@@ -68,6 +68,18 @@ if media_policy.get("import_scope") != "none" or media_policy.get("destination")
     raise SystemExit("Fediverse media policy must prohibit remote binary imports and preserve origin URLs.")
 if "never fetched or copied" not in media_policy.get("rights_gate", ""):
     raise SystemExit("Rights confirmation must never activate remote-media fetching or re-hosting.")
+federation_architecture = contract.get("federation_architecture", {})
+for key, expected_value in {
+    "protocol_authority": "Trendyzima/federation",
+    "application_authority": "Trendyzima/blogger-and-GitHub-",
+    "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
+    "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
+    "discovery_policy": "15 curated instances are a discovery shortlist only; valid ActivityPub/WebFinger federation is not restricted to those instances",
+}.items():
+    if federation_architecture.get(key) != expected_value:
+        raise SystemExit("Provider-neutral federation architecture invariant drifted: " + key)
+if "must not own ActivityPub semantics" not in federation_architecture.get("cloudflare_role", ""):
+    raise SystemExit("Cloudflare must remain a replaceable support adapter, not federation authority.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
