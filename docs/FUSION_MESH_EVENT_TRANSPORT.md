@@ -67,3 +67,7 @@ The current scheduled reconciler run `51920797226` completed successfully. Its j
 ## Remaining acceptance requirements
 
 The ten-node receiver-adapter sweep has passed, but this is not equivalent to ten-of-ten event receipt. The current controlled event must be reconciled with ten matching acknowledgments. Retention/archival acceptance, operational alerting and a separate security/activation review also remain outstanding. Keep production runtime event transport inactive until those requirements are demonstrated and reviewed. CI green status, a successful publisher run, or the previous nine receipt files alone must never be treated as production transport activation.
+
+## Authenticated GitHub webhook intake
+
+The project-wide webhook gateway publishes the normalized `webhook.received` event through the same immutable event ledger. It carries only a stable event ID, source repository, delivery correlation ID, and payload digest; raw webhook bodies and credentials are not copied into the mesh. All ten receiver adapters accept this event family and acknowledge the same immutable event digest in their repository-local receipt branch.
