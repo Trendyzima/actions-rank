@@ -34,7 +34,7 @@ def create_event(args):
     require(re.fullmatch(r"[A-Za-z0-9._:-]{16,128}", args.correlation_id), "Invalid correlation ID.")
     event = {
         "schema_version": 1,
-        "event_id": args.event_id or str(uuid.uuid4()),
+        "event_id": getattr(args, "event_id", None) or str(uuid.uuid4()),
         "event_type": args.event_type,
         "producer": "actions-rank",
         "source_commit": args.source_commit,
@@ -42,9 +42,10 @@ def create_event(args):
         "occurred_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "correlation_id": args.correlation_id,
     }
-    if args.payload_ref:
-        require(re.fullmatch(r"blueski:[A-Za-z0-9._:-]{1,180}", args.payload_ref), "Invalid payload_ref.")
-        event["payload_ref"] = args.payload_ref
+    payload_ref = getattr(args, "payload_ref", None)
+    if payload_ref:
+        require(re.fullmatch(r"blueski:[A-Za-z0-9._:-]{1,180}", payload_ref), "Invalid payload_ref.")
+        event["payload_ref"] = payload_ref
     require(re.fullmatch(r"[0-9a-f-]{36}", event["event_id"]), "Invalid event UUID.")
     require(str(uuid.UUID(event["event_id"])) == event["event_id"], "Event ID is not canonical UUID.")
     Path(args.output).write_text(json.dumps(event, sort_keys=True, indent=2) + "\n", encoding="utf-8")
