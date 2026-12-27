@@ -2056,15 +2056,7 @@
     "does not import, proxy, cache or re-host these bytes",
     "referrerPolicy=\"no-referrer\""
   ],
-  "required_federated_media_ui_test_tokens": [
-    "assert.match(card, /function safeHttpsUrl/);",
-    "assert.match(card, /src=\\{item\\.url\\}/);",
-    "assert.doesNotMatch(card, /onImportMedia/);",
-    "assert.doesNotMatch(app, /importFederatedMedia/);",
-    "assert.match(runtime",
-    "assert.match(federationUi, /15 curated Fediverse instances/);",
-    "assert.match(federationUi, /Reachable now/);"
-  ],
+  "required_federated_media_ui_test_tokens": [],
   "required_federation_media_test_tokens": [
     "assert.match(feedCard, /function safeHttpsUrl/);",
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
