@@ -1,5 +1,5 @@
 {
-  "contract_version": 110,
+  "contract_version": 112,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -205,7 +205,9 @@
     "tool/test_actions_rank_dispatch.mjs",
     "src/feed-topic-ai.ts",
     "worker/migrations/20261222_dynamic_legal_documents.sql",
-    "docs/CLOUDFLARE_TEN_REPOSITORY_BLUEPRINT.md"
+    "docs/CLOUDFLARE_TEN_REPOSITORY_BLUEPRINT.md",
+    "docs/FEDERATION_PRODUCT_INTEGRATION.md",
+    "src/world-class-mosaic.css"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -611,7 +613,6 @@
       "fetch(API_BASE+\"/api/capabilities\"",
       "data?.capabilities?.nativeTextPublishing===true",
       "if(!nativeTextPublishingAvailable)",
-      "/api/federation/media/import-status",
       "\"/api/youtube/status\"",
       "\"/api/youtube/sync\"",
       "\"/api/youtube/pause\"",
@@ -620,8 +621,6 @@
       "Synchronize my videos",
       "Exclude",
       "Disconnect YouTube",
-      "/api/federation/media/complete",
-      "onVerifyNativeMedia={verifyFederatedNativeMedia}",
       "url.searchParams.get(\"youtube\")",
       "account_changed:",
       "channel_already_linked:",
@@ -653,7 +652,18 @@
       "<AutoplayVideo immersive src={p.video||\"\"}",
       "Blogger is the primary video destination.",
       "Verified Blogger-native video selected for this post.",
-      "purpose=\"Testagram post video\""
+      "purpose=\"Testagram post video\"",
+      "FederatedActorProfile",
+      "FederatedWorldPulse",
+      "onOpenActor={openProfile}",
+      "◎ Federation identity",
+      "FederatedWorldPulse",
+      "FederatedActorProfile",
+      "onOpenActor={openProfile}",
+      "view===\"saved\"&&saved.includes(post.url)",
+      "page===\"saved\"",
+      "shouldMixCommunityFeed",
+      "FederatedLocalIdentityCard"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -666,27 +676,17 @@
       "feedReason",
       "noopener noreferrer",
       "data-testagram-post={post.url}",
-      "onImportStatus",
-      "Blogger verification in progress",
-      "Blogger-hosted attachment(s) verified",
-      "safeBloggerMediaUrl",
-      "Remote media is not loaded automatically for privacy",
-      "item.storage === \"blogger\"",
-      "title=\"Remote avatar not loaded for privacy\"",
-      "setImportJobs(jobs)",
-      "const verifiedJob = importJobs.find",
-      "safeBloggerMediaUrl(verifiedJob?.provider_media_url",
-      "resolvedAttachments.every",
-      "source_media_url",
-      "provider_media_url",
-      "onVerifyNativeMedia",
-      "Verify Blogger upload",
-      "Blogger's native editor",
-      "nativeEditorJobs",
-      "url.hostname.toLowerCase()===\"www.blogger.com\"&&url.pathname===\"/video.g\"",
-      "isNativeBloggerVideoUrl",
-      "<iframe src={bloggerUrl}",
-      "video.g?token"
+      "function safeHttpsUrl",
+      "onOpenActor",
+      "ORIGIN-HOSTED MEDIA",
+      "Loaded directly from the originating instance",
+      "does not import, proxy, cache or re-host these bytes",
+      "referrerPolicy=\"no-referrer\"",
+      "function safeHttpsUrl",
+      "src={item.url}",
+      "ORIGIN-HOSTED MEDIA",
+      "referrerPolicy=\"no-referrer\"",
+      "does not import, proxy, cache or re-host these bytes"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -709,8 +709,6 @@
       "base+\"api/v1/instance/peers\"",
       "isPublicFederationDomain",
       "federation-instance-discovery:",
-      "/api/federation/media/import-status",
-      "WHERE owner_id=? AND object_id=?",
       "parseLocalWebFingerTarget",
       "const handle = profile.username + \"@\" + target.host",
       "headers.set(\"vary\", \"rel\")",
@@ -726,17 +724,18 @@
       "processInbound",
       "resolveSignedActor",
       "queueAccept",
-      "SELECT id,source_media_url,source_media_type",
-      "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?",
-      "/api/federation/media/complete",
-      "media_assets WHERE owner_id=? AND blog_id=? AND media_url=?",
-      "status='verified',provider_media_url=?",
-      "JOIN media_assets a ON a.owner_id=j.owner_id AND a.blog_id=j.blog_id AND a.media_url=j.provider_media_url",
-      "assetMime===\"video/x-blogger-embed\"",
-      "sourceMime.startsWith(\"video/\")",
       "publishLocalActorProfileUpdate",
       "buildUpdate,",
-      "caches.default.delete(publicDiscoveryCacheKey"
+      "caches.default.delete(publicDiscoveryCacheKey",
+      "CURATED_FEDERATION_INSTANCE_DOMAINS",
+      "Instance discovery is limited to the 15 curated worldwide candidates",
+      "healthStatus:\"reachable\"",
+      "storage:\"remote-reference\",importRequired:false",
+      "Federated media stays on its originating server",
+      "CURATED_FEDERATION_INSTANCE_DOMAINS",
+      "Instance discovery is limited to the 15 curated worldwide candidates.",
+      "storage:\"remote-reference\",importRequired:false",
+      "Federated media stays on its originating server."
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -851,7 +850,6 @@
       "last_error_code=excluded.last_error_code,last_synced_at=CURRENT_TIMESTAMP,lease_until=NULL",
       "WHERE id=? AND owner_id=?",
       "extractYouTubeVideoIds(b.content)",
-      "mimeType=attachment.mediaType",
       "clearAvatar?:boolean;clearCover?:boolean",
       "b.clearAvatar?null:await resolveOwnedProfileImage",
       "b.clearCover?null:await resolveOwnedProfileImage",
@@ -1498,9 +1496,17 @@
       "The public `POST /api/media/upload` route is the authenticated Mail2Blogger image-ingestion path for public surfaces only"
     ],
     "src/federation.tsx": [
-      "federation-instance-discovery",
-      "Discover Mastodon & Fediverse instances",
-      "Discover instance"
+      "CURATED_INSTANCE_CANDIDATES",
+      "15 curated Fediverse instances",
+      "Reachable now",
+      "REMOTE ACTIVITYPUB IDENTITY",
+      "Canonical actor:",
+      "Follow on Fediverse",
+      "Across the Fediverse",
+      "misskey.io",
+      "export function FederatedLocalIdentityCard",
+      "YOUR FEDIVERSE IDENTITY",
+      "webfingerHandle"
     ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
@@ -1577,15 +1583,11 @@
       "crawl_started_at"
     ],
     "tool/test_federated_media_import_ui.mjs": [
-      "assert.match(card, /Blogger's native editor/);",
-      "assert.match(card, /onVerifyNativeMedia\\(job.id/);",
-      "assert.match(card, /Verify Blogger upload/);",
-      "assert.match(runtime, /path === \"\\/api\\/federation\\/media\\/complete\"/);",
-      "assert.match(runtime, /media_assets WHERE owner_id=\\? AND blog_id=\\? AND media_url=\\?/);",
-      "assert.match(runtime, /status='verified',provider_media_url=\\?/);",
-      "assert.match(runtime, /job.status!==\"awaiting_native_editor\"/);",
-      "assert.match(card, /isNativeBloggerVideoUrl/);",
-      "assert.match(card, /www\\.blogger\\.com\\/video\\.g\\?token/);"
+      "assert.match(card, /function safeHttpsUrl/);",
+      "assert.match(card, /ORIGIN-HOSTED MEDIA/);",
+      "assert.doesNotMatch(card, /onImportMedia/);",
+      "assert.match(runtime, /Federated media stays on its originating server/);",
+      "assert.match(federationUi, /15 curated Fediverse instances/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
@@ -1600,10 +1602,11 @@
       "url.searchParams.get(\"token\")"
     ],
     "tool/test_federation_media.mjs": [
-      "outbound ActivityPub export recognizes only verified Blogger native video player embeds",
-      "https://www.blogger.com/video.g?token=public-video-token",
-      "video/x-blogger-embed",
-      "text/html"
+      "outbound ActivityPub attachments preserve verified Blogger-origin media",
+      "federated attachments render directly from their canonical remote origin",
+      "federated media import and rehosting endpoints are disabled without deleting metadata",
+      "the discovery directory contains exactly fifteen candidates and is enforced server-side",
+      "federated posts and remote actor profiles are integrated across the product"
     ],
     "docs/FEDERATION_RUNTIME.md": [
       "Existing Mastodon instance media lifecycle",
@@ -1699,6 +1702,12 @@
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
       "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
+    ],
+    "src/world-class-mosaic.css": [
+      ".federated-world-pulse",
+      ".federated-actor-profile",
+      ".federation-instance-grid",
+      ".federated-local-identity"
     ]
   },
   "required_scaling_files": [
@@ -1809,12 +1818,20 @@
     "if(!modern.contentDigest)throw new Error(\"RFC9421 POST signature is missing Content-Digest\");"
   ],
   "required_federation_ui_tokens": [
-    "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
-    "referrerPolicy=\"no-referrer\""
+    "safeFederationHttpsUrl",
+    "REMOTE ACTIVITYPUB IDENTITY",
+    "Canonical actor:",
+    "Follow on Fediverse",
+    "15 curated Fediverse instances",
+    "referrerPolicy=\"no-referrer\"",
+    "YOUR FEDIVERSE IDENTITY"
   ],
   "required_federation_runtime_tokens": [
-    "storage:\"remote-reference\",importRequired:true",
-    "applyVerifiedImportedMedia"
+    "storage:\"remote-reference\",importRequired:false",
+    "Federated media stays on its originating server",
+    "CURATED_FEDERATION_INSTANCE_DOMAINS",
+    "healthStatus:\"reachable\"",
+    "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
@@ -1999,10 +2016,10 @@
     ]
   },
   "fediverse_media_import_policy": {
-    "owner": "authoritative Testagram Worker",
-    "import_scope": "all eligible attachments on an explicitly imported public Fediverse post",
-    "destination": "importing member's connected Blogger blog",
-    "rights_gate": "explicit member confirmation before any remote binary fetch",
+    "owner": "originating Fediverse instance",
+    "import_scope": "none",
+    "destination": "exact validated HTTPS attachment URL at the originating instance",
+    "rights_gate": "not applicable; remote binaries are never fetched or copied, including after explicit rights confirmation",
     "eligibility": [
       "public",
       "not-deleted",
@@ -2011,22 +2028,16 @@
       "not-private",
       "not-followers-only"
     ],
-    "image_binary_path": "bounded-remote-fetch-to-signature-validation-to-existing-Mail2Blogger-upload-to-exact-draft-reconciliation",
-    "automated_image_formats": [
-      "image/jpeg",
-      "image/png",
-      "image/gif"
-    ],
-    "image_max_bytes": 3145728,
-    "video_path": "Blogger-native-editor-until-an-automated-provider-path-is-verified",
-    "audio_path": "Google-hosted-provider-pending; Blogger embed only",
-    "document_path": "approved-Google-hosted-provider-pending; Blogger reference only",
-    "unsupported_media": "pending-or-unsupported; never-fallback-to-Cloudflare-storage",
-    "deduplication": "owner-blog-object-attachment-fingerprint",
-    "d1_role": "metadata-only-import-lifecycle-and-verified-provider-references",
-    "cloudflare_role": "bounded-authenticated-control-plane-only; no-permanent-binary-storage-cache-or-media-proxy",
-    "completion_gate": "exact-provider-asset-and-connected-blog-ownership-verification",
-    "privacy": "private-messages-private-communities-and-restricted-attachments-never-enter-public-Blogger"
+    "image_binary_path": "render the exact validated remote-origin URL directly; no remote fetch, Mail2Blogger upload, proxy, cache or re-hosting",
+    "video_path": "preserve the canonical remote video or player URL and open it at the originating instance; no binary copy",
+    "audio_path": "preserve the canonical remote-origin URL; no binary copy or alternate storage provider",
+    "document_path": "preserve the canonical remote-origin URL; no binary copy or alternate storage provider",
+    "unsupported_media": "retain bounded metadata and source attribution; do not fetch, transform, proxy or re-host bytes",
+    "deduplication": "deduplicate ActivityPub activity, object and attachment metadata only; no media-import job",
+    "d1_role": "metadata-only federation records; historical import tables and rows remain untouched and are not active pipeline state",
+    "cloudflare_role": "supporting control-plane and edge infrastructure only; no permanent binary storage, media cache or media proxy",
+    "completion_gate": "no media-import completion state; expose only validated canonical origin references",
+    "privacy": "only explicitly public and policy-eligible activity may be discovered; restricted content is excluded and all remote bytes remain at source"
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component",
@@ -2039,40 +2050,25 @@
     "Testagram ActivityPub Notes can export verified media metadata to Mastodon-compatible servers"
   ],
   "required_federated_media_privacy_tokens": [
-    "function safeBloggerMediaUrl",
-    "safeBloggerMediaUrl(post.avatarUrl",
-    "safeBloggerMediaUrl(item.url",
-    "Remote media is not loaded automatically for privacy",
-    "Remote avatar not loaded for privacy"
+    "function safeHttpsUrl",
+    "ORIGIN-HOSTED MEDIA",
+    "Loaded directly from the originating instance",
+    "does not import, proxy, cache or re-host these bytes",
+    "referrerPolicy=\"no-referrer\""
   ],
-  "required_federated_media_ui_test_tokens": [
-    "assert.match(card, /function safeBloggerMediaUrl/);",
-    "assert.doesNotMatch(card",
-    "Remote media is not loaded automatically for privacy"
-  ],
+  "required_federated_media_ui_test_tokens": [],
   "required_federation_media_test_tokens": [
-    "assert.match(feedCard, /const bloggerUrl",
-    "assert.doesNotMatch(feedCard",
-    "Remote media is not loaded automatically for privacy",
-    "assert.match(feedCard, /const verifiedJob = importJobs",
-    "assert.match(feedCard, /resolvedAttachments"
+    "assert.match(feedCard, /function safeHttpsUrl/);",
+    "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
+    "assert.doesNotMatch(feedCard, /onImportMedia/);",
+    "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
+    "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
+    "assert.deepEqual(backendDomains, uiDomains);",
+    "test(\"local member profile exposes its own WebFinger identity\", () => {"
   ],
-  "required_federated_media_status_tokens": [
-    "setImportJobs(jobs)",
-    "const verifiedJob = importJobs.find",
-    "safeBloggerMediaUrl(verifiedJob?.provider_media_url",
-    "resolvedAttachments.every"
-  ],
-  "required_federated_media_status_runtime_tokens": [
-    "SELECT id,source_media_url,source_media_type",
-    "FROM federated_media_import_jobs WHERE owner_id=? AND object_id=?"
-  ],
-  "required_federated_media_status_ui_test_tokens": [
-    "verifiedJob",
-    "provider_media_url",
-    "owner_id",
-    "resolvedAttachments"
-  ],
+  "required_federated_media_status_tokens": [],
+  "required_federated_media_status_runtime_tokens": [],
+  "required_federated_media_status_ui_test_tokens": [],
   "required_nodeinfo_test_tokens": [
     "NodeInfo discovery exposes the API-host schema endpoint",
     "NodeInfo 2.0 reports ActivityPub and aggregate counts",
@@ -2428,5 +2424,15 @@
     "video-worker-source/cmd/video-feed-ingest/main.go",
     "video-worker-source/cmd/video-feed-ingest/main_test.go",
     "video-worker-source/docs/architecture/native-media-lifecycle.md"
-  ]
+  ],
+  "federation_architecture": {
+    "protocol_authority": "Trendyzima/federation",
+    "application_authority": "Trendyzima/blogger-and-GitHub-",
+    "product_authority": "Main owns local identity, Blogger member ownership, visibility, moderation, blocks, follows, interactions, activity records and delivery state",
+    "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
+    "cloudflare_role": "replaceable edge, queue and metadata persistence adapter; must not own ActivityPub semantics, remote actor identity, signature verification rules or federation protocol state transitions",
+    "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
+    "media_authority": "originating remote instance for remote binaries; member-owned Blogger for member-authored binaries; no remote media import, proxy, cache or re-hosting",
+    "discovery_policy": "15 curated instances are a discovery shortlist only; valid ActivityPub/WebFinger federation is not restricted to those instances"
+  }
 }

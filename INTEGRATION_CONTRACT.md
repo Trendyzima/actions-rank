@@ -1,8 +1,24 @@
-> **Binding policy — contract v110:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v112:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 110**
+> **Machine-readable contract version: 112**
 
-## Version 110 — HTTP-only frontend validation and no-browser CI
+## Federation ownership and portability
+
+- `federation` owns provider-neutral ActivityPub/WebFinger protocol behavior and protocol conformance; it must not depend on Cloudflare APIs.
+- `blogger-and-GitHub-` owns product identity, Blogger member ownership, authorization, visibility, moderation, blocks, follow/interactions, activity records and delivery state.
+- Cloudflare Workers, Queues, Cache and D1 are replaceable hosting, transport and durable metadata adapters. D1 is the current Main-owned metadata persistence implementation, not the protocol authority or the heart of federation.
+- The 15 curated instances are a discovery shortlist, not a federation allowlist. Any standards-compliant ActivityPub/WebFinger peer can interoperate subject to Main's safety, moderation and policy controls.
+- Remote media binaries remain on their originating instances; Testagram member-authored binaries remain on each member's own Blogger blog.
+
+## Version 112 — Origin-hosted federation media, remote profiles and curated instance discovery
+
+- Remote ActivityPub attachments remain at their originating server. Main stores bounded object/actor/attachment metadata and exact canonical URLs; the client renders validated HTTPS media directly from the remote origin. Federation does not import, mirror, proxy, cache or re-host remote bytes in Blogger, D1, R2, CDN or VPS.
+- The previous opt-in remote-media-to-Blogger ingestion experiment is retired. Main's import/status/complete endpoints return HTTP 410, and the Worker no longer imports, schedules or reconciles remote media import jobs. Historical migration tables and rows are retained untouched; the dormant legacy module is not imported by the runtime.
+- The Home feed, discovery/search surfaces and cross-page Fediverse pulse show remote content alongside local/Blogger posts with source attribution. Remote actors open as remote profiles with canonical actor URL, handle, instance domain and explicit Follow action. They are never converted into local account records.
+- Instance discovery is limited to 15 curated global candidates. Main checks public instance/NodeInfo metadata live before reporting reachability, intersects peer metadata with the same shortlist, and does not recursively crawl peers. This directory is not a network-wide allowlist: actor resolution and ActivityPub delivery to existing remote actors remain independent.
+- Existing local account records, Blogger ownership, D1 data, production routes, secrets and webhook endpoints remain untouched. No production deployment is performed by the contract change.
+
+## Version 112 — HTTP-only frontend validation and no-browser CI
 
 Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest, icon and service worker using local HTTP requests only. Playwright/Chromium browser automation is not a required CI or release gate. Cloudflare preview verification runs only when deployable Worker/frontend source or configuration changes; documentation and workflow-only changes do not wait for a preview build.
 
@@ -99,7 +115,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - Main owns the shared media upload coordinator and production upload routes. Composer, profile media, threaded replies, public community discussions, Pages branding, Marketplace product media and the media library must use the shared Blogger upload orchestration and attach only owner-verified Blogger assets.
 - Public creator media is stored in the publishing member's own Blogger blog. Exact Blogger post/media reconciliation is required before an asset is selected or published; Gmail acceptance or a prepared video draft is not proof of completed media storage.
 - Federation exports media metadata only and must preserve ActivityPub audience addressing. A followers-only Note with attachments remains addressed only to the actor's followers and must not be promoted to ActivityStreams Public.
-- Actions Rank remains CI and contract only. Its integration workflow runs Main's shared orchestrator, every-surface picker and rights-gated Fediverse import regressions, plus Federation's protocol conformance suite.
+- Actions Rank remains CI and contract only. Its integration workflow runs Main's shared orchestrator, every-surface Blogger-owned media-picker regressions, the retired Fediverse media-import endpoint and origin-reference regressions, plus Federation's protocol conformance suite. Rights confirmation never enables remote-media fetching or re-hosting.
 - Private direct-message history is read-only: Main may display legacy encrypted history, but all new sends fail closed with `E2EE_NOT_READY`. Re-enable sending only after verified client-side encryption, device-key verification, recipient authorization, ciphertext persistence and membership-rechecked delivery pass end-to-end acceptance. Public Blogger URLs are never a private-media fallback.
 
 ## Version 84 — direct Blogger CDN video delivery and native token privacy
