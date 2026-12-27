@@ -1809,8 +1809,12 @@
     "if(!modern.contentDigest)throw new Error(\"RFC9421 POST signature is missing Content-Digest\");"
   ],
   "required_federation_ui_tokens": [
-    "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
-    "referrerPolicy=\"no-referrer\""
+    "attachment.type===\"Document\"&&/^image\\\\//i.test(attachment.mediaType)",
+    "referrerPolicy=\"no-referrer\"",
+    "loadedRemoteMedia[remoteUrl]",
+    "setLoadedRemoteMedia(current =>",
+    "Loading requests media directly from its originating server",
+    "Load remote {item.kind}"
   ],
   "required_federation_runtime_tokens": [
     "federatedMediaReference(item)",
