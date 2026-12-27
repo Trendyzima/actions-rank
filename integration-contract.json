@@ -1811,11 +1811,8 @@
   "required_federation_ui_tokens": [
     "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
     "referrerPolicy=\"no-referrer\"",
-    "loadedRemoteMedia[remoteUrl]",
-    "setLoadedRemoteMedia(current =>",
-    "Loading requests media directly from its originating server",
-    "Load remote {item.kind}",
     "loadedRemoteMedia[attachment.url]",
+    "setLoadedRemoteMedia(current=>",
     "Load remote image",
     "Origin-hosted by default"
   ],
@@ -2442,5 +2439,12 @@
     "storagePolicy: \"remote-origin\" as const",
     "importRequired: false",
     "canImportOnRequest: true"
+  ],
+  "required_federation_card_tokens": [
+    "loadedRemoteMedia[remoteUrl]",
+    "setLoadedRemoteMedia(current =>",
+    "Loading requests media directly from its originating server",
+    "referrerPolicy=\"no-referrer\"",
+    "Load remote {item.kind}"
   ]
 }
