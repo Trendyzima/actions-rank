@@ -420,3 +420,13 @@ class MeshLedgerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class WebhookPublisherContractTests(unittest.TestCase):
+    def test_publisher_binds_source_node_and_exact_signed_payload_digest(self):
+        workflow = Path(".github/workflows/publish-blueski-webhook.yml").read_text(encoding="utf-8")
+        self.assertIn('PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}', workflow)
+        self.assertIn('[[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]', workflow)
+        self.assertIn('PAYLOAD_REF="blueski:webhook:$SOURCE_NODE:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"', workflow)
+        for node_id, repository in NODES:
+            self.assertIn(f"{repository}) SOURCE_NODE={node_id} ;;", workflow)
+
