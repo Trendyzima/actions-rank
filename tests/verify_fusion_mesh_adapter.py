@@ -10,8 +10,8 @@ EXPECTED_EVENTS = {
     "contract.released", "repository.changed", "compatibility.requested",
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
 }
-DEFAULT_ORCHESTRATOR_REF = "baaa4fbf3438a069ba06bb94110ab0a753a5b584"
-LEDGER_ORCHESTRATOR_REF = "baaa4fbf3438a069ba06bb94110ab0a753a5b584"
+DEFAULT_ORCHESTRATOR_REF = "434da86889c25cf79f835bad15a8982b9e7575cf"
+LEDGER_ORCHESTRATOR_REF = "434da86889c25cf79f835bad15a8982b9e7575cf"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
