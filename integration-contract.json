@@ -662,7 +662,8 @@
       "onOpenActor={openProfile}",
       "view===\"saved\"&&saved.includes(post.url)",
       "page===\"saved\"",
-      "shouldMixCommunityFeed"
+      "shouldMixCommunityFeed",
+      "FederatedLocalIdentityCard"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1502,7 +1503,10 @@
       "Canonical actor:",
       "Follow on Fediverse",
       "Across the Fediverse",
-      "misskey.io"
+      "misskey.io",
+      "export function FederatedLocalIdentityCard",
+      "YOUR FEDIVERSE IDENTITY",
+      "webfingerHandle"
     ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
@@ -1702,7 +1706,8 @@
     "src/world-class-mosaic.css": [
       ".federated-world-pulse",
       ".federated-actor-profile",
-      ".federation-instance-grid"
+      ".federation-instance-grid",
+      ".federated-local-identity"
     ]
   },
   "required_scaling_files": [
@@ -1818,7 +1823,8 @@
     "Canonical actor:",
     "Follow on Fediverse",
     "15 curated Fediverse instances",
-    "referrerPolicy=\"no-referrer\""
+    "referrerPolicy=\"no-referrer\"",
+    "YOUR FEDIVERSE IDENTITY"
   ],
   "required_federation_runtime_tokens": [
     "storage:\"remote-reference\",importRequired:false",
@@ -2071,7 +2077,8 @@
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
-    "assert.deepEqual(backendDomains, uiDomains);"
+    "assert.deepEqual(backendDomains, uiDomains);",
+    "test(\"local member profile exposes its own WebFinger identity\", () => {"
   ],
   "required_federated_media_status_tokens": [],
   "required_federated_media_status_runtime_tokens": [],
