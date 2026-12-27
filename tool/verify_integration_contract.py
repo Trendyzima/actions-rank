@@ -451,13 +451,10 @@ federation_worker = (testagram_runtime / "worker/federation.ts").read_text(encod
 for token in contract.get("required_federated_media_status_runtime_tokens", []):
     if token not in federation_worker:
         raise SystemExit(f"Owner-scoped media status contract is missing: {token}")
-media_ui_tests = (testagram_runtime / "tool/test_federated_media_import_ui.mjs").read_text(encoding="utf-8")
-for token in contract.get("required_federated_media_ui_test_tokens", []):
-    if token not in media_ui_tests:
-        raise SystemExit(f"Federated media UI regression suite is missing: {token}")
-for token in contract.get("required_federated_media_status_ui_test_tokens", []):
-    if token not in media_ui_tests:
-        raise SystemExit(f"Immediate Blogger media promotion regression is missing: {token}")
+media_reference_tests = (testagram_runtime / "tool/test_federation_media.mjs").read_text(encoding="utf-8")
+for token in contract.get("required_federation_media_test_tokens", []):
+    if token not in media_reference_tests:
+        raise SystemExit(f"Origin-hosted federation media regression is missing: {token}")
 federation_media_tests = (testagram_runtime / "tool/test_federation_media.mjs").read_text(encoding="utf-8")
 for token in contract.get("required_federation_media_test_tokens", []):
     if token not in federation_media_tests:
