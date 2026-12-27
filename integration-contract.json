@@ -1792,12 +1792,19 @@
     "if(!modern.contentDigest)throw new Error(\"RFC9421 POST signature is missing Content-Digest\");"
   ],
   "required_federation_ui_tokens": [
-    "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
+    "safeFederationHttpsUrl",
+    "REMOTE ACTIVITYPUB IDENTITY",
+    "Canonical actor:",
+    "Follow on Fediverse",
+    "15 curated Fediverse instances",
     "referrerPolicy=\"no-referrer\""
   ],
   "required_federation_runtime_tokens": [
-    "storage:\"remote-reference\",importRequired:true",
-    "applyVerifiedImportedMedia"
+    "storage:\"remote-reference\",importRequired:false",
+    "Federated media stays on its originating server",
+    "CURATED_FEDERATION_INSTANCE_DOMAINS",
+    "healthStatus:\"reachable\"",
+    "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
