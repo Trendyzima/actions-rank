@@ -37,6 +37,7 @@ jobs:
           SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/actions-rank' }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
+          CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
         run: |
           set -euo pipefail
           [[ "$EVENT_ID" =~ ^[0-9a-f-]{36}$ ]]
@@ -50,16 +51,19 @@ jobs:
           EVENT_TYPE="webhook.received"
           PAYLOAD_REF="blueski:webhook:$DELIVERY_ID:$EVENT_NAME"
           mkdir -p mesh/events
-          python3 tool/mesh_ledger.py create-event \
-            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
-            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json \
-            --source-commit "$SOURCE_COMMIT" \
-            --correlation-id "$CORRELATION_ID" \
-            --event-type "$EVENT_TYPE" \
-            --event-id "$EVENT_ID" \
-            --payload-ref "$PAYLOAD_REF" \
-            --controlled-test \
-            --output mesh-event.json
+          args=(create-event
+            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json
+            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
+            --source-commit "$SOURCE_COMMIT"
+            --correlation-id "$CORRELATION_ID"
+            --event-type "$EVENT_TYPE"
+            --event-id "$EVENT_ID"
+            --payload-ref "$PAYLOAD_REF"
+            --output mesh-event.json)
+          if [[ "$CONTROLLED_TEST" == "true" ]]; then
+            args+=(--controlled-test)
+          fi
+          python3 tool/mesh_ledger.py "${args[@]}"
           test "$(jq -r '.event_id' mesh-event.json)" = "$EVENT_ID"
           echo "event_id=$EVENT_ID" >> "$GITHUB_OUTPUT"
       - name: Append or verify immutable event on ledger branch
