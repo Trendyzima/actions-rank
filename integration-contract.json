@@ -1814,7 +1814,10 @@
     "loadedRemoteMedia[remoteUrl]",
     "setLoadedRemoteMedia(current =>",
     "Loading requests media directly from its originating server",
-    "Load remote {item.kind}"
+    "Load remote {item.kind}",
+    "loadedRemoteMedia[attachment.url]",
+    "Load remote image",
+    "Origin-hosted by default"
   ],
   "required_federation_runtime_tokens": [
     "federatedMediaReference(item)",
