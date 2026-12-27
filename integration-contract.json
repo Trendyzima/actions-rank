@@ -2016,10 +2016,10 @@
     ]
   },
   "fediverse_media_import_policy": {
-    "owner": "authoritative Testagram Worker",
-    "import_scope": "all eligible attachments on an explicitly imported public Fediverse post",
-    "destination": "importing member's connected Blogger blog",
-    "rights_gate": "explicit member confirmation before any remote binary fetch",
+    "owner": "originating Fediverse instance",
+    "import_scope": "none",
+    "destination": "exact validated HTTPS attachment URL at the originating instance",
+    "rights_gate": "not applicable; remote binaries are never fetched or copied, including after explicit rights confirmation",
     "eligibility": [
       "public",
       "not-deleted",
@@ -2028,22 +2028,16 @@
       "not-private",
       "not-followers-only"
     ],
-    "image_binary_path": "bounded-remote-fetch-to-signature-validation-to-existing-Mail2Blogger-upload-to-exact-draft-reconciliation",
-    "automated_image_formats": [
-      "image/jpeg",
-      "image/png",
-      "image/gif"
-    ],
-    "image_max_bytes": 3145728,
-    "video_path": "Blogger-native-editor-until-an-automated-provider-path-is-verified",
-    "audio_path": "Google-hosted-provider-pending; Blogger embed only",
-    "document_path": "approved-Google-hosted-provider-pending; Blogger reference only",
-    "unsupported_media": "pending-or-unsupported; never-fallback-to-Cloudflare-storage",
-    "deduplication": "owner-blog-object-attachment-fingerprint",
-    "d1_role": "metadata-only-import-lifecycle-and-verified-provider-references",
-    "cloudflare_role": "bounded-authenticated-control-plane-only; no-permanent-binary-storage-cache-or-media-proxy",
-    "completion_gate": "exact-provider-asset-and-connected-blog-ownership-verification",
-    "privacy": "private-messages-private-communities-and-restricted-attachments-never-enter-public-Blogger"
+    "image_binary_path": "render the exact validated remote-origin URL directly; no remote fetch, Mail2Blogger upload, proxy, cache or re-hosting",
+    "video_path": "preserve the canonical remote video or player URL and open it at the originating instance; no binary copy",
+    "audio_path": "preserve the canonical remote-origin URL; no binary copy or alternate storage provider",
+    "document_path": "preserve the canonical remote-origin URL; no binary copy or alternate storage provider",
+    "unsupported_media": "retain bounded metadata and source attribution; do not fetch, transform, proxy or re-host bytes",
+    "deduplication": "deduplicate ActivityPub activity, object and attachment metadata only; no media-import job",
+    "d1_role": "metadata-only federation records; historical import tables and rows remain untouched and are not active pipeline state",
+    "cloudflare_role": "supporting control-plane and edge infrastructure only; no permanent binary storage, media cache or media proxy",
+    "completion_gate": "no media-import completion state; expose only validated canonical origin references",
+    "privacy": "only explicitly public and policy-eligible activity may be discovered; restricted content is excluded and all remote bytes remain at source"
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component",
