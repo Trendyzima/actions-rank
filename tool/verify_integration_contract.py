@@ -464,6 +464,10 @@ for token in contract.get("required_federation_media_reference_tokens", []):
 for token in contract.get("required_federation_ui_tokens", []):
     if token not in federation_ui:
         raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
+federation_card = Path("testagram-source/src/federated-feed-card.tsx").read_text(encoding="utf-8")
+for token in contract.get("required_federation_card_tokens", []):
+    if token not in federation_card:
+        raise SystemExit(f"Testagram unified federation card is missing remote-media support: {token}")
 for source, token, label in [
     (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
     (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
