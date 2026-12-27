@@ -273,8 +273,8 @@ class MeshLedgerTests(unittest.TestCase):
 
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
-        self.assertIn('LEDGER_ORCHESTRATOR_REF = "baaa4fbf3438a069ba06bb94110ab0a753a5b584"', verifier)
-        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "baaa4fbf3438a069ba06bb94110ab0a753a5b584"', verifier)
+        self.assertIn('LEDGER_ORCHESTRATOR_REF = "434da86889c25cf79f835bad15a8982b9e7575cf"', verifier)
+        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "434da86889c25cf79f835bad15a8982b9e7575cf"', verifier)
         self.assertIn('parser.add_argument("--require-current-verifier"', verifier)
         self.assertIn("if not args.require_current_verifier:", verifier)
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
@@ -282,7 +282,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("--require-current-verifier", mesh_workflow)
         self.assertIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         for path in (
             ".github/workflows/fusion-mesh.yml",
