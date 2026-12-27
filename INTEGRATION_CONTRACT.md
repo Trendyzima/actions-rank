@@ -2,13 +2,13 @@
 
 > **Machine-readable contract version: 111**
 
-## Version 111 — remote-origin Fediverse media and click-to-load frontend
+## Version 111 — Origin-hosted federation media, remote profiles and curated instance discovery
 
-- Inbound ActivityPub media remains hosted by the originating instance by default. Main stores only the remote HTTPS reference and bounded metadata; it does not import or mirror remote binaries during inbox/feed/discovery processing.
-- Blueski displays the remote media in its unified frontend only after the viewer explicitly clicks Load. Native image/video/audio elements fetch directly from the source host; no proxy, R2, Cache API, D1 binary storage, KV, Durable Object or VPS mirror is introduced.
-- The remote media reference API uses `storagePolicy: remote-origin`, `importRequired: false` and `canImportOnRequest: true`. A member-owned Blogger copy is an explicit rights-confirmed exception, never an automatic import or fallback.
-- The viewer is told that loading sends a request to the remote origin; use no-referrer policy and never execute remote HTML.
-- Actions Rank validates the remote-reference helper and click-to-load privacy gate in the Main source. This remains standards-based ActivityPub media interoperability, not a Blueski-specific wire format.
+- Remote ActivityPub attachments remain at their originating server. Main stores bounded object/actor/attachment metadata and exact canonical URLs; the client renders validated HTTPS media directly from the remote origin. Federation does not import, mirror, proxy, cache or re-host remote bytes in Blogger, D1, R2, CDN or VPS.
+- The previous opt-in remote-media-to-Blogger ingestion experiment is retired. Main's import/status/complete endpoints return HTTP 410, and the Worker no longer imports, schedules or reconciles remote media import jobs. Historical migration tables and rows are retained untouched; the dormant legacy module is not imported by the runtime.
+- The Home feed, discovery/search surfaces and cross-page Fediverse pulse show remote content alongside local/Blogger posts with source attribution. Remote actors open as remote profiles with canonical actor URL, handle, instance domain and explicit Follow action. They are never converted into local account records.
+- Instance discovery is limited to 15 curated global candidates. Main checks public instance/NodeInfo metadata live before reporting reachability, intersects peer metadata with the same shortlist, and does not recursively crawl peers. This directory is not a network-wide allowlist: actor resolution and ActivityPub delivery to existing remote actors remain independent.
+- Existing local account records, Blogger ownership, D1 data, production routes, secrets and webhook endpoints remain untouched. No production deployment is performed by the contract change.
 
 ## Version 110 — HTTP-only frontend validation and no-browser CI
 
