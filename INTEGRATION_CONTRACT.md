@@ -10,7 +10,7 @@
 - Instance discovery is limited to 15 curated global candidates. Main checks public instance/NodeInfo metadata live before reporting reachability, intersects peer metadata with the same shortlist, and does not recursively crawl peers. This directory is not a network-wide allowlist: actor resolution and ActivityPub delivery to existing remote actors remain independent.
 - Existing local account records, Blogger ownership, D1 data, production routes, secrets and webhook endpoints remain untouched. No production deployment is performed by the contract change.
 
-## Version 110 — HTTP-only frontend validation and no-browser CI
+## Version 112 — HTTP-only frontend validation and no-browser CI
 
 Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest, icon and service worker using local HTTP requests only. Playwright/Chromium browser automation is not a required CI or release gate. Cloudflare preview verification runs only when deployable Worker/frontend source or configuration changes; documentation and workflow-only changes do not wait for a preview build.
 
