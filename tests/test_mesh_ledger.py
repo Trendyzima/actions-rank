@@ -110,12 +110,12 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(output),
             controlled_test=True,
             event_id=event_id,
-            payload_ref="blueski:webhook:delivery-1234567890:push",
+            payload_ref="blueski:webhook:main:123e4567-e89b-12d3-a456-426614174001:push:" + "a" * 64,
         ))
         event = json.loads(output.read_text())
         self.assertEqual(event["event_id"], event_id)
         self.assertEqual(event["event_type"], "webhook.received")
-        self.assertEqual(event["payload_ref"], "blueski:webhook:delivery-1234567890:push")
+        self.assertEqual(event["payload_ref"], "blueski:webhook:main:123e4567-e89b-12d3-a456-426614174001:push:" + "a" * 64)
         self.assertEqual(event["producer"], "actions-rank")
 
     def test_inactive_registry_allows_only_explicit_controlled_test(self):
@@ -270,6 +270,14 @@ class MeshLedgerTests(unittest.TestCase):
         result = json.loads((self.root / "result.json").read_text())
         self.assertTrue(any("unreadable acknowledgment" in item for item in result["conflicts"]))
 
+
+    def test_webhook_publisher_binds_source_node_delivery_and_payload_digest(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/publish-blueski-webhook.yml").read_text()
+        self.assertIn("PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}", workflow)
+        self.assertIn('[[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]', workflow)
+        self.assertIn('PAYLOAD_REF="blueski:webhook:$SOURCE_NODE:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"', workflow)
+        self.assertIn("Trendyzima/Testagram-data-centre-) SOURCE_NODE=data-centre", workflow)
+        self.assertIn("Trendyzima/blogger-and-GitHub-'", workflow)
 
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
