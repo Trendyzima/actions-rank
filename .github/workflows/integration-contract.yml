@@ -183,9 +183,6 @@ jobs:
       - name: Run every-surface shared media picker regression
         working-directory: testagram-source
         run: npm run test:blogger-media-picker
-      - name: Run rights-gated Fediverse media ingestion regression
-        working-directory: testagram-source
-        run: npm run test:federated-media-ingestion
       - name: Run Blogger native media bridge and reconciliation regressions
         working-directory: testagram-source
         run: npm run test:blogger-media-bridge
@@ -297,12 +294,9 @@ jobs:
       - name: Enforce Blogger-only federation media storage
         working-directory: testagram-source
         run: node tool/test-federation-storage-contract.mjs
-      - name: Verify Fediverse media import status polling and ownership feedback
+      - name: Verify origin-hosted Fediverse media and retired import endpoints
         working-directory: testagram-source
-        run: node tool/test_federated_media_import_ui.mjs
-      - name: Verify no automatic remote Fediverse media loads
-        working-directory: testagram-source
-        run: node tool/test_federation_media.mjs
+        run: node --test tool/test_federation_media.mjs
       - name: Install authoritative Testagram runtime dependencies
         working-directory: testagram-source
         run: npm ci
