@@ -34,6 +34,7 @@ jobs:
           EVENT_ID: ${{ github.event.client_payload.event_id }}
           DELIVERY_ID: ${{ github.event.client_payload.delivery_id }}
           EVENT_NAME: ${{ github.event.client_payload.event_name }}
+          PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}
           SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/actions-rank' }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
@@ -48,8 +49,9 @@ jobs:
             *) echo "::error::Repository is outside the ten-node Blueski allowlist."; exit 1 ;;
           esac
           [[ "$EVENT_NAME" =~ ^[a-z_]+$ ]]
+          [[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]] || { echo "::error::Signed payload SHA-256 is missing or malformed."; exit 1; }
           EVENT_TYPE="webhook.received"
-          PAYLOAD_REF="blueski:webhook:$DELIVERY_ID:$EVENT_NAME"
+          PAYLOAD_REF="blueski:webhook:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"
           mkdir -p mesh/events
           args=(create-event
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json
