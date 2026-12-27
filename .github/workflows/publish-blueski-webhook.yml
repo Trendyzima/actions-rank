@@ -35,7 +35,7 @@ jobs:
           DELIVERY_ID: ${{ github.event.client_payload.delivery_id }}
           EVENT_NAME: ${{ github.event.client_payload.event_name }}
           PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}
-          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/actions-rank' }}
+          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/blogger-and-GitHub-' }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
           CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
