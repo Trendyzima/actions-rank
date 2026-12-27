@@ -2040,7 +2040,8 @@
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
-    "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);"
+    "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
+    "assert.deepEqual(backendDomains, uiDomains);"
   ],
   "required_federated_media_status_tokens": [],
   "required_federated_media_status_runtime_tokens": [],
