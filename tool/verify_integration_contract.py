@@ -61,6 +61,13 @@ if contract["contract_version"] < 108:
     raise SystemExit("Actions Rank contract v108 is required for the upload-only Blogger image transport and direct playback distinction.")
 if contract["contract_version"] < 111:
     raise SystemExit("Actions Rank contract v111 is required for origin-hosted federated media, remote actor profiles and the 15-instance discovery boundary.")
+if contract["contract_version"] < 112:
+    raise SystemExit("Actions Rank contract v112 is required for the origin-hosted, no-import Fediverse media boundary.")
+media_policy = contract.get("fediverse_media_import_policy", {})
+if media_policy.get("import_scope") != "none" or media_policy.get("destination") != "exact validated HTTPS attachment URL at the originating instance":
+    raise SystemExit("Fediverse media policy must prohibit remote binary imports and preserve origin URLs.")
+if "never fetched or copied" not in media_policy.get("rights_gate", ""):
+    raise SystemExit("Rights confirmation must never activate remote-media fetching or re-hosting.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
