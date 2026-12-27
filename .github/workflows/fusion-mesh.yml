@@ -28,42 +28,42 @@ jobs:
           - node_id: main
             candidate_ref: feature/project-wide-webhook-gateway
             repository: Trendyzima/blogger-and-GitHub-
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: flutter
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/testagram-flutter-client-
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: api-contracts
             candidate_ref: feature/webhook-event-contract
             repository: Trendyzima/testagram-api
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: actions-rank
             candidate_ref: feature/webhook-outbox-ledger
             repository: Trendyzima/actions-rank
           - node_id: federation
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/federation
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: cdn-compat
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/cdn-
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: algorithm
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/the-algorithm
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: community-notes
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/communitynotes
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: video-staging
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/Testagram-backend-
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
           - node_id: data-centre
             candidate_ref: feature/webhook-aware-mesh-verifier
             repository: Trendyzima/Testagram-data-centre-
-            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
+            expected_actions_rank_ref: 434da86889c25cf79f835bad15a8982b9e7575cf
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
