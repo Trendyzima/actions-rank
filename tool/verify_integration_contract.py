@@ -457,6 +457,10 @@ for token in contract.get("required_authorized_fetch_tokens", []):
 for token in contract.get("required_federation_runtime_tokens", []):
     if token not in federation_runtime:
         raise SystemExit(f"Testagram federation runtime is missing remote-media support: {token}")
+federated_media_policy = (testagram_runtime / "worker/federated-media-ingestion.ts").read_text(encoding="utf-8")
+for token in contract.get("required_federation_media_reference_tokens", []):
+    if token not in federated_media_policy:
+        raise SystemExit(f"Testagram remote-reference media policy is missing: {token}")
 for token in contract.get("required_federation_ui_tokens", []):
     if token not in federation_ui:
         raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
