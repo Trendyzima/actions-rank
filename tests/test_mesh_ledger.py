@@ -26,7 +26,7 @@ EVENT_SCHEMA = {
     "properties": {
         "schema_version": {"const": 1},
         "event_id": {"type": "string", "format": "uuid"},
-        "event_type": {"enum": ["repository.changed"]},
+        "event_type": {"enum": ["repository.changed", "webhook.received"]},
         "producer": {"enum": [n[0] for n in NODES]},
         "source_commit": {"pattern": "^[a-f0-9]{40}$"},
         "contract_version": {"type": "string"},
@@ -73,6 +73,8 @@ class MeshLedgerTests(unittest.TestCase):
             event_type="repository.changed",
             output=str(self.event_path),
             controlled_test=True,
+            event_id=None,
+            payload_ref=None,
         ))
         self.event = json.loads(self.event_path.read_text())
 
@@ -94,6 +96,27 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(path),
         ))
         return path
+
+
+    def test_webhook_event_preserves_deterministic_identity_and_opaque_reference(self):
+        event_id = "123e4567-e89b-12d3-a456-426614174000"
+        output = self.root / "webhook-event.json"
+        create_event(Namespace(
+            registry=str(self.root / "registry.json"),
+            schema=str(self.root / "schema.json"),
+            source_commit="a" * 40,
+            correlation_id="webhook:delivery-1234567890",
+            event_type="webhook.received",
+            output=str(output),
+            controlled_test=True,
+            event_id=event_id,
+            payload_ref="blueski:webhook:delivery-1234567890:push",
+        ))
+        event = json.loads(output.read_text())
+        self.assertEqual(event["event_id"], event_id)
+        self.assertEqual(event["event_type"], "webhook.received")
+        self.assertEqual(event["payload_ref"], "blueski:webhook:delivery-1234567890:push")
+        self.assertEqual(event["producer"], "actions-rank")
 
     def test_inactive_registry_allows_only_explicit_controlled_test(self):
         args = Namespace(
