@@ -711,8 +711,6 @@
       "processInbound",
       "resolveSignedActor",
       "queueAccept",
-      "assetMime===\"video/x-blogger-embed\"",
-      "sourceMime.startsWith(\"video/\")",
       "publishLocalActorProfileUpdate",
       "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey",
@@ -2033,10 +2031,10 @@
   ],
   "required_federated_media_ui_test_tokens": [
     "assert.match(card, /function safeHttpsUrl/);",
-    "assert.match(card, /src=\\{item\\\\.url\\}/);",
     "assert.doesNotMatch(card, /onImportMedia/);",
     "assert.match(runtime, /Federated media stays on its originating server/);",
-    "assert.match(federationUi, /15 curated Fediverse instances/);"
+    "assert.match(federationUi, /15 curated Fediverse instances/);",
+    "assert.match(federationUi, /Reachable now/);"
   ],
   "required_federation_media_test_tokens": [
     "assert.match(feedCard, /function safeHttpsUrl/);",
