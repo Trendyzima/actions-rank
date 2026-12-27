@@ -1811,7 +1811,7 @@
   "required_federation_ui_tokens": [
     "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
     "referrerPolicy=\"no-referrer\"",
-    "loadedRemoteMedia[attachment.url]",
+    "loadedRemoteMedia[remoteUrl]",
     "setLoadedRemoteMedia(current=>",
     "Load remote image",
     "Origin-hosted by default"
