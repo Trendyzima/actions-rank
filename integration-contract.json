@@ -1,5 +1,5 @@
 {
-  "contract_version": 110,
+  "contract_version": 112,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1809,12 +1809,14 @@
     "if(!modern.contentDigest)throw new Error(\"RFC9421 POST signature is missing Content-Digest\");"
   ],
   "required_federation_ui_tokens": [
-    "attachment.type===\"Document\"&&/^image\\//i.test(attachment.mediaType)",
+    "function safeHttpsUrl",
+    "ORIGIN-HOSTED MEDIA",
+    "Loaded directly from the originating instance",
     "referrerPolicy=\"no-referrer\""
   ],
   "required_federation_runtime_tokens": [
-    "storage:\"remote-reference\",importRequired:true",
-    "applyVerifiedImportedMedia"
+    "storage:\"remote-reference\",importRequired:false",
+    "Federated media stays on its originating server"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
