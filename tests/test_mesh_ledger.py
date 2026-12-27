@@ -110,12 +110,12 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(output),
             controlled_test=True,
             event_id=event_id,
-            payload_ref="blueski:webhook:delivery-1234567890:push",
+            payload_ref="blueski:webhook:main:123e4567-e89b-12d3-a456-426614174001:push:" + "a" * 64,
         ))
         event = json.loads(output.read_text())
         self.assertEqual(event["event_id"], event_id)
         self.assertEqual(event["event_type"], "webhook.received")
-        self.assertEqual(event["payload_ref"], "blueski:webhook:delivery-1234567890:push")
+        self.assertEqual(event["payload_ref"], "blueski:webhook:main:123e4567-e89b-12d3-a456-426614174001:push:" + "a" * 64)
         self.assertEqual(event["producer"], "actions-rank")
 
     def test_inactive_registry_allows_only_explicit_controlled_test(self):
