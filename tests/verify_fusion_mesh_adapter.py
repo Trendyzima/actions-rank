@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify a repository's Testagram fusion event receiver and ledger permissions."""
+"""Verify a repository's Blueski fusion event receiver and ledger permissions."""
 from __future__ import annotations
 import argparse
 import re
@@ -9,6 +9,7 @@ from pathlib import Path
 EXPECTED_EVENTS = {
     "contract.released", "repository.changed", "compatibility.requested",
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
+    "webhook.received",
 }
 DEFAULT_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"
 LEDGER_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"
@@ -36,18 +37,18 @@ def main() -> int:
     path = args.source / ".github/workflows/fusion-mesh-adapter.yml"
     require(path.is_file(), f"{args.repository} is missing {path.relative_to(args.source)}")
     content = path.read_text(encoding="utf-8")
-    node_id = capture(r"^\s*node_id:\s*([^\s#]+)", content, "node_id")
-    repository = capture(r"^\s*repository:\s*(Trendyzima/[^\s#]+)", content, "repository")
+    node_id = capture(r"^\\s*node_id:\\s*([^\\s#]+)", content, "node_id")
+    repository = capture(r"^\\s*repository:\\s*(Trendyzima/[^\\s#]+)", content, "repository")
     require(node_id == args.node_id, f"receiver node_id mismatch: expected {args.node_id}, found {node_id}")
     require(repository == args.repository, f"receiver repository mismatch: expected {args.repository}, found {repository}")
 
     for trigger in ("pull_request:", "push:", "repository_dispatch:", "workflow_dispatch:"):
         require(trigger in content, f"receiver is missing the {trigger[:-1]} trigger")
-    missing_events = sorted(event for event in EXPECTED_EVENTS if not re.search(rf"^\s*-\s*{re.escape(event)}\s*$", content, re.MULTILINE))
+    missing_events = sorted(event for event in EXPECTED_EVENTS if not re.search(rf"^\\s*-\\s*{re.escape(event)}\\s*$", content, re.MULTILINE))
     require(not missing_events, "receiver is missing event types: " + ", ".join(missing_events))
 
-    read_only = re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", content) is not None
-    ledger_writer = re.search(r"(?m)^permissions:\s*\n\s+contents:\s*write\s*$", content) is not None
+    read_only = re.search(r"(?m)^permissions:\\s*\\n\\s+contents:\\s*read\\s*$", content) is not None
+    ledger_writer = re.search(r"(?m)^permissions:\\s*\\n\\s+contents:\\s*write\\s*$", content) is not None
     require(read_only or ledger_writer, "receiver must declare a single Contents permission level")
     if args.require_ledger:
         require(ledger_writer, "ledger receiver must use repository-scoped contents: write")
@@ -58,8 +59,8 @@ def main() -> int:
                 "ledger receiver must include scheduled polling and manual recovery")
     require("secrets." not in content, "receiver must not require repository secrets")
 
-    uses = capture(r"^\s*uses:\s*(.+)$", content, "reusable workflow")
-    orchestrator_ref = capture(r"^\s*orchestrator_ref:\s*(.+)$", content, "orchestrator_ref")
+    uses = capture(r"^\\s*uses:\\s*(.+)$", content, "reusable workflow")
+    orchestrator_ref = capture(r"^\\s*orchestrator_ref:\\s*(.+)$", content, "orchestrator_ref")
     if args.node_id == "actions-rank":
         require(uses == "./.github/workflows/reusable-fusion-check.yml",
                 "Actions Rank must call its local reusable verifier")
