@@ -1,6 +1,14 @@
-> **Binding policy — contract v110:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v111:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 110**
+> **Machine-readable contract version: 111**
+
+## Version 111 — remote-origin Fediverse media and click-to-load frontend
+
+- Inbound ActivityPub media remains hosted by the originating instance by default. Main stores only the remote HTTPS reference and bounded metadata; it does not import or mirror remote binaries during inbox/feed/discovery processing.
+- Blueski displays the remote media in its unified frontend only after the viewer explicitly clicks Load. Native image/video/audio elements fetch directly from the source host; no proxy, R2, Cache API, D1 binary storage, KV, Durable Object or VPS mirror is introduced.
+- The remote media reference API uses `storagePolicy: remote-origin`, `importRequired: false` and `canImportOnRequest: true`. A member-owned Blogger copy is an explicit rights-confirmed exception, never an automatic import or fallback.
+- The viewer is told that loading sends a request to the remote origin; use no-referrer policy and never execute remote HTML.
+- Actions Rank validates the remote-reference helper and click-to-load privacy gate in the Main source. This remains standards-based ActivityPub media interoperability, not a Blueski-specific wire format.
 
 ## Version 110 — HTTP-only frontend validation and no-browser CI
 
