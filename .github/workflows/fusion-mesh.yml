@@ -27,33 +27,33 @@ jobs:
         include:
           - node_id: main
             repository: Trendyzima/blogger-and-GitHub-
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: flutter
             repository: Trendyzima/testagram-flutter-client-
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: api-contracts
             repository: Trendyzima/testagram-api
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: actions-rank
             repository: Trendyzima/actions-rank
           - node_id: federation
             repository: Trendyzima/federation
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: cdn-compat
             repository: Trendyzima/cdn-
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: algorithm
             repository: Trendyzima/the-algorithm
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: community-notes
             repository: Trendyzima/communitynotes
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: video-staging
             repository: Trendyzima/Testagram-backend-
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
           - node_id: data-centre
             repository: Trendyzima/Testagram-data-centre-
-            expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f
+            expected_actions_rank_ref: baaa4fbf3438a069ba06bb94110ab0a753a5b584
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
