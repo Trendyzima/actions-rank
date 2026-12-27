@@ -544,6 +544,7 @@ allowed = {
     ".github/workflows/fusion-mesh.yml",
     ".github/workflows/fusion-mesh-adapter.yml",
     ".github/workflows/publish-fusion-event.yml",
+    ".github/workflows/publish-blueski-webhook.yml",
     ".github/workflows/reconcile-fusion-acks.yml",
     "docs/FUSION_MESH_EVENT_TRANSPORT.md",
     "docs/FUSION_MESH_RETENTION_POLICY.md",

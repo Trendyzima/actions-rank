@@ -26,7 +26,7 @@ EVENT_SCHEMA = {
     "properties": {
         "schema_version": {"const": 1},
         "event_id": {"type": "string", "format": "uuid"},
-        "event_type": {"enum": ["repository.changed"]},
+        "event_type": {"enum": ["repository.changed", "webhook.received"]},
         "producer": {"enum": [n[0] for n in NODES]},
         "source_commit": {"pattern": "^[a-f0-9]{40}$"},
         "contract_version": {"type": "string"},
@@ -73,6 +73,8 @@ class MeshLedgerTests(unittest.TestCase):
             event_type="repository.changed",
             output=str(self.event_path),
             controlled_test=True,
+            event_id=None,
+            payload_ref=None,
         ))
         self.event = json.loads(self.event_path.read_text())
 
@@ -94,6 +96,27 @@ class MeshLedgerTests(unittest.TestCase):
             output=str(path),
         ))
         return path
+
+
+    def test_webhook_event_preserves_deterministic_identity_and_opaque_reference(self):
+        event_id = "123e4567-e89b-12d3-a456-426614174000"
+        output = self.root / "webhook-event.json"
+        create_event(Namespace(
+            registry=str(self.root / "registry.json"),
+            schema=str(self.root / "schema.json"),
+            source_commit="a" * 40,
+            correlation_id="webhook:delivery-1234567890",
+            event_type="webhook.received",
+            output=str(output),
+            controlled_test=True,
+            event_id=event_id,
+            payload_ref="blueski:webhook:delivery-1234567890:push",
+        ))
+        event = json.loads(output.read_text())
+        self.assertEqual(event["event_id"], event_id)
+        self.assertEqual(event["event_type"], "webhook.received")
+        self.assertEqual(event["payload_ref"], "blueski:webhook:delivery-1234567890:push")
+        self.assertEqual(event["producer"], "actions-rank")
 
     def test_inactive_registry_allows_only_explicit_controlled_test(self):
         args = Namespace(
@@ -127,7 +150,7 @@ class MeshLedgerTests(unittest.TestCase):
         poll = workflow.split("\n  poll:", 1)[1]
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("permissions:\n      contents: read", verify)
-        self.assertIn("if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'repository_dispatch' }}", poll)
+        self.assertIn("if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'repository_dispatch' || github.event_name == 'pull_request' }}", poll)
         self.assertIn("permissions:\n      contents: write", poll)
         self.assertNotIn("contents: write", verify)
 
@@ -250,8 +273,8 @@ class MeshLedgerTests(unittest.TestCase):
 
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
-        self.assertIn('LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"', verifier)
-        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f"', verifier)
+        self.assertIn('LEDGER_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"', verifier)
+        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"', verifier)
         self.assertIn('parser.add_argument("--require-current-verifier"', verifier)
         self.assertIn("if not args.require_current_verifier:", verifier)
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
@@ -259,7 +282,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("--require-current-verifier", mesh_workflow)
         self.assertIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         for path in (
             ".github/workflows/fusion-mesh.yml",
@@ -268,7 +291,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/reconcile-fusion-acks.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: 6a7c8624e4c7f7da3f24b29dfb2c915ab4fa7ddc", workflow, path)
+            self.assertIn("ref: 5f60ca4e62f5cbe72af9a79f447d597fbe2c3010", workflow, path)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):

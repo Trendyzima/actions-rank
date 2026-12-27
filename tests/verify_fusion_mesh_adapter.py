@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify a repository's Testagram fusion event receiver and ledger permissions."""
+"""Verify a repository's Blueski fusion event receiver and ledger permissions."""
 from __future__ import annotations
 import argparse
 import re
@@ -9,9 +9,10 @@ from pathlib import Path
 EXPECTED_EVENTS = {
     "contract.released", "repository.changed", "compatibility.requested",
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
+    "webhook.received",
 }
-DEFAULT_ORCHESTRATOR_REF = "f97f1d2ed96b6f9cd45894b1198729e8bcb5c99f"
-LEDGER_ORCHESTRATOR_REF = "3cdcbffe6a049ef1ecac5516897b6c0b48865db9"
+DEFAULT_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"
+LEDGER_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
