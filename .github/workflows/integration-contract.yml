@@ -39,7 +39,7 @@ jobs:
         with:
           repository: Trendyzima/blogger-and-GitHub-
           # Test against the authoritative Main default branch; stale feature refs can omit current scripts and Worker wiring.
-          ref: main
+          ref: e48ec20eb3ea71d24179a0bdacaf442d4732d7e2
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
