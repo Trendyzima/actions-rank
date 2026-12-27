@@ -72,6 +72,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_ID: ${{ steps.event.outputs.event_id }}
+          CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
         run: |
           set -euo pipefail
           path="mesh/events/$EVENT_ID.json"
@@ -97,6 +98,10 @@ jobs:
             echo "- Event ID: `$EVENT_ID`"
             echo "- Event type: `webhook.received`"
             echo "- Producer: `actions-rank`"
-            echo "- Mode: controlled test; production transport remains disabled."
+            if [[ "$CONTROLLED_TEST" == "true" ]]; then
+              echo "- Mode: controlled test; production transport remains disabled."
+            else
+              echo "- Mode: production event; accepted only while the registry is active."
+            fi
             echo "- Receivers: ten repository-local scheduled adapters."
           } >> "$GITHUB_STEP_SUMMARY"
