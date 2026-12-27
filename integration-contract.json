@@ -2424,5 +2424,15 @@
     "video-worker-source/cmd/video-feed-ingest/main.go",
     "video-worker-source/cmd/video-feed-ingest/main_test.go",
     "video-worker-source/docs/architecture/native-media-lifecycle.md"
-  ]
+  ],
+  "federation_architecture": {
+    "protocol_authority": "Trendyzima/federation",
+    "application_authority": "Trendyzima/blogger-and-GitHub-",
+    "product_authority": "Main owns local identity, Blogger member ownership, visibility, moderation, blocks, follows, interactions, activity records and delivery state",
+    "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
+    "cloudflare_role": "replaceable edge, queue and metadata persistence adapter; must not own ActivityPub semantics, remote actor identity, signature verification rules or federation protocol state transitions",
+    "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
+    "media_authority": "originating remote instance for remote binaries; member-owned Blogger for member-authored binaries; no remote media import, proxy, cache or re-hosting",
+    "discovery_policy": "15 curated instances are a discovery shortlist only; valid ActivityPub/WebFinger federation is not restricted to those instances"
+  }
 }
