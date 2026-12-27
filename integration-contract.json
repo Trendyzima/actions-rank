@@ -2033,7 +2033,8 @@
     "assert.doesNotMatch(card, /onImportMedia/);",
     "assert.match(runtime, /Federated media stays on its originating server/);",
     "assert.match(federationUi, /15 curated Fediverse instances/);",
-    "assert.match(federationUi, /Reachable now/);"
+    "assert.match(federationUi, /Reachable now/);",
+    "assert.doesNotMatch(app, /importFederatedMedia/);"
   ],
   "required_federation_media_test_tokens": [
     "assert.match(feedCard, /function safeHttpsUrl/);",
