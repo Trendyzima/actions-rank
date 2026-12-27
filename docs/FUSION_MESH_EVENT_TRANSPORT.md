@@ -70,4 +70,4 @@ The ten-node receiver-adapter sweep has passed, but this is not equivalent to te
 
 ## Authenticated GitHub webhook intake
 
-The project-wide webhook gateway publishes the normalized `webhook.received` event through the same immutable event ledger. It carries only a stable event ID, source repository, delivery correlation ID, and payload digest; raw webhook bodies and credentials are not copied into the mesh. All ten receiver adapters accept this event family and acknowledge the same immutable event digest in their repository-local receipt branch.
+The project-wide webhook gateway publishes the normalized `webhook.received` event through the same immutable event ledger. It carries only a stable event ID, source repository, delivery correlation ID, and the SHA-256 digest of the exact signed request bytes; the digest is carried in the immutable event payload reference. Raw webhook bodies and credentials are not copied into the mesh. All ten receiver adapters accept this event family and acknowledge the same immutable event digest in their repository-local receipt branch.
