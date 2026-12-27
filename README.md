@@ -6,7 +6,7 @@ Testagram-authored videos are Blogger-only: each member uses their own connected
 
 > v97 moves public privacy/terms/Blogger policy bodies into Main-owned versioned D1 documents. GitHub Pages serves only CSP-restricted shells; the Main Worker API is the sole public content source, the HTML viewer sanitizes returned markup, and Pages deployment is gated on all three published documents. The Actions Rank contract validates the Main-owned D1 document schema, viewer, tests and release gates.
 
-> Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v95 and is not an implementation instruction.
+> Historical version notes below are retained for audit context. Any older YouTube upload/embed or fixed-ratio experiment is superseded by v95 and is not an implementation instruction. The former v55-v70 rights-gated Fediverse media-import experiment is superseded by v112: remote attachments remain on their originating servers, and no remote binary import, proxy, cache or re-hosting is permitted.
 
 ## Provider-neutral mixed-media ranking (v95)
 
