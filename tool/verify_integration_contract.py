@@ -59,8 +59,8 @@ if contract["contract_version"] < 105:
     raise SystemExit("Actions Rank contract v105 is required for the latest central ten-repository API validation commit.")
 if contract["contract_version"] < 108:
     raise SystemExit("Actions Rank contract v108 is required for the upload-only Blogger image transport and direct playback distinction.")
-if contract["contract_version"] < 110:
-    raise SystemExit("Actions Rank contract v110 is required for HTTP-only frontend validation and the Blueski-owned blueski-core metadata database.")
+if contract["contract_version"] < 111:
+    raise SystemExit("Actions Rank contract v111 is required for origin-hosted federated media, remote actor profiles and the 15-instance discovery boundary.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
@@ -190,11 +190,11 @@ if "CLOUDFLARE_API_TOKEN" in live_workflow or "wrangler deploy" in live_workflow
 if "testagram.site/.well-known/webfinger" in wrangler_config:
     raise SystemExit("Public WebFinger route ownership must remain gated until separate protocol acceptance.")
 privacy_tokens = {
-    "function safeBloggerMediaUrl",
-    "safeBloggerMediaUrl(post.avatarUrl",
-    "safeBloggerMediaUrl(item.url",
-    "Remote media is not loaded automatically for privacy",
-    "Remote avatar not loaded for privacy",
+    "function safeHttpsUrl",
+    "ORIGIN-HOSTED MEDIA",
+    "Loaded directly from the originating instance",
+    "does not import, proxy, cache or re-host these bytes",
+    'referrerPolicy="no-referrer"',
 }
 declared_privacy = set(contract.get("required_federated_media_privacy_tokens", []))
 missing_privacy = sorted(privacy_tokens - declared_privacy)
@@ -204,6 +204,20 @@ if "tool/test_federation_media.mjs" not in contract.get("required_runtime_files"
     raise SystemExit("Federated media privacy regression file is not required by the contract.")
 if "npm run test:federation-media" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
     raise SystemExit("Federated media privacy regression is not mandatory in Testagram CI.")
+federation_worker = (Path("testagram-source") / "worker/federation.ts").read_text(encoding="utf-8")
+worker_runtime = (Path("testagram-source") / "worker/index.ts").read_text(encoding="utf-8")
+if "Federated media stays on its originating server" not in federation_worker:
+    raise SystemExit("Remote federation media must remain on its originating server.")
+if 'storage:"remote-reference",importRequired:false' not in federation_worker:
+    raise SystemExit("Remote attachment references must remain origin-hosted and non-importable.")
+for retired in ("loadVerifiedImportedMedia", "applyVerifiedImportedMedia", "enqueueFederatedMediaImportJobs"):
+    if retired in federation_worker:
+        raise SystemExit("Federation Worker still contains an active media rehosting path: " + retired)
+for retired in ("dispatchFederatedMediaImportJobs", "reconcileFederatedMediaImportJobs", "deliverFederatedImageToBlogger"):
+    if retired in worker_runtime:
+        raise SystemExit("Main Worker still schedules federated media rehosting: " + retired)
+if 'return json({error:"Federated media stays on its originating server. Importing or re-hosting remote media is disabled."},410);' not in federation_worker:
+    raise SystemExit("Retired federated media import endpoints must fail with HTTP 410.")
 source_ci = Path("testagram-source/.github/workflows/testagram-ci.yml").read_text(encoding="utf-8")
 # v97 accepts the current migration-backed policy source while the dynamic
 # viewer is under review. Once the viewer exists in the Main candidate, require
@@ -457,17 +471,9 @@ for token in contract.get("required_authorized_fetch_tokens", []):
 for token in contract.get("required_federation_runtime_tokens", []):
     if token not in federation_runtime:
         raise SystemExit(f"Testagram federation runtime is missing remote-media support: {token}")
-federated_media_policy = (testagram_runtime / "worker/federated-media-ingestion.ts").read_text(encoding="utf-8")
-for token in contract.get("required_federation_media_reference_tokens", []):
-    if token not in federated_media_policy:
-        raise SystemExit(f"Testagram remote-reference media policy is missing: {token}")
 for token in contract.get("required_federation_ui_tokens", []):
     if token not in federation_ui:
         raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
-federation_card = Path("testagram-source/src/federated-feed-card.tsx").read_text(encoding="utf-8")
-for token in contract.get("required_federation_card_tokens", []):
-    if token not in federation_card:
-        raise SystemExit(f"Testagram unified federation card is missing remote-media support: {token}")
 for source, token, label in [
     (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
     (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
