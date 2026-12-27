@@ -71,3 +71,7 @@ The ten-node receiver-adapter sweep has passed, but this is not equivalent to te
 ## Authenticated GitHub webhook intake
 
 The project-wide webhook gateway publishes the normalized `webhook.received` event through the same immutable event ledger. It carries only a stable event ID, source repository, delivery correlation ID, and the SHA-256 digest of the exact signed request bytes; the digest is carried in the immutable event payload reference. Raw webhook bodies and credentials are not copied into the mesh. All ten receiver adapters accept this event family and acknowledge the same immutable event digest in their repository-local receipt branch.
+
+## Post-merge receiver rollout state
+
+The ten default-branch adapters now accept `webhook.received`. Nine repositories pin the shared reusable verifier to immutable commit `87996483c5d489eb17c1308ce62318f939f741b8`; Actions Rank uses its checked-in reusable workflow with the triggering commit as its verifier identity. The default-branch sweep must be green after the final receiver merges before the live webhook preview is considered ready.
