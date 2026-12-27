@@ -34,7 +34,8 @@ jobs:
           EVENT_ID: ${{ github.event.client_payload.event_id }}
           DELIVERY_ID: ${{ github.event.client_payload.delivery_id }}
           EVENT_NAME: ${{ github.event.client_payload.event_name }}
-          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/actions-rank' }}
+          PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}
+          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/blogger-and-GitHub-' }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
           CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
@@ -48,8 +49,22 @@ jobs:
             *) echo "::error::Repository is outside the ten-node Blueski allowlist."; exit 1 ;;
           esac
           [[ "$EVENT_NAME" =~ ^[a-z_]+$ ]]
+          [[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]] || { echo "::error::Signed payload SHA-256 is missing or malformed."; exit 1; }
+          case "$SOURCE_REPOSITORY" in
+            Trendyzima/blogger-and-GitHub-) SOURCE_NODE=main ;;
+            Trendyzima/testagram-flutter-client-) SOURCE_NODE=flutter ;;
+            Trendyzima/testagram-api) SOURCE_NODE=api-contracts ;;
+            Trendyzima/actions-rank) SOURCE_NODE=actions-rank ;;
+            Trendyzima/federation) SOURCE_NODE=federation ;;
+            Trendyzima/cdn-) SOURCE_NODE=cdn-compat ;;
+            Trendyzima/the-algorithm) SOURCE_NODE=algorithm ;;
+            Trendyzima/communitynotes) SOURCE_NODE=community-notes ;;
+            Trendyzima/Testagram-backend-) SOURCE_NODE=video-staging ;;
+            Trendyzima/Testagram-data-centre-) SOURCE_NODE=data-centre ;;
+            *) echo "::error::Repository has no canonical mesh node identity."; exit 1 ;;
+          esac
           EVENT_TYPE="webhook.received"
-          PAYLOAD_REF="blueski:webhook:$DELIVERY_ID:$EVENT_NAME"
+          PAYLOAD_REF="blueski:webhook:$SOURCE_NODE:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"
           mkdir -p mesh/events
           args=(create-event
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json
@@ -70,6 +85,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_ID: ${{ steps.event.outputs.event_id }}
+          CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
         run: |
           set -euo pipefail
           path="mesh/events/$EVENT_ID.json"
@@ -95,6 +111,10 @@ jobs:
             echo "- Event ID: `$EVENT_ID`"
             echo "- Event type: `webhook.received`"
             echo "- Producer: `actions-rank`"
-            echo "- Mode: controlled test; production transport remains disabled."
+            if [[ "$CONTROLLED_TEST" == "true" ]]; then
+              echo "- Mode: controlled test; production transport remains disabled."
+            else
+              echo "- Mode: production event; accepted only while the registry is active."
+            fi
             echo "- Receivers: ten repository-local scheduled adapters."
           } >> "$GITHUB_STEP_SUMMARY"
