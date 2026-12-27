@@ -64,7 +64,7 @@ def main() -> int:
     if args.node_id == "actions-rank":
         require(uses == "./.github/workflows/reusable-fusion-check.yml",
                 "Actions Rank must call its local reusable verifier")
-        require(orchestrator_ref == "\${{ github.sha }}",
+        require(orchestrator_ref == "${{ github.sha }}",
                 "Actions Rank must verify its own immutable triggering commit")
     else:
         expected_prefix = "Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@"
