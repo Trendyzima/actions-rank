@@ -1817,7 +1817,7 @@
     "Origin-hosted by default"
   ],
   "required_federation_runtime_tokens": [
-    "federatedMediaReference(item)",
+    "federatedMediaReference",
     "applyVerifiedImportedMedia"
   ],
   "required_federation_protocol_tokens": [
