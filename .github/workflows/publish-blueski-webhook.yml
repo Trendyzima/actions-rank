@@ -34,7 +34,7 @@ jobs:
           EVENT_ID: ${{ github.event.client_payload.event_id }}
           DELIVERY_ID: ${{ github.event.client_payload.delivery_id }}
           EVENT_NAME: ${{ github.event.client_payload.event_name }}
-          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository }}
+          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/actions-rank' }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
         run: |
