@@ -34,6 +34,7 @@ jobs:
           EVENT_ID: ${{ github.event.client_payload.event_id }}
           DELIVERY_ID: ${{ github.event.client_payload.delivery_id }}
           EVENT_NAME: ${{ github.event.client_payload.event_name }}
+          PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}
           SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/actions-rank' }}
           SOURCE_COMMIT: ${{ github.sha }}
           CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
@@ -48,8 +49,22 @@ jobs:
             *) echo "::error::Repository is outside the ten-node Blueski allowlist."; exit 1 ;;
           esac
           [[ "$EVENT_NAME" =~ ^[a-z_]+$ ]]
+          [[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          case "$SOURCE_REPOSITORY" in
+            Trendyzima/blogger-and-GitHub-) SOURCE_NODE_ID=main ;;
+            Trendyzima/testagram-flutter-client-) SOURCE_NODE_ID=flutter ;;
+            Trendyzima/testagram-api) SOURCE_NODE_ID=api-contracts ;;
+            Trendyzima/actions-rank) SOURCE_NODE_ID=actions-rank ;;
+            Trendyzima/federation) SOURCE_NODE_ID=federation ;;
+            Trendyzima/cdn-) SOURCE_NODE_ID=cdn-compat ;;
+            Trendyzima/the-algorithm) SOURCE_NODE_ID=algorithm ;;
+            Trendyzima/communitynotes) SOURCE_NODE_ID=community-notes ;;
+            Trendyzima/Testagram-backend-) SOURCE_NODE_ID=video-staging ;;
+            Trendyzima/Testagram-data-centre-) SOURCE_NODE_ID=data-centre ;;
+            *) echo "::error::Source repository has no canonical mesh node."; exit 1 ;;
+          esac
           EVENT_TYPE="webhook.received"
-          PAYLOAD_REF="blueski:webhook:$DELIVERY_ID:$EVENT_NAME"
+          PAYLOAD_REF="blueski:webhook:$SOURCE_NODE_ID:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"
           mkdir -p mesh/events
           args=(create-event
             --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json
