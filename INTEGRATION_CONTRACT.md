@@ -2,6 +2,14 @@
 
 > **Machine-readable contract version: 112**
 
+## Federation ownership and portability
+
+- `federation` owns provider-neutral ActivityPub/WebFinger protocol behavior and protocol conformance; it must not depend on Cloudflare APIs.
+- `blogger-and-GitHub-` owns product identity, Blogger member ownership, authorization, visibility, moderation, blocks, follow/interactions, activity records and delivery state.
+- Cloudflare Workers, Queues, Cache and D1 are replaceable hosting, transport and durable metadata adapters. D1 is the current Main-owned metadata persistence implementation, not the protocol authority or the heart of federation.
+- The 15 curated instances are a discovery shortlist, not a federation allowlist. Any standards-compliant ActivityPub/WebFinger peer can interoperate subject to Main's safety, moderation and policy controls.
+- Remote media binaries remain on their originating instances; Testagram member-authored binaries remain on each member's own Blogger blog.
+
 ## Version 112 — Origin-hosted federation media, remote profiles and curated instance discovery
 
 - Remote ActivityPub attachments remain at their originating server. Main stores bounded object/actor/attachment metadata and exact canonical URLs; the client renders validated HTTPS media directly from the remote origin. Federation does not import, mirror, proxy, cache or re-host remote bytes in Blogger, D1, R2, CDN or VPS.
