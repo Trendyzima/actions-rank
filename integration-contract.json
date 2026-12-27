@@ -1500,7 +1500,8 @@
       "REMOTE ACTIVITYPUB IDENTITY",
       "Canonical actor:",
       "Follow on Fediverse",
-      "Across the Fediverse"
+      "Across the Fediverse",
+      "misskey.io"
     ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
@@ -2056,7 +2057,7 @@
   ],
   "required_federated_media_ui_test_tokens": [
     "assert.match(card, /function safeHttpsUrl/);",
-    "assert.match(card, /src=\\\\{item\\\\.url\\\\}/);",
+    "assert.match(card, /src=\\{item\\.url\\}/);",
     "assert.doesNotMatch(card, /onImportMedia/);",
     "assert.doesNotMatch(app, /importFederatedMedia/);",
     "assert.match(runtime, /return json\\\\(\\\\{error:.*\\\\},410\\\\)/);",
@@ -2068,7 +2069,7 @@
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
-    "assert.match(worker, /storage:\\\"remote-reference\\\",importRequired:false/);",
+    "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
     "assert.deepEqual(backendDomains, uiDomains);"
   ],
   "required_federated_media_status_tokens": [],
