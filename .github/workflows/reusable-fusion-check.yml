@@ -54,7 +54,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 6a7c8624e4c7f7da3f24b29dfb2c915ab4fa7ddc
+          ref: 5f60ca4e62f5cbe72af9a79f447d597fbe2c3010
           path: api-contracts
           persist-credentials: false
       - name: Validate caller identity and immutable source
@@ -97,7 +97,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 6a7c8624e4c7f7da3f24b29dfb2c915ab4fa7ddc
+          ref: 5f60ca4e62f5cbe72af9a79f447d597fbe2c3010
           path: api-contracts
           persist-credentials: false
       - name: Poll immutable event ledger and commit repository-local acknowledgments
