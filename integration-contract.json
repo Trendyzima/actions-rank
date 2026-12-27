@@ -206,7 +206,8 @@
     "src/feed-topic-ai.ts",
     "worker/migrations/20261222_dynamic_legal_documents.sql",
     "docs/CLOUDFLARE_TEN_REPOSITORY_BLUEPRINT.md",
-    "docs/FEDERATION_PRODUCT_INTEGRATION.md"
+    "docs/FEDERATION_PRODUCT_INTEGRATION.md",
+    "src/world-class-mosaic.css"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -655,7 +656,12 @@
       "FederatedActorProfile",
       "FederatedWorldPulse",
       "onOpenActor={openProfile}",
-      "◎ Federation identity"
+      "◎ Federation identity",
+      "FederatedWorldPulse",
+      "FederatedActorProfile",
+      "onOpenActor={openProfile}",
+      "view===\"saved\"&&saved.includes(post.url)",
+      "page===\"saved\"&&shouldMixCommunityFeed"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -673,7 +679,12 @@
       "ORIGIN-HOSTED MEDIA",
       "Loaded directly from the originating instance",
       "does not import, proxy, cache or re-host these bytes",
-      "referrerPolicy=\"no-referrer\""
+      "referrerPolicy=\"no-referrer\"",
+      "function safeHttpsUrl",
+      "src={item.url}",
+      "ORIGIN-HOSTED MEDIA",
+      "referrerPolicy=\"no-referrer\"",
+      "does not import, proxy, cache or re-host these bytes"
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -718,7 +729,11 @@
       "Instance discovery is limited to the 15 curated worldwide candidates",
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
-      "Federated media stays on its originating server"
+      "Federated media stays on its originating server",
+      "CURATED_FEDERATION_INSTANCE_DOMAINS",
+      "Instance discovery is limited to the 15 curated worldwide candidates.",
+      "storage:\"remote-reference\",importRequired:false",
+      "Federated media stays on its originating server."
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1479,9 +1494,8 @@
       "The public `POST /api/media/upload` route is the authenticated Mail2Blogger image-ingestion path for public surfaces only"
     ],
     "src/federation.tsx": [
-      "federation-instance-discovery",
-      "15 curated Fediverse instances",
       "CURATED_INSTANCE_CANDIDATES",
+      "15 curated Fediverse instances",
       "Reachable now",
       "REMOTE ACTIVITYPUB IDENTITY",
       "Canonical actor:",
@@ -1682,6 +1696,11 @@
       "Verify read-only external video metadata wiring",
       "uploadEnabled:false",
       "Optional external YouTube metadata is read-only; Testagram uploads and playback remain Blogger-only."
+    ],
+    "src/world-class-mosaic.css": [
+      ".federated-world-pulse",
+      ".federated-actor-profile",
+      ".federation-instance-grid"
     ]
   },
   "required_scaling_files": [
@@ -2037,18 +2056,19 @@
   ],
   "required_federated_media_ui_test_tokens": [
     "assert.match(card, /function safeHttpsUrl/);",
+    "assert.match(card, /src=\\\\{item\\\\.url\\\\}/);",
     "assert.doesNotMatch(card, /onImportMedia/);",
-    "assert.match(runtime, /Federated media stays on its originating server/);",
+    "assert.doesNotMatch(app, /importFederatedMedia/);",
+    "assert.match(runtime, /return json\\\\(\\\\{error:.*\\\\},410\\\\)/);",
     "assert.match(federationUi, /15 curated Fediverse instances/);",
-    "assert.match(federationUi, /Reachable now/);",
-    "assert.doesNotMatch(app, /importFederatedMedia/);"
+    "assert.match(federationUi, /Reachable now/);"
   ],
   "required_federation_media_test_tokens": [
     "assert.match(feedCard, /function safeHttpsUrl/);",
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
-    "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
+    "assert.match(worker, /storage:\\\"remote-reference\\\",importRequired:false/);",
     "assert.deepEqual(backendDomains, uiDomains);"
   ],
   "required_federated_media_status_tokens": [],
