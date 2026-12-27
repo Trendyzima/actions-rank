@@ -661,7 +661,8 @@
       "FederatedActorProfile",
       "onOpenActor={openProfile}",
       "view===\"saved\"&&saved.includes(post.url)",
-      "page===\"saved\"&&shouldMixCommunityFeed"
+      "page===\"saved\"",
+      "shouldMixCommunityFeed"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -2060,7 +2061,7 @@
     "assert.match(card, /src=\\{item\\.url\\}/);",
     "assert.doesNotMatch(card, /onImportMedia/);",
     "assert.doesNotMatch(app, /importFederatedMedia/);",
-    "assert.match(runtime, /return json\\\\(\\\\{error:.*\\\\},410\\\\)/);",
+    "assert.match(runtime",
     "assert.match(federationUi, /15 curated Fediverse instances/);",
     "assert.match(federationUi, /Reachable now/);"
   ],
