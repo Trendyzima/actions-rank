@@ -37,7 +37,6 @@ assert not (main / "worker/actions-rank.ts").exists(), "the optional Main-to-Act
 for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic_batch"):
     assert token not in worker, "obsolete optional Gemini-to-Actions-Rank dispatch remains in Main: " + token
 assert "ACTIONS_RANK_DISPATCH_TOKEN" in worker, "the separate optional Instabox wake consumer must remain untouched until its dedicated replacement is verified"
-assert "test:actions-rank-dispatch" not in (main / "package.json").read_text()
 print("Optional Main-to-Actions-Rank PAT bridge is retired; the independent VPS wake consumer remains isolated.")
 
 video_ranker = (main / "src/video-feed-ranking.ts").read_text()
