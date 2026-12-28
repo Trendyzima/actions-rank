@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: c5e03ce6fd1605cdab0acd6c3da2799b456f8c61
+          ref: cb61d3e572f9b948205e7e82e0c5a1136f08ca6b
           path: api-contracts
           persist-credentials: false
       # This source pin is the reviewed backend PR head, not a live VPS connection.
@@ -53,7 +53,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 3240e60d069725358d715d358ea137272a3f51ba
+          ref: 16003cc5a4a767e4bd07643bfbe6c2c841d05e14
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -75,7 +75,9 @@ jobs:
           for invariant in ('maxRequestBytes = 16 << 10', 'maxCandidates   = 20', 'maxJobTTL       = 4 * time.Hour'):
               assert invariant in worker, f'worker bound missing: {invariant}'
           assert 'sort.Slice(stored' in worker and 'oldest := stored[0]' in worker and 'os.Remove(oldest.path)' in worker, 'temporary spool must evict oldest metadata first under pressure'
+          assert 'full but readable FIFO spool must remain dispatch-ready' in Path('cmd/video-feed-ingest/main_test.go').read_text(), 'full readable spool must not block dispatch and FIFO eviction'
           assert 'Blogger remains the permanent store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
+          assert 'oldest unexpired manifest first (FIFO)' in spec, 'OpenAPI must document oldest-first eviction'
           assert 'HMAC-SHA256' in spec and 'Cloudflare Access' in spec
           print('PASS: API routes, dual auth, worker bounds, Blogger durability and FIFO oldest-first spool eviction agree.')
           PY
@@ -365,7 +367,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 3240e60d069725358d715d358ea137272a3f51ba
+          ref: 16003cc5a4a767e4bd07643bfbe6c2c841d05e14
           path: video-worker-source
           persist-credentials: false
       - name: Link API contract source for ten-repository verification
