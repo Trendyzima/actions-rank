@@ -12,7 +12,7 @@
 - The 15 curated instances are a discovery shortlist, not a federation allowlist. Any standards-compliant ActivityPub/WebFinger peer can interoperate subject to Main's safety, moderation and policy controls.
 - Remote media binaries remain on their originating instances; Testagram member-authored binaries remain on each member's own Blogger blog.
 
-## Version 112 — Origin-hosted federation media, remote profiles and curated instance discovery
+## Version 113 — Origin-hosted federation media, remote profiles and curated instance discovery
 
 - Remote ActivityPub attachments remain at their originating server. Main stores bounded object/actor/attachment metadata and exact canonical URLs; the client renders validated HTTPS media directly from the remote origin. Federation does not import, mirror, proxy, cache or re-host remote bytes in Blogger, D1, R2, CDN or VPS.
 - The previous opt-in remote-media-to-Blogger ingestion experiment is retired. Main's import/status/complete endpoints return HTTP 410, and the Worker no longer imports, schedules or reconciles remote media import jobs. Historical migration tables and rows are retained untouched; the dormant legacy module is not imported by the runtime.
