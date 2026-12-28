@@ -45,9 +45,38 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 5f60ca4e62f5cbe72af9a79f447d597fbe2c3010
+          ref: ccc24f2b7014039c5d81036298a422c30611b0f4
           path: api-contracts
           persist-credentials: false
+      # This source pin is the reviewed backend PR head, not a live VPS connection.
+      - name: Checkout bounded Instabox video worker source (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/Testagram-backend-
+          ref: 4d0861be275fdaccd6aeaa07c378ae924c245c40
+          path: vps-video-worker
+          persist-credentials: false
+      - name: Verify VPS API schema and provider control-plane contract
+        working-directory: api-contracts
+        run: python3 -m unittest discover -s tests -p 'vps_video_ingest_schema_test.py' -v
+      - name: Verify backend Instabox bridge uses only bounded read-only inspection
+        working-directory: vps-video-worker
+        run: |
+          python3 -m py_compile scripts/instabox-video-ingest-inspect.py
+          python3 -m unittest discover -s tests -p 'test_instabox_video_ingest_inspect.py' -v
+          python3 - <<'PY'
+          from pathlib import Path
+          worker = Path('cmd/video-feed-ingest/main.go').read_text()
+          spec = Path('../api-contracts/contracts/internal/openapi/vps-video-ingest-v1.yaml').read_text()
+          for route in ('/healthz', '/readyz', '/v1/jobs'):
+              assert f'mux.HandleFunc("{route}"' in worker, f'worker route missing: {route}'
+          for route in ('/healthz:', '/readyz:', '/v1/jobs:', '/v1/jobs/{job_id}:'):
+              assert f'  {route}' in spec, f'OpenAPI route missing: {route}'
+          for invariant in ('maxRequestBytes = 16 << 10', 'maxCandidates   = 20', 'maxJobTTL       = 4 * time.Hour'):
+              assert invariant in worker, f'worker bound missing: {invariant}'
+          assert 'HMAC-SHA256' in spec and 'Cloudflare Access' in spec
+          print('PASS: API OpenAPI routes, Go worker routes, request/candidate/TTL bounds and dual-auth contract agree.')
+          PY
       - name: Test reusable fusion mesh node verifier and untrusted event envelopes
         run: |
           python3 -m unittest tests.test_fusion_mesh_node -v
