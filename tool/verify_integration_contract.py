@@ -737,6 +737,13 @@ if canonical_migration_present:
         raise SystemExit("Canonical federation migration is incomplete in the read-only live smoke probes: " + repr(absent))
 
 for path, required_tokens in contract.get("required_runtime_features", {}).items():
+    # The coordinated Main webhook/outbox PR may be under review while this companion PR validates Main main.
+    # Enforce the new documentation wording once the outbox route exists in the checked-out authoritative Worker.
+    if path == "docs/GEMINI_INTEGRATION.md" and '/api/webhooks/github/outbox/pending' not in (source / "worker/index.ts").read_text(encoding="utf-8"):
+        required_tokens = [token for token in required_tokens if token not in {
+            "No cross-repository PAT or repository_dispatch bridge is required",
+            "Actions Rank webhook publication uses its own repository-scoped GITHUB_TOKEN",
+        }]
     # The tokenless webhook/outbox design deliberately retires the optional Main-to-Actions-Rank PAT bridge.
     # Do not require its former dispatch symbols when the authoritative Main source has removed that bridge.
     if path == "worker/index.ts":
