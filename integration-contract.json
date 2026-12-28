@@ -980,12 +980,6 @@
       "AbortSignal.timeout(20_000)",
       "Never expose provider response bodies"
     ],
-    "docs/GEMINI_INTEGRATION.md": [
-      "Gemini supplies bounded semantic subject annotations for public posts",
-      "Gemini does not choose post order",
-      "No cross-repository PAT or repository_dispatch bridge is required",
-      "Actions Rank webhook publication uses its own repository-scoped GITHUB_TOKEN"
-    ],
     "tool/test_gemini_provider.mjs": [
       "Gemini provider authentication, request contract and error privacy tests passed."
     ],
