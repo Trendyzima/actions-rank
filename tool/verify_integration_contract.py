@@ -741,7 +741,7 @@ for path, required_tokens in contract.get("required_runtime_features", {}).items
     # Do not require its former dispatch symbols when the authoritative Main source has removed that bridge.
     if path == "worker/index.ts":
         main_worker_contract = (source / path).read_text(encoding="utf-8")
-        if "ACTIONS_RANK_DISPATCH_TOKEN" not in main_worker_contract and "actions-rank-ai-dispatch" not in main_worker_contract:
+        if "dispatchActionsRankSignal" not in main_worker_contract and "actions-rank-ai-dispatch" not in main_worker_contract:
             retired_dispatch_tokens = {
                 'import { dispatchActionsRankSignal } from "./actions-rank";',
                 'dispatchActionsRankSignal(e.ACTIONS_RANK_DISPATCH_TOKEN',
