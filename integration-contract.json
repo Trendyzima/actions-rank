@@ -201,7 +201,6 @@
     "src/blogger-video.ts",
     "src/video-embed.ts",
     "tool/test_video_embed.mjs",
-    "worker/actions-rank.ts",
     "tool/test_actions_rank_dispatch.mjs",
     "src/feed-topic-ai.ts",
     "worker/migrations/20261222_dynamic_legal_documents.sql",
