@@ -75,7 +75,7 @@ jobs:
           for invariant in ('maxRequestBytes = 16 << 10', 'maxCandidates   = 20', 'maxJobTTL       = 4 * time.Hour'):
               assert invariant in worker, f'worker bound missing: {invariant}'
           assert 'sort.Slice(stored' in worker and 'oldest := stored[0]' in worker and 'os.Remove(oldest.path)' in worker, 'temporary spool must evict oldest metadata first under pressure'
-          assert 'Blogger remains the durable store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
+          assert 'Blogger remains the permanent store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
           assert 'HMAC-SHA256' in spec and 'Cloudflare Access' in spec
           print('PASS: API routes, dual auth, worker bounds, Blogger durability and FIFO oldest-first spool eviction agree.')
           PY
