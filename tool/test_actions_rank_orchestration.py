@@ -32,15 +32,12 @@ assert "read-only cross-repository integration contract and CI guard" in readme
 assert "Actions Rank" in human
 assert "tool/test_video_feed_ranking.mjs" in contract, "integration workflow must run the authoritative video ranker regression"
 print("Actions Rank GitHub Actions cadence, AI signal envelope and privacy boundary checks passed.")
-assert (main / "worker/actions-rank.ts").is_file(), "Main must own the Actions Rank dispatch bridge"
-bridge = (main / "worker/actions-rank.ts").read_text()
 worker = (main / "worker/index.ts").read_text()
-for token in ("ai_topic_batch", "candidate_count", "annotated_count", "api.github.com/repos/Trendyzima/actions-rank/dispatches"):
-    assert token in bridge, "Main Actions Rank bridge missing: " + token
-for token in ("dispatchActionsRankSignal", "ACTIONS_RANK_DISPATCH_TOKEN", "actions-rank-ai-dispatch", "annotationMap.size"):
-    assert token in worker, "Gemini-to-Actions-Rank Worker wiring missing: " + token
-assert "test:actions-rank-dispatch" in (main / "package.json").read_text()
-print("Main Gemini-to-Actions-Rank bridge is present and wired; only bounded aggregate signals are dispatched.")
+assert not (main / "worker/actions-rank.ts").exists(), "the optional Main-to-Actions-Rank PAT bridge must remain retired"
+for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic_batch"):
+    assert token not in worker, "obsolete optional Gemini-to-Actions-Rank dispatch remains in Main: " + token
+assert "ACTIONS_RANK_DISPATCH_TOKEN" in worker, "the separate optional Instabox wake consumer must remain untouched until its dedicated replacement is verified"
+print("Optional Main-to-Actions-Rank PAT bridge is retired; the independent VPS wake consumer remains isolated.")
 
 video_ranker = (main / "src/video-feed-ranking.ts").read_text()
 video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
@@ -58,7 +55,7 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 112
+assert contract_data["contract_version"] == 113
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)

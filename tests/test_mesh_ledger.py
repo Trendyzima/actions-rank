@@ -273,11 +273,15 @@ class MeshLedgerTests(unittest.TestCase):
 
     def test_webhook_publisher_binds_source_node_delivery_and_payload_digest(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/publish-blueski-webhook.yml").read_text()
-        self.assertIn("PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}", workflow)
-        self.assertIn('[[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]', workflow)
-        self.assertIn('PAYLOAD_REF="blueski:webhook:$SOURCE_NODE:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"', workflow)
-        self.assertIn("Trendyzima/Testagram-data-centre-) SOURCE_NODE=data-centre", workflow)
-        self.assertIn("Trendyzima/blogger-and-GitHub-'", workflow)
+        self.assertIn('cron: "*/5 * * * *"', workflow)
+        self.assertIn("OUTBOX_URL: https://api.blueski.top/api/webhooks/github/outbox/pending?limit=25", workflow)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", workflow)
+        self.assertIn('[[ "$digest" =~ ^[a-f0-9]{64}$ ]]', workflow)
+        self.assertIn('payload_ref="blueski:webhook:$source_node:$delivery_id:$event_name:$digest"', workflow)
+        self.assertIn("Trendyzima/Testagram-data-centre-) source_node=data-centre", workflow)
+        self.assertIn("Trendyzima/blogger-and-GitHub-) source_node=main", workflow)
+        self.assertNotIn("repository_dispatch:", workflow)
+        self.assertNotIn("ACTIONS_RANK_DISPATCH_TOKEN", workflow)
 
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
@@ -424,9 +428,13 @@ if __name__ == "__main__":
 class WebhookPublisherContractTests(unittest.TestCase):
     def test_publisher_binds_source_node_and_exact_signed_payload_digest(self):
         workflow = Path(".github/workflows/publish-blueski-webhook.yml").read_text(encoding="utf-8")
-        self.assertIn('PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}', workflow)
-        self.assertIn('[[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]', workflow)
-        self.assertIn('PAYLOAD_REF="blueski:webhook:$SOURCE_NODE:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"', workflow)
+        self.assertIn('cron: "*/5 * * * *"', workflow)
+        self.assertIn("OUTBOX_URL: https://api.blueski.top/api/webhooks/github/outbox/pending?limit=25", workflow)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", workflow)
+        self.assertIn('payload_ref="blueski:webhook:$source_node:$delivery_id:$event_name:$digest"', workflow)
+        self.assertIn("repository-scoped GITHUB_TOKEN", workflow)
+        self.assertNotIn("repository_dispatch:", workflow)
+        self.assertNotIn("ACTIONS_RANK_DISPATCH_TOKEN", workflow)
         for node_id, repository in NODES:
-            self.assertIn(f"{repository}) SOURCE_NODE={node_id} ;;", workflow)
+            self.assertIn(f"{repository}) source_node={node_id} ;;", workflow)
 

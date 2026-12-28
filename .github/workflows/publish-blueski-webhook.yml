@@ -1,120 +1,141 @@
-name: Publish authenticated Blueski webhook into immutable mesh ledger
+name: Publish Blueski webhook metadata into immutable mesh ledger
 
 on:
-  repository_dispatch:
-    types: [blueski-webhook-outbox]
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: blueski-webhook-ledger-${{ github.event.client_payload.event_id }}
+  group: blueski-webhook-outbox-poller
   cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout Actions Rank ledger publisher
         uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - name: Checkout pinned webhook event contract
+
+      - name: Checkout pinned API event contract
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
           ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61
           path: api-contracts
           persist-credentials: false
-      - name: Validate webhook metadata and create immutable event
-        id: event
+
+      - name: Poll the Main metadata-only outbox
+        id: poll
         env:
-          EVENT_ID: ${{ github.event.client_payload.event_id }}
-          DELIVERY_ID: ${{ github.event.client_payload.delivery_id }}
-          EVENT_NAME: ${{ github.event.client_payload.event_name }}
-          PAYLOAD_SHA256: ${{ github.event.client_payload.payload_sha256 }}
-          SOURCE_REPOSITORY: ${{ github.event.client_payload.repository || 'Trendyzima/blogger-and-GitHub-' }}
-          SOURCE_COMMIT: ${{ github.sha }}
-          CORRELATION_ID: ${{ github.event.client_payload.correlation_id }}
-          CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
+          OUTBOX_URL: https://api.blueski.top/api/webhooks/github/outbox/pending?limit=25
+        shell: bash
         run: |
           set -euo pipefail
-          [[ "$EVENT_ID" =~ ^[0-9a-f-]{36}$ ]]
-          [[ "$DELIVERY_ID" =~ ^[0-9a-f-]{20,80}$ ]]
-          [[ "$CORRELATION_ID" =~ ^[A-Za-z0-9._:-]{16,128}$ ]]
-          case "$SOURCE_REPOSITORY" in
-            Trendyzima/blogger-and-GitHub-|Trendyzima/testagram-flutter-client-|Trendyzima/testagram-api|Trendyzima/actions-rank|Trendyzima/federation|Trendyzima/cdn-|Trendyzima/the-algorithm|Trendyzima/communitynotes|Trendyzima/Testagram-backend-|Trendyzima/Testagram-data-centre-) ;;
-            *) echo "::error::Repository is outside the ten-node Blueski allowlist."; exit 1 ;;
-          esac
-          [[ "$EVENT_NAME" =~ ^[a-z_]+$ ]]
-          [[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]] || { echo "::error::Signed payload SHA-256 is missing or malformed."; exit 1; }
-          case "$SOURCE_REPOSITORY" in
-            Trendyzima/blogger-and-GitHub-) SOURCE_NODE=main ;;
-            Trendyzima/testagram-flutter-client-) SOURCE_NODE=flutter ;;
-            Trendyzima/testagram-api) SOURCE_NODE=api-contracts ;;
-            Trendyzima/actions-rank) SOURCE_NODE=actions-rank ;;
-            Trendyzima/federation) SOURCE_NODE=federation ;;
-            Trendyzima/cdn-) SOURCE_NODE=cdn-compat ;;
-            Trendyzima/the-algorithm) SOURCE_NODE=algorithm ;;
-            Trendyzima/communitynotes) SOURCE_NODE=community-notes ;;
-            Trendyzima/Testagram-backend-) SOURCE_NODE=video-staging ;;
-            Trendyzima/Testagram-data-centre-) SOURCE_NODE=data-centre ;;
-            *) echo "::error::Repository has no canonical mesh node identity."; exit 1 ;;
-          esac
-          EVENT_TYPE="webhook.received"
-          PAYLOAD_REF="blueski:webhook:$SOURCE_NODE:$DELIVERY_ID:$EVENT_NAME:$PAYLOAD_SHA256"
-          mkdir -p mesh/events
-          args=(create-event
-            --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json
-            --schema api-contracts/contracts/schemas/repository-event-v1.schema.json
-            --source-commit "$SOURCE_COMMIT"
-            --correlation-id "$CORRELATION_ID"
-            --event-type "$EVENT_TYPE"
-            --event-id "$EVENT_ID"
-            --payload-ref "$PAYLOAD_REF"
-            --output mesh-event.json)
-          if [[ "$CONTROLLED_TEST" == "true" ]]; then
-            args+=(--controlled-test)
+          status="$(curl --silent --show-error --output outbox.json --write-out '%{http_code}' --max-time 15 --header 'Accept: application/json' --header 'Cache-Control: no-cache' "$OUTBOX_URL")"
+          if [[ "$status" == "404" || "$status" == "503" ]]; then
+            echo "Main outbox endpoint is not deployed or not enabled yet (HTTP $status); no event was published."
+            echo "published=0" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          python3 tool/mesh_ledger.py "${args[@]}"
-          test "$(jq -r '.event_id' mesh-event.json)" = "$EVENT_ID"
-          echo "event_id=$EVENT_ID" >> "$GITHUB_OUTPUT"
-      - name: Append or verify immutable event on ledger branch
+          [[ "$status" == "200" ]] || { echo "::error::Main outbox poll returned HTTP $status."; cat outbox.json; exit 1; }
+          jq -e '.ok == true and (.events | type == "array") and (.events | length <= 25)' outbox.json >/dev/null
+          echo "Found $(jq '.events | length' outbox.json) pending metadata-only event(s)."
+          echo "published=1" >> "$GITHUB_OUTPUT"
+
+      - name: Confirm runtime event transport is approved
+        if: steps.poll.outputs.published == '1'
+        id: contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(jq -r '.status' api-contracts/contracts/registry/repository-fusion-mesh-v1.json)"
+          if [[ "$status" != "active" ]]; then
+            echo "Runtime event transport remains disabled by the canonical API registry ($status)."
+            echo "approved=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "approved=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish immutable event records using this repository's own GITHUB_TOKEN
+        if: steps.contract.outputs.approved == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT_ID: ${{ steps.event.outputs.event_id }}
-          CONTROLLED_TEST: ${{ github.event.client_payload.controlled_test }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        shell: bash
         run: |
           set -euo pipefail
-          path="mesh/events/$EVENT_ID.json"
-          if gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=testagram-mesh-events" > existing.json 2>/dev/null; then
-            echo "Event ID already exists; verifying exact idempotent record."
-            jq -r '.content' existing.json | base64 --decode > existing-event.json
-            python3 - <<'PY'
-          import json
-          from pathlib import Path
-          old=json.loads(Path("existing-event.json").read_text())
-          new=json.loads(Path("mesh-event.json").read_text())
-          if old != new:
-              raise SystemExit("Immutable event ID conflict: existing event differs.")
-          PY
-          else
-            encoded="$(base64 --wrap=0 mesh-event.json)"
-            jq -n --arg message "mesh: append webhook event $EVENT_ID" --arg content "$encoded" --arg branch "testagram-mesh-events" '{message:$message,content:$content,branch:$branch}' > request.json
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$path" --input request.json >/dev/null
-          fi
-          {
-            echo "## Blueski webhook event appended to mesh ledger"
-            echo
-            echo "- Event ID: `$EVENT_ID`"
-            echo "- Event type: `webhook.received`"
-            echo "- Producer: `actions-rank`"
-            if [[ "$CONTROLLED_TEST" == "true" ]]; then
-              echo "- Mode: controlled test; production transport remains disabled."
-            else
-              echo "- Mode: production event; accepted only while the registry is active."
+          while IFS= read -r row; do
+            event_id="$(jq -r '.event_id' <<<"$row")"
+            delivery_id="$(jq -r '.delivery_id' <<<"$row")"
+            event_name="$(jq -r '.event_name' <<<"$row")"
+            repository="$(jq -r '.repository' <<<"$row")"
+            digest="$(jq -r '.payload_sha256' <<<"$row")"
+            correlation_id="$(jq -r '.correlation_id' <<<"$row")"
+
+            [[ "$event_id" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$ ]]
+            [[ "$delivery_id" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$ ]]
+            [[ "$event_name" =~ ^[a-z_]+$ ]]
+            [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+            [[ "$correlation_id" == "blueski-webhook:$delivery_id" ]]
+
+            case "$repository" in
+              Trendyzima/blogger-and-GitHub-) source_node=main ;;
+              Trendyzima/testagram-flutter-client-) source_node=flutter ;;
+              Trendyzima/testagram-api) source_node=api-contracts ;;
+              Trendyzima/actions-rank) source_node=actions-rank ;;
+              Trendyzima/federation) source_node=federation ;;
+              Trendyzima/cdn-) source_node=cdn-compat ;;
+              Trendyzima/the-algorithm) source_node=algorithm ;;
+              Trendyzima/communitynotes) source_node=community-notes ;;
+              Trendyzima/Testagram-backend-) source_node=video-staging ;;
+              Trendyzima/Testagram-data-centre-) source_node=data-centre ;;
+              *) echo "::error::Outbox repository is outside the ten-node registry."; exit 1 ;;
+            esac
+
+            payload_ref="blueski:webhook:$source_node:$delivery_id:$event_name:$digest"
+            path="mesh/events/$event_id.json"
+            if gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=testagram-mesh-events" > existing.json 2>/dev/null; then
+              jq -r '.content' existing.json | base64 --decode > existing-event.json
+              jq -e --arg id "$event_id" --arg ref "$payload_ref" --arg correlation "$correlation_id" '
+                .event_id == $id and .event_type == "webhook.received" and
+                .producer == "actions-rank" and .payload_ref == $ref and
+                .correlation_id == $correlation
+              ' existing-event.json >/dev/null || { echo "::error::Immutable event ID conflict for $event_id."; exit 1; }
+              echo "Idempotent event already exists: $event_id"
+              continue
             fi
-            echo "- Receivers: ten repository-local scheduled adapters."
+
+            python3 tool/mesh_ledger.py create-event \
+              --registry api-contracts/contracts/registry/repository-fusion-mesh-v1.json \
+              --schema api-contracts/contracts/schemas/repository-event-v1.schema.json \
+              --source-commit "$SOURCE_COMMIT" \
+              --correlation-id "$correlation_id" \
+              --event-type webhook.received \
+              --event-id "$event_id" \
+              --payload-ref "$payload_ref" \
+              --output event.json
+
+            encoded="$(base64 --wrap=0 event.json)"
+            jq -n --arg message "mesh: append Blueski webhook event $event_id" --arg content "$encoded" --arg branch "testagram-mesh-events" '{message:$message,content:$content,branch:$branch}' > request.json
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$path" --input request.json >/dev/null
+            echo "Published immutable event $event_id from $repository."
+          done < <(jq -c '.events[]' outbox.json)
+
+      - name: Summarize tokenless publication
+        if: always()
+        run: |
+          {
+            echo "## Blueski webhook outbox poll"
+            echo
+            echo "- Cross-repository PAT: not used"
+            echo "- Publisher credential: repository-scoped GITHUB_TOKEN"
+            echo "- Scope: write only to Actions Rank's own immutable event-ledger branch"
+            echo "- Payload: metadata only; raw webhook bodies and member data are never published"
           } >> "$GITHUB_STEP_SUMMARY"
