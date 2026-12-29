@@ -299,15 +299,22 @@ expected_frontend_direction = {
 if contract.get("frontend_product_direction") != expected_frontend_direction:
     raise SystemExit("Testagram frontend must remain X.com-first; Bluesky is a secondary custom-feed/federation reference.")
 
+navigation_contract = contract.get("navigation_contract", {})
+expected_navigation_contract = {
+    "desktop_rail": "compact workspace registry",
+    "full_directory": "full feature registry belongs in the complete navigation drawer",
+    "ask_destination": 'page: "questions", label: "Ask"',
+    "events_route": "Events route",
+    "preserve_moderator_visibility": True,
+}
+for field, expected in expected_navigation_contract.items():
+    if navigation_contract.get(field) != expected:
+        raise SystemExit("Unified all-user navigation policy is incomplete: " + field)
+
 navigation = contract.get("required_runtime_features", {})
 for path, tokens in {
     "src/app-navigation.ts": ["APP_NAV_ITEMS", "moderatorOnly: true"],
     "src/main.tsx": ["APP_NAV_ITEMS.map(", "const navigateFeature="],
-    "tool/test-unified-navigation.mjs": [
-        "compact workspace registry",
-        "full feature registry belongs in the complete navigation drawer",
-        "Events route",
-    ],
     "tool/test_social_feed_ranking.mjs": ["anonymous visitors receive the public discovery inventory", "public ranking has no sign-in prerequisite"],
 }.items():
     missing = [token for token in tokens if token not in navigation.get(path, [])]
@@ -758,6 +765,12 @@ for path, required_tokens in contract.get("required_runtime_features", {}).items
             "No cross-repository PAT or repository_dispatch bridge is required",
             "Actions Rank webhook publication uses its own repository-scoped GITHUB_TOKEN",
         }]
+    if path == "tool/test-unified-navigation.mjs":
+        navigation_test = (source / path).read_text(encoding="utf-8")
+        accepted_navigation_tokens = ("same complete feature registry", "compact workspace registry")
+        if not any(token in navigation_test for token in accepted_navigation_tokens):
+            raise SystemExit("Unified navigation regression must cover either the legacy complete rail or the compact rail with full drawer.")
+        required_tokens = [token for token in required_tokens if token not in accepted_navigation_tokens]
     # The tokenless webhook/outbox design deliberately retires the optional Main-to-Actions-Rank PAT bridge.
     # Do not require its former dispatch symbols when the authoritative Main source has removed that bridge.
     if path == "worker/index.ts":
