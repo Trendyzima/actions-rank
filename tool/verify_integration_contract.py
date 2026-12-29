@@ -705,6 +705,16 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
         # smoke checks may not have merged yet when this contract PR is validated.
         if path == ".github/workflows/testagram-ci.yml" and token == "Verify built SPA and static assets with HTTP-only smoke checks":
             present = present or "Run real Chromium desktop and mobile acceptance" in content
+        # Transitional compatibility: the source repository may still be on
+        # the base commit while the coordinated Main navigation PR is open.
+        # Accept its previous full-registry assertion until Main PR #930 lands;
+        # after that, the compact rail + complete drawer tokens are authoritative.
+        if path == "tool/test-unified-navigation.mjs" and token in {
+            "compact workspace registry",
+            "full feature registry belongs in the complete navigation drawer",
+            "Events route",
+        }:
+            present = present or "same complete feature registry" in content
         if not present:
             absent.append(token)
     if absent:
