@@ -26,42 +26,42 @@ jobs:
       matrix:
         include:
           - node_id: main
-            candidate_ref: feature/project-wide-webhook-gateway
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/blogger-and-GitHub-
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: flutter
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/testagram-flutter-client-
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: api-contracts
-            candidate_ref: feature/webhook-event-contract
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/testagram-api
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: actions-rank
-            candidate_ref: feature/webhook-outbox-ledger
+            candidate_ref: fix/ten-node-sweep-candidate-refs-20261229
             repository: Trendyzima/actions-rank
           - node_id: federation
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/federation
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: cdn-compat
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/cdn-
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: algorithm
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/the-algorithm
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: community-notes
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/communitynotes
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: video-staging
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/Testagram-backend-
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
           - node_id: data-centre
-            candidate_ref: feature/webhook-aware-mesh-verifier
+            candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/Testagram-data-centre-
             expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
     steps:
@@ -77,11 +77,12 @@ jobs:
           ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61
           path: api-contracts
           persist-credentials: false
+      # Use coordinated receiver candidates only for this mesh PR; all other runs validate main.
       - name: Checkout repository node
         uses: actions/checkout@v4
         with:
           repository: ${{ matrix.repository }}
-          ref: ${{ github.event_name == 'pull_request' && matrix.candidate_ref || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/ten-node-sweep-candidate-refs-20261229' && matrix.candidate_ref || 'main' }}
           path: node-source
           persist-credentials: false
       - name: Verify the checked-in fusion receiver adapter and immutable verifier pin

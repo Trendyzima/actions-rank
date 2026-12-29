@@ -36,8 +36,9 @@ worker = (main / "worker/index.ts").read_text()
 assert not (main / "worker/actions-rank.ts").exists(), "the optional Main-to-Actions-Rank PAT bridge must remain retired"
 for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic_batch"):
     assert token not in worker, "obsolete optional Gemini-to-Actions-Rank dispatch remains in Main: " + token
-assert "ACTIONS_RANK_DISPATCH_TOKEN" in worker, "the separate optional Instabox wake consumer must remain untouched until its dedicated replacement is verified"
-print("Optional Main-to-Actions-Rank PAT bridge is retired; the independent VPS wake consumer remains isolated.")
+assert "VIDEO_INGEST_HMAC_KEY" in worker, "the independent optional Instabox wake acknowledgment must retain its service-scoped HMAC authentication"
+assert '"/api/internal/instabox/wake/pending"' in worker and '"/api/internal/instabox/wake/ack"' in worker, "the bounded D1 wake queue must remain available without cross-repository dispatch credentials"
+print("Cross-repository PAT dispatch is retired; the independent bounded VPS wake path uses only its existing service-scoped HMAC.")
 
 video_ranker = (main / "src/video-feed-ranking.ts").read_text()
 video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
