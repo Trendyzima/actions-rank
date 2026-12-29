@@ -637,3 +637,8 @@ Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/
 ## Social workspace navigation evolution
 
 The primary navigation is intentionally compact: Home, Explore, Feeds, Reels, Communities and Ask. The desktop rail exposes high-frequency destinations while the complete feature directory remains available in the accessible navigation drawer. Secondary routes must not be removed or duplicated to achieve a smaller visible navigation surface. The dedicated Events workspace reuses the existing community event service and preserves private-community membership checks.
+
+
+## Compact social workspace navigation (v115)
+
+The authoritative web application keeps the visible desktop rail focused on high-frequency destinations and retains the complete feature directory in the accessible More workspaces drawer. The Ask/Questions destination is first-class in primary and mobile navigation, and Community Events has its own route while reusing the existing community event API. Regression tests assert that the rail is compact, the full drawer remains complete, and the Events route mounts its dedicated workspace. This is a navigation and screen-composition change only; it does not change ranking signals, feed authorization, federation, or data ownership.
