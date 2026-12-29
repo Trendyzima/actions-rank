@@ -762,6 +762,9 @@ for path, required_tokens in contract.get("required_runtime_features", {}).items
     absent = []
     for token in required_tokens:
         present = token in content
+        # Transitional compatibility while Main PR #925 adds dedicated News and Sports routes.
+        if path == "src/main.tsx" and token == '(page==="explore"||page==="news"||page==="sports")&&<DeferredSectionBoundary sectionName={page==="news"?"News discovery":page==="sports"?"Sports discovery":"Explore Studio"}>':
+            present = present or 'page==="explore"&&<DeferredSectionBoundary sectionName="Explore Studio"><React.Suspense' in content
         # Transitional compatibility until Main PR #837 lands the HTTP-only
         # smoke step; Main's own regression test already forbids browser automation.
         if path == ".github/workflows/testagram-ci.yml" and token == "Verify built SPA and static assets with HTTP-only smoke checks":
