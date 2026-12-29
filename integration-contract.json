@@ -661,7 +661,10 @@
       "view===\"saved\"&&saved.includes(post.url)",
       "page===\"saved\"",
       "shouldMixCommunityFeed",
-      "FederatedLocalIdentityCard"
+      "FederatedLocalIdentityCard",
+      "RAIL_NAV_ITEMS.map(",
+      "<EventsWorkspace",
+      "page===\"events\"&&"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1182,7 +1185,9 @@
       "MOBILE_NAV_ITEMS",
       "federation",
       "APP_NAV_ITEMS",
-      "moderatorOnly: true"
+      "moderatorOnly: true",
+      "RAIL_NAV_ITEMS",
+      "page: \"events\", label: \"Events\""
     ],
     "tool/test-unified-navigation.mjs": [
       "PRIMARY_NAV_ITEMS",
@@ -1190,8 +1195,10 @@
       "federation",
       "Fediverse",
       "APP_NAV_ITEMS",
-      "same complete feature registry",
-      "const navigateFeature="
+      "const navigateFeature=",
+      "compact workspace registry",
+      "full feature registry belongs in the complete navigation drawer",
+      "Events route"
     ],
     "src/action-hub.tsx": [
       "const ACTIONS: Action[]",
