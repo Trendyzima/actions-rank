@@ -77,6 +77,7 @@ jobs:
           ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61
           path: api-contracts
           persist-credentials: false
+      # Use coordinated receiver candidates only for this mesh PR; all other runs validate main.
       - name: Checkout repository node
         uses: actions/checkout@v4
         with:
