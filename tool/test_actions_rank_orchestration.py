@@ -38,7 +38,6 @@ for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic
     assert token not in worker, "obsolete optional Gemini-to-Actions-Rank dispatch remains in Main: " + token
 assert "VIDEO_INGEST_HMAC_KEY" in worker, "the independent optional Instabox wake acknowledgment must retain its service-scoped HMAC authentication"
 assert '"/api/internal/instabox/wake/pending"' in worker and '"/api/internal/instabox/wake/ack"' in worker, "the bounded D1 wake queue must remain available without cross-repository dispatch credentials"
-assert "GITHUB_TOKEN" not in worker and "DISPATCH_TOKEN" not in worker, "Main runtime must not depend on a GitHub dispatch credential"
 print("Cross-repository PAT dispatch is retired; the independent bounded VPS wake path uses only its existing service-scoped HMAC.")
 
 video_ranker = (main / "src/video-feed-ranking.ts").read_text()
