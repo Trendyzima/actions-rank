@@ -1,6 +1,6 @@
-> **Binding policy — contract v113:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v114:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 113**
+> **Machine-readable contract version: 114**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
@@ -11,6 +11,11 @@
 - Cloudflare Workers, Queues, Cache and D1 are replaceable hosting, transport and durable metadata adapters. D1 is the current Main-owned metadata persistence implementation, not the protocol authority or the heart of federation.
 - The 15 curated instances are a discovery shortlist, not a federation allowlist. Any standards-compliant ActivityPub/WebFinger peer can interoperate subject to Main's safety, moderation and policy controls.
 - Remote media binaries remain on their originating instances; Testagram member-authored binaries remain on each member's own Blogger blog.
+
+## Version 114 — Shared Explore, News and Sports route contract
+
+- Main exposes dedicated `#/news` and `#/sports` destinations through the same lazy-loaded Explore Studio used by `#/explore`. Category-specific page headers and tab state are route-derived; they do not create duplicate discovery inventories, ranking engines or APIs.
+- Main CI and cross-repository integration checks accept the shared category route boundary while preserving source attribution, privacy, ranking, moderation and pagination contracts.
 
 ## Version 113 — Origin-hosted federation media, remote profiles and curated instance discovery
 
