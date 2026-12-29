@@ -303,7 +303,11 @@ navigation = contract.get("required_runtime_features", {})
 for path, tokens in {
     "src/app-navigation.ts": ["APP_NAV_ITEMS", "moderatorOnly: true"],
     "src/main.tsx": ["APP_NAV_ITEMS.map(", "const navigateFeature="],
-    "tool/test-unified-navigation.mjs": ["same complete feature registry"],
+    "tool/test-unified-navigation.mjs": [
+        "compact workspace registry",
+        "full feature registry belongs in the complete navigation drawer",
+        "Events route",
+    ],
     "tool/test_social_feed_ranking.mjs": ["anonymous visitors receive the public discovery inventory", "public ranking has no sign-in prerequisite"],
 }.items():
     missing = [token for token in tokens if token not in navigation.get(path, [])]
