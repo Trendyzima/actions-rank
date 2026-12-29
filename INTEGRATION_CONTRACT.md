@@ -632,3 +632,8 @@ Production acceptance remains incomplete until actual authenticated Android and 
 The product source lock contains nine core repositories. The fusion mesh contains ten registered nodes by adding `Trendyzima/Testagram-data-centre-` as a supporting data-lifecycle and migration-conformance participant. The nine-core workflow is a narrower compatibility snapshot; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
 
 Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md). Until archival, restore, integrity and security gates pass, ledger events and receipts are not pruned and production transport stays disabled.
+
+
+## Social workspace navigation evolution
+
+The primary navigation is intentionally compact: Home, Explore, Feeds, Reels, Communities and Ask. The desktop rail exposes high-frequency destinations while the complete feature directory remains available in the accessible navigation drawer. Secondary routes must not be removed or duplicated to achieve a smaller visible navigation surface. The dedicated Events workspace reuses the existing community event service and preserves private-community membership checks.
