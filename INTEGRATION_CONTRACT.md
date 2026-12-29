@@ -1,6 +1,6 @@
 > **Binding policy — contract v114:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 114**
+> **Machine-readable contract version: 115**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
@@ -632,3 +632,13 @@ Production acceptance remains incomplete until actual authenticated Android and 
 The product source lock contains nine core repositories. The fusion mesh contains ten registered nodes by adding `Trendyzima/Testagram-data-centre-` as a supporting data-lifecycle and migration-conformance participant. The nine-core workflow is a narrower compatibility snapshot; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
 
 Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md). Until archival, restore, integrity and security gates pass, ledger events and receipts are not pruned and production transport stays disabled.
+
+
+## Social workspace navigation evolution
+
+The primary navigation is intentionally compact: Home, Explore, Feeds, Reels, Communities and Ask. The desktop rail exposes high-frequency destinations while the complete feature directory remains available in the accessible navigation drawer. Secondary routes must not be removed or duplicated to achieve a smaller visible navigation surface. The dedicated Events workspace reuses the existing community event service and preserves private-community membership checks.
+
+
+## Compact social workspace navigation (v115)
+
+The authoritative web application keeps the visible desktop rail focused on high-frequency destinations and retains the complete feature directory in the accessible More workspaces drawer. The Ask/Questions destination is first-class in primary and mobile navigation, and Community Events has its own route while reusing the existing community event API. Regression tests assert that the rail is compact, the full drawer remains complete, and the Events route mounts its dedicated workspace. This is a navigation and screen-composition change only; it does not change ranking signals, feed authorization, federation, or data ownership.
