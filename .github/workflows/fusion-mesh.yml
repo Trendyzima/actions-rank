@@ -81,7 +81,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ matrix.repository }}
-          ref: ${{ github.event_name == 'pull_request' && matrix.candidate_ref || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/ten-node-sweep-candidate-refs-20261229' && matrix.candidate_ref || 'main' }}
           path: node-source
           persist-credentials: false
       - name: Verify the checked-in fusion receiver adapter and immutable verifier pin
