@@ -63,6 +63,8 @@ if contract["contract_version"] < 111:
     raise SystemExit("Actions Rank contract v111 is required for origin-hosted federated media, remote actor profiles and the 15-instance discovery boundary.")
 if contract["contract_version"] < 112:
     raise SystemExit("Actions Rank contract v112 is required for the origin-hosted, no-import Fediverse media boundary.")
+if contract["contract_version"] < 117:
+    raise SystemExit("Actions Rank contract v117 is required for DNS-rebinding defenses and consent-gated origin-hosted media.")
 media_policy = contract.get("fediverse_media_import_policy", {})
 if media_policy.get("import_scope") != "none" or media_policy.get("destination") != "exact validated HTTPS attachment URL at the originating instance":
     raise SystemExit("Fediverse media policy must prohibit remote binary imports and preserve origin URLs.")
