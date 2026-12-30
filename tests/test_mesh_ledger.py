@@ -294,7 +294,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("--require-current-verifier", mesh_workflow)
         self.assertIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         for path in (
             ".github/workflows/fusion-mesh.yml",
