@@ -28,42 +28,42 @@ jobs:
           - node_id: main
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/blogger-and-GitHub-
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: flutter
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/testagram-flutter-client-
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: api-contracts
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/testagram-api
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: actions-rank
             candidate_ref: fix/ten-node-sweep-candidate-refs-20261229
             repository: Trendyzima/actions-rank
           - node_id: federation
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/federation
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: cdn-compat
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/cdn-
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: algorithm
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/the-algorithm
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: community-notes
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/communitynotes
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: video-staging
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/Testagram-backend-
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
           - node_id: data-centre
             candidate_ref: fix/fusion-verifier-pin-87996483-20261229
             repository: Trendyzima/Testagram-data-centre-
-            expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8
+            expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
@@ -74,7 +74,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61
+          ref: ae99b7c6c57889bd38cd49f9c54e44cc04214a8e
           path: api-contracts
           persist-credentials: false
       # Use coordinated receiver candidates only for this mesh PR; all other runs validate main.
