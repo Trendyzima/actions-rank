@@ -1,5 +1,5 @@
 {
-  "contract_version": 115,
+  "contract_version": 116,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -725,7 +725,7 @@
       "publishLocalActorProfileUpdate",
       "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey",
-      "CURATED_FEDERATION_INSTANCE_DOMAINS",
+      "User-directed discovery accepts public domains beyond the seed directory",
       "Instance discovery is limited to the 15 curated worldwide candidates",
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
@@ -1486,7 +1486,7 @@
     ],
     "src/federation.tsx": [
       "CURATED_INSTANCE_CANDIDATES",
-      "15 curated Fediverse instances",
+      "Discover a Fediverse instance",
       "Reachable now",
       "REMOTE ACTIVITYPUB IDENTITY",
       "Canonical actor:",
@@ -2414,7 +2414,7 @@
     "cloudflare_role": "replaceable edge, queue and metadata persistence adapter; must not own ActivityPub semantics, remote actor identity, signature verification rules or federation protocol state transitions",
     "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
     "media_authority": "originating remote instance for remote binaries; member-owned Blogger for member-authored binaries; no remote media import, proxy, cache or re-hosting",
-    "discovery_policy": "15 curated instances are a discovery shortlist only; valid ActivityPub/WebFinger federation is not restricted to those instances"
+    "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled"
   },
   "navigation_contract": {
     "desktop_rail": "compact workspace registry",
