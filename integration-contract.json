@@ -2044,7 +2044,7 @@
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
-    "assert.deepEqual(backendDomains, uiDomains);",
+    "assert.match(worker, /User-directed discovery accepts public domains beyond the seed directory/);",
     "test(\"local member profile exposes its own WebFinger identity\", () => {"
   ],
   "required_federated_media_status_tokens": [],
