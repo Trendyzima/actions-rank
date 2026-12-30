@@ -2042,7 +2042,7 @@
     "assert.match(feedCard, /function safeHttpsUrl/);",
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
-    "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
+    "assert.doesNotMatch(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
     "assert.match(worker, /User-directed discovery accepts public domains beyond the seed directory/);",
     "test(\"local member profile exposes its own WebFinger identity\", () => {"
