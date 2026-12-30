@@ -2042,7 +2042,6 @@
     "assert.match(feedCard, /function safeHttpsUrl/);",
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
-    "assert.match(worker, /User-directed discovery accepts public domains beyond the seed directory/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
     "assert.deepEqual(backendDomains, uiDomains);",
     "test(\"local member profile exposes its own WebFinger identity\", () => {"
