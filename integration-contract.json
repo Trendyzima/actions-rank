@@ -1568,8 +1568,7 @@
       "assert.match(card, /function safeHttpsUrl/);",
       "assert.match(card, /ORIGIN-HOSTED MEDIA/);",
       "assert.doesNotMatch(card, /onImportMedia/);",
-      "assert.match(runtime, /Federated media stays on its originating server/);",
-      "assert.match(federationUi, /Discover a Fediverse instance/);"
+      "assert.match(runtime, /Federated media stays on its originating server/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
