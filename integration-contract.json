@@ -731,7 +731,7 @@
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
       "User-directed discovery accepts public domains beyond the seed directory",
-      "Instance discovery is limited to the 15 curated worldwide candidates.",
+      "User-directed discovery accepts public domains beyond the seed directory.",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server."
     ],
