@@ -2040,7 +2040,7 @@
   "required_federated_media_ui_test_tokens": [],
   "required_federation_media_test_tokens": [
     "assert.match(feedCard, /function safeHttpsUrl/);",
-    "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
+    "assert.match(feedCard, /Remote media is not loaded automatically for privacy/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.doesNotMatch(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
