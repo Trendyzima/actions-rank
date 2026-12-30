@@ -676,13 +676,13 @@
       "data-testagram-post={post.url}",
       "function safeHttpsUrl",
       "onOpenActor",
-      "ORIGIN-HOSTED MEDIA",
-      "Loaded directly from the originating instance",
+      "Remote media is not loaded automatically for privacy",
+      "Loading requests it directly from the originating server; that host may see your network address",
       "does not import, proxy, cache or re-host these bytes",
       "referrerPolicy=\"no-referrer\"",
       "function safeHttpsUrl",
       "src={item.url}",
-      "ORIGIN-HOSTED MEDIA",
+      "Remote media is not loaded automatically for privacy",
       "referrerPolicy=\"no-referrer\"",
       "does not import, proxy, cache or re-host these bytes"
     ],
@@ -1573,7 +1573,7 @@
     ],
     "tool/test_federated_media_import_ui.mjs": [
       "assert.match(card, /function safeHttpsUrl/);",
-      "assert.match(card, /ORIGIN-HOSTED MEDIA/);",
+      "assert.match(card, /Remote media is not loaded automatically for privacy/);",
       "assert.doesNotMatch(card, /onImportMedia/);",
       "assert.match(runtime, /Federated media stays on its originating server/);",
       "assert.match(federationUi, /15 curated Fediverse instances/);"
