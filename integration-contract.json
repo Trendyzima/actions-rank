@@ -730,8 +730,8 @@
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
-      "CURATED_FEDERATION_INSTANCE_DOMAINS",
-      "Instance discovery is limited to the 15 curated worldwide candidates.",
+      "User-directed discovery accepts public domains beyond the seed directory",
+      "User-directed discovery accepts public domains beyond the seed directory",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server."
     ],
@@ -1810,7 +1810,7 @@
   "required_federation_runtime_tokens": [
     "storage:\"remote-reference\",importRequired:false",
     "Federated media stays on its originating server",
-    "CURATED_FEDERATION_INSTANCE_DOMAINS",
+    "User-directed discovery accepts public domains beyond the seed directory",
     "healthStatus:\"reachable\"",
     "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
   ],
@@ -2042,7 +2042,7 @@
     "assert.match(feedCard, /function safeHttpsUrl/);",
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
-    "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
+    "assert.match(worker, /User-directed discovery accepts public domains beyond the seed directory/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
     "assert.deepEqual(backendDomains, uiDomains);",
     "test(\"local member profile exposes its own WebFinger identity\", () => {"
