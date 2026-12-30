@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e3fd00459f0af3b4841015c10c65ac523b42b54a
+          ref: d8e10048f70c78eadedbd9c6dd5befaca53ef1bd
           path: api-contracts
           persist-credentials: false
       # This source pin is the reviewed backend PR head, not a live VPS connection.
