@@ -1481,9 +1481,6 @@
       "The public `POST /api/media/upload` route is the authenticated Mail2Blogger image-ingestion path for public surfaces only"
     ],
     "src/federation.tsx": [
-      "SEED_INSTANCE_CANDIDATES",
-      "Discover a Fediverse instance",
-      "Reachable now",
       "REMOTE ACTIVITYPUB IDENTITY",
       "Canonical actor:",
       "Follow on Fediverse",
