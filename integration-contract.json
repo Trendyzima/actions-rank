@@ -2465,5 +2465,6 @@
     "all untrusted federation fetch paths preflight DNS and retain manual redirects",
     "isPublicFederationDnsAddress",
     "resolveRemoteHostPublicly"
-  ]
+  ],
+  "version": 117
 }
