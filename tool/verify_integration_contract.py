@@ -209,11 +209,13 @@ if "CLOUDFLARE_API_TOKEN" in live_workflow or "wrangler deploy" in live_workflow
 if "testagram.site/.well-known/webfinger" in wrangler_config:
     raise SystemExit("Public WebFinger route ownership must remain gated until separate protocol acceptance.")
 privacy_tokens = {
-    "function safeHttpsUrl",
-    "ORIGIN-HOSTED MEDIA",
-    "Loaded directly from the originating instance",
+    "function safeBloggerMediaUrl",
+    "safeBloggerMediaUrl(post.avatarUrl",
+    "Remote media is not loaded automatically for privacy",
+    "Remote avatar not loaded for privacy",
     "does not import, proxy, cache or re-host these bytes",
     'referrerPolicy="no-referrer"',
+    "src={item.url}",
 }
 declared_privacy = set(contract.get("required_federated_media_privacy_tokens", []))
 missing_privacy = sorted(privacy_tokens - declared_privacy)
@@ -501,6 +503,13 @@ for token in contract.get("required_federation_runtime_tokens", []):
 for token in contract.get("required_federation_ui_tokens", []):
     if token not in federation_ui:
         raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
+federation_security_tests = (testagram_runtime / "tool/test_federation_security.mjs").read_text(encoding="utf-8")
+for token in contract.get("required_federation_security_runtime_tokens", []):
+    if token not in federation_runtime:
+        raise SystemExit(f"Testagram federation DNS/SSRF runtime defense is missing: {token}")
+for token in contract.get("required_federation_security_test_tokens", []):
+    if token not in federation_security_tests:
+        raise SystemExit(f"Testagram federation DNS/SSRF regression test is missing: {token}")
 for source, token, label in [
     (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
     (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
