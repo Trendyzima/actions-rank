@@ -63,8 +63,8 @@ if contract["contract_version"] < 111:
     raise SystemExit("Actions Rank contract v111 is required for origin-hosted federated media, remote actor profiles and the 15-instance discovery boundary.")
 if contract["contract_version"] < 112:
     raise SystemExit("Actions Rank contract v112 is required for the origin-hosted, no-import Fediverse media boundary.")
-if contract["contract_version"] < 116:
-    raise SystemExit("Actions Rank contract v116 is required for open, bounded user-directed Fediverse instance discovery.")
+if contract["contract_version"] < 117:
+    raise SystemExit("Actions Rank contract v117 is required for DNS-hardened, consent-gated federation discovery and media.")
 media_policy = contract.get("fediverse_media_import_policy", {})
 if media_policy.get("import_scope") != "none" or media_policy.get("destination") != "exact validated HTTPS attachment URL at the originating instance":
     raise SystemExit("Fediverse media policy must prohibit remote binary imports and preserve origin URLs.")
@@ -212,6 +212,10 @@ if "testagram.site/.well-known/webfinger" in wrangler_config:
     raise SystemExit("Public WebFinger route ownership must remain gated until separate protocol acceptance.")
 privacy_tokens = {
     "function safeHttpsUrl",
+    "function safeBloggerMediaUrl",
+    "safeBloggerMediaUrl(post.avatarUrl",
+    "Remote avatar not loaded for privacy",
+    "src={item.url}",
     "Remote media is not loaded automatically for privacy",
     "Loading requests it directly from the originating server; that host may see your network address",
     "does not import, proxy, cache or re-host these bytes",
@@ -503,6 +507,17 @@ for token in contract.get("required_federation_runtime_tokens", []):
 for token in contract.get("required_federation_ui_tokens", []):
     if token not in federation_ui:
         raise SystemExit(f"Testagram federation UI is missing its required discovery contract: {token}")
+federation_security_tests = (testagram_runtime / "tool/test_federation_security.mjs").read_text(encoding="utf-8")
+if "tool/test_federation_security.mjs" not in contract.get("required_runtime_files", []):
+    raise SystemExit("Federation DNS/SSRF regression file is not required by the contract.")
+if "node --experimental-strip-types tool/test_federation_security.mjs" not in contract.get("required_runtime_workflows", {}).get(".github/workflows/testagram-ci.yml", []):
+    raise SystemExit("Federation DNS/SSRF regression is not mandatory in Testagram CI.")
+for token in contract.get("required_federation_security_runtime_tokens", []):
+    if token not in federation_runtime:
+        raise SystemExit(f"Testagram federation DNS/SSRF runtime defense is missing: {token}")
+for token in contract.get("required_federation_security_test_tokens", []):
+    if token not in federation_security_tests:
+        raise SystemExit(f"Testagram federation DNS/SSRF regression test is missing: {token}")
 for source, token, label in [
     (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
     (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),
