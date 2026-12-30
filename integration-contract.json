@@ -725,13 +725,9 @@
       "publishLocalActorProfileUpdate",
       "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey",
-      "User-directed discovery accepts public domains beyond the seed directory",
-      "User-directed discovery accepts public domains beyond the seed directory",
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
-      "User-directed discovery accepts public domains beyond the seed directory",
-      "User-directed discovery accepts public domains beyond the seed directory",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server."
     ],
