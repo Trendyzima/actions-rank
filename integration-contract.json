@@ -1610,7 +1610,7 @@
       "federated posts and remote actor profiles are integrated across the product"
     ],
     "docs/FEDERATION_RUNTIME.md": [
-      "Remote ActivityPub media",
+      "Existing Mastodon instance media lifecycle",
       "Blogger-native video player URLs are exported as HTML links"
     ],
     "src/theme-balance.css": [
