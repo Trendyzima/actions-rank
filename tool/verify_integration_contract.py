@@ -210,8 +210,8 @@ if "testagram.site/.well-known/webfinger" in wrangler_config:
     raise SystemExit("Public WebFinger route ownership must remain gated until separate protocol acceptance.")
 privacy_tokens = {
     "function safeHttpsUrl",
-    "ORIGIN-HOSTED MEDIA",
-    "Loaded directly from the originating instance",
+    "Remote media is not loaded automatically for privacy",
+    "Loading requests it directly from the originating server; that host may see your network address",
     "does not import, proxy, cache or re-host these bytes",
     'referrerPolicy="no-referrer"',
 }
