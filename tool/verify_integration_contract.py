@@ -63,6 +63,8 @@ if contract["contract_version"] < 111:
     raise SystemExit("Actions Rank contract v111 is required for origin-hosted federated media, remote actor profiles and the 15-instance discovery boundary.")
 if contract["contract_version"] < 112:
     raise SystemExit("Actions Rank contract v112 is required for the origin-hosted, no-import Fediverse media boundary.")
+if contract["contract_version"] < 116:
+    raise SystemExit("Actions Rank contract v116 is required for open, bounded user-directed Fediverse instance discovery.")
 media_policy = contract.get("fediverse_media_import_policy", {})
 if media_policy.get("import_scope") != "none" or media_policy.get("destination") != "exact validated HTTPS attachment URL at the originating instance":
     raise SystemExit("Fediverse media policy must prohibit remote binary imports and preserve origin URLs.")
@@ -74,7 +76,7 @@ for key, expected_value in {
     "application_authority": "Trendyzima/blogger-and-GitHub-",
     "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
     "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
-    "discovery_policy": "15 curated instances are a discovery shortlist only; valid ActivityPub/WebFinger federation is not restricted to those instances",
+    "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled",
 }.items():
     if federation_architecture.get(key) != expected_value:
         raise SystemExit("Provider-neutral federation architecture invariant drifted: " + key)
@@ -497,10 +499,10 @@ for token in contract.get("required_authorized_fetch_tokens", []):
         raise SystemExit(f"Testagram runtime is missing Mastodon Authorized Fetch support: {token}")
 for token in contract.get("required_federation_runtime_tokens", []):
     if token not in federation_runtime:
-        raise SystemExit(f"Testagram federation runtime is missing remote-media support: {token}")
+        raise SystemExit(f"Testagram federation runtime is missing its required protocol/discovery contract: {token}")
 for token in contract.get("required_federation_ui_tokens", []):
     if token not in federation_ui:
-        raise SystemExit(f"Testagram federation UI is missing remote-media support: {token}")
+        raise SystemExit(f"Testagram federation UI is missing its required discovery contract: {token}")
 for source, token, label in [
     (runtime, "COALESCE(pb.avatar_url,u.avatar_url) AS avatar_url", "authenticated avatar fallback"),
     (runtime, "LEFT JOIN member_profile_branding pb ON pb.user_id=u.id", "authenticated avatar branding join"),

@@ -1,5 +1,5 @@
 {
-  "contract_version": 115,
+  "contract_version": 116,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -725,13 +725,9 @@
       "publishLocalActorProfileUpdate",
       "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey",
-      "CURATED_FEDERATION_INSTANCE_DOMAINS",
-      "Instance discovery is limited to the 15 curated worldwide candidates",
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
-      "CURATED_FEDERATION_INSTANCE_DOMAINS",
-      "Instance discovery is limited to the 15 curated worldwide candidates.",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server."
     ],
@@ -1485,9 +1481,6 @@
       "The public `POST /api/media/upload` route is the authenticated Mail2Blogger image-ingestion path for public surfaces only"
     ],
     "src/federation.tsx": [
-      "CURATED_INSTANCE_CANDIDATES",
-      "15 curated Fediverse instances",
-      "Reachable now",
       "REMOTE ACTIVITYPUB IDENTITY",
       "Canonical actor:",
       "Follow on Fediverse",
@@ -1575,8 +1568,7 @@
       "assert.match(card, /function safeHttpsUrl/);",
       "assert.match(card, /ORIGIN-HOSTED MEDIA/);",
       "assert.doesNotMatch(card, /onImportMedia/);",
-      "assert.match(runtime, /Federated media stays on its originating server/);",
-      "assert.match(federationUi, /15 curated Fediverse instances/);"
+      "assert.match(runtime, /Federated media stays on its originating server/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
@@ -1803,14 +1795,12 @@
     "REMOTE ACTIVITYPUB IDENTITY",
     "Canonical actor:",
     "Follow on Fediverse",
-    "15 curated Fediverse instances",
     "referrerPolicy=\"no-referrer\"",
     "YOUR FEDIVERSE IDENTITY"
   ],
   "required_federation_runtime_tokens": [
     "storage:\"remote-reference\",importRequired:false",
     "Federated media stays on its originating server",
-    "CURATED_FEDERATION_INSTANCE_DOMAINS",
     "healthStatus:\"reachable\"",
     "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
   ],
@@ -2042,7 +2032,6 @@
     "assert.match(feedCard, /function safeHttpsUrl/);",
     "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
-    "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
     "assert.deepEqual(backendDomains, uiDomains);",
     "test(\"local member profile exposes its own WebFinger identity\", () => {"
@@ -2414,7 +2403,7 @@
     "cloudflare_role": "replaceable edge, queue and metadata persistence adapter; must not own ActivityPub semantics, remote actor identity, signature verification rules or federation protocol state transitions",
     "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
     "media_authority": "originating remote instance for remote binaries; member-owned Blogger for member-authored binaries; no remote media import, proxy, cache or re-hosting",
-    "discovery_policy": "15 curated instances are a discovery shortlist only; valid ActivityPub/WebFinger federation is not restricted to those instances"
+    "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled"
   },
   "navigation_contract": {
     "desktop_rail": "compact workspace registry",
