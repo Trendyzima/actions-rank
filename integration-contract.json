@@ -1,5 +1,5 @@
 {
-  "contract_version": 115,
+  "contract_version": 116,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -726,14 +726,15 @@
       "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey",
       "CURATED_FEDERATION_INSTANCE_DOMAINS",
-      "Instance discovery is limited to the 15 curated worldwide candidates",
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
       "CURATED_FEDERATION_INSTANCE_DOMAINS",
-      "Instance discovery is limited to the 15 curated worldwide candidates.",
       "storage:\"remote-reference\",importRequired:false",
-      "Federated media stays on its originating server."
+      "Federated media stays on its originating server.",
+      "isPublicFederationDomain(domain)",
+      "Peer domains are suggestions only",
+      "discoverFederationInstance(domain)"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1495,7 +1496,13 @@
       "misskey.io",
       "export function FederatedLocalIdentityCard",
       "YOUR FEDIVERSE IDENTITY",
-      "webfingerHandle"
+      "webfingerHandle",
+      "instanceCandidates",
+      "discoveredInstance?.peers",
+      "federation-instance-search",
+      "Peer discovery is bounded to 15 suggestions per checked instance",
+      "no account is followed automatically",
+      "Select a peer above to check its public metadata"
     ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
