@@ -1601,7 +1601,7 @@
       "outbound ActivityPub attachments preserve verified Blogger-origin media",
       "federated attachments render directly from their canonical remote origin",
       "federated media import and rehosting endpoints are disabled without deleting metadata",
-      "the discovery directory contains exactly fifteen candidates and is enforced server-side",
+      "the fifteen-instance list is a starter set and safe peer discovery is explicit",
       "federated posts and remote actor profiles are integrated across the product"
     ],
     "docs/FEDERATION_RUNTIME.md": [
