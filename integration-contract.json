@@ -725,12 +725,12 @@
       "publishLocalActorProfileUpdate",
       "buildUpdate,",
       "caches.default.delete(publicDiscoveryCacheKey",
-      "CURATED_FEDERATION_INSTANCE_DOMAINS",
+      "User-directed discovery accepts public domains beyond the seed directory",
       "Instance discovery is limited to the 15 curated worldwide candidates",
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
-      "CURATED_FEDERATION_INSTANCE_DOMAINS",
+      "User-directed discovery accepts public domains beyond the seed directory",
       "Instance discovery is limited to the 15 curated worldwide candidates.",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server."
@@ -1486,7 +1486,7 @@
     ],
     "src/federation.tsx": [
       "CURATED_INSTANCE_CANDIDATES",
-      "15 curated Fediverse instances",
+      "suggestions below are starting points, not a closed directory",
       "Reachable now",
       "REMOTE ACTIVITYPUB IDENTITY",
       "Canonical actor:",
@@ -1576,7 +1576,7 @@
       "assert.match(card, /Remote media is not loaded automatically for privacy/);",
       "assert.doesNotMatch(card, /onImportMedia/);",
       "assert.match(runtime, /Federated media stays on its originating server/);",
-      "assert.match(federationUi, /15 curated Fediverse instances/);"
+      "assert.match(federationUi, /Discover a Fediverse instance/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
