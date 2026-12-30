@@ -1,6 +1,6 @@
 > **Binding policy — contract v114:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 115**
+> **Machine-readable contract version: 116**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
@@ -12,6 +12,13 @@
 - The 15 curated instances are a discovery shortlist, not a federation allowlist. Any standards-compliant ActivityPub/WebFinger peer can interoperate subject to Main's safety, moderation and policy controls.
 - Remote media binaries remain on their originating instances; Testagram member-authored binaries remain on each member's own Blogger blog.
 
+## Version 116 — Safe expandable Fediverse instance discovery
+
+- The 15 known instances are starter suggestions only, never a server-side allowlist. The authenticated Main Worker accepts explicit lookups for valid public HTTPS instance domains subject to public-host validation, per-member scoped rate limits, bounded metadata responses and timeouts.
+- A checked instance may contribute at most 15 validated peer-domain suggestions. Peer domains are not fetched recursively; a member must explicitly select a suggestion before Blueski probes its metadata. Discovery never creates a local account or follows a remote actor automatically.
+- Discovery and content ingestion remain separate. Remote posts enter the shared feed only through the normal ActivityPub lifecycle: an accepted local follow, signed server-to-server inbox delivery, replay-safe persistence, public visibility and moderation checks. The shared Latest feed may surface public posts from actors followed by Blueski members; Following remains personalized to the current member. A server appearing in the directory is not itself a feed subscription or a public-firehose import.
+- The federation repository remains a protocol library; Main owns the production discovery UI, authenticated API, delivery, storage and feed integration. No second runtime, database or crawler is introduced.
+
 ## Version 114 — Shared Explore, News and Sports route contract
 
 - Main exposes dedicated `#/news` and `#/sports` destinations through the same lazy-loaded Explore Studio used by `#/explore`. Category-specific page headers and tab state are route-derived; they do not create duplicate discovery inventories, ranking engines or APIs.
@@ -22,7 +29,7 @@
 - Remote ActivityPub attachments remain at their originating server. Main stores bounded object/actor/attachment metadata and exact canonical URLs; the client renders validated HTTPS media directly from the remote origin. Federation does not import, mirror, proxy, cache or re-host remote bytes in Blogger, D1, R2, CDN or VPS.
 - The previous opt-in remote-media-to-Blogger ingestion experiment is retired. Main's import/status/complete endpoints return HTTP 410, and the Worker no longer imports, schedules or reconciles remote media import jobs. Historical migration tables and rows are retained untouched; the dormant legacy module is not imported by the runtime.
 - The Home feed, discovery/search surfaces and cross-page Fediverse pulse show remote content alongside local/Blogger posts with source attribution. Remote actors open as remote profiles with canonical actor URL, handle, instance domain and explicit Follow action. They are never converted into local account records.
-- Instance discovery is limited to 15 curated global candidates. Main checks public instance/NodeInfo metadata live before reporting reachability, intersects peer metadata with the same shortlist, and does not recursively crawl peers. This directory is not a network-wide allowlist: actor resolution and ActivityPub delivery to existing remote actors remain independent.
+- Version 113 initially limited live instance checks to 15 curated global candidates. That implementation is superseded by contract v116: the 15 remain starter suggestions, while authenticated members may explicitly check any valid public HTTPS instance domain. Safe peer domains are exposed as bounded suggestions, never recursively crawled or auto-followed.
 - Existing local account records, Blogger ownership, D1 data, production routes, secrets and webhook endpoints remain untouched. No production deployment is performed by the contract change.
 
 ## Version 112 — HTTP-only frontend validation and no-browser CI
