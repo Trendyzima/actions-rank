@@ -1576,7 +1576,7 @@
       "assert.match(card, /ORIGIN-HOSTED MEDIA/);",
       "assert.doesNotMatch(card, /onImportMedia/);",
       "assert.match(runtime, /Federated media stays on its originating server/);",
-      "assert.match(federationUi, /15 curated Fediverse instances/);"
+      "assert.match(federationUi, /Discover a Fediverse instance/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
@@ -1803,7 +1803,7 @@
     "REMOTE ACTIVITYPUB IDENTITY",
     "Canonical actor:",
     "Follow on Fediverse",
-    "15 curated Fediverse instances",
+    "Discover a Fediverse instance",
     "referrerPolicy=\"no-referrer\"",
     "YOUR FEDIVERSE IDENTITY"
   ],
