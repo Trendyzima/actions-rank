@@ -1583,9 +1583,12 @@
       "assert.match(card, /ORIGIN-HOSTED MEDIA/);",
       "assert.doesNotMatch(card, /onImportMedia/);",
       "assert.match(runtime, /Federated media stays on its originating server/);",
-      "assert.doesNotMatch(federationUi, /15 curated Fediverse instances/);",
       "assert.match(federationUi, /instanceCandidates/);",
-      "assert.match(federationUi, /Peer discovery is bounded to 15 suggestions per checked instance/);"
+      "assert.match(federationUi, /Peer discovery is bounded to 15 suggestions per checked instance/);",
+      "assert.match(federationUi, /15 curated Fediverse instances \\\\+ discovered peers/);",
+      "assert.match(federationUi, /discoveredInstance\\\\?\\\\.peers/);",
+      "assert.match(federationUi, /federation-instance-search/);",
+      "assert.match(federationUi, /no account is followed automatically/);"
     ],
     "docs/FEDIVERSE_MEDIA_INGESTION.md": [
       "Native Blogger video handoff",
