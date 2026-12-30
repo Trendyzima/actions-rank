@@ -1803,14 +1803,14 @@
     "REMOTE ACTIVITYPUB IDENTITY",
     "Canonical actor:",
     "Follow on Fediverse",
-    "15 curated Fediverse instances",
+    "starting points, not a closed directory",
     "referrerPolicy=\"no-referrer\"",
     "YOUR FEDIVERSE IDENTITY"
   ],
   "required_federation_runtime_tokens": [
     "storage:\"remote-reference\",importRequired:false",
     "Federated media stays on its originating server",
-    "CURATED_FEDERATION_INSTANCE_DOMAINS",
+    "User-directed discovery accepts public domains beyond the seed directory",
     "healthStatus:\"reachable\"",
     "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
   ],
