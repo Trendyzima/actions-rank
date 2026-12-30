@@ -205,7 +205,8 @@
     "worker/migrations/20261222_dynamic_legal_documents.sql",
     "docs/CLOUDFLARE_TEN_REPOSITORY_BLUEPRINT.md",
     "docs/FEDERATION_PRODUCT_INTEGRATION.md",
-    "src/world-class-mosaic.css"
+    "src/world-class-mosaic.css",
+    "src/federation-media-url.ts"
   ],
   "required_runtime_workflows": {
     ".github/workflows/scheduled-editorial.yml": [
@@ -1815,16 +1816,27 @@
     "REMOTE ACTIVITYPUB IDENTITY",
     "Canonical actor:",
     "Follow on Fediverse",
-    "15 curated Fediverse instances",
+    "SEED_INSTANCE_CANDIDATES",
+    "suggestions below are starting points, not a closed directory",
+    "Enter any public ActivityPub-compatible instance domain",
+    "Instance probing is user-directed, authenticated and rate-limited",
+    "discoveredInstance.suggested",
     "referrerPolicy=\"no-referrer\"",
     "YOUR FEDIVERSE IDENTITY"
   ],
   "required_federation_runtime_tokens": [
     "storage:\"remote-reference\",importRequired:false",
     "Federated media stays on its originating server",
-    "CURATED_FEDERATION_INSTANCE_DOMAINS",
+    "SEED_FEDERATION_INSTANCE_DOMAINS",
+    "const suggested=SEED_FEDERATION_INSTANCE_DOMAINS.includes(domain as typeof SEED_FEDERATION_INSTANCE_DOMAINS[number])",
     "healthStatus:\"reachable\"",
-    "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
+    "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);",
+    "isPublicFederationDnsAddress",
+    "resolveRemoteHostPublicly",
+    "await resolveRemoteHostPublicly(new URL(url).hostname)",
+    "await resolveRemoteHostPublicly(new URL(inbox).hostname)",
+    "redirect:\"manual\"",
+    "private/reserved targets at connection time"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
@@ -2043,21 +2055,24 @@
     "Testagram ActivityPub Notes can export verified media metadata to Mastodon-compatible servers"
   ],
   "required_federated_media_privacy_tokens": [
-    "function safeHttpsUrl",
-    "ORIGIN-HOSTED MEDIA",
-    "Loaded directly from the originating instance",
+    "function safeBloggerMediaUrl",
+    "safeBloggerMediaUrl(post.avatarUrl",
+    "Remote media is not loaded automatically for privacy",
+    "Remote avatar not loaded for privacy",
     "does not import, proxy, cache or re-host these bytes",
-    "referrerPolicy=\"no-referrer\""
+    "referrerPolicy=\"no-referrer\"",
+    "src={item.url}"
   ],
   "required_federated_media_ui_test_tokens": [],
   "required_federation_media_test_tokens": [
-    "assert.match(feedCard, /function safeHttpsUrl/);",
-    "assert.match(feedCard, /ORIGIN-HOSTED MEDIA/);",
-    "assert.doesNotMatch(feedCard, /onImportMedia/);",
-    "assert.match(worker, /CURATED_FEDERATION_INSTANCE_DOMAINS/);",
-    "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
+    "assert.match(feedCard, /function safeBloggerMediaUrl/);",
+    "assert.match(feedCard, /Remote media is not loaded automatically for privacy/);",
+    "assert.match(feedCard, /Remote avatar not loaded for privacy/);",
+    "assert.match(feedCard, /src=\\{item\\.url\\}/);",
     "assert.deepEqual(backendDomains, uiDomains);",
-    "test(\"local member profile exposes its own WebFinger identity\", () => {"
+    "test(\"local member profile exposes its own WebFinger identity\", () => {",
+    "assert.match(federationUi, /FederatedRemoteAttachment attachment=\\{attachment\\}/);",
+    "assert.doesNotMatch(federationUi, /src=\\{attachment\\.url\\}/);"
   ],
   "required_federated_media_status_tokens": [],
   "required_federated_media_status_runtime_tokens": [],
@@ -2434,5 +2449,21 @@
     "ask_destination": "page: \"questions\", label: \"Ask\"",
     "events_route": "Events route",
     "preserve_moderator_visibility": true
-  }
+  },
+  "required_federation_security_runtime_tokens": [
+    "export function isPublicFederationDnsAddress",
+    "export async function resolveRemoteHostPublicly",
+    "await resolveRemoteHostPublicly(new URL(url).hostname)",
+    "await resolveRemoteHostPublicly(new URL(inbox).hostname)",
+    "redirect:\"manual\"",
+    "DNS-rebinding",
+    "private/reserved targets at connection time"
+  ],
+  "required_federation_security_test_tokens": [
+    "DNS address classification rejects private, reserved, mapped and documentation ranges",
+    "remote DNS preflight validates every A and AAAA answer and fails closed",
+    "all untrusted federation fetch paths preflight DNS and retain manual redirects",
+    "isPublicFederationDnsAddress",
+    "resolveRemoteHostPublicly"
+  ]
 }
