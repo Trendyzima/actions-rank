@@ -1,10 +1,16 @@
-> **Binding policy — contract v116:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v117:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 116**
+> **Machine-readable contract version: 117**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
-## Version 116 — Open, bounded Fediverse instance discovery
+## Version 117 — DNS-hardened, consent-gated Fediverse integration
+
+- Every untrusted outbound federation fetch preflights all resolved A and AAAA addresses. Private, reserved, mapped, documentation, empty or mixed public/private answers fail closed; DNS resolution errors never fall back to an unvalidated request.
+- Remote actor, NodeInfo, WebFinger and inbox requests use manual redirect handling. Redirects are not followed automatically, preventing a remote server from redirecting a validated public request into a private or reserved network.
+- User-directed instance discovery remains open to valid public HTTPS ActivityPub/WebFinger peers. The 15 curated instances are suggestions only; discovered peer suggestions are bounded to 15 per checked instance and are never recursively crawled or automatically followed.
+- Remote attachments remain at their originating server and are not requested automatically. A member must explicitly choose to load remote media; the origin may see the member's network address. No remote bytes are imported, proxied, cached or re-hosted.
+- CI requires DNS address classification, complete A/AAAA validation, fail-closed behavior, manual-redirect assertions and the federation security regression suite. A passing static or mocked test is not represented as live federation delivery acceptance.
 
 - Instance discovery is user-directed and accepts any valid public HTTPS ActivityPub-compatible instance domain, not a fixed seed-list allowlist. Seed instances are suggestions only; they do not constrain WebFinger resolution, actor resolution or delivery.
 - Discovery probes are authenticated and rate-limited. Remote destinations pass public-HTTPS/SSRF validation, metadata responses are bounded, peer metadata is capped, and peers are never recursively crawled or automatically followed.

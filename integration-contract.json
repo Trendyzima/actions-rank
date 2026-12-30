@@ -1,5 +1,5 @@
 {
-  "contract_version": 116,
+  "contract_version": 117,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -680,11 +680,11 @@
       "Loading requests it directly from the originating server; that host may see your network address",
       "does not import, proxy, cache or re-host these bytes",
       "referrerPolicy=\"no-referrer\"",
-      "function safeHttpsUrl",
       "src={item.url}",
-      "Remote media is not loaded automatically for privacy",
-      "referrerPolicy=\"no-referrer\"",
-      "does not import, proxy, cache or re-host these bytes"
+      "function safeBloggerMediaUrl",
+      "safeBloggerMediaUrl(post.avatarUrl",
+      "Remote avatar not loaded for privacy",
+      "storage===\"blogger\""
     ],
     "worker/federation.ts": [
       "path === \"/api/federation/discovery\"",
@@ -728,8 +728,14 @@
       "healthStatus:\"reachable\"",
       "storage:\"remote-reference\",importRequired:false",
       "Federated media stays on its originating server",
-      "storage:\"remote-reference\",importRequired:false",
-      "Federated media stays on its originating server."
+      "Federated media stays on its originating server.",
+      "export function isPublicFederationDnsAddress",
+      "export async function resolveRemoteHostPublicly",
+      "await resolveRemoteHostPublicly(new URL(url).hostname)",
+      "await resolveRemoteHostPublicly(new URL(inbox).hostname)",
+      "redirect: \"manual\"",
+      "DNS-rebinding",
+      "private/reserved targets at connection time"
     ],
     "tests/federation_discovery_test.py": [
       "test_only_public_recent_root_posts_from_trusted_enabled_actors_are_returned",
@@ -1488,7 +1494,11 @@
       "misskey.io",
       "export function FederatedLocalIdentityCard",
       "YOUR FEDIVERSE IDENTITY",
-      "webfingerHandle"
+      "webfingerHandle",
+      "CURATED_INSTANCE_CANDIDATES",
+      "These are starting points, not a closed directory",
+      "public HTTPS domain exposing supported instance or NodeInfo metadata",
+      "Peer discovery is bounded to 15 suggestions per checked instance"
     ],
     "tool/test_federation_runtime_integration.mjs": [
       "from \"node:sqlite\"",
@@ -1796,13 +1806,22 @@
     "Canonical actor:",
     "Follow on Fediverse",
     "referrerPolicy=\"no-referrer\"",
-    "YOUR FEDIVERSE IDENTITY"
+    "YOUR FEDIVERSE IDENTITY",
+    "CURATED_INSTANCE_CANDIDATES",
+    "Fediverse instance discovery starts with 15 curated worldwide suggestions",
+    "These are starting points, not a closed directory",
+    "public HTTPS domain exposing supported instance or NodeInfo metadata",
+    "Blueski checks them only when you select them",
+    "Peer discovery is bounded to 15 suggestions per checked instance",
+    "no account is followed automatically"
   ],
   "required_federation_runtime_tokens": [
     "storage:\"remote-reference\",importRequired:false",
     "Federated media stays on its originating server",
     "healthStatus:\"reachable\"",
-    "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);"
+    "return json({error:\"Federated media stays on its originating server. Importing or re-hosting remote media is disabled.\"},410);",
+    "SEED_FEDERATION_INSTANCE_DOMAINS",
+    "const suggested=SEED_FEDERATION_INSTANCE_DOMAINS.includes(domain as typeof SEED_FEDERATION_INSTANCE_DOMAINS[number])"
   ],
   "required_federation_protocol_tokens": [
     "export async function signHttpMessageRequest",
@@ -1999,16 +2018,16 @@
       "not-private",
       "not-followers-only"
     ],
-    "image_binary_path": "render the exact validated remote-origin URL directly; no remote fetch, Mail2Blogger upload, proxy, cache or re-hosting",
-    "video_path": "preserve the canonical remote video or player URL and open it at the originating instance; no binary copy",
-    "audio_path": "preserve the canonical remote-origin URL; no binary copy or alternate storage provider",
-    "document_path": "preserve the canonical remote-origin URL; no binary copy or alternate storage provider",
+    "image_binary_path": "render the exact validated remote-origin URL only after the member explicitly chooses to load it; no automatic remote fetch, Mail2Blogger upload, proxy, cache or re-hosting",
+    "video_path": "preserve the canonical remote video or player URL and request it only after explicit member consent; open it at the originating instance; no binary copy",
+    "audio_path": "preserve the canonical remote-origin URL; request it only after explicit member consent; no binary copy or alternate storage provider",
+    "document_path": "preserve the canonical remote-origin URL; request it only after explicit member consent; no binary copy or alternate storage provider",
     "unsupported_media": "retain bounded metadata and source attribution; do not fetch, transform, proxy or re-host bytes",
     "deduplication": "deduplicate ActivityPub activity, object and attachment metadata only; no media-import job",
     "d1_role": "metadata-only federation records; historical import tables and rows remain untouched and are not active pipeline state",
     "cloudflare_role": "supporting control-plane and edge infrastructure only; no permanent binary storage, media cache or media proxy",
     "completion_gate": "no media-import completion state; expose only validated canonical origin references",
-    "privacy": "only explicitly public and policy-eligible activity may be discovered; restricted content is excluded and all remote bytes remain at source"
+    "privacy": "remote media is not requested automatically; an explicit member action initiates a direct request to the origin, which may see the member's network address; never import, proxy, cache or re-host remote bytes"
   },
   "required_federation_test_tokens": [
     "RFC9421 @query is the empty string when the target URI has no query component",
@@ -2025,7 +2044,11 @@
     "Remote media is not loaded automatically for privacy",
     "Loading requests it directly from the originating server; that host may see your network address",
     "does not import, proxy, cache or re-host these bytes",
-    "referrerPolicy=\"no-referrer\""
+    "referrerPolicy=\"no-referrer\"",
+    "function safeBloggerMediaUrl",
+    "safeBloggerMediaUrl(post.avatarUrl",
+    "Remote avatar not loaded for privacy",
+    "src={item.url}"
   ],
   "required_federated_media_ui_test_tokens": [],
   "required_federation_media_test_tokens": [
@@ -2034,7 +2057,13 @@
     "assert.doesNotMatch(feedCard, /onImportMedia/);",
     "assert.match(worker, /storage:\"remote-reference\",importRequired:false/);",
     "assert.match(worker, /User-directed discovery accepts public domains beyond the seed directory/);",
-    "test(\"local member profile exposes its own WebFinger identity\", () => {"
+    "test(\"local member profile exposes its own WebFinger identity\", () => {",
+    "assert.match(feedCard, /function safeBloggerMediaUrl/);",
+    "assert.match(feedCard, /Remote avatar not loaded for privacy/);",
+    "assert.match(feedCard, /src=\\{item\\.url\\}/);",
+    "assert.deepEqual(backendDomains, uiDomains);",
+    "assert.match(federationUi, /FederatedRemoteAttachment attachment=\\{attachment\\}/);",
+    "assert.doesNotMatch(federationUi, /src=\\{attachment\\.url\\}/);"
   ],
   "required_federated_media_status_tokens": [],
   "required_federated_media_status_runtime_tokens": [],
@@ -2160,7 +2189,7 @@
       "pages-branding",
       "marketplace-product-media",
       "media-library",
-      "rights-gated-fediverse-import"
+      "consent-gated-origin-hosted-fediverse-attachments"
     ],
     "public_destination": "creator-owned Blogger blog; verify exact saved Blogger post and hosted media before attachment",
     "private_destination": "no private media delivery until a complete end-to-end encrypted attachment transport and recipient authorization are verified; public Blogger media is forbidden in private contexts",
@@ -2171,7 +2200,8 @@
       "test:media-upload-orchestrator",
       "test:blogger-media-picker",
       "test:federated-media-ingestion",
-      "federation npm test"
+      "federation npm test",
+      "test:federation-security"
     ]
   },
   "ranking_orchestration": {
@@ -2411,5 +2441,21 @@
     "ask_destination": "page: \"questions\", label: \"Ask\"",
     "events_route": "Events route",
     "preserve_moderator_visibility": true
-  }
+  },
+  "required_federation_security_runtime_tokens": [
+    "export function isPublicFederationDnsAddress",
+    "export async function resolveRemoteHostPublicly",
+    "await resolveRemoteHostPublicly(new URL(url).hostname)",
+    "await resolveRemoteHostPublicly(new URL(inbox).hostname)",
+    "redirect: \"manual\"",
+    "DNS-rebinding",
+    "private/reserved targets at connection time"
+  ],
+  "required_federation_security_test_tokens": [
+    "DNS address classification rejects private, reserved, mapped and documentation ranges",
+    "remote DNS preflight validates every A and AAAA answer and fails closed",
+    "all untrusted federation fetch paths preflight DNS and retain manual redirects",
+    "isPublicFederationDnsAddress",
+    "resolveRemoteHostPublicly"
+  ]
 }

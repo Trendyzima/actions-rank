@@ -285,8 +285,8 @@ class MeshLedgerTests(unittest.TestCase):
 
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
-        self.assertIn('LEDGER_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"', verifier)
-        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"', verifier)
+        self.assertIn('LEDGER_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"', verifier)
+        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"', verifier)
         self.assertIn('parser.add_argument("--require-current-verifier"', verifier)
         self.assertIn("if not args.require_current_verifier:", verifier)
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
@@ -294,16 +294,19 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("--require-current-verifier", mesh_workflow)
         self.assertIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 87996483c5d489eb17c1308ce62318f939f741b8"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         for path in (
             ".github/workflows/fusion-mesh.yml",
-            ".github/workflows/reusable-fusion-check.yml",
             ".github/workflows/publish-fusion-event.yml",
             ".github/workflows/reconcile-fusion-acks.yml",
+            ".github/workflows/integration-contract.yml",
+            ".github/workflows/publish-blueski-webhook.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", workflow, path)
+            self.assertIn("ref: e3fd00459f0af3b4841015c10c65ac523b42b54a", workflow, path)
+        reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
+        self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", reusable)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):

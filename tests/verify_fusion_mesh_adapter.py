@@ -11,8 +11,8 @@ EXPECTED_EVENTS = {
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
     "webhook.received",
 }
-DEFAULT_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"
-LEDGER_ORCHESTRATOR_REF = "87996483c5d489eb17c1308ce62318f939f741b8"
+DEFAULT_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"
+LEDGER_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
