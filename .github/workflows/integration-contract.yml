@@ -103,6 +103,8 @@ jobs:
           node scripts/check-nine-repository-architecture.mjs
           node -e 'const fs=require("fs");const graph=JSON.parse(fs.readFileSync("contracts/registry/repository-fusion-mesh-v1.json","utf8"));if(graph.nodes.length!==10||graph.edges.length<21)process.exit(1);console.log("Ten-node supporting integration mesh contract validated.")'
           npm run verify:main-worker
+      - name: Test webhook publisher retry contract
+        run: python3 tests/test_webhook_publisher_contract.py
       - name: Test Actions Rank AI event and GitHub Actions policy
         run: python3 tool/test_actions_rank_orchestration.py
       - name: Checkout supporting Data Centre source (read-only)
