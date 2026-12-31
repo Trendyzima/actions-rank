@@ -612,6 +612,7 @@ allowed = {
     "tests/test_fusion_mesh_node.py",
     "tests/test_fusion_mesh_event.py",
     "tests/test_mesh_ledger.py",
+    "tests/test_webhook_publisher_contract.py",
     "tests/verify_fusion_mesh_adapter.py",
     ".github/workflows/feed-ranking-evaluation.yml",
     "tool/test_feed_quality.mjs",
