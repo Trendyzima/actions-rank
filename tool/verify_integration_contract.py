@@ -66,6 +66,20 @@ if shared_cache.get("worker_cache_api_hit_counts_as_edge_hit") is not False or s
     raise SystemExit("Worker Cache API hits must not be counted as CDN hits or Worker invocation bypasses.")
 if shared_cache.get("static_cache_credentials_allowed") is not False or shared_cache.get("vps_general_purpose_cache") is not False:
     raise SystemExit("Fusion cache invalidation must avoid permanent cache secrets and VPS general-purpose caching.")
+if shared_cache.get("unified_public_posts_worker_cache_enabled") is not True:
+    raise SystemExit("Main must reuse bounded public unified-feed pages through the generation-keyed Worker cache.")
+if shared_cache.get("generation_read_before_worker_cache_lookup") is not True:
+    raise SystemExit("Every shared feed cache hit must first validate the current durable D1 generation.")
+if shared_cache.get("generation_cache_ttl_seconds") != 60 or shared_cache.get("d1_generation_rows_read_per_cached_feed_request") != 1:
+    raise SystemExit("Generation cache must retain its bounded 60-second TTL and one-row generation check.")
+if shared_cache.get("external_unified_feed_cache_control") != "no-store":
+    raise SystemExit("Mutable unified-feed bodies must remain no-store outside the Worker.")
+if shared_cache.get("stale_vps_snapshot_allowed_when_generation_unavailable") is not False:
+    raise SystemExit("Never serve an unvalidated VPS snapshot when the durable generation cannot be read.")
+if set(shared_cache.get("generation_key_forbidden_inputs", [])) != {"cookie", "authorization", "bearer token", "session token", "account ID", "viewer ID", "owner ID", "OAuth credential", "private content"}:
+    raise SystemExit("Generation cache keys must exclude identity, session, credential and private-content material.")
+if shared_cache.get("generation_key_dimensions") != ["generation", "maxResults", "startIndex", "youtubePublicFeedEnabled"]:
+    raise SystemExit("Generation cache key dimensions must match the canonical API contract.")
 if contract["contract_version"] < 60:
     raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
 if contract["contract_version"] < 61:
