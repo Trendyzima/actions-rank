@@ -296,7 +296,8 @@
       "npm run test:saved-searches",
       "npm run test:startup-rendering",
       "npm run test:video-embed",
-      "npm run test:video-embed"
+      "npm run test:video-embed",
+      "node --experimental-strip-types tool/test_idle_poll_budget.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -1730,6 +1731,12 @@
     "scripts/prepare_worker_secrets.mjs": [
       "D1_JOURNAL_ACCESS_CLIENT_ID",
       "VIDEO_INGEST_ACCESS_CLIENT_ID"
+    ],
+    "tool/test_idle_poll_budget.mjs": [
+      "Background polling must be event-driven",
+      "Math.floor(Date.now()/600000)",
+      "messageRecipient?15000:300000",
+      "window.setInterval(()=>void reconcile(),60000)"
     ]
   },
   "required_scaling_files": [
