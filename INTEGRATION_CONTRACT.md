@@ -1,8 +1,16 @@
-> **Binding policy — contract v119:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v120:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 119**
+> **Machine-readable contract version: 120**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
+
+## Version 120 — API v119 D1 journal and no-loss VPS spool contract
+
+- Pins the merged API v119 contract revision at `b39036465a369e7024be2c7325c15b1ebaec3b0b` and the Data Centre conformance workflow revision at `ba621105d4d7c6ccde581e1621ce918aaeb35c9b`.
+- Requires the exact D1 journal operation allowlist: `reaction.set.v1` and `blogger.blogs.reconcile.v1`. Blogger reconciliation carries only a verified Google subject and normalized member-owned blog metadata; no OAuth tokens, post content or media bytes.
+- Pins the 64 KiB request and 16 MiB total-state bounds while retaining the 1,000-command cap, 24-hour command TTL, two-minute lease, nonce limits and seven-day terminal retention.
+- Requires no-loss temporary spool behavior: accepted unexpired manifests are never evicted; new admissions pause with 507 at quota while Main can still drain accepted work.
+- Keeps Main as the only authorization, replay and D1 authority. Instabox remains a bounded worker and never becomes a SQL mirror, identity authority, generic API or permanent media origin.
 
 ## Version 119 — Data Centre D1 continuity, recovery and retention conformance
 
