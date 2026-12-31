@@ -35,10 +35,22 @@ if data_centre.get("source_commit") != "ba621105d4d7c6ccde581e1621ce918aaeb35c9b
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
-if contract.get("contract_version", 0) < 120:
-    raise SystemExit("Actions Rank contract v119 is required for D1 continuity and Data Centre retention conformance.")
+if contract.get("contract_version", 0) < 122:
+    raise SystemExit("Actions Rank contract v122 is required for Blogger sync, Access-authenticated D1 continuity and honest free-tier capacity accounting.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
 # CI must execute the regression that prevents automatic remote media loads.
+continuity = contract.get("d1_continuity_contract", {})
+if continuity.get("journal_operations") != ["reaction.set.v1", "blogger.blogs.reconcile.v1", "blogger.blog.sync.v1"]:
+    raise SystemExit("D1 continuity must allow only the three reviewed idempotent operations.")
+if continuity.get("production_enabled") is not False:
+    raise SystemExit("VPS continuity must remain disabled until private ingress and replay verification pass.")
+if continuity.get("public_snapshot_store", {}).get("max_ttl_seconds") != 300 or continuity.get("public_snapshot_store", {}).get("max_entries") != 32:
+    raise SystemExit("Public snapshot cache must retain its five-minute TTL and 32-entry cap.")
+capacity = contract.get("capacity_contract", {})
+if capacity.get("current_api_worker_routed_fraction") != 1.0 or capacity.get("free_tier_capacity_certified") is not False:
+    raise SystemExit("Do not certify 100K DAU on the current fully Worker-routed Free deployment.")
+if capacity.get("required_non_worker_bypass_fraction", 0) <= 0.94:
+    raise SystemExit("The 100K/12-request workload must explicitly account for the required non-Worker bypass fraction.")
 if contract["contract_version"] < 60:
     raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
 if contract["contract_version"] < 61:
@@ -133,7 +145,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "b39036465a369e7024be2c7325c15b1ebaec3b0b":
+if contract.get("api_contract_revision") != "ef7aa1e47dee8cd433308a3759a96a7a795257aa":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
@@ -682,6 +694,17 @@ for token in ("Blogger is the only canonical binary host", "Cloudflare D1 stores
     if token not in cdn_doc:
         raise SystemExit("CDN compatibility boundary is incomplete: " + token)
 api_contracts = Path("api-contracts-source")
+journal_contract = (api_contracts / "contracts/internal/openapi/d1-journal-v1.yaml").read_text(encoding="utf-8")
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "/v1/continuity/public-snapshots/put", "/v1/continuity/public-snapshots/get", "/v1/continuity/quota-signal"):
+    if token not in journal_contract:
+        raise SystemExit("Canonical D1 continuity OpenAPI contract is missing: " + token)
+if "X-Testagram-Signature" in journal_contract or "TestagramHmacSignature" in journal_contract:
+    raise SystemExit("D1 journal must not retain the retired HMAC request-signature protocol.")
+main_journal = Path("testagram-source/worker/d1-journal.ts").read_text(encoding="utf-8")
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "BLUESKI_ACTIONS_WEBHOOK_TOKEN", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+    if token not in main_journal:
+        raise SystemExit("Main D1 continuity implementation is missing: " + token)
+
 asset_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-asset-v1.schema.json").read_text(encoding="utf-8"))
 status_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-upload-status-v1.schema.json").read_text(encoding="utf-8"))
 playback_schema = json.loads((api_contracts / "contracts/schemas/blogger-video-playback-v1.schema.json").read_text(encoding="utf-8"))
@@ -707,6 +730,20 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
     if token not in community_doc:
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
+journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
+video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+    if token not in journal_server:
+        raise SystemExit("Instabox D1 journal implementation is missing: " + token)
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+    if token not in video_server:
+        raise SystemExit("Instabox video-ingest Access authentication is missing: " + token)
+for path in (video_worker_source / ".github/workflows/ci.yml", video_worker_source / "docker-compose.yml", video_worker_source / "cmd/d1-journal/main.go", video_worker_source / "cmd/video-feed-ingest/main.go"):
+    content = path.read_text(encoding="utf-8")
+    for retired in ("D1_JOURNAL_HMAC_KEY", "VIDEO_INGEST_HMAC_KEY", "CLOUDFLARE_TUNNEL_TOKEN"):
+        if retired in content:
+            raise SystemExit(f"Retired continuity credential {retired} remains in {path}.")
+
 video_worker = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
 video_worker_tests = (video_worker_source / "cmd/video-feed-ingest/main_test.go").read_text(encoding="utf-8")
 video_worker_doc = (video_worker_source / "docs/architecture/native-media-lifecycle.md").read_text(encoding="utf-8")
