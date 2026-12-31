@@ -1,5 +1,5 @@
 {
-  "contract_version": 120,
+  "contract_version": 121,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -561,7 +561,7 @@
       "search-refresh-button",
       "↻ Refresh results",
       "[page,query,accountUser?.id,searchRefreshKey,routeRevision]",
-      "Math.floor(Date.now()/120000)",
+      "Math.floor(Date.now()/600000)",
       "syncVisibleMixWindow",
       "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
       "page!==\"moderation\"",
@@ -661,7 +661,10 @@
       "view===\"saved\"&&saved.includes(post.url)",
       "page===\"saved\"",
       "shouldMixCommunityFeed",
-      "FederatedLocalIdentityCard"
+      "FederatedLocalIdentityCard",
+      "delayMs=changed?15000:Math.min(delayMs*2,300000)",
+      "window.setTimeout(()=>void checkBloggerSync(),wait)",
+      "window.addEventListener(\"focus\",wake)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1691,6 +1694,39 @@
       ".federated-actor-profile",
       ".federation-instance-grid",
       ".federated-local-identity"
+    ],
+    "tool/test_blogger_auto_discovery.mjs": [
+      "delayMs=changed?15000:Math.min(delayMs*2,300000)",
+      "window.addEventListener(\"focus\",wake)"
+    ],
+    "tool/test-pages-experience.mjs": [
+      "window.setInterval(()=>void refreshPages(),300000)",
+      "window.setInterval(()=>void refreshPagePosts(),300000)"
+    ],
+    "worker/d1-journal.ts": [
+      "journalAccessHeaders",
+      "\"CF-Access-Client-Id\"",
+      "\"CF-Access-Client-Secret\"",
+      "\"X-Testagram-Nonce\""
+    ],
+    "worker/video-ingest-vps.ts": [
+      "verifyVpsIngestAccessToken",
+      "\"CF-Access-Client-Id\"",
+      "\"CF-Access-Client-Secret\"",
+      "\"X-Testagram-Nonce\""
+    ],
+    "tool/test_d1_like_journal.mjs": [
+      "CF-Access-Client-Id",
+      "CF-Access-Client-Secret"
+    ],
+    "tool/test_vps_video_ingestion.mjs": [
+      "verifyVpsIngestAccessToken",
+      "CF-Access-Client-Id",
+      "CF-Access-Client-Secret"
+    ],
+    "scripts/prepare_worker_secrets.mjs": [
+      "D1_JOURNAL_ACCESS_CLIENT_ID",
+      "VIDEO_INGEST_ACCESS_CLIENT_ID"
     ]
   },
   "required_scaling_files": [
@@ -2468,5 +2504,19 @@
     "all untrusted federation fetch paths preflight DNS and retain manual redirects",
     "isPublicFederationDnsAddress",
     "resolveRemoteHostPublicly"
-  ]
+  ],
+  "capacity_contract": {
+    "target_daily_active_users": 100000,
+    "dau_definition": "Distinct authenticated human accounts with at least one meaningful user-initiated action in a rolling 24-hour window; exclude bots, health checks, passive impressions, background polling and duplicate events.",
+    "worker_request_budget": "Design to stay within the current Workers Free daily request allowance by serving static assets directly, bypassing Worker invocation for eligible static/cacheable routes, and reducing background polling. Cache API hits inside a Worker still count as Worker requests.",
+    "d1_write_budget": "Keep authentication/session issuance, local logout, read-only account bootstrap and rate-limit fallback independent of D1 row writes. Queue only bounded, idempotent, explicitly approved non-security-critical operations when D1 write capacity is exhausted.",
+    "verification": "100,000 DAU is a capacity target, not a measured claim. Require realistic workload mix, peak concurrency, per-DAU request/write budgets, quota-exhaustion recovery and production telemetry before declaring capacity.",
+    "feed_mix_window_ms": 600000,
+    "blogger_revision_polling": {
+      "initial_delay_ms": 15000,
+      "max_delay_ms": 300000,
+      "focus_wakeup": true
+    },
+    "no_d1_write_dependency_for_auth": true
+  }
 }
