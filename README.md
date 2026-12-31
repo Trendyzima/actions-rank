@@ -1,6 +1,8 @@
 # Current binding media policy (v115)
 
-> Machine-readable integration contract is version 117.
+> Machine-readable integration contract is version 119.
+
+> Version 119 adds a read-only Data Centre continuity verifier. It pins the merged Data Centre conformance source and Backend journal source, checks exact Main/API event and metadata schema parity, D1 outbox retention, bounded operation-specific VPS journaling and quota failback evidence. Data Centre remains a supporting-only node, never a runtime or database authority.
 
 > Version 117 hardens untrusted federation fetches with complete A/AAAA DNS preflight, fail-closed private/reserved-address rejection and manual redirect handling. Instance discovery remains user-directed and rate-limited, with at most 15 peer suggestions per checked instance. Remote attachments stay at their origin and load only after explicit member consent; remote bytes are never imported, proxied, cached or re-hosted.
 
