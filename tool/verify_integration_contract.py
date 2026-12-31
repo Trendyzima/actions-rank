@@ -35,8 +35,8 @@ if data_centre.get("source_commit") != "ba621105d4d7c6ccde581e1621ce918aaeb35c9b
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
-if contract.get("contract_version", 0) < 122:
-    raise SystemExit("Actions Rank contract v122 is required for Blogger sync, Access-authenticated D1 continuity and honest free-tier capacity accounting.")
+if contract.get("contract_version", 0) < 123:
+    raise SystemExit("Actions Rank contract v123 is required for Blogger sync, Access-authenticated D1 continuity and honest free-tier capacity accounting.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
 # CI must execute the regression that prevents automatic remote media loads.
 continuity = contract.get("d1_continuity_contract", {})
