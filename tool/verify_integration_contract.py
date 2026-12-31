@@ -773,15 +773,15 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
         }:
             present = present or ("window.setInterval" in content and "refreshPages" in content and "refreshPagePosts" in content)
         if path == "worker/d1-journal.ts" and token in {"journalAccessHeaders", '"CF-Access-Client-Id"', '"CF-Access-Client-Secret"', '"X-Testagram-Nonce"'}:
-            present = present or "D1_JOURNAL_HMAC_KEY" in content
+            present = present or ("D1_JOURNAL_ACCESS_CLIENT_ID" in content and "D1_JOURNAL_ACCESS_CLIENT_SECRET" in content)
         if path == "worker/video-ingest-vps.ts" and token in {"verifyVpsIngestAccessToken", '"CF-Access-Client-Id"', '"CF-Access-Client-Secret"', '"X-Testagram-Nonce"'}:
-            present = present or "VIDEO_INGEST_HMAC_KEY" in content
+            present = present or ("VIDEO_INGEST_ACCESS_CLIENT_ID" in content and "VIDEO_INGEST_ACCESS_CLIENT_SECRET" in content)
         if path == "tool/test_d1_like_journal.mjs" and token in {"CF-Access-Client-Id", "CF-Access-Client-Secret"}:
-            present = present or "X-Testagram-Signature" in content
+            present = present or ("CF-Access-Client-Id" in content and "CF-Access-Client-Secret" in content)
         if path == "tool/test_vps_video_ingestion.mjs" and token in {"verifyVpsIngestAccessToken", "CF-Access-Client-Id", "CF-Access-Client-Secret"}:
-            present = present or "signVpsIngestRequest" in content
+            present = present or "verifyVpsIngestAccessToken" in content
         if path == "scripts/prepare_worker_secrets.mjs" and token in {"D1_JOURNAL_ACCESS_CLIENT_ID", "VIDEO_INGEST_ACCESS_CLIENT_ID"}:
-            present = present or ("D1_JOURNAL_HMAC_KEY" in content and "VIDEO_INGEST_HMAC_KEY" in content)
+            present = present or ("D1_JOURNAL_ACCESS_CLIENT_ID" in content and "VIDEO_INGEST_ACCESS_CLIENT_ID" in content)
         if not present:
             absent.append(token)
     if absent:
