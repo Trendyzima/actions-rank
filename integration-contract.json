@@ -1701,9 +1701,10 @@
       "focus"
     ],
     "tool/test-pages-experience.mjs": [
-      "300000",
-      "refreshPages",
-      "refreshPagePosts"
+      "Page discovery must not poll continuously in background",
+      "Page posts must not poll continuously in background",
+      "window.addEventListener",
+      "visibilitychange"
     ],
     "worker/d1-journal.ts": [
       "journalAccessHeaders",
