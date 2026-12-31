@@ -6,7 +6,7 @@
 
 ## Version 122 — D1 Blogger continuity, Access authentication and honest free-tier capacity
 
-- Pins the coordinated canonical D1 continuity contract at API revision `ef7aa1e47dee8cd433308a3759a96a7a795257aa`.
+- Pins the coordinated canonical D1 continuity contract at API revision `ef7aa1e47dee8cd433308a3759a96a7a795257aa` and the Instabox journal/video-ingest implementation at `e6a7320698258939804e231ef42ed7fab35f9cbf`.
 - The only journal operations are `reaction.set.v1`, `blogger.blogs.reconcile.v1` and `blogger.blog.sync.v1`. Blogger reconciliation carries either verified member-owned blog metadata or Main-encrypted AES-GCM refresh-token ciphertext; Blogger sync carries only actor ID, verified Google subject and numeric blog ID. Main revalidates ownership and re-fetches canonical content from the creator's own blog.
 - D1 journal and video-ingest authentication use separate Cloudflare Access service-token pairs with timestamp and one-use nonce replay protection. The retired `D1_JOURNAL_HMAC_KEY`, `VIDEO_INGEST_HMAC_KEY` and `CLOUDFLARE_TUNNEL_TOKEN` are not runtime credentials. The optional Federation relay retains a separate HMAC key and separate Access pair.
 - The bounded VPS exposes only allowlisted journal, quota-signal and public-only snapshot operations. It is not an identity, authorization, payment, Blogger-ownership or D1-write authority. Public snapshots have a five-minute maximum TTL, 32-entry cap and 256 KiB payload cap; they remain disabled until privacy, deletion and moderation invalidation are verified.
