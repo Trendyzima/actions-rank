@@ -45,15 +45,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a
+          ref: 3797d785f3c055ece53da1f80f9ecb43a10272bb
           path: api-contracts
           persist-credentials: false
-      # This source pin is the reviewed backend PR head, not a live VPS connection.
+      # This source pin is the merged Backend revision, not a live VPS connection.
       - name: Checkout bounded Instabox video worker source (read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 7a4adfced04404ecbdff502f18b222965cde36f2
+          ref: cc12b68e5b13520244459a2c395a94a24a9274e9
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -74,12 +74,13 @@ jobs:
               assert f'  {route}' in spec, f'OpenAPI route missing: {route}'
           for invariant in ('maxRequestBytes = 16 << 10', 'maxCandidates   = 20', 'maxJobTTL       = 4 * time.Hour'):
               assert invariant in worker, f'worker bound missing: {invariant}'
-          assert 'sort.Slice(stored' in worker and 'oldest := stored[0]' in worker and 'os.Remove(oldest.path)' in worker, 'temporary spool must evict oldest metadata first under pressure'
-          assert 'full but readable FIFO spool must remain dispatch-ready' in Path('cmd/video-feed-ingest/main_test.go').read_text(), 'full readable spool must not block dispatch and FIFO eviction'
+          assert 'Never evict an unexpired manifest' in worker and 'spool quota exceeded; admission paused' in worker, 'accepted unexpired metadata must be retained while new admission is paused'
+          assert 'full spool must reject new work rather than evict accepted work' in Path('cmd/video-feed-ingest/main_test.go').read_text(), 'full spool must pause admission without losing accepted work'
           assert 'Blogger remains the permanent store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
-          assert 'oldest unexpired manifest first (FIFO)' in spec, 'OpenAPI must document oldest-first eviction'
+          spec_normalized = ' '.join(spec.split())
+          assert 'Accepted unexpired manifests are never evicted to make room for' in spec_normalized, 'OpenAPI must preserve accepted manifests under pressure'
           assert 'HMAC-SHA256' in spec and 'Cloudflare Access' in spec
-          print('PASS: API routes, dual auth, worker bounds, Blogger durability and FIFO oldest-first spool eviction agree.')
+          print('PASS: API routes, dual auth, worker bounds, Blogger durability and no-loss spool backpressure agree.')
           PY
       - name: Test reusable fusion mesh node verifier and untrusted event envelopes
         run: |
@@ -107,13 +108,20 @@ jobs:
         run: python3 tests/test_webhook_publisher_contract.py
       - name: Test Actions Rank AI event and GitHub Actions policy
         run: python3 tool/test_actions_rank_orchestration.py
+      # Keep this immutable source SHA synchronized with tests/test_fusion_mesh_node.py.
       - name: Checkout supporting Data Centre source (read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: dd310a0ff778ce5453a4ad505103c351c2217cb0
+          ref: 8d1364895956fd9a369a7dca7ee6d0d607b8b93a
           path: data-centre-source
           persist-credentials: false
+      - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
+        env:
+          MAIN_SOURCE_ROOT: testagram-source
+          BACKEND_SOURCE_ROOT: vps-video-worker
+          API_CONTRACT_ROOT: api-contracts
+        run: python3 data-centre-source/scripts/validate-d1-continuity-boundary.py
       - name: Validate current Blogger and Cloudflare media boundary in Data Centre
         run: bash data-centre-source/scripts/validate-blogger-cloudflare-media-boundary.sh
       - name: Enforce Data Centre extraction boundary
@@ -138,8 +146,8 @@ jobs:
           realtime_wrangler = (root / 'realtime/wrangler.toml').read_text()
           worker_ci = (root / '.github/workflows/cloudflare-workers-ci.yml').read_text()
           retired_media_workflow = (root / '.github/workflows/media-provider-staging-acceptance.yml').read_text()
-          assert 'historical source archive' in readme
-          assert 'nine core product repositories' in readme and 'tenth supporting integration participant' in readme
+          assert 'Historical documentation' in readme and 'inert audit material' in readme
+          assert 'one of the ten integrated Blueski/Testagram organs' in readme and 'supporting conformance organ' in readme
           assert 'not deployed' in media and 'not a production delivery path' in media
           assert 'ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE' in realtime_readme
           assert 'realtime.testagram.site' not in realtime_wrangler and 'routes =' not in realtime_wrangler

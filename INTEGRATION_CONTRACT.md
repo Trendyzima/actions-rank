@@ -1,8 +1,16 @@
-> **Binding policy — contract v118:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v119:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 118**
+> **Machine-readable contract version: 119**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
+
+## Version 119 — Data Centre D1 continuity, recovery and retention conformance
+
+- Pins the merged Data Centre supporting repository at `8d1364895956fd9a369a7dca7ee6d0d607b8b93a` and the merged Backend journal source at `cc12b68e5b13520244459a2c395a94a24a9274e9`.
+- Runs Data Centre's read-only `scripts/validate-d1-continuity-boundary.py` from the ten-repository integration workflow, against authoritative Main, the pinned Backend journal and the canonical API v118 schema.
+- Requires exact parity between Main's event-type and metadata allowlists and the API schema; checks signed per-consumer delivery, digest-bound acknowledgments, lease fencing, retry/Retry-After handling, queue and acknowledgment metrics, seven-day acknowledged-event cleanup and 30-day dead-letter retention.
+- Verifies the VPS journal's two explicitly approved operations, request/state/lease/nonce/retention bounds, failback proof and no-D1/no-SQL boundary.
+- Data Centre remains a read-only conformance participant. It does not become a product runtime, independent database, identity authority, public API or durable media origin.
 
 ## Version 118 — Blogger and VPS continuity lifecycle webhook contract
 
