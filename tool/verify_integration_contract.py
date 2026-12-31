@@ -167,8 +167,8 @@ if contract["contract_version"] < 84:
 dual_video = contract.get("dual_provider_video_policy", {})
 if dual_video.get("providers") != ["blogger"]:
     raise SystemExit("New Testagram media publishing must use Blogger only.")
-if contract.get("validation_source_branch") != "main":
-    raise SystemExit("Cross-repository validation must use accepted Main mainline, not a feature branch.")
+if contract.get("validation_source_branch") != "integration/auth-blogger-d1-continuity-20261231":
+    raise SystemExit("Coordinated Fusion PR validation must use the reviewed Main integration candidate until it is merged.")
 media_boundary = contract.get("shared_media_ingestion_policy", {}).get("video_upload_boundary", "")
 if "Blogger" not in media_boundary or "read-only external metadata" not in media_boundary:
     raise SystemExit("Current video ingestion must be Blogger-only with read-only external metadata.")
