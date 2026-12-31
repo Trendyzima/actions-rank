@@ -33,12 +33,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      # Always validate the authoritative Main default branch; never pin integration to a stale feature branch.
-      - name: Checkout authoritative Testagram runtime (public read-only)
+      # Validate the coordinated Main integration candidate while PR #999 is under review; restore main after the coordinated merge.
+      - name: Checkout reviewed Main integration candidate (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: main
+          ref: integration/auth-blogger-d1-continuity-20261231
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
