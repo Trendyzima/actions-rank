@@ -1,5 +1,5 @@
 {
-  "contract_version": 121,
+  "contract_version": 122,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "b39036465a369e7024be2c7325c15b1ebaec3b0b",
+  "api_contract_revision": "ef7aa1e47dee8cd433308a3759a96a7a795257aa",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2360,7 +2360,7 @@
     "verified_contracts": [
       "canonical API event type and metadata parity",
       "D1 transactional service-event outbox and terminal retention",
-      "bounded reaction and Blogger reconciliation journal operations",
+      "bounded reaction, Blogger reconciliation and Blogger sync journal operations",
       "quota recovery and failback proof",
       "Data Centre non-runtime boundary"
     ]
@@ -2515,7 +2515,7 @@
   "capacity_contract": {
     "target_daily_active_users": 100000,
     "dau_definition": "Distinct authenticated human accounts with at least one meaningful user-initiated action in a rolling 24-hour window; exclude bots, health checks, passive impressions, background polling and duplicate events.",
-    "worker_request_budget": "Design to stay within the current Workers Free daily request allowance by serving static assets directly, bypassing Worker invocation for eligible static/cacheable routes, and reducing background polling. Cache API hits inside a Worker still count as Worker requests.",
+    "worker_request_budget": "Current api.blueski.top is a Worker custom domain: all dynamic API requests are Worker-routed, and Workers Cache hits still count toward the Free daily request ceiling. The current deployment has no verified direct non-Worker dynamic API path. At 100,000 DAU and 12 API requests per DAU, 1.2 million Worker requests/day exceed the 100,000 Free allowance. Do not claim 100K DAU Free-tier capacity without a measured, privacy-safe direct bypass or expanded runtime allowance.",
     "d1_write_budget": "Keep authentication/session issuance, local logout, read-only account bootstrap and rate-limit fallback independent of D1 row writes. Queue only bounded, idempotent, explicitly approved non-security-critical operations when D1 write capacity is exhausted.",
     "verification": "100,000 DAU is a capacity target, not a measured claim. Require realistic workload mix, peak concurrency, per-DAU request/write budgets, quota-exhaustion recovery and production telemetry before declaring capacity.",
     "feed_mix_window_ms": 600000,
@@ -2525,6 +2525,47 @@
       "focus_wakeup": true
     },
     "no_d1_write_dependency_for_auth": true,
-    "background_polling_policy": "Event-driven refresh on focus/visibility for feeds, Pages, notifications, engagement, profile and community views; only bounded pending-media, Blogger-recovery and active-message checks may poll."
+    "background_polling_policy": "Event-driven refresh on focus/visibility for feeds, Pages, notifications, engagement, profile and community views; only bounded pending-media, Blogger-recovery and active-message checks may poll.",
+    "current_api_worker_routed_fraction": 1,
+    "example_api_requests_per_dau": 12,
+    "required_non_worker_bypass_fraction": 0.9416666666666667,
+    "free_tier_capacity_certified": false
+  },
+  "d1_continuity_contract": {
+    "api_contract_revision": "ef7aa1e47dee8cd433308a3759a96a7a795257aa",
+    "journal_operations": [
+      "reaction.set.v1",
+      "blogger.blogs.reconcile.v1",
+      "blogger.blog.sync.v1"
+    ],
+    "blogger_reconcile_payloads": [
+      "verified_member_owned_blog_metadata",
+      "main_aes_gcm_encrypted_refresh_token_ciphertext"
+    ],
+    "blogger_sync_payload": "actor_id plus verified_google_sub plus numeric_blog_id_only; Main revalidates ownership and re-fetches canonical post content from that member's Blogger blog",
+    "journal_authentication": "separate Cloudflare Access service-token pair plus X-Testagram-Timestamp and one-use X-Testagram-Nonce; no D1 journal HMAC signature",
+    "video_ingest_authentication": "separate Cloudflare Access service-token pair plus timestamp and one-use nonce",
+    "optional_federation_relay_authentication": "separate HMAC-SHA256 key and separate Access service-token pair; never shared with journal or video ingestion",
+    "vps_authority": "bounded idempotent continuity buffer only; no identity, authorization, Blogger ownership, privacy, payment or D1-write authority",
+    "public_snapshot_store": {
+      "scope": "public-posts",
+      "max_entries": 32,
+      "max_payload_bytes": 262144,
+      "max_ttl_seconds": 300,
+      "private_or_personalized_content_allowed": false
+    },
+    "quota_signal_resources": [
+      "d1.rows_read",
+      "d1.rows_written"
+    ],
+    "hard_limits": {
+      "max_commands": 1000,
+      "max_state_bytes": 16777216,
+      "max_command_lifetime_seconds": 86400,
+      "lease_seconds": 120,
+      "nonce_ttl_seconds": 600,
+      "terminal_record_retention_days": 7
+    },
+    "production_enabled": false
   }
 }
