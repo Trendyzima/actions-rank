@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "b63a8f17f851291e2bcb61c4c48c91b937c1c7cd",
+  "api_contract_revision": "67638de6c6b3c2fc6b060db3a2305da2e23e4932",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "e6a7320698258939804e231ef42ed7fab35f9cbf"
+    "source_commit": "b4edf1fd5829011356187a46e41c114c838cc168"
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
@@ -2532,7 +2532,7 @@
     "free_tier_capacity_certified": false
   },
   "d1_continuity_contract": {
-    "api_contract_revision": "683c28db2713d2626061894725a57813c15f94ba",
+    "api_contract_revision": "67638de6c6b3c2fc6b060db3a2305da2e23e4932",
     "journal_operations": [
       "reaction.set.v1",
       "blogger.blogs.reconcile.v1",
