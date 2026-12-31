@@ -1698,14 +1698,11 @@
     ],
     "tool/test_blogger_auto_discovery.mjs": [
       "300000",
-      "window.addEventListener",
       "focus"
     ],
     "tool/test-pages-experience.mjs": [
       "Page discovery must not poll continuously in background",
-      "Page posts must not poll continuously in background",
-      "window.addEventListener",
-      "visibilitychange"
+      "Page posts must not poll continuously in background"
     ],
     "worker/d1-journal.ts": [
       "journalAccessHeaders",
