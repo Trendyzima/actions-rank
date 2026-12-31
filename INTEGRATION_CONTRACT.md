@@ -1,8 +1,15 @@
-> **Binding policy — contract v117:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v118:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 117**
+> **Machine-readable contract version: 118**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
+
+## Version 118 — Blogger and VPS continuity lifecycle webhook contract
+
+- Pins the merged central API lifecycle schema revision `aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a`.
+- Registers metadata-only Blogger reconciliation, D1 quota observation, VPS journal acceptance/acknowledgment/expiry, replay completion and verified failback events.
+- Keeps the VPS journal command/lease protocol separate from event notifications. D1 remains the durable product authority; the VPS remains a bounded operation-specific continuity worker, never an unrestricted database mirror.
+- Requires event identity and canonical digest stability, per-consumer acknowledgment, lease fencing, bounded retries and explicit dead-letter handling. Runtime delivery stays inactive until its consumer credentials and endpoints are separately approved.
 
 ## Version 117 — DNS-hardened, consent-gated Fediverse integration
 
