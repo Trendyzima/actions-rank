@@ -1,5 +1,5 @@
 {
-  "contract_version": 122,
+  "contract_version": 123,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "ef7aa1e47dee8cd433308a3759a96a7a795257aa",
+  "api_contract_revision": "80051d2a9d4de91831b8832c52b377590a238bd6",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2567,5 +2567,19 @@
       "terminal_record_retention_days": 7
     },
     "production_enabled": false
+  },
+  "shared_cache_contract": {
+    "contract_version": 1,
+    "eligible_public_read_policy_coverage": 1,
+    "initial_measured_shared_edge_hit_target": 0.95,
+    "long_term_shared_edge_hit_target": 0.99,
+    "generation_table": "blogger_public_feed_revision",
+    "generation_advancement": "transactional D1 triggers for privacy, ownership and profile visibility changes; bounded-batch updates for content ingestion",
+    "unified_public_posts_shared_cache_enabled": false,
+    "worker_cache_api_hit_counts_as_edge_hit": false,
+    "edge_hit_must_bypass_worker_invocation": true,
+    "static_cache_credentials_allowed": false,
+    "global_invalidation_requires": "proven revocation-safe cross-POP invalidation or an equivalent safe generation-aware design",
+    "vps_general_purpose_cache": false
   }
 }
