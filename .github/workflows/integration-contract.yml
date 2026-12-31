@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a
+          ref: 3797d785f3c055ece53da1f80f9ecb43a10272bb
           path: api-contracts
           persist-credentials: false
       # This source pin is the merged Backend revision, not a live VPS connection.
@@ -77,7 +77,8 @@ jobs:
           assert 'Never evict an unexpired manifest' in worker and 'spool quota exceeded; admission paused' in worker, 'accepted unexpired metadata must be retained while new admission is paused'
           assert 'full spool must reject new work rather than evict accepted work' in Path('cmd/video-feed-ingest/main_test.go').read_text(), 'full spool must pause admission without losing accepted work'
           assert 'Blogger remains the permanent store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
-          assert 'Accepted unexpired manifests are never evicted to make room for' in spec, 'OpenAPI must preserve accepted manifests under pressure'
+          spec_normalized = ' '.join(spec.split())
+          assert 'Accepted unexpired manifests are never evicted to make room for' in spec_normalized, 'OpenAPI must preserve accepted manifests under pressure'
           assert 'HMAC-SHA256' in spec and 'Cloudflare Access' in spec
           print('PASS: API routes, dual auth, worker bounds, Blogger durability and no-loss spool backpressure agree.')
           PY
