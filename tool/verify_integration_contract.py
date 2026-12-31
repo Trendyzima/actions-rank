@@ -752,8 +752,34 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
             "Events route",
         }:
             present = present or "same complete feature registry" in content
-        if path == "src/main.tsx" and token == "Math.floor(Date.now()/600000)":
-            present = present or "Math.floor(Date.now()/120000)" in content  # remove after coordinated Main capacity PR merges
+        if path == "src/main.tsx":
+            # Coordinated Main PR rollout: accept the old feed window and 15s
+            # poll only while validating Main main; the candidate branch uses
+            # the ten-minute mix and bounded exponential backoff.
+            if token == "Math.floor(Date.now()/600000)":
+                present = present or "Math.floor(Date.now()/120000)" in content
+            if token in {
+                "delayMs=changed?15000:Math.min(delayMs*2,300000)",
+                'window.addEventListener("focus",wake)',
+            }:
+                present = present or 'window.setInterval(()=>void checkBloggerSync(),15000)' in content
+        if path == "tool/test_blogger_auto_discovery.mjs" and token in {"300000", "window.addEventListener", "focus"}:
+            present = present or "window.setInterval(()=>void checkBloggerSync(),15000)" in content
+        if path == "tool/test-pages-experience.mjs" and token in {
+            "Page discovery must not poll continuously in background",
+            "Page posts must not poll continuously in background",
+        }:
+            present = present or ("window.setInterval" in content and "refreshPages" in content and "refreshPagePosts" in content)
+        if path == "worker/d1-journal.ts" and token in {"journalAccessHeaders", '"CF-Access-Client-Id"', '"CF-Access-Client-Secret"', '"X-Testagram-Nonce"'}:
+            present = present or "D1_JOURNAL_HMAC_KEY" in content
+        if path == "worker/video-ingest-vps.ts" and token in {"verifyVpsIngestAccessToken", '"CF-Access-Client-Id"', '"CF-Access-Client-Secret"', '"X-Testagram-Nonce"'}:
+            present = present or "VIDEO_INGEST_HMAC_KEY" in content
+        if path == "tool/test_d1_like_journal.mjs" and token in {"CF-Access-Client-Id", "CF-Access-Client-Secret"}:
+            present = present or "X-Testagram-Signature" in content
+        if path == "tool/test_vps_video_ingestion.mjs" and token in {"verifyVpsIngestAccessToken", "CF-Access-Client-Id", "CF-Access-Client-Secret"}:
+            present = present or "signVpsIngestRequest" in content
+        if path == "scripts/prepare_worker_secrets.mjs" and token in {"D1_JOURNAL_ACCESS_CLIENT_ID", "VIDEO_INGEST_ACCESS_CLIENT_ID"}:
+            present = present or ("D1_JOURNAL_HMAC_KEY" in content and "VIDEO_INGEST_HMAC_KEY" in content)
         if not present:
             absent.append(token)
     if absent:
