@@ -158,13 +158,13 @@ class MeshLedgerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/integration-contract.yml").read_text()
         contract = json.loads((root / "integration-contract.json").read_text())
-        self.assertIn("ref: ba621105d4d7c6ccde581e1621ce918aaeb35c9b", workflow)
+        self.assertIn("ref: 7e47161305804d991eb577ffbd3f6779a01c6a28", workflow)
         self.assertIn("ref: e6a7320698258939804e231ef42ed7fab35f9cbf", workflow)
-        self.assertIn("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b", workflow)
+        self.assertIn("ref: 6104fba093cc8f11029bd9dadfeacb1267e375d4", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
         self.assertEqual(contract["contract_version"], 123)
-        self.assertEqual(contract["data_centre_integration"]["source_commit"], "ba621105d4d7c6ccde581e1621ce918aaeb35c9b")
+        self.assertEqual(contract["data_centre_integration"]["source_commit"], "7e47161305804d991eb577ffbd3f6779a01c6a28")
         self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "e6a7320698258939804e231ef42ed7fab35f9cbf")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
@@ -318,7 +318,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/publish-blueski-webhook.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            expected_api_ref = "ref: b39036465a369e7024be2c7325c15b1ebaec3b0b" if path == ".github/workflows/integration-contract.yml" else "ref: b39036465a369e7024be2c7325c15b1ebaec3b0b"
+            expected_api_ref = "ref: 6104fba093cc8f11029bd9dadfeacb1267e375d4" if path == ".github/workflows/integration-contract.yml" else "ref: 6104fba093cc8f11029bd9dadfeacb1267e375d4"
             self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
         self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", reusable)
