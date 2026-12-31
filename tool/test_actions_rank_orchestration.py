@@ -63,7 +63,7 @@ assert contract_data["contract_version"] == 123
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "ef7aa1e47dee8cd433308a3759a96a7a795257aa"
+assert contract_data["api_contract_revision"] == "80051d2a9d4de91831b8832c52b377590a238bd6"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
@@ -77,7 +77,7 @@ mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
 assert "exactly ten" in mesh_transport and "data-centre" in mesh_transport
 assert "5e4670a3-09e3-4425-af24-438b44161a51" in mesh_transport
 assert contract_data["federation_commit"] == "2029e9f90b5f6f3f39cececf1650f2f8622a1786"
-assert contract_data["validation_source_branch"] == "main"
+assert contract_data["validation_source_branch"] == "integration/auth-blogger-d1-continuity-20261231"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
 assert "Blogger" in media_boundary and "read-only external metadata" in media_boundary
