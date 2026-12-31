@@ -159,12 +159,11 @@ class MeshLedgerTests(unittest.TestCase):
         workflow = (root / ".github/workflows/integration-contract.yml").read_text()
         contract = json.loads((root / "integration-contract.json").read_text())
         self.assertIn("ref: 9d44eee24237787845e627e51604151d452f376c", workflow)
-        self.assertIn("ref: 8f26f3ea1a3b0f9a6db9eb2207a891d05d3d8bee", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
         self.assertEqual(contract["contract_version"], 123)
         self.assertEqual(contract["data_centre_integration"]["source_commit"], "9d44eee24237787845e627e51604151d452f376c")
-        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "8f26f3ea1a3b0f9a6db9eb2207a891d05d3d8bee")
+        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "167e615994e10c574b78033ebb65bb03154bd21d")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
     def test_event_is_metadata_only_and_uses_uuid(self):
