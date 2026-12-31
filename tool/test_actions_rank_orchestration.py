@@ -19,7 +19,7 @@ assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
-assert "Machine-readable integration contract is version 120" in readme, "README must describe the current v119 integration contract"
+assert "Machine-readable integration contract is version 122" in readme, "README must describe the current v119 integration contract"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
 assert "ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
@@ -36,9 +36,12 @@ worker = (main / "worker/index.ts").read_text()
 assert not (main / "worker/actions-rank.ts").exists(), "the optional Main-to-Actions-Rank PAT bridge must remain retired"
 for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic_batch"):
     assert token not in worker, "obsolete optional Gemini-to-Actions-Rank dispatch remains in Main: " + token
-assert "VIDEO_INGEST_HMAC_KEY" in worker, "the independent optional Instabox wake acknowledgment must retain its service-scoped HMAC authentication"
-assert '"/api/internal/instabox/wake/pending"' in worker and '"/api/internal/instabox/wake/ack"' in worker, "the bounded D1 wake queue must remain available without cross-repository dispatch credentials"
-print("Cross-repository PAT dispatch is retired; the independent bounded VPS wake path uses only its existing service-scoped HMAC.")
+d1_journal = (main / "worker/d1-journal.ts").read_text()
+assert "BLUESKI_ACTIONS_WEBHOOK_TOKEN" in d1_journal and "dispatchVpsWakeSignal" in d1_journal, "bounded VPS wake dispatch must use the approved BLUESKI_ACTIONS_WEBHOOK_TOKEN repository-dispatch credential"
+assert "CF-Access-Client-Id" in d1_journal and "CF-Access-Client-Secret" in d1_journal and "X-Testagram-Nonce" in d1_journal, "D1 journal requests must use scoped Access credentials and one-use nonce validation"
+assert "VIDEO_INGEST_HMAC_KEY" not in worker and "D1_JOURNAL_HMAC_KEY" not in d1_journal, "retired video and journal HMAC credentials must not remain in Main runtime"
+assert "https://api.github.com/repos/" in d1_journal and "/dispatches" in d1_journal, "the bounded VPS wake path must dispatch only through the approved repository-scoped GitHub event"
+print("VPS wake dispatch uses BLUESKI_ACTIONS_WEBHOOK_TOKEN; D1 journal and video-ingest use separate scoped Access credentials.")
 
 video_ranker = (main / "src/video-feed-ranking.ts").read_text()
 video_test = (main / "tool/test_video_feed_ranking.mjs").read_text()
@@ -56,11 +59,11 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 121
+assert contract_data["contract_version"] == 122
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "b39036465a369e7024be2c7325c15b1ebaec3b0b"
+assert contract_data["api_contract_revision"] == "ef7aa1e47dee8cd433308a3759a96a7a795257aa"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
