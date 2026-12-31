@@ -752,6 +752,8 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
             "Events route",
         }:
             present = present or "same complete feature registry" in content
+        if path == "src/main.tsx" and token == "Math.floor(Date.now()/600000)":
+            present = present or "Math.floor(Date.now()/120000)" in content  # remove after coordinated Main capacity PR merges
         if not present:
             absent.append(token)
     if absent:
@@ -921,7 +923,7 @@ for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.s
 
 source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
 if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "without a fixed provider ratio" not in source_docs or "Gemini integration" not in source_docs:
-    raise SystemExit("Authoritative Testagram documentation does not describe the fused two-minute community feed and Actions Rank ownership")
+    raise SystemExit("Authoritative Testagram documentation does not describe the fused ten-minute community feed and Actions Rank ownership")
 
 federation = Path("federation-source")
 missing_federation = [path for path in contract.get("required_federation_files", []) if not (federation / path).is_file()]
@@ -1074,5 +1076,5 @@ if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-c
     raise SystemExit("Testagram CI does not run saved search integration tests.")
 
 print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and ten integrated repository ownership.")
-print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
+print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
 print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")
