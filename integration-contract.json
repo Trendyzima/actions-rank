@@ -2524,6 +2524,7 @@
       "max_delay_ms": 300000,
       "focus_wakeup": true
     },
-    "no_d1_write_dependency_for_auth": true
+    "no_d1_write_dependency_for_auth": true,
+    "background_polling_policy": "Event-driven refresh on focus/visibility for feeds, Pages, notifications, engagement, profile and community views; only bounded pending-media, Blogger-recovery and active-message checks may poll."
   }
 }
