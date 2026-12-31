@@ -56,11 +56,11 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 117
+assert contract_data["contract_version"] == 118
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "6a7c8624e4c7f7da3f24b29dfb2c915ab4fa7ddc"
+assert contract_data["api_contract_revision"] == "aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10

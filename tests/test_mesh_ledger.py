@@ -304,7 +304,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/publish-blueski-webhook.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            self.assertIn("ref: 3a55797d883bb1b0046f4735fc80173834e00058", workflow, path)
+            self.assertIn("ref: aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a", workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
         self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", reusable)
 
