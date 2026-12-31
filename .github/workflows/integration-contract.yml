@@ -53,7 +53,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: cc12b68e5b13520244459a2c395a94a24a9274e9
+          ref: e6a7320698258939804e231ef42ed7fab35f9cbf
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
