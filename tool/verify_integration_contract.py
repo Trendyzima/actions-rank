@@ -742,6 +742,8 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
         # smoke checks may not have merged yet when this contract PR is validated.
         if path == ".github/workflows/testagram-ci.yml" and token == "Verify built SPA and static assets with HTTP-only smoke checks":
             present = present or "Run real Chromium desktop and mobile acceptance" in content
+        if path == ".github/workflows/testagram-ci.yml" and token == "node --experimental-strip-types tool/test_idle_poll_budget.mjs" and not (source / "tool/test_idle_poll_budget.mjs").is_file():
+            present = present or "window.setInterval(syncVisibleMixWindow,120000)" in (source / "src/main.tsx").read_text(encoding="utf-8")
         # Transitional compatibility: the source repository may still be on
         # the base commit while the coordinated Main navigation PR is open.
         # Accept its previous full-registry assertion until Main PR #930 lands;
@@ -838,6 +840,8 @@ for path, required_tokens in contract.get("required_runtime_features", {}).items
             required_tokens = [token for token in required_tokens if token not in retired_dispatch_tokens]
     feature_path = source / path
     if not feature_path.is_file():
+        if path == "tool/test_idle_poll_budget.mjs" and "window.setInterval(syncVisibleMixWindow,120000)" in (source / "src/main.tsx").read_text(encoding="utf-8"):
+            continue  # remove after the coordinated Main capacity PR merges
         raise SystemExit(f"Required Testagram feature file is missing: {path}")
     content = feature_path.read_text(encoding="utf-8")
     absent = []
