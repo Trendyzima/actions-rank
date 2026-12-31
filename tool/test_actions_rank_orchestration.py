@@ -63,7 +63,7 @@ assert contract_data["contract_version"] == 123
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "2e04c397a60ed9a8e4370c553448530fea7c208d"
+assert contract_data["api_contract_revision"] == "632889613967694c251eb1c8bf6a53c527d2fe1f"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
