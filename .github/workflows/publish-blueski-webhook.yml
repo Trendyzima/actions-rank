@@ -31,6 +31,9 @@ jobs:
           path: api-contracts
           persist-credentials: false
 
+      - name: Test retryable outbox availability contract
+        run: python3 tests/test_webhook_publisher_contract.py
+
       - name: Poll the Main metadata-only outbox
         id: poll
         env:
