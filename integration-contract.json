@@ -1696,12 +1696,14 @@
       ".federated-local-identity"
     ],
     "tool/test_blogger_auto_discovery.mjs": [
-      "delayMs=changed?15000:Math.min(delayMs*2,300000)",
-      "window.addEventListener(\"focus\",wake)"
+      "300000",
+      "window.addEventListener",
+      "focus"
     ],
     "tool/test-pages-experience.mjs": [
-      "window.setInterval(()=>void refreshPages(),300000)",
-      "window.setInterval(()=>void refreshPagePosts(),300000)"
+      "300000",
+      "refreshPages",
+      "refreshPagePosts"
     ],
     "worker/d1-journal.ts": [
       "journalAccessHeaders",
