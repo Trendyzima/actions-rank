@@ -107,6 +107,7 @@ jobs:
         run: python3 tests/test_webhook_publisher_contract.py
       - name: Test Actions Rank AI event and GitHub Actions policy
         run: python3 tool/test_actions_rank_orchestration.py
+      # Keep this immutable source SHA synchronized with tests/test_fusion_mesh_node.py.
       - name: Checkout supporting Data Centre source (read-only)
         uses: actions/checkout@v4
         with:
