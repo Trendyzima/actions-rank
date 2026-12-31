@@ -100,7 +100,7 @@ The runtime is not duplicated here. Pull-request, push, scheduled and manually d
 - No synthetic likes, views, comments, follows, reposts, or member impersonation.
 - Scheduled publication remains disabled until a human verifies the Testagram Editorial Blogger identity and explicitly enables both repository Actions variables.
 
-Machine-readable integration contract is version 117, matching `integration-contract.json`. The bounded VPS worker is owned by repository nine and performs only Blogger video-feed metadata ingestion; it stores no video binaries, runs no ranking jobs and hosts no federation. Main/Cloudflare remains authoritative, and Actions Rank remains GitHub-Actions-only.
+Machine-readable integration contract is version 121, matching `integration-contract.json`. The bounded VPS worker is owned by repository nine and performs only Blogger video-feed metadata ingestion; it stores no video binaries, runs no ranking jobs and hosts no federation. Main/Cloudflare remains authoritative, and Actions Rank remains GitHub-Actions-only.
 
 ## Machine-readable contract and guardrails
 
