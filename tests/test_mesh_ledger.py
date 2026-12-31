@@ -310,10 +310,10 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
-            ".github/workflows/fusion-mesh.yml": ("ref: 31be07aa3ca8d545c5315f6384f79dab63a8186a",),
+            ".github/workflows/fusion-mesh.yml": ("ref: b63a8f17f851291e2bcb61c4c48c91b937c1c7cd",),
             ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
             ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
-            ".github/workflows/integration-contract.yml": ("ref: 31be07aa3ca8d545c5315f6384f79dab63a8186a",),
+            ".github/workflows/integration-contract.yml": ("ref: b63a8f17f851291e2bcb61c4c48c91b937c1c7cd",),
             ".github/workflows/publish-blueski-webhook.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
         }
         for path, refs in expected_api_refs.items():
