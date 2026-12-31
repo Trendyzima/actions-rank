@@ -53,7 +53,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 7a4adfced04404ecbdff502f18b222965cde36f2
+          ref: cc12b68e5b13520244459a2c395a94a24a9274e9
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -111,9 +111,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: dd310a0ff778ce5453a4ad505103c351c2217cb0
+          ref: 8d1364895956fd9a369a7dca7ee6d0d607b8b93a
           path: data-centre-source
           persist-credentials: false
+      - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
+        env:
+          MAIN_SOURCE_ROOT: testagram-source
+          BACKEND_SOURCE_ROOT: vps-video-worker
+          API_CONTRACT_ROOT: api-contracts
+        run: python3 data-centre-source/scripts/validate-d1-continuity-boundary.py
       - name: Validate current Blogger and Cloudflare media boundary in Data Centre
         run: bash data-centre-source/scripts/validate-blogger-cloudflare-media-boundary.sh
       - name: Enforce Data Centre extraction boundary
