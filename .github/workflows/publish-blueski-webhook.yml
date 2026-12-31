@@ -39,10 +39,14 @@ jobs:
         run: |
           set -euo pipefail
           status="$(curl --silent --show-error --output outbox.json --write-out '%{http_code}' --max-time 15 --header 'Accept: application/json' --header 'Cache-Control: no-cache' "$OUTBOX_URL")"
-          if [[ "$status" == "404" || "$status" == "503" ]]; then
-            echo "Main outbox endpoint is not deployed or not enabled yet (HTTP $status); no event was published."
+          if [[ "$status" == "404" ]]; then
+            echo "Main outbox endpoint is not deployed (HTTP 404); no event was published."
             echo "published=0" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          if [[ "$status" == "503" ]]; then
+            echo "::error::Main outbox is temporarily unavailable (HTTP 503); preserve pending work and retry on the next scheduled run."
+            exit 1
           fi
           [[ "$status" == "200" ]] || { echo "::error::Main outbox poll returned HTTP $status."; cat outbox.json; exit 1; }
           jq -e '.ok == true and (.events | type == "array") and (.events | length <= 25)' outbox.json >/dev/null
