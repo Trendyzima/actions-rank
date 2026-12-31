@@ -51,6 +51,21 @@ if capacity.get("current_api_worker_routed_fraction") != 1.0 or capacity.get("fr
     raise SystemExit("Do not certify 100K DAU on the current fully Worker-routed Free deployment.")
 if capacity.get("required_non_worker_bypass_fraction", 0) <= 0.94:
     raise SystemExit("The 100K/12-request workload must explicitly account for the required non-Worker bypass fraction.")
+shared_cache = contract.get("shared_cache_contract", {})
+if shared_cache.get("contract_version") != 1:
+    raise SystemExit("Fusion shared-edge cache contract v1 is required.")
+if shared_cache.get("eligible_public_read_policy_coverage") != 1.0:
+    raise SystemExit("All eligible public reads must have an explicit cache policy.")
+if shared_cache.get("initial_measured_shared_edge_hit_target") != 0.95 or shared_cache.get("long_term_shared_edge_hit_target") != 0.99:
+    raise SystemExit("Shared-edge hit targets must remain 95% initially and progress toward 99%.")
+if shared_cache.get("generation_table") != "blogger_public_feed_revision":
+    raise SystemExit("Main's durable public-feed generation table must be the shared contract authority.")
+if shared_cache.get("unified_public_posts_shared_cache_enabled") is not False:
+    raise SystemExit("Mutable unified posts must remain no-store until global revocation safety is proven.")
+if shared_cache.get("worker_cache_api_hit_counts_as_edge_hit") is not False or shared_cache.get("edge_hit_must_bypass_worker_invocation") is not True:
+    raise SystemExit("Worker Cache API hits must not be counted as CDN hits or Worker invocation bypasses.")
+if shared_cache.get("static_cache_credentials_allowed") is not False or shared_cache.get("vps_general_purpose_cache") is not False:
+    raise SystemExit("Fusion cache invalidation must avoid permanent cache secrets and VPS general-purpose caching.")
 if contract["contract_version"] < 60:
     raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
 if contract["contract_version"] < 61:
