@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "b4edf1fd5829011356187a46e41c114c838cc168"
+    "source_commit": "167e615994e10c574b78033ebb65bb03154bd21d"
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
