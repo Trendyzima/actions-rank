@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "80051d2a9d4de91831b8832c52b377590a238bd6",
+  "api_contract_revision": "bc7bcd34f93398a986f0b4bf4b2a31eb53f4d445",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
