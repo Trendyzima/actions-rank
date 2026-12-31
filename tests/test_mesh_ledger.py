@@ -160,7 +160,7 @@ class MeshLedgerTests(unittest.TestCase):
         contract = json.loads((root / "integration-contract.json").read_text())
         self.assertIn("ref: 9d44eee24237787845e627e51604151d452f376c", workflow)
         self.assertIn("ref: 8f26f3ea1a3b0f9a6db9eb2207a891d05d3d8bee", workflow)
-        self.assertIn("ref: e9a7aaccb9f8010c161a53a3ad98df7ae0c89fb0", workflow)
+        self.assertIn("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
         self.assertEqual(contract["contract_version"], 123)
@@ -318,7 +318,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/publish-blueski-webhook.yml",
         ):
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            expected_api_ref = "ref: e9a7aaccb9f8010c161a53a3ad98df7ae0c89fb0" if path == ".github/workflows/integration-contract.yml" else "ref: e9a7aaccb9f8010c161a53a3ad98df7ae0c89fb0"
+            expected_api_ref = "ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2" if path == ".github/workflows/integration-contract.yml" else "ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2"
             self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
         self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", reusable)
