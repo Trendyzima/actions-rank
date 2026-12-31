@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e9a7aaccb9f8010c161a53a3ad98df7ae0c89fb0
+          ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2
           path: api-contracts
           persist-credentials: false
       # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
