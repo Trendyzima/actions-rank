@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",
+  "api_contract_revision": "f3bd8179d02dc90392605839ed86737f2c553aa7",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2580,6 +2580,29 @@
     "edge_hit_must_bypass_worker_invocation": true,
     "static_cache_credentials_allowed": false,
     "global_invalidation_requires": "proven revocation-safe cross-POP invalidation or an equivalent safe generation-aware design",
-    "vps_general_purpose_cache": false
+    "vps_general_purpose_cache": false,
+    "unified_public_posts_worker_cache_enabled": true,
+    "generation_read_before_worker_cache_lookup": true,
+    "generation_cache_ttl_seconds": 60,
+    "d1_generation_rows_read_per_cached_feed_request": 1,
+    "external_unified_feed_cache_control": "no-store",
+    "stale_vps_snapshot_allowed_when_generation_unavailable": false,
+    "generation_key_forbidden_inputs": [
+      "cookie",
+      "authorization",
+      "bearer token",
+      "session token",
+      "account ID",
+      "viewer ID",
+      "owner ID",
+      "OAuth credential",
+      "private content"
+    ],
+    "generation_key_dimensions": [
+      "generation",
+      "maxResults",
+      "startIndex",
+      "youtubePublicFeedEnabled"
+    ]
   }
 }
