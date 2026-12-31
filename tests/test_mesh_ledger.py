@@ -163,7 +163,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
-        self.assertEqual(contract["contract_version"], 121)
+        self.assertEqual(contract["contract_version"], 122)
         self.assertEqual(contract["data_centre_integration"]["source_commit"], "ba621105d4d7c6ccde581e1621ce918aaeb35c9b")
         self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "cc12b68e5b13520244459a2c395a94a24a9274e9")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
