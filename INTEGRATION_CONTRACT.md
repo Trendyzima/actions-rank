@@ -1,8 +1,18 @@
-> **Binding policy — contract v120:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v121:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 120**
+> **Machine-readable contract version: 121**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
+
+## Version 121 — 100,000 genuine DAU free-tier capacity contract
+
+- The capacity target is **at least 100,000 genuine daily active human users**, measured as distinct authenticated accounts with one meaningful user-initiated action in a rolling 24-hour window. Bots, health checks, passive impressions, background polling and duplicate events are excluded.
+- This is a target, not a claim of measured capacity. Release acceptance must include realistic traffic mix, peak concurrency, per-DAU Worker invocation and D1 write budgets, quota-exhaustion recovery, and observed production telemetry.
+- The organic feed mix window is ten minutes. The Home feed's Blogger revision refresh uses bounded exponential backoff from 15 seconds to five minutes and wakes on focus; Pages and Page-post discovery refresh at five-minute intervals. Idle polling must not scale linearly with open tabs.
+- Authentication and local logout are not allowed to depend on D1 writes. Read-only account bootstrap, session issuance and rate-limit fallback must continue when D1's daily row-write allowance is exhausted. Security-critical mutations must not be acknowledged without durable commit.
+- The VPS remains a bounded continuity journal/video staging layer, not an authentication authority or unrestricted database mirror. Only explicitly approved, owner-scoped, idempotent operations may be journaled.
+- Static assets must use the direct static/CDN path where eligible. A Cache API hit inside a Worker still invokes and bills a Worker request; it is not a Worker-request bypass.
+- Journal and video-ingest service authentication uses separately scoped Cloudflare Access service tokens with timestamp/nonce validation. The named tunnel connector uses tunnel-scoped credentials JSON rather than a broad tunnel-token environment variable.
 
 ## Version 120 — API v119 D1 journal and no-loss VPS spool contract
 
