@@ -48,7 +48,7 @@ jobs:
           ref: aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a
           path: api-contracts
           persist-credentials: false
-      # This source pin is the reviewed backend PR head, not a live VPS connection.
+      # This source pin is the merged Backend revision, not a live VPS connection.
       - name: Checkout bounded Instabox video worker source (read-only)
         uses: actions/checkout@v4
         with:
