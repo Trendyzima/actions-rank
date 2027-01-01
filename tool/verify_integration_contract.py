@@ -31,14 +31,55 @@ if data_centre.get("node_id") != "data-centre" or data_centre.get("production_ru
     raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
 if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
     raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
-if data_centre.get("source_commit") != "ba621105d4d7c6ccde581e1621ce918aaeb35c9b":
+if data_centre.get("source_commit") != "72105443493097a9ce8d41ef1909f7ad428f0a68":
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
-if contract.get("contract_version", 0) < 120:
-    raise SystemExit("Actions Rank contract v119 is required for D1 continuity and Data Centre retention conformance.")
+if contract.get("contract_version", 0) < 123:
+    raise SystemExit("Actions Rank contract v123 is required for Blogger sync, Access-authenticated D1 continuity and honest free-tier capacity accounting.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
 # CI must execute the regression that prevents automatic remote media loads.
+continuity = contract.get("d1_continuity_contract", {})
+if continuity.get("journal_operations") != ["reaction.set.v1", "blogger.blogs.reconcile.v1", "blogger.blog.sync.v1"]:
+    raise SystemExit("D1 continuity must allow only the three reviewed idempotent operations.")
+if continuity.get("production_enabled") is not False:
+    raise SystemExit("VPS continuity must remain disabled until private ingress and replay verification pass.")
+if continuity.get("public_snapshot_store", {}).get("max_ttl_seconds") != 300 or continuity.get("public_snapshot_store", {}).get("max_entries") != 32:
+    raise SystemExit("Public snapshot cache must retain its five-minute TTL and 32-entry cap.")
+capacity = contract.get("capacity_contract", {})
+if capacity.get("current_api_worker_routed_fraction") != 1.0 or capacity.get("free_tier_capacity_certified") is not False:
+    raise SystemExit("Do not certify 100K DAU on the current fully Worker-routed Free deployment.")
+if capacity.get("required_non_worker_bypass_fraction", 0) <= 0.94:
+    raise SystemExit("The 100K/12-request workload must explicitly account for the required non-Worker bypass fraction.")
+shared_cache = contract.get("shared_cache_contract", {})
+if shared_cache.get("contract_version") != 1:
+    raise SystemExit("Fusion shared-edge cache contract v1 is required.")
+if shared_cache.get("eligible_public_read_policy_coverage") != 1.0:
+    raise SystemExit("All eligible public reads must have an explicit cache policy.")
+if shared_cache.get("initial_measured_shared_edge_hit_target") != 0.95 or shared_cache.get("long_term_shared_edge_hit_target") != 0.99:
+    raise SystemExit("Shared-edge hit targets must remain 95% initially and progress toward 99%.")
+if shared_cache.get("generation_table") != "blogger_public_feed_revision":
+    raise SystemExit("Main's durable public-feed generation table must be the shared contract authority.")
+if shared_cache.get("unified_public_posts_shared_cache_enabled") is not False:
+    raise SystemExit("Mutable unified posts must remain no-store until global revocation safety is proven.")
+if shared_cache.get("worker_cache_api_hit_counts_as_edge_hit") is not False or shared_cache.get("edge_hit_must_bypass_worker_invocation") is not True:
+    raise SystemExit("Worker Cache API hits must not be counted as CDN hits or Worker invocation bypasses.")
+if shared_cache.get("static_cache_credentials_allowed") is not False or shared_cache.get("vps_general_purpose_cache") is not False:
+    raise SystemExit("Fusion cache invalidation must avoid permanent cache secrets and VPS general-purpose caching.")
+if shared_cache.get("unified_public_posts_worker_cache_enabled") is not True:
+    raise SystemExit("Main must reuse bounded public unified-feed pages through the generation-keyed Worker cache.")
+if shared_cache.get("generation_read_before_worker_cache_lookup") is not True:
+    raise SystemExit("Every shared feed cache hit must first validate the current durable D1 generation.")
+if shared_cache.get("generation_cache_ttl_seconds") != 60 or shared_cache.get("d1_generation_rows_read_per_cached_feed_request") != 1:
+    raise SystemExit("Generation cache must retain its bounded 60-second TTL and one-row generation check.")
+if shared_cache.get("external_unified_feed_cache_control") != "no-store":
+    raise SystemExit("Mutable unified-feed bodies must remain no-store outside the Worker.")
+if shared_cache.get("stale_vps_snapshot_allowed_when_generation_unavailable") is not False:
+    raise SystemExit("Never serve an unvalidated VPS snapshot when the durable generation cannot be read.")
+if set(shared_cache.get("generation_key_forbidden_inputs", [])) != {"cookie", "authorization", "bearer token", "session token", "account ID", "viewer ID", "owner ID", "OAuth credential", "private content"}:
+    raise SystemExit("Generation cache keys must exclude identity, session, credential and private-content material.")
+if shared_cache.get("generation_key_dimensions") != ["generation", "maxResults", "startIndex", "youtubePublicFeedEnabled"]:
+    raise SystemExit("Generation cache key dimensions must match the canonical API contract.")
 if contract["contract_version"] < 60:
     raise SystemExit("Actions Rank contract v60 is required for federated media privacy.")
 if contract["contract_version"] < 61:
@@ -116,7 +157,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "cc12b68e5b13520244459a2c395a94a24a9274e9":
+if vps_ingestion.get("source_commit") != "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
@@ -133,15 +174,15 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "b39036465a369e7024be2c7325c15b1ebaec3b0b":
+if contract.get("api_contract_revision") != "13a91efcb7241aab58325a17c4d3d397e2d4587f":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
 dual_video = contract.get("dual_provider_video_policy", {})
 if dual_video.get("providers") != ["blogger"]:
     raise SystemExit("New Testagram media publishing must use Blogger only.")
-if contract.get("validation_source_branch") != "main":
-    raise SystemExit("Cross-repository validation must use accepted Main mainline, not a feature branch.")
+if contract.get("validation_source_branch") != "integration/auth-blogger-d1-continuity-20261231":
+    raise SystemExit("Coordinated Fusion PR validation must use the reviewed Main integration candidate until it is merged.")
 media_boundary = contract.get("shared_media_ingestion_policy", {}).get("video_upload_boundary", "")
 if "Blogger" not in media_boundary or "read-only external metadata" not in media_boundary:
     raise SystemExit("Current video ingestion must be Blogger-only with read-only external metadata.")
@@ -365,7 +406,7 @@ lively_features = {
     "src/trending-discovery.tsx": ["Trends for you. What’s moving right now?", "mediaPreviews", "trending-topic-media", "Catching up with the community"],
     "src/hashtag-discovery.tsx": ["Find your next rabbit hole.", "hashtag-topic-signal", "hashtag-remote-post", 'mediaType.startsWith("image/")', "previous: number"],
     "src/unified-discovery-mosaic.css": [".trending-live-dot", ".hashtag-live-dot", ".trending-topic-media", ".hashtag-topic-signal", ".hashtag-remote-post", "@keyframes discovery-pulse"],
-    "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the visible two-minute refresh clock"],
+    "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the event-driven ten-minute refresh window"],
     ".github/workflows/testagram-ci.yml": ["Verify built SPA and static assets with HTTP-only smoke checks"],
 }
 for path, tokens in lively_features.items():
@@ -682,6 +723,17 @@ for token in ("Blogger is the only canonical binary host", "Cloudflare D1 stores
     if token not in cdn_doc:
         raise SystemExit("CDN compatibility boundary is incomplete: " + token)
 api_contracts = Path("api-contracts-source")
+journal_contract = (api_contracts / "contracts/internal/openapi/d1-journal-v1.yaml").read_text(encoding="utf-8")
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "/v1/continuity/public-snapshots/put", "/v1/continuity/public-snapshots/get", "/v1/continuity/quota-signal"):
+    if token not in journal_contract:
+        raise SystemExit("Canonical D1 continuity OpenAPI contract is missing: " + token)
+if "X-Testagram-Signature" in journal_contract or "TestagramHmacSignature" in journal_contract:
+    raise SystemExit("D1 journal must not retain the retired HMAC request-signature protocol.")
+main_journal = Path("testagram-source/worker/d1-journal.ts").read_text(encoding="utf-8")
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "BLUESKI_ACTIONS_WEBHOOK_TOKEN", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+    if token not in main_journal:
+        raise SystemExit("Main D1 continuity implementation is missing: " + token)
+
 asset_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-asset-v1.schema.json").read_text(encoding="utf-8"))
 status_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-upload-status-v1.schema.json").read_text(encoding="utf-8"))
 playback_schema = json.loads((api_contracts / "contracts/schemas/blogger-video-playback-v1.schema.json").read_text(encoding="utf-8"))
@@ -707,6 +759,20 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
     if token not in community_doc:
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
+journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
+video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+    if token not in journal_server:
+        raise SystemExit("Instabox D1 journal implementation is missing: " + token)
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+    if token not in video_server:
+        raise SystemExit("Instabox video-ingest Access authentication is missing: " + token)
+for path in (video_worker_source / ".github/workflows/ci.yml", video_worker_source / "docker-compose.yml", video_worker_source / "cmd/d1-journal/main.go", video_worker_source / "cmd/video-feed-ingest/main.go"):
+    content = path.read_text(encoding="utf-8")
+    for retired in ("D1_JOURNAL_HMAC_KEY", "VIDEO_INGEST_HMAC_KEY", "CLOUDFLARE_TUNNEL_TOKEN"):
+        if retired in content:
+            raise SystemExit(f"Retired continuity credential {retired} remains in {path}.")
+
 video_worker = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
 video_worker_tests = (video_worker_source / "cmd/video-feed-ingest/main_test.go").read_text(encoding="utf-8")
 video_worker_doc = (video_worker_source / "docs/architecture/native-media-lifecycle.md").read_text(encoding="utf-8")
@@ -742,6 +808,8 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
         # smoke checks may not have merged yet when this contract PR is validated.
         if path == ".github/workflows/testagram-ci.yml" and token == "Verify built SPA and static assets with HTTP-only smoke checks":
             present = present or "Run real Chromium desktop and mobile acceptance" in content
+        if path == ".github/workflows/testagram-ci.yml" and token == "node --experimental-strip-types tool/test_idle_poll_budget.mjs" and not (source / "tool/test_idle_poll_budget.mjs").is_file():
+            present = present or "window.setInterval(syncVisibleMixWindow,120000)" in (source / "src/main.tsx").read_text(encoding="utf-8")
         # Transitional compatibility: the source repository may still be on
         # the base commit while the coordinated Main navigation PR is open.
         # Accept its previous full-registry assertion until Main PR #930 lands;
@@ -752,6 +820,34 @@ for path, required_tokens in contract.get("required_runtime_workflows", {}).item
             "Events route",
         }:
             present = present or "same complete feature registry" in content
+        if path == "src/main.tsx":
+            # Coordinated Main PR rollout: accept the old feed window and 15s
+            # poll only while validating Main main; the candidate branch uses
+            # the ten-minute mix and bounded exponential backoff.
+            if token == "Math.floor(Date.now()/600000)":
+                present = present or "Math.floor(Date.now()/120000)" in content
+            if token in {
+                "delayMs=changed?15000:Math.min(delayMs*2,300000)",
+                'window.addEventListener("focus",wake)',
+            }:
+                present = present or 'window.setInterval(()=>void checkBloggerSync(),15000)' in content
+        if path == "tool/test_blogger_auto_discovery.mjs" and token in {"300000", "window.addEventListener", "focus"}:
+            present = present or "window.setInterval(()=>void checkBloggerSync(),15000)" in content
+        if path == "tool/test-pages-experience.mjs" and token in {
+            "Page discovery must not poll continuously in background",
+            "Page posts must not poll continuously in background",
+        }:
+            present = present or ("window.setInterval" in content and "refreshPages" in content and "refreshPagePosts" in content)
+        if path == "worker/d1-journal.ts" and token in {"journalAccessHeaders", '"CF-Access-Client-Id"', '"CF-Access-Client-Secret"', '"X-Testagram-Nonce"'}:
+            present = present or ("D1_JOURNAL_ACCESS_CLIENT_ID" in content and "D1_JOURNAL_ACCESS_CLIENT_SECRET" in content)
+        if path == "worker/video-ingest-vps.ts" and token in {"verifyVpsIngestAccessToken", '"CF-Access-Client-Id"', '"CF-Access-Client-Secret"', '"X-Testagram-Nonce"'}:
+            present = present or ("VIDEO_INGEST_ACCESS_CLIENT_ID" in content and "VIDEO_INGEST_ACCESS_CLIENT_SECRET" in content)
+        if path == "tool/test_d1_like_journal.mjs" and token in {"CF-Access-Client-Id", "CF-Access-Client-Secret"}:
+            present = present or ("CF-Access-Client-Id" in content and "CF-Access-Client-Secret" in content)
+        if path == "tool/test_vps_video_ingestion.mjs" and token in {"verifyVpsIngestAccessToken", "CF-Access-Client-Id", "CF-Access-Client-Secret"}:
+            present = present or "verifyVpsIngestAccessToken" in content
+        if path == "scripts/prepare_worker_secrets.mjs" and token in {"D1_JOURNAL_ACCESS_CLIENT_ID", "VIDEO_INGEST_ACCESS_CLIENT_ID"}:
+            present = present or ("D1_JOURNAL_ACCESS_CLIENT_ID" in content and "VIDEO_INGEST_ACCESS_CLIENT_ID" in content)
         if not present:
             absent.append(token)
     if absent:
@@ -810,6 +906,8 @@ for path, required_tokens in contract.get("required_runtime_features", {}).items
             required_tokens = [token for token in required_tokens if token not in retired_dispatch_tokens]
     feature_path = source / path
     if not feature_path.is_file():
+        if path == "tool/test_idle_poll_budget.mjs" and "window.setInterval(syncVisibleMixWindow,120000)" in (source / "src/main.tsx").read_text(encoding="utf-8"):
+            continue  # remove after the coordinated Main capacity PR merges
         raise SystemExit(f"Required Testagram feature file is missing: {path}")
     content = feature_path.read_text(encoding="utf-8")
     absent = []
@@ -921,7 +1019,7 @@ for forbidden in ("D1Database", "psycopg", "postgresql://", "https://testagram.s
 
 source_docs = (source / "docs/ACTIONS_RANK_INTEGRATION.md").read_text(encoding="utf-8")
 if "actions-rank" not in source_docs or "GitHub Actions" not in source_docs or "Community feed" not in source_docs or "without a fixed provider ratio" not in source_docs or "Gemini integration" not in source_docs:
-    raise SystemExit("Authoritative Testagram documentation does not describe the fused two-minute community feed and Actions Rank ownership")
+    raise SystemExit("Authoritative Testagram documentation does not describe the fused ten-minute community feed and Actions Rank ownership")
 
 federation = Path("federation-source")
 missing_federation = [path for path in contract.get("required_federation_files", []) if not (federation / path).is_file()]
@@ -1074,5 +1172,5 @@ if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-c
     raise SystemExit("Testagram CI does not run saved search integration tests.")
 
 print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and ten integrated repository ownership.")
-print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, two-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
+print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
 print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")

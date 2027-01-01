@@ -1,5 +1,5 @@
 {
-  "contract_version": 120,
+  "contract_version": 123,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -296,7 +296,8 @@
       "npm run test:saved-searches",
       "npm run test:startup-rendering",
       "npm run test:video-embed",
-      "npm run test:video-embed"
+      "npm run test:video-embed",
+      "node --experimental-strip-types tool/test_idle_poll_budget.mjs"
     ],
     ".github/workflows/deploy-worker.yml": [
       "/api/federation/discovery?limit=1",
@@ -561,7 +562,7 @@
       "search-refresh-button",
       "↻ Refresh results",
       "[page,query,accountUser?.id,searchRefreshKey,routeRevision]",
-      "Math.floor(Date.now()/120000)",
+      "Math.floor(Date.now()/600000)",
       "syncVisibleMixWindow",
       "const ModerationCenter=React.lazy(()=>import(\"./moderation-center\").then(module=>({default:module.ModerationCenter})));",
       "page!==\"moderation\"",
@@ -661,7 +662,10 @@
       "view===\"saved\"&&saved.includes(post.url)",
       "page===\"saved\"",
       "shouldMixCommunityFeed",
-      "FederatedLocalIdentityCard"
+      "FederatedLocalIdentityCard",
+      "delayMs=changed?15000:Math.min(delayMs*2,300000)",
+      "window.setTimeout(()=>void checkBloggerSync(),wait)",
+      "window.addEventListener(\"focus\",wake)"
     ],
     "src/organic-feed.ts": [
       "mixCommunityFeed",
@@ -1281,7 +1285,7 @@
       "Search hashtag result must keep its existing interactive route",
       "Hashtag tiles should show an honest recent-activity pulse",
       "Hashtag conversations should preview eligible public Fediverse media",
-      "Discovery pages should share the visible two-minute refresh clock",
+      "Discovery pages should share the event-driven ten-minute refresh window",
       "Unified Search must refresh its own API results, not only the shared feed",
       "Search should offer a visible manual refresh action",
       "Search refreshes, query changes and browser history restoration must rerun the active query"
@@ -1691,6 +1695,45 @@
       ".federated-actor-profile",
       ".federation-instance-grid",
       ".federated-local-identity"
+    ],
+    "tool/test_blogger_auto_discovery.mjs": [
+      "300000",
+      "focus"
+    ],
+    "tool/test-pages-experience.mjs": [
+      "Page discovery must not poll continuously in background",
+      "Page posts must not poll continuously in background"
+    ],
+    "worker/d1-journal.ts": [
+      "journalAccessHeaders",
+      "\"CF-Access-Client-Id\"",
+      "\"CF-Access-Client-Secret\"",
+      "\"X-Testagram-Nonce\""
+    ],
+    "worker/video-ingest-vps.ts": [
+      "verifyVpsIngestAccessToken",
+      "\"CF-Access-Client-Id\"",
+      "\"CF-Access-Client-Secret\"",
+      "\"X-Testagram-Nonce\""
+    ],
+    "tool/test_d1_like_journal.mjs": [
+      "CF-Access-Client-Id",
+      "CF-Access-Client-Secret"
+    ],
+    "tool/test_vps_video_ingestion.mjs": [
+      "verifyVpsIngestAccessToken",
+      "CF-Access-Client-Id",
+      "CF-Access-Client-Secret"
+    ],
+    "scripts/prepare_worker_secrets.mjs": [
+      "D1_JOURNAL_ACCESS_CLIENT_ID",
+      "VIDEO_INGEST_ACCESS_CLIENT_ID"
+    ],
+    "tool/test_idle_poll_budget.mjs": [
+      "Background polling must be event-driven",
+      "Math.floor(Date.now()/600000)",
+      "messageRecipient?15000:300000",
+      "window.setInterval(()=>void reconcile(),60000)"
     ]
   },
   "required_scaling_files": [
@@ -2147,7 +2190,7 @@
     },
     "purpose": "Optional read-only external metadata discovery only; not part of Testagram-authored publishing or native playback."
   },
-  "validation_source_branch": "main",
+  "validation_source_branch": "integration/auth-blogger-d1-continuity-20261231",
   "profile_avatar_sync_policy": {
     "owner": "Trendyzima/blogger-and-GitHub-",
     "canonical_field": "avatar_url",
@@ -2245,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "b39036465a369e7024be2c7325c15b1ebaec3b0b",
+  "api_contract_revision": "13a91efcb7241aab58325a17c4d3d397e2d4587f",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2290,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "cc12b68e5b13520244459a2c395a94a24a9274e9"
+    "source_commit": "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79"
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
@@ -2311,13 +2354,13 @@
     "durable_media_origin": false,
     "public_api": false,
     "acknowledgment_branch": "testagram-mesh-acknowledgments",
-    "source_commit": "ba621105d4d7c6ccde581e1621ce918aaeb35c9b",
+    "source_commit": "72105443493097a9ce8d41ef1909f7ad428f0a68",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
     "verified_contracts": [
       "canonical API event type and metadata parity",
       "D1 transactional service-event outbox and terminal retention",
-      "bounded reaction and Blogger reconciliation journal operations",
+      "bounded reaction, Blogger reconciliation and Blogger sync journal operations",
       "quota recovery and failback proof",
       "Data Centre non-runtime boundary"
     ]
@@ -2468,5 +2511,98 @@
     "all untrusted federation fetch paths preflight DNS and retain manual redirects",
     "isPublicFederationDnsAddress",
     "resolveRemoteHostPublicly"
-  ]
+  ],
+  "capacity_contract": {
+    "target_daily_active_users": 100000,
+    "dau_definition": "Distinct authenticated human accounts with at least one meaningful user-initiated action in a rolling 24-hour window; exclude bots, health checks, passive impressions, background polling and duplicate events.",
+    "worker_request_budget": "Current api.blueski.top is a Worker custom domain: all dynamic API requests are Worker-routed, and Workers Cache hits still count toward the Free daily request ceiling. The current deployment has no verified direct non-Worker dynamic API path. At 100,000 DAU and 12 API requests per DAU, 1.2 million Worker requests/day exceed the 100,000 Free allowance. Do not claim 100K DAU Free-tier capacity without a measured, privacy-safe direct bypass or expanded runtime allowance.",
+    "d1_write_budget": "Keep authentication/session issuance, local logout, read-only account bootstrap and rate-limit fallback independent of D1 row writes. Queue only bounded, idempotent, explicitly approved non-security-critical operations when D1 write capacity is exhausted.",
+    "verification": "100,000 DAU is a capacity target, not a measured claim. Require realistic workload mix, peak concurrency, per-DAU request/write budgets, quota-exhaustion recovery and production telemetry before declaring capacity.",
+    "feed_mix_window_ms": 600000,
+    "blogger_revision_polling": {
+      "initial_delay_ms": 15000,
+      "max_delay_ms": 300000,
+      "focus_wakeup": true
+    },
+    "no_d1_write_dependency_for_auth": true,
+    "background_polling_policy": "Event-driven refresh on focus/visibility for feeds, Pages, notifications, engagement, profile and community views; only bounded pending-media, Blogger-recovery and active-message checks may poll.",
+    "current_api_worker_routed_fraction": 1,
+    "example_api_requests_per_dau": 12,
+    "required_non_worker_bypass_fraction": 0.9416666666666667,
+    "free_tier_capacity_certified": false
+  },
+  "d1_continuity_contract": {
+    "api_contract_revision": "b63a8f17f851291e2bcb61c4c48c91b937c1c7cd",
+    "journal_operations": [
+      "reaction.set.v1",
+      "blogger.blogs.reconcile.v1",
+      "blogger.blog.sync.v1"
+    ],
+    "blogger_reconcile_payloads": [
+      "verified_member_owned_blog_metadata",
+      "main_aes_gcm_encrypted_refresh_token_ciphertext"
+    ],
+    "blogger_sync_payload": "actor_id plus verified_google_sub plus numeric_blog_id_only; Main revalidates ownership and re-fetches canonical post content from that member's Blogger blog",
+    "journal_authentication": "separate Cloudflare Access service-token pair plus X-Testagram-Timestamp and one-use X-Testagram-Nonce; no D1 journal HMAC signature",
+    "video_ingest_authentication": "separate Cloudflare Access service-token pair plus timestamp and one-use nonce",
+    "optional_federation_relay_authentication": "separate HMAC-SHA256 key and separate Access service-token pair; never shared with journal or video ingestion",
+    "vps_authority": "bounded idempotent continuity buffer only; no identity, authorization, Blogger ownership, privacy, payment or D1-write authority",
+    "public_snapshot_store": {
+      "scope": "public-posts",
+      "max_entries": 32,
+      "max_payload_bytes": 262144,
+      "max_ttl_seconds": 300,
+      "private_or_personalized_content_allowed": false
+    },
+    "quota_signal_resources": [
+      "d1.rows_read",
+      "d1.rows_written"
+    ],
+    "hard_limits": {
+      "max_commands": 1000,
+      "max_state_bytes": 16777216,
+      "max_command_lifetime_seconds": 86400,
+      "lease_seconds": 120,
+      "nonce_ttl_seconds": 600,
+      "terminal_record_retention_days": 7
+    },
+    "production_enabled": false
+  },
+  "shared_cache_contract": {
+    "contract_version": 1,
+    "eligible_public_read_policy_coverage": 1,
+    "initial_measured_shared_edge_hit_target": 0.95,
+    "long_term_shared_edge_hit_target": 0.99,
+    "generation_table": "blogger_public_feed_revision",
+    "generation_advancement": "transactional D1 triggers for privacy, ownership and profile visibility changes; bounded-batch updates for content ingestion",
+    "unified_public_posts_shared_cache_enabled": false,
+    "worker_cache_api_hit_counts_as_edge_hit": false,
+    "edge_hit_must_bypass_worker_invocation": true,
+    "static_cache_credentials_allowed": false,
+    "global_invalidation_requires": "proven revocation-safe cross-POP invalidation or an equivalent safe generation-aware design",
+    "vps_general_purpose_cache": false,
+    "unified_public_posts_worker_cache_enabled": true,
+    "generation_read_before_worker_cache_lookup": true,
+    "generation_cache_ttl_seconds": 60,
+    "d1_generation_rows_read_per_cached_feed_request": 1,
+    "external_unified_feed_cache_control": "no-store",
+    "stale_vps_snapshot_allowed_when_generation_unavailable": false,
+    "generation_key_forbidden_inputs": [
+      "cookie",
+      "authorization",
+      "bearer token",
+      "session token",
+      "account ID",
+      "viewer ID",
+      "owner ID",
+      "OAuth credential",
+      "private content"
+    ],
+    "generation_key_dimensions": [
+      "generation",
+      "maxResults",
+      "startIndex",
+      "youtubePublicFeedEnabled"
+    ]
+  }
 }

@@ -33,27 +33,39 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      # Always validate the authoritative Main default branch; never pin integration to a stale feature branch.
-      - name: Checkout authoritative Testagram runtime (public read-only)
+      # Validate the coordinated Main integration candidate while PR #999 is under review; restore main after the coordinated merge.
+      - name: Checkout reviewed Main integration candidate (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: main
+          ref: 75cf1824377e8e1a21e771532b8e1994f9a7b0e9
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: b39036465a369e7024be2c7325c15b1ebaec3b0b
+          ref: 13a91efcb7241aab58325a17c4d3d397e2d4587f
           path: api-contracts
           persist-credentials: false
-      # This source pin is the merged Backend revision, not a live VPS connection.
+      - name: Verify immutable central API contract candidate
+        run: |
+          actual="$(git -C api-contracts rev-parse HEAD)"
+          echo "API contract checkout: actual=$actual expected=13a91efcb7241aab58325a17c4d3d397e2d4587f"
+          test "$actual" = "13a91efcb7241aab58325a17c4d3d397e2d4587f"
+      - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: Trendyzima/testagram-api
+          ref: e91a937d9eaef99a005e0fe045c21c4f7c115af6
+          path: api-continuity-contracts
+          persist-credentials: false
+      # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
       - name: Checkout bounded Instabox video worker source (read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: cc12b68e5b13520244459a2c395a94a24a9274e9
+          ref: 3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -79,8 +91,8 @@ jobs:
           assert 'Blogger remains the permanent store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
           spec_normalized = ' '.join(spec.split())
           assert 'Accepted unexpired manifests are never evicted to make room for' in spec_normalized, 'OpenAPI must preserve accepted manifests under pressure'
-          assert 'HMAC-SHA256' in spec and 'Cloudflare Access' in spec
-          print('PASS: API routes, dual auth, worker bounds, Blogger durability and no-loss spool backpressure agree.')
+          assert 'HMAC-SHA256' not in spec and 'X-Testagram-Signature' not in spec and 'Cloudflare Access' in spec
+          print('PASS: API routes, Access-only auth, worker bounds, Blogger durability and no-loss spool backpressure agree.')
           PY
       - name: Test reusable fusion mesh node verifier and untrusted event envelopes
         run: |
@@ -113,14 +125,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: ba621105d4d7c6ccde581e1621ce918aaeb35c9b
+          ref: 72105443493097a9ce8d41ef1909f7ad428f0a68
           path: data-centre-source
           persist-credentials: false
       - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
         env:
           MAIN_SOURCE_ROOT: testagram-source
           BACKEND_SOURCE_ROOT: vps-video-worker
-          API_CONTRACT_ROOT: api-contracts
+          API_CONTRACT_ROOT: api-continuity-contracts
         run: python3 data-centre-source/scripts/validate-d1-continuity-boundary.py
       - name: Validate current Blogger and Cloudflare media boundary in Data Centre
         run: bash data-centre-source/scripts/validate-blogger-cloudflare-media-boundary.sh
@@ -377,7 +389,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 7a4adfced04404ecbdff502f18b222965cde36f2
+          ref: 3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79
           path: video-worker-source
           persist-credentials: false
       - name: Link API contract source for ten-repository verification

@@ -158,14 +158,12 @@ class MeshLedgerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/integration-contract.yml").read_text()
         contract = json.loads((root / "integration-contract.json").read_text())
-        self.assertIn("ref: ba621105d4d7c6ccde581e1621ce918aaeb35c9b", workflow)
-        self.assertIn("ref: cc12b68e5b13520244459a2c395a94a24a9274e9", workflow)
-        self.assertIn("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b", workflow)
+        self.assertIn("ref: 72105443493097a9ce8d41ef1909f7ad428f0a68", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
-        self.assertEqual(contract["contract_version"], 120)
-        self.assertEqual(contract["data_centre_integration"]["source_commit"], "ba621105d4d7c6ccde581e1621ce918aaeb35c9b")
-        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "cc12b68e5b13520244459a2c395a94a24a9274e9")
+        self.assertEqual(contract["contract_version"], 123)
+        self.assertEqual(contract["data_centre_integration"]["source_commit"], "72105443493097a9ce8d41ef1909f7ad428f0a68")
+        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
     def test_event_is_metadata_only_and_uses_uuid(self):
@@ -310,16 +308,17 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
-        for path in (
-            ".github/workflows/fusion-mesh.yml",
-            ".github/workflows/publish-fusion-event.yml",
-            ".github/workflows/reconcile-fusion-acks.yml",
-            ".github/workflows/integration-contract.yml",
-            ".github/workflows/publish-blueski-webhook.yml",
-        ):
+        expected_api_refs = {
+            ".github/workflows/fusion-mesh.yml": ("ref: 3830785cc40b555bfac266e1c0ca7891ad904d60",),
+            ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
+            ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
+            ".github/workflows/integration-contract.yml": ("ref: 13a91efcb7241aab58325a17c4d3d397e2d4587f",),
+            ".github/workflows/publish-blueski-webhook.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
+        }
+        for path, refs in expected_api_refs.items():
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
-            expected_api_ref = "ref: b39036465a369e7024be2c7325c15b1ebaec3b0b" if path == ".github/workflows/integration-contract.yml" else "ref: b39036465a369e7024be2c7325c15b1ebaec3b0b"
-            self.assertIn(expected_api_ref, workflow, path)
+            for expected_api_ref in refs:
+                self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
         self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", reusable)
 
