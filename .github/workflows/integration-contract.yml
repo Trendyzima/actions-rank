@@ -45,19 +45,19 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e50cf4cc5b68b7194dc397c6c117dc70c570893c
+          ref: eeafdcdb2e28ae2020ee9e7e86f3726ce92d9860
           path: api-contracts
           persist-credentials: false
       - name: Verify immutable central API contract candidate
         run: |
           actual="$(git -C api-contracts rev-parse HEAD)"
-          echo "API contract checkout: actual=$actual expected=e50cf4cc5b68b7194dc397c6c117dc70c570893c"
-          test "$actual" = "e50cf4cc5b68b7194dc397c6c117dc70c570893c"
+          echo "API contract checkout: actual=$actual expected=eeafdcdb2e28ae2020ee9e7e86f3726ce92d9860"
+          test "$actual" = "eeafdcdb2e28ae2020ee9e7e86f3726ce92d9860"
       - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e50cf4cc5b68b7194dc397c6c117dc70c570893c
+          ref: eeafdcdb2e28ae2020ee9e7e86f3726ce92d9860
           path: api-continuity-contracts
           persist-credentials: false
       # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
@@ -127,7 +127,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: fc73d58f4a2ad676ba96c5d68a514a177126e0cf
+          ref: 46d0982506ee888f06cc6fb62c071312d98c3bcb
           path: data-centre-source
           persist-credentials: false
       - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
