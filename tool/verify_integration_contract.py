@@ -31,7 +31,7 @@ if data_centre.get("node_id") != "data-centre" or data_centre.get("production_ru
     raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
 if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
     raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
-if data_centre.get("source_commit") != "37e3219933f95b1b49d55b28d67cbcf6fb7f05f1":
+if data_centre.get("source_commit") != "788140cb69100721ea08a0ed813c2a5d2c078a86":
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
@@ -187,7 +187,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "17880a7da16a2f635831c9d0bad0e5ee06d554f1":
+if contract.get("api_contract_revision") != "45ba90bd682ca074179a26cc832c7a9cbd4e016a":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
