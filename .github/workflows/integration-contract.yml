@@ -45,19 +45,19 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e24bd77d46ea69d015377ccc41645047cbf17f95
+          ref: e50cf4cc5b68b7194dc397c6c117dc70c570893c
           path: api-contracts
           persist-credentials: false
       - name: Verify immutable central API contract candidate
         run: |
           actual="$(git -C api-contracts rev-parse HEAD)"
-          echo "API contract checkout: actual=$actual expected=e24bd77d46ea69d015377ccc41645047cbf17f95"
-          test "$actual" = "e24bd77d46ea69d015377ccc41645047cbf17f95"
+          echo "API contract checkout: actual=$actual expected=e50cf4cc5b68b7194dc397c6c117dc70c570893c"
+          test "$actual" = "e50cf4cc5b68b7194dc397c6c117dc70c570893c"
       - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: e24bd77d46ea69d015377ccc41645047cbf17f95
+          ref: e50cf4cc5b68b7194dc397c6c117dc70c570893c
           path: api-continuity-contracts
           persist-credentials: false
       # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
