@@ -785,7 +785,7 @@ def yaml_child_block(text: str, parent: str, child: str) -> str:
         raise SystemExit(f"Backend Compose {parent}: section is missing {child}:")
     end = len(lines)
     for i in range(child_index + 1, len(lines)):
-        if re.match(r"^  [A-Za-z0-9_.-]+:\\s*$", lines[i]) or (lines[i] and not lines[i].startswith(" ")):
+        if re.match(r"^  [A-Za-z0-9_.-]+:\s*$", lines[i]) or (lines[i] and not lines[i].startswith(" ")):
             end = i
             break
     return "\n".join(lines[child_index:end])
@@ -804,9 +804,9 @@ if "internal: true" not in private_network:
     raise SystemExit("D1 journal network must be Docker-internal.")
 if "D1_JOURNAL_ALLOW_PRIVATE_NETWORK_BIND" not in journal_service or "true" not in journal_service:
     raise SystemExit("D1 journal private bind must require explicit Compose opt-in.")
-if "d1-journal-private" not in journal_service or "ports:" in journal_service:
+if "d1-journal-private" not in journal_service or "default" in journal_service or "ports:" in journal_service:
     raise SystemExit("D1 journal must have no host-published port and must join only its private network.")
-if "d1-journal-private" not in gateway_service or "default" not in gateway_service:
+if "d1-journal-private" not in gateway_service or "default" not in gateway_service or '"127.0.0.1:8788:8788"' not in gateway_service or 'D1_JOURNAL_UPSTREAM: "http://d1-journal:8791"' not in gateway_service or 'VIDEO_INGEST_UPSTREAM: "http://video-feed-ingest-app:8789"' not in gateway_service:
     raise SystemExit("Only the continuity gateway may bridge the default and private journal networks.")
 if "d1-journal-private" in video_service or "d1-journal-private" in tunnel_service:
     raise SystemExit("Video worker and tunnel must not join the private journal network.")
