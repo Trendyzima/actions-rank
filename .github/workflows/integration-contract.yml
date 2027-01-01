@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: a500e4276c1d60ed4a2ac60cb491a58fa89c2d68
+          ref: 0a54ec746a75eb571129a331867a97e9c557a72f
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
@@ -92,6 +92,8 @@ jobs:
           spec_normalized = ' '.join(spec.split())
           assert 'Accepted unexpired manifests are never evicted to make room for' in spec_normalized, 'OpenAPI must preserve accepted manifests under pressure'
           assert 'HMAC-SHA256' in spec and 'X-Testagram-Signature' in spec and 'Cloudflare Access' in spec
+          assert 'HMACSecret' in worker and 'hmac.Equal' in worker and 'nonceStore.consume' in worker, 'video worker must verify HMAC and durably consume one-use nonces'
+          assert 'TestAccessNonceReplaySurvivesServerRestart' in Path('cmd/video-feed-ingest/main_test.go').read_text(), 'video worker must reject replay after restart'
           print('PASS: API routes, Access plus HMAC authentication, worker bounds, Blogger durability and no-loss spool backpressure agree.')
           PY
       - name: Test reusable fusion mesh node verifier and untrusted event envelopes
