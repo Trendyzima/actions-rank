@@ -125,7 +125,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: 72105443493097a9ce8d41ef1909f7ad428f0a68
+          ref: 8e9b9b0858fad34bb9ea38baa9aef6ddc7e41394
           path: data-centre-source
           persist-credentials: false
       - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
