@@ -98,6 +98,8 @@ push_job = adapter.split("main-push-verification:", 1)[1]
 assert "permissions:\n      contents: read" in push_job
 mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
 assert "expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0" in mesh
+assert "expected_main_orchestrator_ref: b0d3194d6b6f16caf8bec00bf67c278f12df2006" in mesh
+assert "--expected-main-orchestrator-ref" in mesh
 assert "ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a" in mesh
 assert "github.head_ref == 'chore/align-main-orchestrator-pin-20270101'" in mesh
 assert "candidate_ref: chore/align-main-orchestrator-pin-20270101" in mesh
