@@ -791,8 +791,8 @@ def yaml_child_block(text: str, parent: str, child: str) -> str:
     return "\n".join(lines[child_index:end])
 
 journal_service = yaml_child_block(compose, "services", "d1-journal")
-gateway_service = yaml_child_block(compose, "services", "continuity-gateway")
-video_service = yaml_child_block(compose, "services", "video-feed-ingest")
+gateway_service = yaml_child_block(compose, "services", "video-feed-ingest")
+video_service = yaml_child_block(compose, "services", "video-feed-ingest-app")
 tunnel_service = yaml_child_block(compose, "services", "cloudflared")
 private_network = yaml_child_block(compose, "networks", "d1-journal-private")
 listener_mode = "loopback-by-default; explicit private internal Docker network bind only; no host-published journal port; continuity gateway only"
