@@ -312,7 +312,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/fusion-mesh.yml": ("ref: 3830785cc40b555bfac266e1c0ca7891ad904d60",),
             ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
             ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
-            ".github/workflows/integration-contract.yml": ("ref: e24bd77d46ea69d015377ccc41645047cbf17f95",),
+            ".github/workflows/integration-contract.yml": ("ref: e50cf4cc5b68b7194dc397c6c117dc70c570893c",),
             ".github/workflows/publish-blueski-webhook.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
         }
         for path, refs in expected_api_refs.items():
