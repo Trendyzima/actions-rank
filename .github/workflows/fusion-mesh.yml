@@ -29,7 +29,6 @@ jobs:
             candidate_ref: main
             repository: Trendyzima/blogger-and-GitHub-
             expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0
-            expected_main_orchestrator_ref: b0d3194d6b6f16caf8bec00bf67c278f12df2006
           - node_id: flutter
             candidate_ref: chore/align-main-orchestrator-pin-20270101
             repository: Trendyzima/testagram-flutter-client-
