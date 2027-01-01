@@ -49,7 +49,10 @@ jobs:
           path: api-contracts
           persist-credentials: false
       - name: Verify immutable central API contract candidate
-        run: test "$(git -C api-contracts rev-parse HEAD)" = "3f4e063f31f89af6bbcf3e8f10a434767dbfea7"
+        run: |
+          actual="$(git -C api-contracts rev-parse HEAD)"
+          echo "API contract checkout: actual=$actual expected=3f4e063f31f89af6bbcf3e8f10a434767dbfea7"
+          test "$actual" = "3f4e063f31f89af6bbcf3e8f10a434767dbfea7"
       - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
         uses: actions/checkout@v4
         with:
