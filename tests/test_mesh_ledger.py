@@ -161,9 +161,9 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("ref: fc73d58f4a2ad676ba96c5d68a514a177126e0cf", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
-        self.assertEqual(contract["contract_version"], 123)
+        self.assertEqual(contract["contract_version"], 124)
         self.assertEqual(contract["data_centre_integration"]["source_commit"], "fc73d58f4a2ad676ba96c5d68a514a177126e0cf")
-        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79")
+        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "f4f42e771b8bc299b1e8ebb682de29cf01d7be8d")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
     def test_event_is_metadata_only_and_uses_uuid(self):
@@ -312,7 +312,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/fusion-mesh.yml": ("ref: 3830785cc40b555bfac266e1c0ca7891ad904d60",),
             ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
             ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
-            ".github/workflows/integration-contract.yml": ("ref: 13a91efcb7241aab58325a17c4d3d397e2d4587f",),
+            ".github/workflows/integration-contract.yml": ("ref: d4aa1a9b3a39cc2689d5ec8c82bacc92511b31da",),
             ".github/workflows/publish-blueski-webhook.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
         }
         for path, refs in expected_api_refs.items():
