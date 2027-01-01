@@ -1142,9 +1142,11 @@ for token in ("from", "to", "topic", "since", "until", "media", "video", "image"
     if token not in advanced_search:
         raise SystemExit("Testagram advanced search operator is missing: " + token)
 explore = (source / "src/explore-studio.tsx").read_text(encoding="utf-8")
-for token in ("matchesAdvancedSearch(search", "parseAdvancedSearchQuery(query)", "parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
+for token in ("matchesAdvancedSearch(search", "parsedSearch.invalid.length > 0", 'role="alert"', "hasMedia: (post.attachments"):
     if token not in explore:
         raise SystemExit("Explore advanced search UI/validation is incomplete: " + token)
+if not any(token in explore for token in ("parseAdvancedSearchQuery(query)", "parseAdvancedSearchQuery(deferredQuery)")):
+    raise SystemExit("Explore advanced search query parsing is missing or not connected to the deferred input")
 explore_tests = (source / "tool/test_advanced_search.mjs").read_text(encoding="utf-8")
 explore_ui_tests = (source / "tool/test_explore_studio.mjs").read_text(encoding="utf-8")
 for token in ("from:", "since:", "until:", "has:video", "source:federation"):
