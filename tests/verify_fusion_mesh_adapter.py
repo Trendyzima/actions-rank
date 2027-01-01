@@ -11,8 +11,8 @@ EXPECTED_EVENTS = {
     "compatibility.completed", "evaluation.requested", "evaluation.completed",
     "webhook.received",
 }
-DEFAULT_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"
-LEDGER_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"
+DEFAULT_ORCHESTRATOR_REF = "68d0df9df6811b34bb85cac00b67c68a1da402a0"
+LEDGER_ORCHESTRATOR_REF = "68d0df9df6811b34bb85cac00b67c68a1da402a0"
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -29,6 +29,7 @@ def main() -> int:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--expected-actions-rank-ref", default=DEFAULT_ORCHESTRATOR_REF)
+    parser.add_argument("--expected-main-orchestrator-ref", default="")
     parser.add_argument("--require-ledger", action="store_true")
     parser.add_argument("--require-current-verifier", action="store_true",
                         help="reject legacy verifier pins; use for live main-branch mesh sweeps")
@@ -76,7 +77,26 @@ def main() -> int:
         require(orchestrator_ref in allowed_refs and uses.endswith(orchestrator_ref),
                 "receiver orchestrator_ref does not match its immutable reusable-workflow pin")
 
-    print(f"PASS: {args.node_id} ({args.repository}) has a version-aligned fusion receiver.")
+    if args.expected_main_orchestrator_ref:
+        main_pattern = re.compile(
+            r"Trendyzima/blogger-and-GitHub-/.github/workflows/"
+            r"blueski-event-orchestrator\.yml@([a-f0-9]{40})"
+        )
+        main_refs: list[str] = []
+        for relative in (
+            ".github/workflows/fusion-mesh-adapter.yml",
+            ".github/workflows/blueski-mesh-push.yml",
+        ):
+            candidate = args.source / relative
+            if candidate.is_file():
+                main_refs.extend(main_pattern.findall(candidate.read_text(encoding="utf-8")))
+        require(main_refs, f"{args.repository} is missing its Main event orchestrator pin")
+        require(
+            all(ref == args.expected_main_orchestrator_ref for ref in main_refs),
+            f"{args.repository} has mismatched Main event orchestrator pins: {sorted(set(main_refs))}",
+        )
+
+    print(f"PASS: {args.node_id} ({args.repository}) has version-aligned Actions Rank and Main mesh pins.")
     return 0
 
 if __name__ == "__main__":
