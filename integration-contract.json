@@ -1,5 +1,5 @@
 {
-  "contract_version": 124,
+  "contract_version": 125,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "f8d62adcf3bcec64d1d83b5aa546b1df0f31077e"
+    "source_commit": "d007497138ab4d8bd34f0441d7f8dbb1465de567"
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
@@ -2573,7 +2573,13 @@
       "nonce_ttl_seconds": 600,
       "terminal_record_retention_days": 7
     },
-    "production_enabled": false
+    "production_enabled": false,
+    "listener_mode": "loopback-by-default; explicit private internal Docker network bind only; no host-published journal port; continuity gateway only",
+    "private_ingress_configured": false,
+    "journal_private_network": "d1-journal-private",
+    "journal_host_ports_published": false,
+    "continuity_gateway_only_private_network_member": true,
+    "video_worker_or_tunnel_private_network_access": false
   },
   "shared_cache_contract": {
     "contract_version": 1,
