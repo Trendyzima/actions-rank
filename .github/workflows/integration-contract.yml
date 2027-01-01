@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      # Validate the coordinated Main integration candidate while PR #999 is under review; restore main after the coordinated merge.
+      # Validate the current Main integration candidate; the contract targets main after the coordinated merge.
       - name: Checkout reviewed Main integration candidate (public read-only)
         uses: actions/checkout@v4
         with:
