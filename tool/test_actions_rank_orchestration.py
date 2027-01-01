@@ -27,6 +27,7 @@ assert "repository_dispatch:" not in contract, "AI feed impulses must not trigge
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
+assert "ref: b0d3194d6b6f16caf8bec00bf67c278f12df2006" in contract, "integration contract must inspect the current immutable Main source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
