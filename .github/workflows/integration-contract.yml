@@ -91,8 +91,10 @@ jobs:
           assert 'Blogger remains the permanent store' in Path('cmd/video-feed-ingest/README.md').read_text(), 'VPS spool must remain temporary Blogger metadata staging only'
           spec_normalized = ' '.join(spec.split())
           assert 'Accepted unexpired manifests are never evicted to make room for' in spec_normalized, 'OpenAPI must preserve accepted manifests under pressure'
-          assert 'HMAC-SHA256' not in spec and 'X-Testagram-Signature' not in spec and 'Cloudflare Access' in spec
-          print('PASS: API routes, Access-only auth, worker bounds, Blogger durability and no-loss spool backpressure agree.')
+          assert 'HMAC-SHA256' in spec and 'X-Testagram-Signature' in spec and 'Cloudflare Access' in spec
+          assert 'HMACSecret' in worker and 'hmac.Equal' in worker and 'nonceStore.consume' in worker, 'worker must verify signed requests with durable one-use nonce consumption'
+          assert 'TestAccessNonceReplaySurvivesServerRestart' in Path('cmd/video-feed-ingest/main_test.go').read_text(), 'worker must reject signed nonce replay after restart'
+          print('PASS: API routes, signed Access authentication, durable replay protection, worker bounds and Blogger durability agree.')
           PY
       - name: Test reusable fusion mesh node verifier and untrusted event envelopes
         run: |
