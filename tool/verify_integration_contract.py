@@ -55,6 +55,9 @@ if capacity.get("current_api_worker_routed_fraction") != 1.0 or capacity.get("fr
     raise SystemExit("Do not certify 100K DAU on the current fully Worker-routed Free deployment.")
 if capacity.get("required_non_worker_bypass_fraction", 0) <= 0.94:
     raise SystemExit("The 100K/12-request workload must explicitly account for the required non-Worker bypass fraction.")
+polling = capacity.get("blogger_revision_polling", {})
+if polling.get("initial_delay_ms") != 60000 or polling.get("failure_backoff_ms") != [60000, 120000, 240000, 300000]:
+    raise SystemExit("Blogger revision polling must retain the one-minute initial interval and bounded backoff to five minutes.")
 shared_cache = contract.get("shared_cache_contract", {})
 if shared_cache.get("contract_version") != 1:
     raise SystemExit("Fusion shared-edge cache contract v1 is required.")
