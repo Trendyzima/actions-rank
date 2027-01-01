@@ -1,6 +1,6 @@
 # Current binding media policy (v115)
 
-> Machine-readable integration contract is version 123.
+> Machine-readable integration contract is version 124.
 
 > Version 124 pins HMAC-authenticated D1 journal and video-ingest requests, the merged Backend continuity source, the Data Centre verifier, and the latest Flutter revision-poll backoff. It records the 15,000-user shared aggregate-cache design target without treating it as measured capacity. Data Centre remains a supporting-only node, never a runtime or database authority.
 
