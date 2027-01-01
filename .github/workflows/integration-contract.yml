@@ -38,21 +38,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: 659c713ae8c3f9049fbf631d6c643c975cdef2bb
+          ref: 2e7acbcad597a2e33b6c37c0e6751bbb3cbb6eb6
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: 3830785cc40b555bfac266e1c0ca7891ad904d60
+          ref: b47daf43f4829f25fa7ba64c5d53e49f7a970913
           path: api-contracts
           persist-credentials: false
       - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: b63a8f17f851291e2bcb61c4c48c91b937c1c7cd
+          ref: e91a937d9eaef99a005e0fe045c21c4f7c115af6
           path: api-continuity-contracts
           persist-credentials: false
       # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
@@ -60,7 +60,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: cc12b68e5b13520244459a2c395a94a24a9274e9
+          ref: 3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -120,7 +120,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-data-centre-
-          ref: ba621105d4d7c6ccde581e1621ce918aaeb35c9b
+          ref: add777ebbc0c3e8bf609163cde6672a03f83603f
           path: data-centre-source
           persist-credentials: false
       - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
@@ -384,7 +384,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: cc12b68e5b13520244459a2c395a94a24a9274e9
+          ref: 3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79
           path: video-worker-source
           persist-credentials: false
       - name: Link API contract source for ten-repository verification
