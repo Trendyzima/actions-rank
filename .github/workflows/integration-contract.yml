@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: a16061bdd233be2cfec1164605cdd695f7d57e7c
+          ref: 29ba9b2443aa65b981fb071687786291cf446560
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
@@ -65,7 +65,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79
+          ref: 4d55095477e82d2832d4a01139f7bbba01e2f493
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -389,7 +389,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: 3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79
+          ref: 4d55095477e82d2832d4a01139f7bbba01e2f493
           path: video-worker-source
           persist-credentials: false
       - name: Link API contract source for ten-repository verification
