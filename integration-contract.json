@@ -2354,7 +2354,7 @@
     "durable_media_origin": false,
     "public_api": false,
     "acknowledgment_branch": "testagram-mesh-acknowledgments",
-    "source_commit": "8e9b9b0858fad34bb9ea38baa9aef6ddc7e41394",
+    "source_commit": "fc73d58f4a2ad676ba96c5d68a514a177126e0cf",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
     "verified_contracts": [
