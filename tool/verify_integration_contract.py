@@ -31,7 +31,7 @@ if data_centre.get("node_id") != "data-centre" or data_centre.get("production_ru
     raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
 if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
     raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
-if data_centre.get("source_commit") != "fc73d58f4a2ad676ba96c5d68a514a177126e0cf":
+if data_centre.get("source_commit") != "704eebaf92656656237be5ae774c874d880fa26c":
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
@@ -170,7 +170,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "f4f42e771b8bc299b1e8ebb682de29cf01d7be8d":
+if vps_ingestion.get("source_commit") != "f8d62adcf3bcec64d1d83b5aa546b1df0f31077e":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
