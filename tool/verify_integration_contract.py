@@ -406,7 +406,7 @@ lively_features = {
     "src/trending-discovery.tsx": ["Trends for you. What’s moving right now?", "mediaPreviews", "trending-topic-media", "Catching up with the community"],
     "src/hashtag-discovery.tsx": ["Find your next rabbit hole.", "hashtag-topic-signal", "hashtag-remote-post", 'mediaType.startsWith("image/")', "previous: number"],
     "src/unified-discovery-mosaic.css": [".trending-live-dot", ".hashtag-live-dot", ".trending-topic-media", ".hashtag-topic-signal", ".hashtag-remote-post", "@keyframes discovery-pulse"],
-    "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the visible two-minute refresh clock"],
+    "tool/test-unified-discovery-mosaic.mjs": ["Hashtag tiles should show an honest recent-activity pulse", "Hashtag conversations should preview eligible public Fediverse media", "Discovery pages should share the event-driven ten-minute refresh window"],
     ".github/workflows/testagram-ci.yml": ["Verify built SPA and static assets with HTTP-only smoke checks"],
 }
 for path, tokens in lively_features.items():
