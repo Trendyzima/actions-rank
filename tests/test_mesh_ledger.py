@@ -297,8 +297,8 @@ class MeshLedgerTests(unittest.TestCase):
 
     def test_receiver_rollout_pin_is_allowed_by_mesh_sweep_verifier(self):
         verifier = (Path(__file__).resolve().parent / "verify_fusion_mesh_adapter.py").read_text()
-        self.assertIn('LEDGER_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"', verifier)
-        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "4f0ada0970813bb1d8b291406e1994e549404f58"', verifier)
+        self.assertIn('LEDGER_ORCHESTRATOR_REF = "68d0df9df6811b34bb85cac00b67c68a1da402a0"', verifier)
+        self.assertIn('DEFAULT_ORCHESTRATOR_REF = "68d0df9df6811b34bb85cac00b67c68a1da402a0"', verifier)
         self.assertIn('parser.add_argument("--require-current-verifier"', verifier)
         self.assertIn("if not args.require_current_verifier:", verifier)
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
@@ -306,10 +306,10 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("--require-current-verifier", mesh_workflow)
         self.assertIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 4f0ada0970813bb1d8b291406e1994e549404f58"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0"), 9)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
-            ".github/workflows/fusion-mesh.yml": ("ref: 3830785cc40b555bfac266e1c0ca7891ad904d60",),
+            ".github/workflows/fusion-mesh.yml": ("ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a",),
             ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
             ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
             ".github/workflows/integration-contract.yml": ("ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a",),
