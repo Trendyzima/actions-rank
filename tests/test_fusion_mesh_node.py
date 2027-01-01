@@ -144,7 +144,7 @@ class FusionMeshNodeTests(unittest.TestCase):
             r"repository:\s*Trendyzima/Testagram-data-centre-\s*\n\s*ref:\s*([a-f0-9]{40})",
             workflow,
         )
-        self.assertEqual(refs, ["39b2d5564ed42a225c69a46c069c81a3fb1a6264"], "Data Centre must be checked out at one immutable supporting-source commit")
+        self.assertEqual(refs, ["704eebaf92656656237be5ae774c874d880fa26c"], "Data Centre must be checked out at one immutable supporting-source commit")
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
         self.assertIn("ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE", workflow)
