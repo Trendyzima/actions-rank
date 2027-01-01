@@ -31,7 +31,7 @@ if data_centre.get("node_id") != "data-centre" or data_centre.get("production_ru
     raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
 if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
     raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
-if data_centre.get("source_commit") != "add777ebbc0c3e8bf609163cde6672a03f83603f":
+if data_centre.get("source_commit") != "72105443493097a9ce8d41ef1909f7ad428f0a68":
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
