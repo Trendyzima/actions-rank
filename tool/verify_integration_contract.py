@@ -35,8 +35,8 @@ if data_centre.get("source_commit") != "788140cb69100721ea08a0ed813c2a5d2c078a86
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
-if contract.get("contract_version", 0) < 124:
-    raise SystemExit("Actions Rank contract v124 is required for HMAC-authenticated continuity, merged video worker pins and measured-cache evidence boundaries.")
+if contract.get("contract_version", 0) < 125:
+    raise SystemExit("Actions Rank contract v125 is required for the private-network D1 journal boundary and current Backend source pin.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
 # CI must execute the regression that prevents automatic remote media loads.
 continuity = contract.get("d1_continuity_contract", {})
@@ -170,7 +170,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "f8d62adcf3bcec64d1d83b5aa546b1df0f31077e":
+if vps_ingestion.get("source_commit") != "d007497138ab4d8bd34f0441d7f8dbb1465de567":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
@@ -774,6 +774,44 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
 video_worker_source = Path("video-worker-source")
 journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
 video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
+compose = (video_worker_source / "docker-compose.yml").read_text(encoding="utf-8")
+def yaml_child_block(text: str, parent: str, child: str) -> str:
+    lines = text.splitlines()
+    parent_index = next((i for i, line in enumerate(lines) if line == f"{parent}:"), None)
+    if parent_index is None:
+        raise SystemExit(f"Backend Compose is missing top-level {parent}: section")
+    child_index = next((i for i in range(parent_index + 1, len(lines)) if lines[i] == f"  {child}:"), None)
+    if child_index is None:
+        raise SystemExit(f"Backend Compose {parent}: section is missing {child}:")
+    end = len(lines)
+    for i in range(child_index + 1, len(lines)):
+        if re.match(r"^  [A-Za-z0-9_.-]+:\\s*$", lines[i]) or (lines[i] and not lines[i].startswith(" ")):
+            end = i
+            break
+    return "\n".join(lines[child_index:end])
+
+journal_service = yaml_child_block(compose, "services", "d1-journal")
+gateway_service = yaml_child_block(compose, "services", "continuity-gateway")
+video_service = yaml_child_block(compose, "services", "video-feed-ingest")
+tunnel_service = yaml_child_block(compose, "services", "cloudflared")
+private_network = yaml_child_block(compose, "networks", "d1-journal-private")
+listener_mode = "loopback-by-default; explicit private internal Docker network bind only; no host-published journal port; continuity gateway only"
+if continuity.get("listener_mode") != listener_mode or continuity.get("private_ingress_configured") is not False:
+    raise SystemExit("D1 journal listener and private-ingress contract must remain disabled and gateway-isolated.")
+if continuity.get("journal_private_network") != "d1-journal-private" or continuity.get("journal_host_ports_published") is not False or continuity.get("continuity_gateway_only_private_network_member") is not True or continuity.get("video_worker_or_tunnel_private_network_access") is not False:
+    raise SystemExit("D1 journal private-network membership contract is incomplete.")
+if "internal: true" not in private_network:
+    raise SystemExit("D1 journal network must be Docker-internal.")
+if "D1_JOURNAL_ALLOW_PRIVATE_NETWORK_BIND" not in journal_service or "true" not in journal_service:
+    raise SystemExit("D1 journal private bind must require explicit Compose opt-in.")
+if "d1-journal-private" not in journal_service or "ports:" in journal_service:
+    raise SystemExit("D1 journal must have no host-published port and must join only its private network.")
+if "d1-journal-private" not in gateway_service or "default" not in gateway_service:
+    raise SystemExit("Only the continuity gateway may bridge the default and private journal networks.")
+if "d1-journal-private" in video_service or "d1-journal-private" in tunnel_service:
+    raise SystemExit("Video worker and tunnel must not join the private journal network.")
+if "/data/blueski-d1-journal" not in journal_service or "/var/lib/blueski-d1-journal" not in journal_service:
+    raise SystemExit("D1 journal must use its dedicated persistent state volume.")
 for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "D1_JOURNAL_HMAC_KEY", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "journalRequestSignature"):
     if token not in journal_server:
         raise SystemExit("Instabox D1 journal implementation is missing: " + token)
