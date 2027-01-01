@@ -20,7 +20,7 @@ assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation 
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
 assert "Machine-readable integration contract is version 124" in readme, "README must describe the current v124 integration contract"
-assert "Machine-readable contract version: 124" in human, "human-readable integration contract must match machine-readable version 124"
+assert "Machine-readable contract version: 125" in human, "human-readable integration contract must match machine-readable version 125"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
 assert "ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
