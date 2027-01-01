@@ -771,10 +771,10 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
 video_worker_source = Path("video-worker-source")
 journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
 video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
-for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "journalRequestSignature"):
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "D1_JOURNAL_HMAC_KEY", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "journalRequestSignature"):
     if token not in journal_server:
         raise SystemExit("Instabox D1 journal implementation is missing: " + token)
-for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "HMACSecret", "X-Testagram-Signature", "videoIngestRequestSignature"):
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "VIDEO_INGEST_HMAC_KEY", "X-Testagram-Nonce", "HMACSecret", "X-Testagram-Signature", "videoIngestRequestSignature"):
     if token not in video_server:
         raise SystemExit("Instabox video-ingest Access authentication is missing: " + token)
 for path in (video_worker_source / ".github/workflows/ci.yml", video_worker_source / "docker-compose.yml", video_worker_source / "cmd/d1-journal/main.go", video_worker_source / "cmd/video-feed-ingest/main.go"):
