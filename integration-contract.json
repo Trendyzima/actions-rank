@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "3830785cc40b555bfac266e1c0ca7891ad904d60",
+  "api_contract_revision": "b47daf43f4829f25fa7ba64c5d53e49f7a970913",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "cc12b68e5b13520244459a2c395a94a24a9274e9"
+    "source_commit": "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79"
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
@@ -2354,7 +2354,7 @@
     "durable_media_origin": false,
     "public_api": false,
     "acknowledgment_branch": "testagram-mesh-acknowledgments",
-    "source_commit": "ba621105d4d7c6ccde581e1621ce918aaeb35c9b",
+    "source_commit": "add777ebbc0c3e8bf609163cde6672a03f83603f",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
     "verified_contracts": [
