@@ -1,8 +1,8 @@
 # Current binding media policy (v115)
 
-> Machine-readable integration contract is version 124.
+> Machine-readable integration contract is version 125.
 
-> Version 124 pins HMAC-authenticated D1 journal and video-ingest requests, the merged Backend continuity source, the Data Centre verifier, and the latest Flutter revision-poll backoff. It records the 15,000-user shared aggregate-cache design target without treating it as measured capacity. Data Centre remains a supporting-only node, never a runtime or database authority.
+> Version 125 pins the merged Backend journal source and verifies the private D1 journal network boundary: loopback by default, explicit internal-network bind only, no published journal host port, and continuity-gateway-only access. It preserves the three operation allowlist, HMAC/Access authentication, disabled production continuity and Main-owned authorization. The 15,000-user shared aggregate-cache design remains a target, not measured capacity. Data Centre remains a supporting-only node, never a runtime or database authority.
 
 > Version 117 hardens untrusted federation fetches with complete A/AAAA DNS preflight, fail-closed private/reserved-address rejection and manual redirect handling. Instance discovery remains user-directed and rate-limited, with at most 15 peer suggestions per checked instance. Remote attachments stay at their origin and load only after explicit member consent; remote bytes are never imported, proxied, cached or re-hosted.
 
