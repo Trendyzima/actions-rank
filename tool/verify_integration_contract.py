@@ -724,15 +724,13 @@ for token in ("Blogger is the only canonical binary host", "Cloudflare D1 stores
         raise SystemExit("CDN compatibility boundary is incomplete: " + token)
 api_contracts = Path("api-contracts-source")
 journal_contract = (api_contracts / "contracts/internal/openapi/d1-journal-v1.yaml").read_text(encoding="utf-8")
-for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "/v1/continuity/public-snapshots/put", "/v1/continuity/public-snapshots/get", "/v1/continuity/quota-signal"):
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "/v1/continuity/public-snapshots/put", "/v1/continuity/public-snapshots/get", "/v1/continuity/quota-signal"):
     if token not in journal_contract:
-        raise SystemExit("Canonical D1 continuity OpenAPI contract is missing: " + token)
-if "X-Testagram-Signature" in journal_contract or "TestagramHmacSignature" in journal_contract:
-    raise SystemExit("D1 journal must not retain the retired HMAC request-signature protocol.")
+        raise SystemExit("Canonical signed D1 continuity OpenAPI contract is missing: " + token)
 main_journal = Path("testagram-source/worker/d1-journal.ts").read_text(encoding="utf-8")
-for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "BLUESKI_ACTIONS_WEBHOOK_TOKEN", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "BLUESKI_ACTIONS_WEBHOOK_TOKEN", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "D1_JOURNAL_HMAC_KEY", 'crypto.subtle.sign("HMAC"'):
     if token not in main_journal:
-        raise SystemExit("Main D1 continuity implementation is missing: " + token)
+        raise SystemExit("Main signed D1 continuity implementation is missing: " + token)
 
 asset_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-asset-v1.schema.json").read_text(encoding="utf-8"))
 status_schema = json.loads((api_contracts / "contracts/schemas/blogger-media-upload-status-v1.schema.json").read_text(encoding="utf-8"))
@@ -761,17 +759,16 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
 video_worker_source = Path("video-worker-source")
 journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
 video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
-for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+for token in ("blogger.blog.sync.v1", "encrypted_refresh_token", "CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "D1_JOURNAL_HMAC_KEY", "hmac.Equal"):
     if token not in journal_server:
-        raise SystemExit("Instabox D1 journal implementation is missing: " + token)
-for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce"):
+        raise SystemExit("Instabox signed D1 journal implementation is missing: " + token)
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "VIDEO_INGEST_HMAC_KEY", "hmac.Equal", "nonceStore.consume"):
     if token not in video_server:
-        raise SystemExit("Instabox video-ingest Access authentication is missing: " + token)
+        raise SystemExit("Instabox signed video-ingest authentication is missing: " + token)
 for path in (video_worker_source / ".github/workflows/ci.yml", video_worker_source / "docker-compose.yml", video_worker_source / "cmd/d1-journal/main.go", video_worker_source / "cmd/video-feed-ingest/main.go"):
     content = path.read_text(encoding="utf-8")
-    for retired in ("D1_JOURNAL_HMAC_KEY", "VIDEO_INGEST_HMAC_KEY", "CLOUDFLARE_TUNNEL_TOKEN"):
-        if retired in content:
-            raise SystemExit(f"Retired continuity credential {retired} remains in {path}.")
+    if "CLOUDFLARE_TUNNEL_TOKEN" in content:
+        raise SystemExit(f"Retired tunnel credential remains in {path}.")
 
 video_worker = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
 video_worker_tests = (video_worker_source / "cmd/video-feed-ingest/main_test.go").read_text(encoding="utf-8")
@@ -779,9 +776,9 @@ video_worker_doc = (video_worker_source / "docs/architecture/native-media-lifecy
 for token in ("maxFeedBytes", "maxManifest", "maxJobTTL", "FeedBaseURL", "http.MethodGet", "xml.Unmarshal"):
     if token not in video_worker:
         raise SystemExit("Bounded Blogger metadata ingestion implementation is incomplete: " + token)
-for token in ("TestFeedParserReturnsOnlyVideoMetadata", "TestManifestJSONHasNoMediaBytesOrOAuthSecrets", "maxJobTTL"):
+for token in ("TestFeedParserReturnsOnlyVideoMetadata", "TestManifestJSONHasNoMediaBytesOrOAuthSecrets", "TestAccessNonceReplaySurvivesServerRestart", "maxJobTTL"):
     if token not in video_worker_tests:
-        raise SystemExit("Video staging metadata-only regression is missing: " + token)
+        raise SystemExit("Video staging metadata/replay regression is missing: " + token)
 if "HISTORICAL / SUPERSEDED" not in video_worker_doc or "must never download video bytes" not in video_worker_doc:
     raise SystemExit("Legacy Backend media runtime must remain historical and the VPS worker metadata-only.")
 data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
