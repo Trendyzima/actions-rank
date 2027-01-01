@@ -827,7 +827,7 @@
       "p===\"/api/youtube/disconnect\"",
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
-      "syncConnectedYouTubeSources(e,dailyMaintenance)",
+      "syncConnectedYouTubeSources(e,dailyMaintenance,ctx)",
       "metadata_refreshed_at<datetime('now','-30 days')",
       "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
       "checkedVideoIds",
@@ -2354,7 +2354,7 @@
     "durable_media_origin": false,
     "public_api": false,
     "acknowledgment_branch": "testagram-mesh-acknowledgments",
-    "source_commit": "72105443493097a9ce8d41ef1909f7ad428f0a68",
+    "source_commit": "fc73d58f4a2ad676ba96c5d68a514a177126e0cf",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
     "verified_contracts": [
