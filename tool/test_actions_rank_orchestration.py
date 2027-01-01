@@ -40,7 +40,11 @@ for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic
 d1_journal = (main / "worker/d1-journal.ts").read_text()
 assert "BLUESKI_ACTIONS_WEBHOOK_TOKEN" in d1_journal and "dispatchVpsWakeSignal" in d1_journal, "bounded VPS wake dispatch must use the approved BLUESKI_ACTIONS_WEBHOOK_TOKEN repository-dispatch credential"
 assert "CF-Access-Client-Id" in d1_journal and "CF-Access-Client-Secret" in d1_journal and "X-Testagram-Nonce" in d1_journal, "D1 journal requests must use scoped Access credentials and one-use nonce validation"
-assert "VIDEO_INGEST_HMAC_KEY" not in worker and "D1_JOURNAL_HMAC_KEY" not in d1_journal, "retired video and journal HMAC credentials must not remain in Main runtime"
+video_ingest = (main / "worker/video-ingest-vps.ts").read_text()
+assert "VIDEO_INGEST_HMAC_KEY" in video_ingest and "D1_JOURNAL_HMAC_KEY" in d1_journal, "Main must use separately scoped video-ingest and D1 journal HMAC keys"
+for source in (video_ingest, d1_journal):
+    assert "X-Testagram-Signature" in source and 'crypto.subtle.sign("HMAC"' in source, "Main must sign exact continuity requests with HMAC-SHA256"
+assert "nonce" in video_ingest and "nonce" in d1_journal, "signed continuity requests must retain one-use nonce replay protection"
 assert "https://api.github.com/repos/" in d1_journal and "/dispatches" in d1_journal, "the bounded VPS wake path must dispatch only through the approved repository-scoped GitHub event"
 print("VPS wake dispatch uses BLUESKI_ACTIONS_WEBHOOK_TOKEN; D1 journal and video-ingest use separate scoped Access credentials.")
 
@@ -64,7 +68,7 @@ assert contract_data["contract_version"] == 123
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "13a91efcb7241aab58325a17c4d3d397e2d4587f"
+assert contract_data["api_contract_revision"] == "81c4b4d7f01514fa724f716fe0785ad7a54ca1f5"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
