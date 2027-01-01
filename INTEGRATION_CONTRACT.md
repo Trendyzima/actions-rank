@@ -1,8 +1,17 @@
-> **Binding policy — contract v124:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v125:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 124**
+> **Machine-readable contract version: 125**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
+
+## Version 125 — Private D1 journal network boundary and current Backend source pin
+
+- Pins the bounded Backend journal/video-ingestion implementation to `d007497138ab4d8bd34f0441d7f8dbb1465de567`, including the explicit private-network bind guard and isolated Compose topology.
+- The journal binds to loopback by default. Compose may opt into a private-network bind only on the Docker-internal `d1-journal-private` network. The journal has no published host port; only the continuity gateway joins that network. The video worker and Cloudflare tunnel do not join it.
+- The existing tunnel remains loopback-bound to the continuity gateway. The gateway is the only path to the journal; the journal is never exposed directly to the host or tunnel.
+- Private Access ingress remains unconfigured and production continuity remains disabled. No VPS deployment, tunnel route, DNS change, production secret provisioning or D1 migration is authorized by this contract update.
+- The Data Centre conformance verifier and Actions Rank integration verifier now check the Compose network isolation, persistent journal volume, gateway-only bridge and absence of direct journal host ports.
+- The three operation allowlist, HMAC/Access authentication, replay protections, bounded journal limits and Main-owned authorization remain unchanged.
 
 ## Version 124 — Signed continuity, shared public revisions and honest free-tier capacity
 

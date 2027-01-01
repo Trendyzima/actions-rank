@@ -19,8 +19,8 @@ assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
-assert "Machine-readable integration contract is version 124" in readme, "README must describe the current v124 integration contract"
-assert "Machine-readable contract version: 124" in human, "human-readable integration contract must match machine-readable version 124"
+assert "Machine-readable integration contract is version 125" in readme, "README must describe the current v125 integration contract"
+assert "Machine-readable contract version: 125" in human, "human-readable integration contract must match machine-readable version 125"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
 assert "ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
@@ -65,7 +65,7 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 124
+assert contract_data["contract_version"] == 125
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
