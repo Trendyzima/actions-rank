@@ -827,7 +827,7 @@
       "p===\"/api/youtube/disconnect\"",
       "p===\"/api/public/videos\"",
       "youtube_public_videos",
-      "syncConnectedYouTubeSources(e,dailyMaintenance)",
+      "syncConnectedYouTubeSources(e,dailyMaintenance,ctx)",
       "metadata_refreshed_at<datetime('now','-30 days')",
       "YOUTUBE_PUBLIC_FEED_ENABLED?:string",
       "checkedVideoIds",
