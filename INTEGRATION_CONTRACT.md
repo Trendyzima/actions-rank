@@ -4,7 +4,7 @@
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
-## Version 122 — D1 Blogger continuity, Access authentication and honest free-tier capacity
+## Version 123 — D1 Blogger continuity, Access authentication and honest free-tier capacity
 
 - Pins the coordinated canonical D1 continuity contract at API revision `ef7aa1e47dee8cd433308a3759a96a7a795257aa` and the Instabox journal/video-ingest implementation at `e6a7320698258939804e231ef42ed7fab35f9cbf`.
 - The only journal operations are `reaction.set.v1`, `blogger.blogs.reconcile.v1` and `blogger.blog.sync.v1`. Blogger reconciliation carries either verified member-owned blog metadata or Main-encrypted AES-GCM refresh-token ciphertext; Blogger sync carries only actor ID, verified Google subject and numeric blog ID. Main revalidates ownership and re-fetches canonical content from the creator's own blog.
