@@ -1285,7 +1285,7 @@
       "Search hashtag result must keep its existing interactive route",
       "Hashtag tiles should show an honest recent-activity pulse",
       "Hashtag conversations should preview eligible public Fediverse media",
-      "Discovery pages should share the visible two-minute refresh clock",
+      "Discovery pages should share the event-driven ten-minute refresh window",
       "Unified Search must refresh its own API results, not only the shared feed",
       "Search should offer a visible manual refresh action",
       "Search refreshes, query changes and browser history restoration must rerun the active query"
