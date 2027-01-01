@@ -40,7 +40,11 @@ for token in ("dispatchActionsRankSignal", "actions-rank-ai-dispatch", "ai_topic
 d1_journal = (main / "worker/d1-journal.ts").read_text()
 assert "BLUESKI_ACTIONS_WEBHOOK_TOKEN" in d1_journal and "dispatchVpsWakeSignal" in d1_journal, "bounded VPS wake dispatch must use the approved BLUESKI_ACTIONS_WEBHOOK_TOKEN repository-dispatch credential"
 assert "CF-Access-Client-Id" in d1_journal and "CF-Access-Client-Secret" in d1_journal and "X-Testagram-Nonce" in d1_journal, "D1 journal requests must use scoped Access credentials and one-use nonce validation"
-assert "VIDEO_INGEST_HMAC_KEY" not in worker and "D1_JOURNAL_HMAC_KEY" not in d1_journal, "retired video and journal HMAC credentials must not remain in Main runtime"
+video_ingest = (main / "worker/video-ingest-vps.ts").read_text()
+assert "VIDEO_INGEST_HMAC_KEY" in video_ingest and "D1_JOURNAL_HMAC_KEY" in d1_journal, "Main must use separately scoped video-ingest and D1 journal HMAC keys"
+for source in (video_ingest, d1_journal):
+    assert "X-Testagram-Signature" in source and 'crypto.subtle.sign("HMAC"' in source, "Main must sign exact continuity requests with HMAC-SHA256"
+assert "nonce" in video_ingest and "nonce" in d1_journal, "signed continuity requests must retain one-use nonce replay protection"
 assert "https://api.github.com/repos/" in d1_journal and "/dispatches" in d1_journal, "the bounded VPS wake path must dispatch only through the approved repository-scoped GitHub event"
 print("VPS wake dispatch uses BLUESKI_ACTIONS_WEBHOOK_TOKEN; D1 journal and video-ingest use separate scoped Access credentials.")
 
