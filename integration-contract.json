@@ -1,5 +1,5 @@
 {
-  "contract_version": 123,
+  "contract_version": 124,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2190,7 +2190,7 @@
     },
     "purpose": "Optional read-only external metadata discovery only; not part of Testagram-authored publishing or native playback."
   },
-  "validation_source_branch": "integration/auth-blogger-d1-continuity-20261231",
+  "validation_source_branch": "main",
   "profile_avatar_sync_policy": {
     "owner": "Trendyzima/blogger-and-GitHub-",
     "canonical_field": "avatar_url",
@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "13a91efcb7241aab58325a17c4d3d397e2d4587f",
+  "api_contract_revision": "d4aa1a9b3a39cc2689d5ec8c82bacc92511b31da",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79"
+    "source_commit": "f4f42e771b8bc299b1e8ebb682de29cf01d7be8d"
   },
   "core_repository_count": 9,
   "integration_repository_count": 10,
@@ -2520,9 +2520,15 @@
     "verification": "100,000 DAU is a capacity target, not a measured claim. Require realistic workload mix, peak concurrency, per-DAU request/write budgets, quota-exhaustion recovery and production telemetry before declaring capacity.",
     "feed_mix_window_ms": 600000,
     "blogger_revision_polling": {
-      "initial_delay_ms": 15000,
+      "initial_delay_ms": 60000,
       "max_delay_ms": 300000,
-      "focus_wakeup": true
+      "focus_wakeup": true,
+      "failure_backoff_ms": [
+        60000,
+        120000,
+        240000,
+        300000
+      ]
     },
     "no_d1_write_dependency_for_auth": true,
     "background_polling_policy": "Event-driven refresh on focus/visibility for feeds, Pages, notifications, engagement, profile and community views; only bounded pending-media, Blogger-recovery and active-message checks may poll.",
@@ -2532,7 +2538,7 @@
     "free_tier_capacity_certified": false
   },
   "d1_continuity_contract": {
-    "api_contract_revision": "b63a8f17f851291e2bcb61c4c48c91b937c1c7cd",
+    "api_contract_revision": "d4aa1a9b3a39cc2689d5ec8c82bacc92511b31da",
     "journal_operations": [
       "reaction.set.v1",
       "blogger.blogs.reconcile.v1",
@@ -2543,8 +2549,8 @@
       "main_aes_gcm_encrypted_refresh_token_ciphertext"
     ],
     "blogger_sync_payload": "actor_id plus verified_google_sub plus numeric_blog_id_only; Main revalidates ownership and re-fetches canonical post content from that member's Blogger blog",
-    "journal_authentication": "separate Cloudflare Access service-token pair plus X-Testagram-Timestamp and one-use X-Testagram-Nonce; no D1 journal HMAC signature",
-    "video_ingest_authentication": "separate Cloudflare Access service-token pair plus timestamp and one-use nonce",
+    "journal_authentication": "separate Cloudflare Access service-token pair plus timestamp, one-use nonce and a required HMAC-SHA256 signature over canonical method, exact path, timestamp, nonce and exact request-body SHA-256 using D1_JOURNAL_HMAC_KEY",
+    "video_ingest_authentication": "separate Cloudflare Access service-token pair plus timestamp, one-use nonce and a required HMAC-SHA256 signature over canonical method, exact path, timestamp, nonce and exact request-body SHA-256 using VIDEO_INGEST_HMAC_KEY",
     "optional_federation_relay_authentication": "separate HMAC-SHA256 key and separate Access service-token pair; never shared with journal or video ingestion",
     "vps_authority": "bounded idempotent continuity buffer only; no identity, authorization, Blogger ownership, privacy, payment or D1-write authority",
     "public_snapshot_store": {
@@ -2552,7 +2558,8 @@
       "max_entries": 32,
       "max_payload_bytes": 262144,
       "max_ttl_seconds": 300,
-      "private_or_personalized_content_allowed": false
+      "private_or_personalized_content_allowed": false,
+      "enabled": false
     },
     "quota_signal_resources": [
       "d1.rows_read",
@@ -2603,6 +2610,14 @@
       "maxResults",
       "startIndex",
       "youtubePublicFeedEnabled"
-    ]
+    ],
+    "aggregate_engagement_worker_cache_enabled": true,
+    "aggregate_engagement_cache_key": "SHA-256 of sorted unique canonical post keys; excludes viewer identity and credentials",
+    "aggregate_engagement_cache_fresh_ttl_seconds": 10,
+    "aggregate_engagement_cache_stale_fallback_seconds": 60,
+    "aggregate_engagement_distinct_user_design_target": 15000,
+    "aggregate_engagement_distinct_user_measurement_verified": false,
+    "measured_shared_edge_hit_rate": null,
+    "worker_independent_public_feed_bypass_enabled": false
   }
 }
