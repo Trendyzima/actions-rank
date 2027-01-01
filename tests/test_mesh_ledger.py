@@ -158,12 +158,12 @@ class MeshLedgerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/integration-contract.yml").read_text()
         contract = json.loads((root / "integration-contract.json").read_text())
-        self.assertIn("ref: ba621105d4d7c6ccde581e1621ce918aaeb35c9b", workflow)
+        self.assertIn("ref: add777ebbc0c3e8bf609163cde6672a03f83603f", workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
         self.assertEqual(contract["contract_version"], 123)
-        self.assertEqual(contract["data_centre_integration"]["source_commit"], "ba621105d4d7c6ccde581e1621ce918aaeb35c9b")
-        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "cc12b68e5b13520244459a2c395a94a24a9274e9")
+        self.assertEqual(contract["data_centre_integration"]["source_commit"], "add777ebbc0c3e8bf609163cde6672a03f83603f")
+        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "3b42f4d8354a9a5adfca4dc41e1d1fccaee59d79")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
     def test_event_is_metadata_only_and_uses_uuid(self):
@@ -312,7 +312,7 @@ class MeshLedgerTests(unittest.TestCase):
             ".github/workflows/fusion-mesh.yml": ("ref: 3830785cc40b555bfac266e1c0ca7891ad904d60",),
             ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
             ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
-            ".github/workflows/integration-contract.yml": ("ref: 3830785cc40b555bfac266e1c0ca7891ad904d60",),
+            " .github/workflows/integration-contract.yml": ("ref: fusion-cache-continuity-final-20270101",),
             ".github/workflows/publish-blueski-webhook.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
         }
         for path, refs in expected_api_refs.items():
