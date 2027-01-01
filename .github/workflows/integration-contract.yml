@@ -45,14 +45,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/testagram-api
-          ref: fusion-cache-continuity-final-20270101
+          ref: fusion-cache-continuity-ci-20270101
           path: api-contracts
           persist-credentials: false
       - name: Verify immutable central API contract candidate
         run: |
           actual="$(git -C api-contracts rev-parse HEAD)"
-          echo "API contract checkout: actual=$actual expected=4f76b08b1db1fb1bcd26652cdd9d2e70d2195768"
-          test "$actual" = "4f76b08b1db1fb1bcd26652cdd9d2e70d2195768"
+          echo "API contract checkout: actual=$actual expected=13a91efcb7241aab58325a17c4d3d397e2d4587f"
+          test "$actual" = "13a91efcb7241aab58325a17c4d3d397e2d4587f"
       - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
         uses: actions/checkout@v4
         with:
