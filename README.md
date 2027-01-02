@@ -1,6 +1,6 @@
 # Current binding media policy (v115)
 
-> Machine-readable integration contract is version 125.
+> Machine-readable integration contract is version 126.
 
 > Version 126 pins the merged Backend journal source and verifies the private D1 journal network boundary: loopback by default, explicit internal-network bind only, no published journal host port, and continuity-gateway-only access. It preserves the three operation allowlist, HMAC/Access authentication, disabled production continuity and Main-owned authorization. The 15,000-user shared aggregate-cache design remains a target, not measured capacity. Data Centre is auxiliary read-only conformance support outside the authoritative ten; it is not a platform organ or mesh receiver.
 
