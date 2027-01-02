@@ -27,7 +27,7 @@ assert "repository_dispatch:" not in contract, "AI feed impulses must not trigge
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
-assert "ref: b0d3194d6b6f16caf8bec00bf67c278f12df2006" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd" in contract, "integration contract must inspect the current immutable Main source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
@@ -92,14 +92,14 @@ assert "no YouTube upload" in media_boundary and "playback fallback" in media_bo
 adapter = (root / ".github/workflows/fusion-mesh-adapter.yml").read_text()
 assert "main-push-verification:" in adapter
 assert "if: github.event_name == 'push'" in adapter
-assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@b0d3194d6b6f16caf8bec00bf67c278f12df2006" in adapter
+assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd" in adapter
 assert "producer: actions-rank" in adapter
 assert "source_commit: ${{ github.sha }}" in adapter
 push_job = adapter.split("main-push-verification:", 1)[1]
 assert "permissions:\n      contents: read" in push_job
 mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
 assert "expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0" in mesh
-assert "expected_main_orchestrator_ref: b0d3194d6b6f16caf8bec00bf67c278f12df2006" in mesh
+assert "expected_main_orchestrator_ref: ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
 assert "ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a" in mesh
 assert "github.head_ref == 'chore/align-main-orchestrator-pin-20270101'" in mesh
