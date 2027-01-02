@@ -79,6 +79,7 @@ assert route_one["shared_idempotency"] == route_two["shared_idempotency"] == "Bl
 assert route_two["bypasses_vps"] is True and route_two["requires_main_admission_and_reconciliation"] is True
 assert route_two["provider_attempt_id_fences_one_attempt"] is True
 assert route_two["supported_content"] == "text and links only; no media attachments"
+assert route_two["supports_media"] is False and route_two["supports_drafts"] is False
 assert route_two["media_posts_require"] == "validated Route 1 hybrid relay or Blogger-native editor"
 assert set(route_two["main_endpoints"]) == {"/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile"}
 assert "Blogger provider quota or rate limit" in route_one["never_handoff_for"]
