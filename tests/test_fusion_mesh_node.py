@@ -6,7 +6,7 @@ from tool.verify_fusion_mesh_node import validate, validate_event
 
 
 def fixture():
-    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"]
+    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "federated-content"]
     repos = [
         "Trendyzima/blogger-and-GitHub-",
         "Trendyzima/testagram-flutter-client-",
@@ -17,7 +17,7 @@ def fixture():
         "Trendyzima/the-algorithm",
         "Trendyzima/communitynotes",
         "Trendyzima/Testagram-backend-",
-        "Trendyzima/Testagram-data-centre-",
+        "Trendyzima/federated-content",
     ]
     nodes = [{"id": node_id, "repository": repo, "role": "sole-product-runtime-and-production-state-authority" if node_id == "main" else "test-node"} for node_id, repo in zip(ids, repos)]
     edges = [{"from": ids[i], "to": ids[(i + 1) % len(ids)], "channel": "contract-test"} for i in range(len(ids))]
@@ -138,7 +138,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
 
 
-    def test_data_centre_is_read_only_pinned_supporting_source(self):
+    def test_data_centre_is_read_only_auxiliary_source_outside_mesh(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
         refs = re.findall(
             r"repository:\s*Trendyzima/Testagram-data-centre-\s*\n\s*ref:\s*([a-f0-9]{40})",
@@ -166,7 +166,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         )
         self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
         self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
-        self.assertEqual(refs[0], "da9b4a07ad0c9a8c136093ff68015dc41835fe61", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertEqual(refs[0], "068f8450e6436d9dbc713aadc851137695a76653", "the reusable verifier must consume the current audited API registry and schemas")
         self.assertNotRegex(workflow, r"repository:\s*Trendyzima/testagram-api\s*\n\s*ref:\s*(?:main|master)")
 
 
