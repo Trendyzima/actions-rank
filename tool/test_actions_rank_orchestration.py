@@ -69,7 +69,7 @@ assert contract_data["contract_version"] == 126
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "d5d0398f932fc30d612f575eb01ca4b55f4badda"
+assert contract_data["api_contract_revision"] == "2de7e072e2c33209856634b1f4867d29f69e84bb"
 route_one = contract_data["vps_blogger_publishing"]
 route_two = contract_data["route_two_direct_blogger"]
 assert route_one["source_commit"] == "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
@@ -120,6 +120,6 @@ mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
 assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
-assert "ref: d5d0398f932fc30d612f575eb01ca4b55f4badda" in mesh
+assert "ref: 2de7e072e2c33209856634b1f4867d29f69e84bb" in mesh
 assert "github.head_ref == 'fix/authoritative-ten-repository-registry-20270102'" in mesh
 assert "candidate_ref: fix/ten-repository-authority-docs-20270102" in mesh
