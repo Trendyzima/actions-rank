@@ -36,6 +36,15 @@ if federated.get("source_commit") != "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d":
     raise SystemExit("Federated Content must use the reviewed immutable source pin.")
 if not all(isinstance(path, str) and path for path in federated.get("required_files", [])):
     raise SystemExit("Federated Content must declare its required source files.")
+expected_federated_files = {
+    "README.md", "api/openapi.yaml", "api/events/post-published.v1.schema.json",
+    "internal/activitypub/signature.go", "internal/activitypub/signature_test.go",
+    "internal/httpapi/server_integration_test.go", "internal/store/schema.sql",
+    "go.mod", "internal/store/store.go", ".github/workflows/fusion-mesh-adapter.yml",
+}
+if set(federated.get("required_files", [])) != expected_federated_files or set(contract.get("required_federated_content_files", [])) != expected_federated_files:
+    raise SystemExit("Federated Content must pin its Go implementation, storage conformance and ten-node receiver adapter.")
+
 if contract.get("contract_version", 0) < 125:
     raise SystemExit("Actions Rank contract v125 is required for the private-network D1 journal boundary and current Backend source pin.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
