@@ -115,7 +115,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 
 ## Version 101 — Historical ten-node API contract and cross-repository pin alignment
 
-- The central API contract revision is pinned to `db4403374e8059e3baad1b9a3e7f8caa7225ee8c`, which records the ten-node registry and updated acknowledgment tests.
+- The central API contract revision is pinned to `59aa9300ee3b4d64d2951c658bd6c137f4b0a879` (API repository source snapshot `2de7e072e2c33209856634b1f4867d29f69e84bb`), which records the ten-node registry and updated acknowledgment tests.
 - Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
 - The evidence remains CI/control-plane only. Production event transport is not implemented; retention/archival acceptance and a separate activation review remain mandatory.
 
