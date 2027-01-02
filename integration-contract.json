@@ -2474,7 +2474,7 @@
   ],
   "federation_architecture": {
     "protocol_authority": "Trendyzima/federation",
-    "application_authority": "Trendyzima/blogger-and-GitHub- (sole product runtime and authorization authority)",
+    "application_authority": "Trendyzima/blogger-and-GitHub-",
     "product_authority": "Main owns local identity, Blogger member ownership, visibility, moderation, blocks, follows, interactions, activity records and delivery state",
     "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
     "cloudflare_role": "replaceable edge, queue and metadata persistence adapter; must not own ActivityPub semantics, remote actor identity, signature verification rules or federation protocol state transitions",
