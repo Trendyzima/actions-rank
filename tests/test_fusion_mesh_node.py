@@ -149,7 +149,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertEqual(contract["supporting_integration_repositories"], ["Trendyzima/Testagram-data-centre-"])
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
         refs = re.findall(
-            r"repository:\\s*Trendyzima/federated-content\\s*\\n\\s*ref:\\s*([a-f0-9]{40})",
+            r"repository:\s*Trendyzima/federated-content\s*\n\s*ref:\s*([a-f0-9]{40})",
             workflow,
         )
         self.assertEqual(refs, ["c8aa01fb1c5d4e86fac0848d448089efb54129d9"], "Federated Content must be pinned at one immutable conformance source commit")
