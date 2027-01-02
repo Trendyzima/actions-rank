@@ -2637,7 +2637,7 @@
     "worker_independent_public_feed_bypass_enabled": false
   },
   "federated_content_repository": "Trendyzima/federated-content",
-  "federated_content_commit": "c8aa01fb1c5d4e86fac0848d448089efb54129d9",
+  "federated_content_commit": "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d",
   "vps_blogger_publishing": {
     "repository": "Trendyzima/Testagram-backend-",
     "source_path": "cmd/video-feed-ingest/blogger_publish.go",
