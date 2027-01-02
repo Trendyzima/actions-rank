@@ -35,4 +35,4 @@ Production transport may be considered only after all of the following are separ
 
 Two controlled events have previously reconciled with ten of ten accepted receipts, zero missing nodes and zero conflicts. This remains CI-only evidence. The current ledger has no accepted permanent archive/restore mechanism; therefore the retention gate is **not passed**, and production event transport must remain disabled.
 
-The nine-core source lock and ten-node integration registry are separate scopes: Data Centre participates as the tenth supporting CI node, not as a product runtime.
+The authoritative source lock and fusion mesh both contain exactly ten platform repositories. Federated Content is the tenth protocol-processing organ. Data Centre is auxiliary read-only conformance support outside the ten; it is not a mesh node or receiver.

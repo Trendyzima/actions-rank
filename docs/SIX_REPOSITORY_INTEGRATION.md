@@ -1,10 +1,10 @@
-> **HISTORICAL / SUPERSEDED — NOT THE CURRENT INTEGRATION SCOPE.** This filename is retained for repository history only. Testagram now has ten integrated nodes: nine core repositories plus the supporting Data Centre node. The current architecture, source pins and ownership boundaries are defined by `integration-contract.json`, `INTEGRATION_CONTRACT.md`, and the central API registry in `Trendyzima/testagram-api/contracts/registry/repository-fusion-mesh-v1.json`. Do not use the six-repository list below to determine current runtime ownership or deployment.
+> **HISTORICAL / SUPERSEDED — NOT THE CURRENT INTEGRATION SCOPE.** This filename is retained for repository history only. The current platform has exactly ten authoritative repositories, including Federated Content. Data Centre is auxiliary read-only conformance support outside the ten. The current architecture, source pins and ownership boundaries are defined by `integration-contract.json`, `INTEGRATION_CONTRACT.md`, and the central API registry in `Trendyzima/testagram-api/contracts/registry/repository-fusion-mesh-v1.json`. Do not use the six-repository list below to determine current runtime ownership or deployment.
 
 # Historical six-repository Actions Rank boundary
 
 This document records the former six-repository scope. Its enduring boundary remains: Actions Rank is GitHub Actions orchestration, immutable contract validation and offline evaluation only. It is not a production API, identity authority, database, media origin, ingestion service or product runtime.
 
-## Current ten-node fusion mesh (nine core plus one supporting node)
+## Historical topology (superseded; not the current ten-node mesh)
 
 1. `Trendyzima/blogger-and-GitHub-` — sole production webapp and Main Worker/Pages/D1 runtime; identity, authorization, product data, feeds, media metadata and releases.
 2. `Trendyzima/testagram-flutter-client-` — Android/native client; consumes Main APIs.

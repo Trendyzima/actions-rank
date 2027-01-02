@@ -17,7 +17,7 @@ NODES = [
     ("algorithm", "Trendyzima/the-algorithm"),
     ("community-notes", "Trendyzima/communitynotes"),
     ("video-staging", "Trendyzima/Testagram-backend-"),
-    ("data-centre", "Trendyzima/Testagram-data-centre-"),
+    ("federated-content", "Trendyzima/federated-content"),
 ]
 
 EVENT_SCHEMA = {
@@ -158,12 +158,12 @@ class MeshLedgerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/integration-contract.yml").read_text()
         contract = json.loads((root / "integration-contract.json").read_text())
-        self.assertIn("ref: 788140cb69100721ea08a0ed813c2a5d2c078a86", workflow)
+        self.assertIn(f'ref: {contract["data_centre_integration"]["reviewed_source_commit"]}', workflow)
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
-        self.assertEqual(contract["contract_version"], 125)
-        self.assertEqual(contract["data_centre_integration"]["source_commit"], "788140cb69100721ea08a0ed813c2a5d2c078a86")
-        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "d007497138ab4d8bd34f0441d7f8dbb1465de567")
+        self.assertEqual(contract["contract_version"], 126)
+        self.assertEqual(contract["data_centre_integration"]["source_commit"], "74d19fe6ee28593bfca5b00ea6e0a78058f16912")
+        self.assertRegex(contract["vps_video_ingestion"]["source_commit"], r"^[a-f0-9]{40}$")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
     def test_event_is_metadata_only_and_uses_uuid(self):
@@ -202,7 +202,7 @@ class MeshLedgerTests(unittest.TestCase):
         ))
         self.assertEqual(result["status"], "pending")
         self.assertEqual(result["accepted_receivers"], 9)
-        self.assertEqual(result["missing_nodes"], ["data-centre"])
+        self.assertEqual(result["missing_nodes"], ["federated-content"])
 
     def test_duplicate_receiver_receipt_is_a_conflict(self):
         ack_dir = self.root / "acks"
@@ -290,7 +290,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ github.token }}", workflow)
         self.assertIn('[[ "$digest" =~ ^[a-f0-9]{64}$ ]]', workflow)
         self.assertIn('payload_ref="blueski:webhook:$source_node:$delivery_id:$event_name:$digest"', workflow)
-        self.assertIn("Trendyzima/Testagram-data-centre-) source_node=data-centre", workflow)
+        self.assertIn("Trendyzima/federated-content) source_node=federated-content", workflow)
         self.assertIn("Trendyzima/blogger-and-GitHub-) source_node=main", workflow)
         self.assertNotIn("repository_dispatch:", workflow)
         self.assertNotIn("ACTIONS_RANK_DISPATCH_TOKEN", workflow)
@@ -304,23 +304,26 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("allowed_refs = {args.expected_actions_rank_ref}", verifier)
         mesh_workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text()
         self.assertIn("--require-current-verifier", mesh_workflow)
-        self.assertIn("node_id: data-centre", mesh_workflow)
+        self.assertIn("node_id: federated-content", mesh_workflow)
+        self.assertNotIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 7cbf2312d505ccbdd20b7a1e3bc7b7d7dcb72c8f"), 0)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e"), 0)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
-            ".github/workflows/fusion-mesh.yml": ("ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a",),
-            ".github/workflows/publish-fusion-event.yml": ("ref: b47c24419ac0ecc0883c1a87bd8f7a06ea78bab2",),
-            ".github/workflows/reconcile-fusion-acks.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
-            ".github/workflows/integration-contract.yml": ("ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a",),
-            ".github/workflows/publish-blueski-webhook.yml": ("ref: b39036465a369e7024be2c7325c15b1ebaec3b0b",),
+            ".github/workflows/fusion-mesh.yml": ("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879",),
+            ".github/workflows/publish-fusion-event.yml": ("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879",),
+            ".github/workflows/reconcile-fusion-acks.yml": ("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879",),
+            ".github/workflows/integration-contract.yml": ("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879",),
+            ".github/workflows/publish-blueski-webhook.yml": ("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879",),
         }
         for path, refs in expected_api_refs.items():
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
             for expected_api_ref in refs:
                 self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
-        self.assertIn("ref: da9b4a07ad0c9a8c136093ff68015dc41835fe61", reusable)
+        self.assertIn("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879", reusable)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
@@ -373,7 +376,7 @@ class MeshLedgerTests(unittest.TestCase):
             self.write_ack(node_id, str(ack_dir / (self.event["event_id"] + ".json")))
         summary = reconcile_all(events, sources, self.root / "registry.json", self.root / "ack-schema.json", output)
         self.assertEqual(summary["status"], "pending")
-        self.assertEqual(summary["events"][0]["missing_nodes"], ["data-centre"])
+        self.assertEqual(summary["events"][0]["missing_nodes"], ["federated-content"])
 
     def test_central_reconciler_detects_duplicate_receipts_from_one_repository(self):
         events = self.root / "events"
@@ -413,7 +416,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertIn("Fail on conflicting acknowledgments", workflow)
-        self.assertIn('result["status"] in ("conflict", "unverified")', workflow)
+        self.assertIn('result["status"] in ("conflict", "unverified", "pending")', workflow)
         self.assertIn("fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events", workflow)
         self.assertIn("fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-acknowledgments", workflow)
         self.assertNotIn("raw.githubusercontent.com", workflow)

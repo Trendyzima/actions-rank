@@ -72,7 +72,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/federation
-          ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786
+          ref: 220a5b621b5fc7378c829bf98a2a3405fd468bf0
           path: federation-source
           persist-credentials: false
 

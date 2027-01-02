@@ -12,7 +12,7 @@ expected = {
     "companion_role": "cross-repository-contract-and-ci",
     "runtime_owned_by_source": True,
     "federation_repository": "Trendyzima/federation",
-    "federation_commit": "2029e9f90b5f6f3f39cececf1650f2f8622a1786",
+    "federation_commit": "220a5b621b5fc7378c829bf98a2a3405fd468bf0",
     "federation_role": "activitypub-protocol-library-and-conformance-tests",
 }
 for key, value in expected.items():
@@ -20,21 +20,31 @@ for key, value in expected.items():
         raise SystemExit(f"Invalid integration contract field: {key}")
 if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
     raise SystemExit("Integration contract version must be a positive integer.")
-if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 9:
-    raise SystemExit("Testagram must integrate all ten repositories: nine product-source repositories plus one supporting conformance repository.")
+if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 10:
+    raise SystemExit("Testagram must integrate all ten repositories: ten authoritative integrated source repositories; auxiliary Data Centre support is outside the ten.")
 if contract.get("integration_repository_count") != 10 or contract.get("mesh_node_count") != 10:
-    raise SystemExit("The integration control plane must contain ten nodes: nine core plus one supporting.")
+    raise SystemExit("The integration control plane must contain ten authoritative platform nodes.")
 if contract.get("supporting_integration_repositories") != ["Trendyzima/Testagram-data-centre-"]:
-    raise SystemExit("Data Centre must be the sole tenth supporting integration repository.")
+    raise SystemExit("Data Centre must remain auxiliary support outside the authoritative ten.")
 data_centre = contract.get("data_centre_integration", {})
-if data_centre.get("node_id") != "data-centre" or data_centre.get("production_runtime") is not False:
-    raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
-if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
-    raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
-if data_centre.get("source_commit") != "788140cb69100721ea08a0ed813c2a5d2c078a86":
-    raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
-if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
-    raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
+if data_centre.get("counts_as_mesh_receiver") is not False or data_centre.get("production_runtime") is not False:
+    raise SystemExit("Data Centre must remain auxiliary, read-only and outside the authoritative mesh.")
+federated = contract.get("federated_content_integration", {})
+if federated.get("repository") != "Trendyzima/federated-content" or federated.get("production_runtime") is not False:
+    raise SystemExit("Federated Content must be the non-runtime tenth repository.")
+if federated.get("source_commit") != "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d":
+    raise SystemExit("Federated Content must use the reviewed immutable source pin.")
+if not all(isinstance(path, str) and path for path in federated.get("required_files", [])):
+    raise SystemExit("Federated Content must declare its required source files.")
+expected_federated_files = {
+    "README.md", "api/openapi.yaml", "api/events/post-published.v1.schema.json",
+    "internal/activitypub/signature.go", "internal/activitypub/signature_test.go",
+    "internal/httpapi/server_integration_test.go", "internal/store/schema.sql",
+    "go.mod", "internal/store/store.go", ".github/workflows/fusion-mesh-adapter.yml",
+}
+if set(federated.get("required_files", [])) != expected_federated_files or set(contract.get("required_federated_content_files", [])) != expected_federated_files:
+    raise SystemExit("Federated Content must pin its Go implementation, storage conformance and ten-node receiver adapter.")
+
 if contract.get("contract_version", 0) < 125:
     raise SystemExit("Actions Rank contract v125 is required for the private-network D1 journal boundary and current Backend source pin.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
@@ -106,7 +116,7 @@ if contract["contract_version"] < 85:
 if contract["contract_version"] < 96:
     raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
 if contract["contract_version"] < 100:
-    raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
+    raise SystemExit("Actions Rank contract v100 is required for the ten authoritative API mesh nodes and guarded Main-owned policy delivery.")
 if contract["contract_version"] < 101:
     raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
 if contract["contract_version"] < 102:
@@ -134,22 +144,24 @@ federation_architecture = contract.get("federation_architecture", {})
 for key, expected_value in {
     "protocol_authority": "Trendyzima/federation",
     "application_authority": "Trendyzima/blogger-and-GitHub-",
-    "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
-    "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
+    "storage_authority": "Main-owned product schema and state; Cloudflare D1 is the primary durable data layer, not the ActivityPub protocol authority",
+    "portability": "ActivityPub protocol primitives and conformance tests are provider-neutral; Main's production handlers and D1-backed durable state remain the only approved execution and persistence authority.",
     "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled",
 }.items():
     if federation_architecture.get(key) != expected_value:
         raise SystemExit("Provider-neutral federation architecture invariant drifted: " + key)
-if "must not own ActivityPub semantics" not in federation_architecture.get("cloudflare_role", ""):
-    raise SystemExit("Cloudflare must remain a replaceable support adapter, not federation authority.")
+if "D1 is the primary durable data layer" not in federation_architecture.get("cloudflare_role", "") or "must not replace Main authorization or own ActivityPub semantics" not in federation_architecture.get("cloudflare_role", ""):
+    raise SystemExit("Cloudflare D1 must remain Main's primary durable data layer without replacing Main authorization or owning ActivityPub semantics.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
 main_nodes = [item for item in integrated if item.get("production_runtime") is True]
 if len(main_nodes) != 1 or main_nodes[0].get("full_name") != "Trendyzima/blogger-and-GitHub-":
     raise SystemExit("Main must remain the only product runtime in the ten-repository architecture.")
-if not any(item.get("id") == "data-centre" and item.get("full_name") == "Trendyzima/Testagram-data-centre-" and item.get("production_runtime") is False for item in integrated):
-    raise SystemExit("Data Centre must be integrated as a non-runtime tenth repository.")
+if not any(item.get("id") == "federated-content" and item.get("full_name") == "Trendyzima/federated-content" and item.get("production_runtime") is False for item in integrated):
+    raise SystemExit("Federated Content must be the tenth non-runtime repository.")
+if any(item.get("id") == "data-centre" for item in integrated):
+    raise SystemExit("Auxiliary Data Centre must not occupy an authoritative mesh slot.")
 media_authority = contract.get("blogger_cloudflare_media_authority", {})
 for key, expected_value in {
     "binary_provider": "member-owned-blogger",
@@ -170,7 +182,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "d007497138ab4d8bd34f0441d7f8dbb1465de567":
+if vps_ingestion.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
@@ -187,8 +199,36 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "45ba90bd682ca074179a26cc832c7a9cbd4e016a":
+route_one = contract.get("vps_blogger_publishing", {})
+if route_one.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6" or route_one.get("enabled_by_default") is not False or route_one.get("production_enabled") is not False or route_one.get("writes_d1") is not False:
+    raise SystemExit("Route 1 must use the reviewed Backend source and remain disabled by default and non-authoritative.")
+if route_one.get("max_state_files") != 10000 or route_one.get("terminal_record_retention_seconds") != 2592000:
+    raise SystemExit("Route 1 publishing receipts must remain bounded to 10,000 files and 30-day terminal retention.")
+if route_one.get("shared_idempotency") != "Blogger customMetaData.blueskiPublishKey":
+    raise SystemExit("Route 1 must use the same Blogger operation marker as Route 2.")
+for forbidden in ("Blogger access token", "post body", "cookies", "media bytes"):
+    if forbidden not in route_one.get("never_persists", []):
+        raise SystemExit("Route 1 must never persist " + forbidden + ".")
+if "Blogger provider quota or rate limit" not in route_one.get("never_handoff_for", []) or "ambiguous provider outcome" not in route_one.get("never_handoff_for", []):
+    raise SystemExit("Route 1 must not hand a provider quota failure or ambiguous provider outcome to Route 2.")
+route_two = contract.get("route_two_direct_blogger", {})
+if route_two.get("bypasses_vps") is not True or route_two.get("requires_main_admission_and_reconciliation") is not True or route_two.get("uses_same_idempotency_key") is not True:
+    raise SystemExit("Route 2 must bypass VPS only for the provider call while retaining Main admission and canonical reconciliation.")
+if route_two.get("shared_idempotency") != "Blogger customMetaData.blueskiPublishKey":
+    raise SystemExit("Route 2 must share the exact Blogger operation marker with Route 1.")
+for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile"):
+    if endpoint not in route_two.get("main_endpoints", []):
+        raise SystemExit("Route 2 is missing Main admission/claim/reconciliation endpoint " + endpoint)
+if route_two.get("provider_attempt_id_fences_one_attempt") is not True or route_two.get("main_receives_no_blogger_access_token_or_post_body") is not True:
+    raise SystemExit("Route 2 must fence each provider attempt and keep Blogger credentials and post bodies out of Main requests.")
+if route_two.get("supports_media") is not False or route_two.get("supports_drafts") is not False:
+    raise SystemExit("Route 2 is published text-and-links only; media and drafts must remain on Route 1 or Blogger-native publishing.")
+if "Blogger provider quota or rate limit" not in route_two.get("may_not_bypass", []) or "ambiguous provider outcome reconciliation" not in route_two.get("may_not_bypass", []):
+    raise SystemExit("Route 2 must not bypass Blogger provider limits or ambiguous-outcome reconciliation.")
+
+if contract.get("api_contract_revision") != "59aa9300ee3b4d64d2951c658bd6c137f4b0a879":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
+
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
 dual_video = contract.get("dual_provider_video_policy", {})
@@ -703,6 +743,25 @@ source = Path("testagram-source")
 flutter_source = Path("flutter-source")
 cdn_source = Path("cdn-compat-source")
 data_centre_source = Path("data-centre-source")
+expected_data_centre_candidate = data_centre.get("reviewed_source_commit")
+if not re.fullmatch(r"[a-f0-9]{40}", expected_data_centre_candidate or ""):
+    raise SystemExit("Auxiliary Data Centre candidate must be a full immutable commit SHA.")
+actual_data_centre_candidate = subprocess.run(
+    ["git", "-C", str(data_centre_source), "rev-parse", "HEAD"],
+    check=True, capture_output=True, text=True,
+).stdout.strip()
+if actual_data_centre_candidate != expected_data_centre_candidate:
+    raise SystemExit("Auxiliary Data Centre checkout does not match its reviewed candidate source pin.")
+
+federated_content_source = Path("federated-content-source")
+federated_content = contract.get("federated_content_integration", {})
+required_federated_files = federated_content.get("required_files", [])
+if federated_content.get("repository") != "Trendyzima/federated-content" or not required_federated_files:
+    raise SystemExit("Federated Content reference/conformance source inventory is missing.")
+for relative in required_federated_files:
+    if not (federated_content_source / relative).is_file():
+        raise SystemExit("Federated Content required source file is missing: " + relative)
+
 for relative in contract.get("required_media_boundary_files", []):
     path = Path(relative)
     if not path.is_file():
@@ -772,6 +831,27 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
     if token not in community_doc:
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
+main_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+for token in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile", "BLOGGER_PUBLISH_RELAY_ENABLED"):
+    if token not in main_worker:
+        raise SystemExit("Main publishing route implementation is missing: " + token)
+main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
+for token in ("blueskiPublishKey", "customMetaData", "idempotencyKey"):
+    if token not in main_direct:
+        raise SystemExit("Main direct Blogger publisher is missing the shared operation identity: " + token)
+flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").read_text(encoding="utf-8")
+for token in ("blueskiPublishKey", "idempotencyKey"):
+    if token not in flutter_direct:
+        raise SystemExit("Flutter direct Blogger publisher is missing the shared operation identity: " + token)
+flutter_main_api = (flutter_source / "lib/core/main_blogger_api.dart").read_text(encoding="utf-8")
+for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile"):
+    if endpoint not in flutter_main_api:
+        raise SystemExit("Flutter Main API client is missing Route 2 operation " + endpoint)
+backend_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "FailureStage:"):
+    if token not in backend_publish:
+        raise SystemExit("Backend Route 1 relay is missing required authentication/idempotency behavior: " + token)
+
 journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
 video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
 compose = (video_worker_source / "docker-compose.yml").read_text(encoding="utf-8")
@@ -836,7 +916,7 @@ for token in ("TestFeedParserReturnsOnlyVideoMetadata", "TestManifestJSONHasNoMe
 if "HISTORICAL / SUPERSEDED" not in video_worker_doc or "must never download video bytes" not in video_worker_doc:
     raise SystemExit("Legacy Backend media runtime must remain historical and the VPS worker metadata-only.")
 data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
-for token in ("tenth integrated supporting repository", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
+for token in ("auxiliary conformance support outside the ten authoritative repositories", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
     if token not in data_centre_doc:
         raise SystemExit("Data Centre conformance boundary is incomplete: " + token)
 

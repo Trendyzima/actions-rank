@@ -19,15 +19,15 @@ assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
-assert "Machine-readable integration contract is version 125" in readme, "README must describe the current v125 integration contract"
-assert "Machine-readable contract version: 125" in human, "human-readable integration contract must match machine-readable version 125"
+assert "Machine-readable integration contract is version 126" in readme, "README must describe the current v125 integration contract"
+assert "Machine-readable contract version: 126" in human, "human-readable integration contract must match machine-readable version 125"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
-assert "ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
+assert "ref: 220a5b621b5fc7378c829bf98a2a3405fd468bf0" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
-assert "ref: ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: 9f2a7757389b97588f90727acb3220ded1b4126c" in contract, "integration contract must inspect the current immutable Main source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
@@ -65,24 +65,45 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 125
+assert contract_data["contract_version"] == 126
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "45ba90bd682ca074179a26cc832c7a9cbd4e016a"
+assert contract_data["api_contract_revision"] == "59aa9300ee3b4d64d2951c658bd6c137f4b0a879"
+route_one = contract_data["vps_blogger_publishing"]
+route_two = contract_data["route_two_direct_blogger"]
+assert route_one["source_commit"] == "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
+assert route_one["enabled_by_default"] is False and route_one["production_enabled"] is False and route_one["writes_d1"] is False
+assert route_one["max_state_files"] == 10000 and route_one["terminal_record_retention_seconds"] == 2592000
+assert route_one["shared_idempotency"] == route_two["shared_idempotency"] == "Blogger customMetaData.blueskiPublishKey"
+assert route_two["bypasses_vps"] is True and route_two["requires_main_admission_and_reconciliation"] is True
+assert route_two["provider_attempt_id_fences_one_attempt"] is True
+assert route_two["supported_content"] == "text and links only; no media attachments"
+assert route_two["supports_media"] is False and route_two["supports_drafts"] is False
+assert route_two["retry_after_recorded_provider_429"] == "Only on a later user retry after the shared Blogger quota window has recovered; never an immediate alternate-route retry or quota bypass."
+assert route_two["media_posts_require"] == "validated Route 1 hybrid relay or Blogger-native editor"
+assert set(route_two["main_endpoints"]) == {"/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile"}
+assert "Blogger provider quota or rate limit" in route_one["never_handoff_for"]
+assert "Blogger provider quota or rate limit" in route_two["may_not_bypass"]
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
-assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 9
+assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 10
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
 assert contract_data["supporting_integration_repositories"] == ["Trendyzima/Testagram-data-centre-"]
 assert "supporting_legacy_repositories" not in contract_data
 assert contract_data["data_centre_integration"]["production_runtime"] is False
-assert contract_data["data_centre_integration"]["acknowledgment_branch"] == "testagram-mesh-acknowledgments"
-assert "tenth supporting integration repository" in readme.lower()
+assert contract_data["data_centre_integration"]["status"] == "auxiliary-read-only-conformance-support-outside-authoritative-ten"
+assert contract_data["data_centre_integration"]["counts_as_mesh_receiver"] is False
+assert "acknowledgment_branch" not in contract_data["data_centre_integration"]
+assert "auxiliary read-only conformance support outside the authoritative ten" in readme.lower()
 assert "ten integration receiver acknowledgments" in human.lower()
 mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
 assert "exactly ten" in mesh_transport and "data-centre" in mesh_transport
 assert "5e4670a3-09e3-4425-af24-438b44161a51" in mesh_transport
-assert contract_data["federation_commit"] == "2029e9f90b5f6f3f39cececf1650f2f8622a1786"
+assert contract_data["federation_commit"] == "220a5b621b5fc7378c829bf98a2a3405fd468bf0"
+assert set(contract_data["federated_content_integration"]["required_files"]) == set(contract_data["required_federated_content_files"])
+assert "go.mod" in contract_data["required_federated_content_files"]
+assert "internal/store/store.go" in contract_data["required_federated_content_files"]
+assert ".github/workflows/fusion-mesh-adapter.yml" in contract_data["required_federated_content_files"]
 assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
@@ -92,15 +113,15 @@ assert "no YouTube upload" in media_boundary and "playback fallback" in media_bo
 adapter = (root / ".github/workflows/fusion-mesh-adapter.yml").read_text()
 assert "main-push-verification:" in adapter
 assert "if: github.event_name == 'push'" in adapter
-assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd" in adapter
+assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@8623b9bca79fa84cc4266af3caefcbbe099ec414" in adapter
 assert "producer: actions-rank" in adapter
 assert "source_commit: ${{ github.sha }}" in adapter
 push_job = adapter.split("main-push-verification:", 1)[1]
 assert "permissions:\n      contents: read" in push_job
 mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
-assert "expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0" in mesh
-assert "expected_main_orchestrator_ref: ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd" in mesh
+assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
+assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
-assert "ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a" in mesh
-assert "github.head_ref == 'chore/align-main-orchestrator-pin-20270101'" in mesh
-assert "candidate_ref: chore/align-main-orchestrator-pin-20270101" in mesh
+assert "ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879" in mesh
+assert "github.head_ref == 'fix/authoritative-ten-repository-registry-20270102'" in mesh
+assert "candidate_ref: fix/ten-repository-authority-docs-20270102" in mesh

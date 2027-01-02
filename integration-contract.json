@@ -1,5 +1,5 @@
 {
-  "contract_version": 125,
+  "contract_version": 126,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -1882,7 +1882,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "2029e9f90b5f6f3f39cececf1650f2f8622a1786",
+  "federation_commit": "220a5b621b5fc7378c829bf98a2a3405fd468bf0",
   "federation_signature_profile": {
     "algorithms": [
       "rsa-v1_5-sha256",
@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "45ba90bd682ca074179a26cc832c7a9cbd4e016a",
+  "api_contract_revision": "59aa9300ee3b4d64d2951c658bd6c137f4b0a879",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2333,37 +2333,30 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "d007497138ab4d8bd34f0441d7f8dbb1465de567"
+    "source_commit": "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
   },
-  "core_repository_count": 9,
+  "core_repository_count": 10,
   "integration_repository_count": 10,
-  "repository_count_scope": "all ten integrated source repositories, including the supporting Data Centre conformance repository; nine repositories contribute product/runtime source and one contributes supporting conformance only",
+  "repository_count_scope": "exactly ten authoritative integrated source repositories; auxiliary Data Centre conformance support is outside the ten and is not a mesh receiver",
   "mesh_node_count": 10,
-  "mesh_status": "ci-control-plane-active-runtime-event-transport-not-implemented",
+  "mesh_status": "authoritative-ten-registry-corrected; current-ten-receiver-reconciliation-pending; production-runtime-event-transport-not-implemented",
   "mesh_acknowledgment_branch": "testagram-mesh-acknowledgments",
   "supporting_integration_repositories": [
     "Trendyzima/Testagram-data-centre-"
   ],
   "data_centre_integration": {
     "repository": "Trendyzima/Testagram-data-centre-",
-    "node_id": "data-centre",
-    "role": "historical-source-archive-and-read-only-D1-continuity-recovery-retention-conformance",
+    "status": "auxiliary-read-only-conformance-support-outside-authoritative-ten",
     "production_runtime": false,
     "independent_database": false,
     "identity_authority": false,
     "durable_media_origin": false,
     "public_api": false,
-    "acknowledgment_branch": "testagram-mesh-acknowledgments",
-    "source_commit": "788140cb69100721ea08a0ed813c2a5d2c078a86",
+    "counts_as_mesh_receiver": false,
+    "source_commit": "74d19fe6ee28593bfca5b00ea6e0a78058f16912",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
-    "verified_contracts": [
-      "canonical API event type and metadata parity",
-      "D1 transactional service-event outbox and terminal retention",
-      "bounded reaction, Blogger reconciliation and Blogger sync journal operations",
-      "quota recovery and failback proof",
-      "Data Centre non-runtime boundary"
-    ]
+    "reviewed_source_commit": "74d19fe6ee28593bfca5b00ea6e0a78058f16912"
   },
   "integrated_repository_count": 10,
   "integrated_repositories": [
@@ -2422,9 +2415,9 @@
       "production_runtime": false
     },
     {
-      "id": "data-centre",
-      "full_name": "Trendyzima/Testagram-data-centre-",
-      "role": "historical source inventory and read-only D1 continuity, recovery, retention and architecture-boundary conformance",
+      "id": "federated-content",
+      "full_name": "Trendyzima/federated-content",
+      "role": "ActivityPub inbox/outbox processing reference implementation, signed-ingress and delivery-state conformance; no independent production runtime or local identity authority",
       "production_runtime": false
     }
   ],
@@ -2483,11 +2476,12 @@
     "protocol_authority": "Trendyzima/federation",
     "application_authority": "Trendyzima/blogger-and-GitHub-",
     "product_authority": "Main owns local identity, Blogger member ownership, visibility, moderation, blocks, follows, interactions, activity records and delivery state",
-    "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
-    "cloudflare_role": "replaceable edge, queue and metadata persistence adapter; must not own ActivityPub semantics, remote actor identity, signature verification rules or federation protocol state transitions",
-    "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
+    "storage_authority": "Main-owned product schema and state; Cloudflare D1 is the primary durable data layer, not the ActivityPub protocol authority",
+    "cloudflare_role": "Main's Cloudflare Workers provide production execution and D1 is the primary durable data layer; they must not replace Main authorization or own ActivityPub semantics.",
+    "portability": "ActivityPub protocol primitives and conformance tests are provider-neutral; Main's production handlers and D1-backed durable state remain the only approved execution and persistence authority.",
     "media_authority": "originating remote instance for remote binaries; member-owned Blogger for member-authored binaries; no remote media import, proxy, cache or re-hosting",
-    "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled"
+    "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled",
+    "federated_content_role": "Trendyzima/federated-content (reference inbox/outbox processing, signed-ingress and delivery-state conformance; no independent production runtime)"
   },
   "navigation_contract": {
     "desktop_rail": "compact workspace registry",
@@ -2538,7 +2532,7 @@
     "free_tier_capacity_certified": false
   },
   "d1_continuity_contract": {
-    "api_contract_revision": "45ba90bd682ca074179a26cc832c7a9cbd4e016a",
+    "api_contract_revision": "59aa9300ee3b4d64d2951c658bd6c137f4b0a879",
     "journal_operations": [
       "reaction.set.v1",
       "blogger.blogs.reconcile.v1",
@@ -2625,5 +2619,85 @@
     "aggregate_engagement_distinct_user_measurement_verified": false,
     "measured_shared_edge_hit_rate": null,
     "worker_independent_public_feed_bypass_enabled": false
+  },
+  "federated_content_integration": {
+    "repository": "Trendyzima/federated-content",
+    "role": "ActivityPub inbox/outbox processing reference implementation, signed-ingress and delivery-state conformance harness",
+    "production_runtime": false,
+    "local_identity_authority": false,
+    "product_database_authority": false,
+    "source_commit": "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d",
+    "required_files": [
+      "README.md",
+      "api/openapi.yaml",
+      "api/events/post-published.v1.schema.json",
+      "internal/activitypub/signature.go",
+      "internal/activitypub/signature_test.go",
+      "internal/httpapi/server_integration_test.go",
+      "internal/store/schema.sql",
+      "go.mod",
+      "internal/store/store.go",
+      ".github/workflows/fusion-mesh-adapter.yml"
+    ]
+  },
+  "required_federated_content_files": [
+    "README.md",
+    "api/openapi.yaml",
+    "api/events/post-published.v1.schema.json",
+    "internal/activitypub/signature.go",
+    "internal/activitypub/signature_test.go",
+    "internal/httpapi/server_integration_test.go",
+    "internal/store/schema.sql",
+    "go.mod",
+    "internal/store/store.go",
+    ".github/workflows/fusion-mesh-adapter.yml"
+  ],
+  "vps_blogger_publishing": {
+    "repository": "Trendyzima/Testagram-backend-",
+    "source_commit": "ca33bd8c350525645b6ecb21382deb1a3dad38f6",
+    "role": "signed bounded Route 1 hybrid Blogger publishing relay",
+    "route": "Main -> signed VPS relay -> member-owned Blogger -> Main canonical receipt",
+    "enabled_by_default": false,
+    "production_enabled": false,
+    "writes_d1": false,
+    "max_state_files": 10000,
+    "terminal_record_retention_seconds": 2592000,
+    "shared_idempotency": "Blogger customMetaData.blueskiPublishKey",
+    "never_persists": [
+      "Blogger access token",
+      "post body",
+      "cookies",
+      "media bytes"
+    ],
+    "handoff_to_direct_route_only_when": "relay failure is proven to occur before Blogger provider contact",
+    "never_handoff_for": [
+      "Blogger provider quota or rate limit",
+      "ambiguous provider outcome"
+    ]
+  },
+  "route_two_direct_blogger": {
+    "bypasses_vps": true,
+    "route": "Main admission -> direct client-to-member-owned Blogger -> Main canonical receipt reconciliation",
+    "requires_main_admission_and_reconciliation": true,
+    "uses_same_idempotency_key": true,
+    "shared_idempotency": "Blogger customMetaData.blueskiPublishKey",
+    "main_endpoints": [
+      "/api/posts/direct-admit",
+      "/api/posts/direct-provider-claim",
+      "/api/posts/direct-provider-failure",
+      "/api/posts/direct-reconcile"
+    ],
+    "provider_attempt_id_fences_one_attempt": true,
+    "main_receives_no_blogger_access_token_or_post_body": true,
+    "may_not_bypass": [
+      "Blogger provider quota or rate limit",
+      "Main owner and connected-blog checks",
+      "ambiguous provider outcome reconciliation"
+    ],
+    "supported_content": "text and links only; no media attachments",
+    "media_posts_require": "validated Route 1 hybrid relay or Blogger-native editor",
+    "supports_media": false,
+    "supports_drafts": false,
+    "retry_after_recorded_provider_429": "Only on a later user retry after the shared Blogger quota window has recovered; never an immediate alternate-route retry or quota bypass."
   }
 }

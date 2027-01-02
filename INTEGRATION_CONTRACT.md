@@ -1,6 +1,6 @@
-> **Binding policy — contract v125:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v126:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten authoritative repositories are integrated in the CI mesh. Data Centre is auxiliary read-only conformance support outside the ten and is not a mesh receiver. YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 125**
+> **Machine-readable contract version: 126**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
@@ -15,7 +15,7 @@
 
 ## Version 124 — Signed continuity, shared public revisions and honest free-tier capacity
 
-- Pins the coordinated canonical D1 continuity contract at API revision `45ba90bd682ca074179a26cc832c7a9cbd4e016a`, the Instabox journal/video-ingest implementation at `f8d62adcf3bcec64d1d83b5aa546b1df0f31077e`, and the supporting Data Centre verifier at `788140cb69100721ea08a0ed813c2a5d2c078a86`.
+- Pins the coordinated canonical D1 continuity contract at API revision `59aa9300ee3b4d64d2951c658bd6c137f4b0a879`, the Instabox journal/video-ingest implementation at `ca33bd8c350525645b6ecb21382deb1a3dad38f6`, and the supporting Data Centre verifier at `74d19fe6ee28593bfca5b00ea6e0a78058f16912`.
 - The only journal operations are `reaction.set.v1`, `blogger.blogs.reconcile.v1` and `blogger.blog.sync.v1`. Blogger reconciliation carries either verified member-owned blog metadata or Main-encrypted AES-GCM refresh-token ciphertext; Blogger sync carries only actor ID, verified Google subject and numeric blog ID. Main revalidates ownership and re-fetches canonical content from the creator's own blog.
 - D1 journal and video-ingest authentication require both their own Cloudflare Access service-token pair and a separately scoped HMAC-SHA256 signature. The signatures bind method, exact path, timestamp, one-use nonce and exact request-body digest. `D1_JOURNAL_HMAC_KEY` and `VIDEO_INGEST_HMAC_KEY` are distinct required credentials; the obsolete `CLOUDFLARE_TUNNEL_TOKEN` remains forbidden. Durable nonce state survives backend restarts, preventing replay after process recovery. The optional Federation relay retains its own separate HMAC key and Access pair.
 - The bounded VPS exposes only allowlisted journal, quota-signal and public-only snapshot operations. It is not an identity, authorization, payment, Blogger-ownership or D1-write authority. Public snapshots have a five-minute maximum TTL, 32-entry cap and 256 KiB payload cap; they remain disabled until privacy, deletion and moderation invalidation are verified. The video spool remains temporary and Blogger remains the permanent media store.
@@ -115,18 +115,27 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 
 ## Version 101 — Historical ten-node API contract and cross-repository pin alignment
 
-- The central API contract revision is pinned to `db4403374e8059e3baad1b9a3e7f8caa7225ee8c`, which records the ten-node registry and updated acknowledgment tests.
+- The central API contract revision is pinned to `59aa9300ee3b4d64d2951c658bd6c137f4b0a879` (API repository source snapshot `2de7e072e2c33209856634b1f4867d29f69e84bb`), which records the ten-node registry and updated acknowledgment tests.
 - Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
 - The evidence remains CI/control-plane only. Production event transport is not implemented; retention/archival acceptance and a separate activation review remain mandatory.
 
-## Version 100 — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
+
+## Route 1 and Route 2 — shared Blogger publication identity
+
+- **Route 1 (hybrid VPS relay):** Main authenticates the member, verifies the writable connected Blogger blog and authorizes one operation. Main sends a short-lived, signed, Cloudflare Access-protected request to the bounded Backend relay. The relay forwards the operation to that member's Blogger blog and returns a provider receipt; Main verifies and commits the canonical D1 receipt and feed indexes. The VPS does not authenticate members, choose blogs, write D1, or persist access tokens, post bodies, cookies or media bytes. Its persistent state is limited to bounded idempotency/terminal receipts.
+- **Route 2 (direct Blogger):** Main first admits the operation and issues a one-attempt provider claim. The client then calls Blogger directly, without the VPS in the provider path, and submits the resulting post identity to Main for owner-scoped canonical reconciliation. Main never receives the Blogger token or post body through these admission/reconciliation requests. This direct route currently supports published text and links only; it does not support media attachments or drafts. Media posts and draft creation must use the validated Route 1 relay or Blogger's native editor.
+- **One identity across both routes:** Both use Blogger customMetaData.blueskiPublishKey. A provider-attempt ID fences one direct attempt; it is not a replacement idempotency key.
+- **Safe handoff:** Route 1 may hand off to Route 2 only when the relay is proven to have failed before contacting Blogger. A Blogger provider quota/rate-limit rejection is shared by both routes. An ambiguous provider outcome must be reconciled using the same operation key and must never trigger a competing insert.
+- **Current production state:** Route 1 remains disabled by default. Route 2 remains governed by Main admission and canonical receipt reconciliation. Neither route is declared live end-to-end merely because its source and contract tests pass.
+
+## Version 100 (historical; superseded by v126) — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
 
 - The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
 - The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
 - Only explicitly marked controlled test events may be created while runtime transport remains inactive. Normal production publication must fail closed.
 - `Trendyzima/Testagram-data-centre-` is the tenth supporting integration repository, not a tenth product runtime. It preserves historical source and participates in read-only boundary conformance; its receiver may write only its own metadata acknowledgment branch.
 - The standalone Data Centre PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, notification/platform APIs, VPS node-control-plane, Android removable-storage node, Linux node-agent/maintenance worker and historical realtime Worker remain archive-only. Blogger is the durable member-owned media origin; Main/Cloudflare owns production state.
-- Ten integration receiver acknowledgments—nine core repositories plus the supporting Data Centre node—must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
+- Ten integration receiver acknowledgments—one from each authoritative repository, including Federated Content—must match the event ID, digest, source commit and registered node identity. Data Centre is auxiliary read-only conformance support outside the ten and never acknowledges as a mesh node. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
 
 ## Version 97 — Dynamic Main-owned public policy documents
 
@@ -693,7 +702,7 @@ Production acceptance remains incomplete until actual authenticated Android and 
 
 ## Ten-node scope clarification
 
-The product source lock contains nine core repositories. The fusion mesh contains ten registered nodes by adding `Trendyzima/Testagram-data-centre-` as a supporting data-lifecycle and migration-conformance participant. The nine-core workflow is a narrower compatibility snapshot; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
+The product source lock and fusion mesh contain exactly ten authoritative repositories, including `Trendyzima/federated-content`. `Trendyzima/Testagram-data-centre-` is auxiliary read-only conformance support outside the ten and is never a mesh receiver. The legacy nine-repository workflow is a compatibility wrapper only; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
 
 Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md). Until archival, restore, integrity and security gates pass, ledger events and receipts are not pruned and production transport stays disabled.
 
