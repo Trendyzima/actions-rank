@@ -693,7 +693,7 @@ Production acceptance remains incomplete until actual authenticated Android and 
 
 ## Ten-node scope clarification
 
-The product source lock contains nine core repositories. The fusion mesh contains ten registered nodes by adding `Trendyzima/Testagram-data-centre-` as a supporting data-lifecycle and migration-conformance participant. The nine-core workflow is a narrower compatibility snapshot; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
+The product source lock and fusion mesh both contain exactly ten authoritative platform repositories. Federated Content is the tenth protocol-processing and conformance organ. `Trendyzima/Testagram-data-centre-` remains auxiliary read-only data-lifecycle conformance support outside the mesh. The legacy nine-repository workflow is a compatibility wrapper only; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
 
 Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md). Until archival, restore, integrity and security gates pass, ledger events and receipts are not pruned and production transport stays disabled.
 
