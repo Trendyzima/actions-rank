@@ -94,14 +94,14 @@ assert "no YouTube upload" in media_boundary and "playback fallback" in media_bo
 adapter = (root / ".github/workflows/fusion-mesh-adapter.yml").read_text()
 assert "main-push-verification:" in adapter
 assert "if: github.event_name == 'push'" in adapter
-assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@a8a156073805b5a9769aaf3c87c9971527a1550d" in adapter
+assert "Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@8623b9bca79fa84cc4266af3caefcbbe099ec414" in adapter
 assert "producer: actions-rank" in adapter
 assert "source_commit: ${{ github.sha }}" in adapter
 push_job = adapter.split("main-push-verification:", 1)[1]
 assert "permissions:\n      contents: read" in push_job
 mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
-assert "expected_actions_rank_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0" in mesh
-assert "expected_main_orchestrator_ref: a8a156073805b5a9769aaf3c87c9971527a1550d" in mesh
+assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
+assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
 assert "ref: 2995cc1525990116971147c40d4ac6b3eb141812" in mesh
 assert "github.head_ref == 'chore/align-main-orchestrator-pin-20270101'" in mesh
