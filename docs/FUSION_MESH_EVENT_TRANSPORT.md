@@ -41,7 +41,7 @@ The 2026-12-26 controlled event and its ten receipt files were produced under th
 
 - Canonical API event and acknowledgment registry: `2995cc1525990116971147c40d4ac6b3eb141812`.
 - Shared reusable Actions Rank verifier used by non-Actions-Rank receivers: `d3567d6488fc48e8510b80ed0ddad9ccb058275b`.
-- Main's reusable ten-organ event orchestrator: `8623b7e` (full immutable SHA is recorded in the ten-node matrix and receiver workflows).
+- Main's reusable ten-organ event orchestrator: `8623b9bca79fa84cc4266af3caefcbbe099ec414`.
 
 Actions Rank validates its own node using its checked-in verifier. All other receivers pin the shared verifier to the same immutable SHA; the Main orchestrator pin is likewise harmonized across the non-Main receivers. The authoritative exact pins and candidate refs are maintained in `.github/workflows/fusion-mesh.yml` and the corresponding receiver adapters.
 
