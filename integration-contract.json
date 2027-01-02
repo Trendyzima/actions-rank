@@ -2645,5 +2645,47 @@
     "internal/activitypub/signature_test.go",
     "internal/httpapi/server_integration_test.go",
     "internal/store/schema.sql"
-  ]
+  ],
+  "vps_blogger_publishing": {
+    "repository": "Trendyzima/Testagram-backend-",
+    "source_commit": "ca33bd8c350525645b6ecb21382deb1a3dad38f6",
+    "role": "signed bounded Route 1 hybrid Blogger publishing relay",
+    "route": "Main -> signed VPS relay -> member-owned Blogger -> Main canonical receipt",
+    "enabled_by_default": false,
+    "production_enabled": false,
+    "writes_d1": false,
+    "max_state_files": 10000,
+    "terminal_record_retention_seconds": 2592000,
+    "shared_idempotency": "Blogger customMetaData.blueskiPublishKey",
+    "never_persists": [
+      "Blogger access token",
+      "post body",
+      "cookies",
+      "media bytes"
+    ],
+    "handoff_to_direct_route_only_when": "relay failure is proven to occur before Blogger provider contact",
+    "never_handoff_for": [
+      "Blogger provider quota or rate limit",
+      "ambiguous provider outcome"
+    ]
+  },
+  "route_two_direct_blogger": {
+    "bypasses_vps": true,
+    "route": "Main admission -> direct client-to-member-owned Blogger -> Main canonical receipt reconciliation",
+    "requires_main_admission_and_reconciliation": true,
+    "uses_same_idempotency_key": true,
+    "shared_idempotency": "Blogger customMetaData.blueskiPublishKey",
+    "main_endpoints": [
+      "/api/posts/direct-admit",
+      "/api/posts/direct-provider-claim",
+      "/api/posts/direct-reconcile"
+    ],
+    "provider_attempt_id_fences_one_attempt": true,
+    "main_receives_no_blogger_access_token_or_post_body": true,
+    "may_not_bypass": [
+      "Blogger provider quota or rate limit",
+      "Main owner and connected-blog checks",
+      "ambiguous provider outcome reconciliation"
+    ]
+  }
 }
