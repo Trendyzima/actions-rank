@@ -72,7 +72,7 @@ assert not any("Chromium" in token or "Playwright" in token for token in ci_work
 assert contract_data["api_contract_revision"] == "59aa9300ee3b4d64d2951c658bd6c137f4b0a879"
 route_one = contract_data["vps_blogger_publishing"]
 route_two = contract_data["route_two_direct_blogger"]
-assert route_one["source_commit"] == "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
+assert route_one["source_commit"] == "3216b906c30770f1c45d1fc35602472cc3ae8adf"
 assert route_one["enabled_by_default"] is False and route_one["production_enabled"] is False and route_one["writes_d1"] is False
 assert route_one["max_state_files"] == 10000 and route_one["terminal_record_retention_seconds"] == 2592000
 assert route_one["shared_idempotency"] == route_two["shared_idempotency"] == "Blogger customMetaData.blueskiPublishKey"
