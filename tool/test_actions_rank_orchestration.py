@@ -22,12 +22,12 @@ assert "Main pushes, pull requests" in readme, "README must document continuous 
 assert "Machine-readable integration contract is version 126" in readme, "README must describe the current v125 integration contract"
 assert "Machine-readable contract version: 126" in human, "human-readable integration contract must match machine-readable version 125"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
-assert "ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
+assert "ref: 220a5b621b5fc7378c829bf98a2a3405fd468bf0" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
-assert "ref: a8a156073805b5a9769aaf3c87c9971527a1550d" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: 9f2a7757389b97588f90727acb3220ded1b4126c" in contract, "integration contract must inspect the current immutable Main source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
@@ -69,7 +69,7 @@ assert contract_data["contract_version"] == 126
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "2995cc1525990116971147c40d4ac6b3eb141812"
+assert contract_data["api_contract_revision"] == "d5d0398f932fc30d612f575eb01ca4b55f4badda"
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 10
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
@@ -84,7 +84,7 @@ assert "ten integration receiver acknowledgments" in human.lower()
 mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
 assert "exactly ten" in mesh_transport and "data-centre" in mesh_transport
 assert "5e4670a3-09e3-4425-af24-438b44161a51" in mesh_transport
-assert contract_data["federation_commit"] == "2029e9f90b5f6f3f39cececf1650f2f8622a1786"
+assert contract_data["federation_commit"] == "220a5b621b5fc7378c829bf98a2a3405fd468bf0"
 assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
@@ -103,6 +103,6 @@ mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
 assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
-assert "ref: 2995cc1525990116971147c40d4ac6b3eb141812" in mesh
+assert "ref: d5d0398f932fc30d612f575eb01ca4b55f4badda" in mesh
 assert "github.head_ref == 'chore/align-main-orchestrator-pin-20270101'" in mesh
 assert "candidate_ref: chore/align-main-orchestrator-pin-20270101" in mesh
