@@ -312,18 +312,18 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e"), 0)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
-            ".github/workflows/fusion-mesh.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
-            ".github/workflows/publish-fusion-event.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
-            ".github/workflows/reconcile-fusion-acks.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
-            ".github/workflows/integration-contract.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
-            ".github/workflows/publish-blueski-webhook.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
+            ".github/workflows/fusion-mesh.yml": ("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb",),
+            ".github/workflows/publish-fusion-event.yml": ("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb",),
+            ".github/workflows/reconcile-fusion-acks.yml": ("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb",),
+            ".github/workflows/integration-contract.yml": ("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb",),
+            ".github/workflows/publish-blueski-webhook.yml": ("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb",),
         }
         for path, refs in expected_api_refs.items():
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
             for expected_api_ref in refs:
                 self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
-        self.assertIn("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda", reusable)
+        self.assertIn("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb", reusable)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
