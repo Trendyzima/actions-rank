@@ -217,22 +217,6 @@ if "Blogger provider quota or rate limit" not in route_two.get("may_not_bypass",
 
 if contract.get("api_contract_revision") != "d5d0398f932fc30d612f575eb01ca4b55f4badda":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
-main_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
-for token in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile", "BLOGGER_PUBLISH_RELAY_ENABLED"):
-    if token not in main_worker:
-        raise SystemExit("Main publishing route implementation is missing: " + token)
-main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
-for token in ("blueskiPublishKey", "customMetaData", "idempotencyKey"):
-    if token not in main_direct:
-        raise SystemExit("Main direct Blogger publisher is missing the shared operation identity: " + token)
-flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").read_text(encoding="utf-8")
-for token in ("blueskiPublishKey", "idempotencyKey"):
-    if token not in flutter_direct:
-        raise SystemExit("Flutter direct Blogger publisher is missing the shared operation identity: " + token)
-backend_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
-for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "failureStage:"):
-    if token not in backend_publish:
-        raise SystemExit("Backend Route 1 relay is missing required authentication/idempotency behavior: " + token)
 
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
@@ -836,6 +820,23 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
     if token not in community_doc:
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
+main_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+for token in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile", "BLOGGER_PUBLISH_RELAY_ENABLED"):
+    if token not in main_worker:
+        raise SystemExit("Main publishing route implementation is missing: " + token)
+main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
+for token in ("blueskiPublishKey", "customMetaData", "idempotencyKey"):
+    if token not in main_direct:
+        raise SystemExit("Main direct Blogger publisher is missing the shared operation identity: " + token)
+flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").read_text(encoding="utf-8")
+for token in ("blueskiPublishKey", "idempotencyKey"):
+    if token not in flutter_direct:
+        raise SystemExit("Flutter direct Blogger publisher is missing the shared operation identity: " + token)
+backend_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "failureStage:"):
+    if token not in backend_publish:
+        raise SystemExit("Backend Route 1 relay is missing required authentication/idempotency behavior: " + token)
+
 journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
 video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
 compose = (video_worker_source / "docker-compose.yml").read_text(encoding="utf-8")
