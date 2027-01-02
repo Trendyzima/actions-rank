@@ -19,15 +19,16 @@ assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
-assert "Machine-readable integration contract is version 126" in readme, "README must describe the current v125 integration contract"
-assert "Machine-readable contract version: 126" in human, "human-readable integration contract must match machine-readable version 125"
+assert "Machine-readable integration contract is version 127" in readme, "README must describe the current v127 integration contract"
+assert "Machine-readable contract version: 127" in human, "human-readable integration contract must match machine-readable version 127"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
 assert "ref: 220a5b621b5fc7378c829bf98a2a3405fd468bf0" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
-assert "ref: 9f2a7757389b97588f90727acb3220ded1b4126c" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: 3ae89e89eba03f93a8e6fe38167b9eb2c746bfae" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: 8f1210f6a626eb8954ce97fc3b79411ee8745393" in contract, "integration contract must inspect the merged Flutter client source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
@@ -65,14 +66,14 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 126
+assert contract_data["contract_version"] == 127
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "59aa9300ee3b4d64d2951c658bd6c137f4b0a879"
+assert contract_data["api_contract_revision"] == "277a15045378157eb5f85e3eb2958ab0e5bcea0e"
 route_one = contract_data["vps_blogger_publishing"]
 route_two = contract_data["route_two_direct_blogger"]
-assert route_one["source_commit"] == "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
+assert route_one["source_commit"] == "3216b906c30770f1c45d1fc35602472cc3ae8adf"
 assert route_one["enabled_by_default"] is False and route_one["production_enabled"] is False and route_one["writes_d1"] is False
 assert route_one["max_state_files"] == 10000 and route_one["terminal_record_retention_seconds"] == 2592000
 assert route_one["shared_idempotency"] == route_two["shared_idempotency"] == "Blogger customMetaData.blueskiPublishKey"
@@ -119,9 +120,9 @@ assert "source_commit: ${{ github.sha }}" in adapter
 push_job = adapter.split("main-push-verification:", 1)[1]
 assert "permissions:\n      contents: read" in push_job
 mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
-assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
+assert "expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38" in mesh
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
-assert "ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879" in mesh
+assert "ref: 277a15045378157eb5f85e3eb2958ab0e5bcea0e" in mesh
 assert "github.head_ref == 'fix/authoritative-ten-repository-registry-20270102'" in mesh
 assert "candidate_ref: fix/ten-repository-authority-docs-20270102" in mesh
