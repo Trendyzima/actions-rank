@@ -20,21 +20,22 @@ for key, value in expected.items():
         raise SystemExit(f"Invalid integration contract field: {key}")
 if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
     raise SystemExit("Integration contract version must be a positive integer.")
-if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 9:
-    raise SystemExit("Testagram must integrate all ten repositories: nine product-source repositories plus one supporting conformance repository.")
+if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 10:
+    raise SystemExit("Testagram must integrate all ten repositories: ten authoritative integrated source repositories; auxiliary Data Centre support is outside the ten.")
 if contract.get("integration_repository_count") != 10 or contract.get("mesh_node_count") != 10:
-    raise SystemExit("The integration control plane must contain ten nodes: nine core plus one supporting.")
+    raise SystemExit("The integration control plane must contain ten authoritative platform nodes.")
 if contract.get("supporting_integration_repositories") != ["Trendyzima/Testagram-data-centre-"]:
-    raise SystemExit("Data Centre must be the sole tenth supporting integration repository.")
+    raise SystemExit("Data Centre must remain auxiliary support outside the authoritative ten.")
 data_centre = contract.get("data_centre_integration", {})
-if data_centre.get("node_id") != "data-centre" or data_centre.get("production_runtime") is not False:
-    raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
-if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
-    raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
-if data_centre.get("source_commit") != "788140cb69100721ea08a0ed813c2a5d2c078a86":
-    raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
-if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
-    raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
+if data_centre.get("counts_as_mesh_receiver") is not False or data_centre.get("production_runtime") is not False:
+    raise SystemExit("Data Centre must remain auxiliary, read-only and outside the authoritative mesh.")
+federated = contract.get("federated_content_integration", {})
+if federated.get("repository") != "Trendyzima/federated-content" or federated.get("production_runtime") is not False:
+    raise SystemExit("Federated Content must be the non-runtime tenth repository.")
+if federated.get("source_commit") != "c8aa01fb1c5d4e86fac0848d448089efb54129d9":
+    raise SystemExit("Federated Content must use the reviewed immutable source pin.")
+if not all(isinstance(path, str) and path for path in federated.get("required_files", [])):
+    raise SystemExit("Federated Content must declare its required source files.")
 if contract.get("contract_version", 0) < 125:
     raise SystemExit("Actions Rank contract v125 is required for the private-network D1 journal boundary and current Backend source pin.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
@@ -148,8 +149,10 @@ if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
 main_nodes = [item for item in integrated if item.get("production_runtime") is True]
 if len(main_nodes) != 1 or main_nodes[0].get("full_name") != "Trendyzima/blogger-and-GitHub-":
     raise SystemExit("Main must remain the only product runtime in the ten-repository architecture.")
-if not any(item.get("id") == "data-centre" and item.get("full_name") == "Trendyzima/Testagram-data-centre-" and item.get("production_runtime") is False for item in integrated):
-    raise SystemExit("Data Centre must be integrated as a non-runtime tenth repository.")
+if not any(item.get("id") == "federated-content" and item.get("full_name") == "Trendyzima/federated-content" and item.get("production_runtime") is False for item in integrated):
+    raise SystemExit("Federated Content must be the tenth non-runtime repository.")
+if any(item.get("id") == "data-centre" for item in integrated):
+    raise SystemExit("Auxiliary Data Centre must not occupy an authoritative mesh slot.")
 media_authority = contract.get("blogger_cloudflare_media_authority", {})
 for key, expected_value in {
     "binary_provider": "member-owned-blogger",
