@@ -706,7 +706,7 @@ source = Path("testagram-source")
 flutter_source = Path("flutter-source")
 cdn_source = Path("cdn-compat-source")
 data_centre_source = Path("data-centre-source")
-expected_data_centre_candidate = data_centre.get("candidate_source_commit")
+expected_data_centre_candidate = data_centre.get("reviewed_source_commit")
 if not re.fullmatch(r"[a-f0-9]{40}", expected_data_centre_candidate or ""):
     raise SystemExit("Auxiliary Data Centre candidate must be a full immutable commit SHA.")
 actual_data_centre_candidate = subprocess.run(
