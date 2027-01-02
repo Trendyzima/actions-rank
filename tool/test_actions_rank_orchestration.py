@@ -19,8 +19,8 @@ assert "Summarize AI ranking trigger" in evaluation
 assert "tool/test_video_feed_ranking.mjs" in evaluation, "ten-minute evaluation must verify source-neutral video mixing"
 assert "tool/test_feed_quality.mjs" in evaluation, "every ranking evaluation must run the synthetic mixed-media quality benchmark"
 assert "Main pushes, pull requests" in readme, "README must document continuous ranking evaluation triggers"
-assert "Machine-readable integration contract is version 126" in readme, "README must describe the current v125 integration contract"
-assert "Machine-readable contract version: 126" in human, "human-readable integration contract must match machine-readable version 125"
+assert "Machine-readable integration contract is version 127" in readme, "README must describe the current v126 integration contract"
+assert "Machine-readable contract version: 127" in human, "human-readable integration contract must match machine-readable version 126"
 assert "push:" in evaluation and "pull_request:" in evaluation, "quality evaluation must run on Main changes and PRs as well as the ten-minute and AI schedules"
 assert "ref: 220a5b621b5fc7378c829bf98a2a3405fd468bf0" in evaluation, "ten-minute evaluator must use the same immutable Federation protocol pin as the integration contract"
 assert "repository_dispatch:" not in contract, "AI feed impulses must not trigger the heavyweight cross-repository integration suite"
@@ -65,14 +65,14 @@ print("Provider-neutral video ranking, cross-provider Latest chronology and mixe
 
 
 contract_data = json.loads((root / "integration-contract.json").read_text())
-assert contract_data["contract_version"] == 126
+assert contract_data["contract_version"] == 127
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
 assert contract_data["api_contract_revision"] == "59aa9300ee3b4d64d2951c658bd6c137f4b0a879"
 route_one = contract_data["vps_blogger_publishing"]
 route_two = contract_data["route_two_direct_blogger"]
-assert route_one["source_commit"] == "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
+assert route_one["source_commit"] == "3216b906c30770f1c45d1fc35602472cc3ae8adf"
 assert route_one["enabled_by_default"] is False and route_one["production_enabled"] is False and route_one["writes_d1"] is False
 assert route_one["max_state_files"] == 10000 and route_one["terminal_record_retention_seconds"] == 2592000
 assert route_one["shared_idempotency"] == route_two["shared_idempotency"] == "Blogger customMetaData.blueskiPublishKey"
