@@ -33,7 +33,7 @@ jobs:
   main-push-verification:
     if: github.event_name == 'push'
     name: Call Main's reusable ten-node event orchestrator
-    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@1743836cfb001d5a5bc61230ca536cf0e278c384
+    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@8623b9bca79fa84cc4266af3caefcbbe099ec414
     with:
       producer: actions-rank
       source_commit: ${{ github.sha }}
