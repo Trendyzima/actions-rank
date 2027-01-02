@@ -2695,6 +2695,8 @@
       "ambiguous provider outcome reconciliation"
     ],
     "supported_content": "text and links only; no media attachments",
-    "media_posts_require": "validated Route 1 hybrid relay or Blogger-native editor"
+    "media_posts_require": "validated Route 1 hybrid relay or Blogger-native editor",
+    "supports_media": false,
+    "supports_drafts": false
   }
 }
