@@ -226,4 +226,4 @@ Version 78 also pins the primary post-composer upload path: byte-transfer progre
 
 ## Reviewed immutable API source pin
 
-The ten-node mesh and acknowledgment reconciler consume the reviewed API registry snapshot `90bdb0a71d70fe3086ffdd9844586286216880ab`. This immutable commit is the proposed registry correction in API PR #489; it is not merged or yet accepted as a current-ten verification baseline. Advance it only through a reviewed source-lock change and passing contract/mesh checks.
+The ten-node mesh and acknowledgment reconciler consume the reviewed API registry snapshot `1bae440f7254d1fca76fee543345267deb3967fc`. This immutable commit is the proposed registry correction in API PR #489; it is not merged or yet accepted as a current-ten verification baseline. Advance it only through a reviewed source-lock change and passing contract/mesh checks.
