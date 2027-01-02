@@ -15,7 +15,7 @@
 
 ## Version 124 — Signed continuity, shared public revisions and honest free-tier capacity
 
-- Pins the coordinated canonical D1 continuity contract at API revision `59aa9300ee3b4d64d2951c658bd6c137f4b0a879`, the Instabox journal/video-ingest implementation at `3216b906c30770f1c45d1fc35602472cc3ae8adf`, and the supporting Data Centre verifier at `74d19fe6ee28593bfca5b00ea6e0a78058f16912`.
+- Pins the coordinated canonical D1 continuity contract at API revision `277a15045378157eb5f85e3eb2958ab0e5bcea0e`, the Instabox journal/video-ingest implementation at `3216b906c30770f1c45d1fc35602472cc3ae8adf`, and the supporting Data Centre verifier at `74d19fe6ee28593bfca5b00ea6e0a78058f16912`.
 - The only journal operations are `reaction.set.v1`, `blogger.blogs.reconcile.v1` and `blogger.blog.sync.v1`. Blogger reconciliation carries either verified member-owned blog metadata or Main-encrypted AES-GCM refresh-token ciphertext; Blogger sync carries only actor ID, verified Google subject and numeric blog ID. Main revalidates ownership and re-fetches canonical content from the creator's own blog.
 - D1 journal and video-ingest authentication require both their own Cloudflare Access service-token pair and a separately scoped HMAC-SHA256 signature. The signatures bind method, exact path, timestamp, one-use nonce and exact request-body digest. `D1_JOURNAL_HMAC_KEY` and `VIDEO_INGEST_HMAC_KEY` are distinct required credentials; the obsolete `CLOUDFLARE_TUNNEL_TOKEN` remains forbidden. Durable nonce state survives backend restarts, preventing replay after process recovery. The optional Federation relay retains its own separate HMAC key and Access pair.
 - The bounded VPS exposes only allowlisted journal, quota-signal and public-only snapshot operations. It is not an identity, authorization, payment, Blogger-ownership or D1-write authority. Public snapshots have a five-minute maximum TTL, 32-entry cap and 256 KiB payload cap; they remain disabled until privacy, deletion and moderation invalidation are verified. The video spool remains temporary and Blogger remains the permanent media store.
@@ -115,7 +115,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 
 ## Version 101 — Historical ten-node API contract and cross-repository pin alignment
 
-- The central API contract revision is pinned to `59aa9300ee3b4d64d2951c658bd6c137f4b0a879` (API repository source snapshot `2de7e072e2c33209856634b1f4867d29f69e84bb`), which records the ten-node registry and updated acknowledgment tests.
+- The central API contract revision is pinned to `277a15045378157eb5f85e3eb2958ab0e5bcea0e` (API repository source snapshot `2de7e072e2c33209856634b1f4867d29f69e84bb`), which records the ten-node registry and updated acknowledgment tests.
 - Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
 - The evidence remains CI/control-plane only. Production event transport is not implemented; retention/archival acceptance and a separate activation review remain mandatory.
 
