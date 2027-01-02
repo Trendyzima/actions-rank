@@ -139,6 +139,13 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
 
 
+    def test_video_staging_source_pin_matches_contract(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+        contract = json.loads((Path(__file__).resolve().parents[1] / "integration-contract.json").read_text(encoding="utf-8"))
+        match = re.search(r"repository: Trendyzima/Testagram-backend-\\n\\s+ref: ([a-f0-9]{40})", workflow)
+        self.assertIsNotNone(match, "bounded video worker must be pinned to an immutable source")
+        self.assertEqual(match.group(1), contract["vps_video_ingestion"]["source_commit"])
+
     def test_data_centre_is_read_only_auxiliary_source_outside_mesh(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
         refs = re.findall(
