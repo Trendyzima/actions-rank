@@ -28,16 +28,16 @@ jobs:
           - node_id: main
             candidate_ref: fix/ten-repository-authority-docs-20270102
             repository: Trendyzima/blogger-and-GitHub-
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
           - node_id: flutter
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/testagram-flutter-client-
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: api-contracts
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/testagram-api
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: actions-rank
             candidate_ref: fix/authoritative-ten-repository-registry-20270102
@@ -46,32 +46,32 @@ jobs:
           - node_id: federation
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/federation
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: cdn-compat
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/cdn-
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: algorithm
             candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/the-algorithm
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: community-notes
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/communitynotes
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: video-staging
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/Testagram-backend-
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
           - node_id: federated-content
             candidate_ref: fix/fusion-pin-refresh-20270102
             repository: Trendyzima/federated-content
-            expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5
+            expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
             expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414
     steps:
       - name: Checkout Actions Rank verifier
