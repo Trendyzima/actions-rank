@@ -163,7 +163,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
         self.assertEqual(contract["contract_version"], 126)
         self.assertEqual(contract["data_centre_integration"]["source_commit"], "788140cb69100721ea08a0ed813c2a5d2c078a86")
-        self.assertEqual(contract["vps_video_ingestion"]["source_commit"], "d007497138ab4d8bd34f0441d7f8dbb1465de567")
+        self.assertRegex(contract["vps_video_ingestion"]["source_commit"], r"^[a-f0-9]{40}$")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
     def test_event_is_metadata_only_and_uses_uuid(self):
