@@ -139,6 +139,12 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
 
 
+    def test_authoritative_mesh_matrix_has_exactly_ten_nodes_and_no_data_centre(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text(encoding="utf-8")
+        node_ids = re.findall(r"(?m)^\\s*- node_id:\\s*([a-z-]+)$", workflow)
+        self.assertEqual(node_ids, ["main", "flutter", "api-contracts", "actions-rank", "federation", "federated-content", "cdn-compat", "algorithm", "community-notes", "video-staging"])
+        self.assertNotIn("data-centre", node_ids)
+
     def test_federated_content_is_the_tenth_protocol_conformance_organ(self):
         contract = json.loads((Path(__file__).resolve().parents[1] / "integration-contract.json").read_text(encoding="utf-8"))
         ids = [item["id"] for item in contract["integrated_repositories"]]
