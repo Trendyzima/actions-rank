@@ -98,6 +98,10 @@ mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
 assert "exactly ten" in mesh_transport and "data-centre" in mesh_transport
 assert "5e4670a3-09e3-4425-af24-438b44161a51" in mesh_transport
 assert contract_data["federation_commit"] == "220a5b621b5fc7378c829bf98a2a3405fd468bf0"
+assert set(contract_data["federated_content_integration"]["required_files"]) == set(contract_data["required_federated_content_files"])
+assert "go.mod" in contract_data["required_federated_content_files"]
+assert "internal/store/store.go" in contract_data["required_federated_content_files"]
+assert ".github/workflows/fusion-mesh-adapter.yml" in contract_data["required_federated_content_files"]
 assert contract_data["validation_source_branch"] == "main"
 assert contract_data["dual_provider_video_policy"]["providers"] == ["blogger"]
 media_boundary = contract_data["shared_media_ingestion_policy"]["video_upload_boundary"]
