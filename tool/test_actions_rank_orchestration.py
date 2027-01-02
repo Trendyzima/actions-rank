@@ -119,7 +119,7 @@ assert "source_commit: ${{ github.sha }}" in adapter
 push_job = adapter.split("main-push-verification:", 1)[1]
 assert "permissions:\n      contents: read" in push_job
 mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
-assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
+assert "expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38" in mesh
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
 assert "ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879" in mesh
