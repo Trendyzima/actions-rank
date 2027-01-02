@@ -60,12 +60,29 @@ jobs:
           ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a
           path: api-continuity-contracts
           persist-credentials: false
+      - name: Checkout pinned Federated Content protocol reference and conformance source
+        uses: actions/checkout@v6
+        with:
+          repository: Trendyzima/federated-content
+          ref: c8aa01fb1c5d4e86fac0848d448089efb54129d9
+          path: federated-content-source
+          persist-credentials: false
+      - name: Set up Go for Federated Content conformance
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: federated-content-source/go.mod
+          cache-dependency-path: federated-content-source/go.sum
+      - name: Run Federated Content protocol-reference tests
+        working-directory: federated-content-source
+        run: |
+          go test ./...
+          go vet ./...
       # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
       - name: Checkout bounded Instabox video worker source (read-only)
         uses: actions/checkout@v4
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: d007497138ab4d8bd34f0441d7f8dbb1465de567
+          ref: ca33bd8c350525645b6ecb21382deb1a3dad38f6
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
