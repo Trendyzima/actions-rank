@@ -1,6 +1,6 @@
-> **Binding policy — contract v125:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
+> **Binding policy — contract v126:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. Exactly ten authoritative repositories are integrated in the CI mesh, including Federated Content as the signed inbox/outbox reference and conformance organ. Data Centre is auxiliary read-only conformance support and is excluded from the ten-node mesh. YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 125**
+> **Machine-readable contract version: 126**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
@@ -51,7 +51,7 @@
 ## Version 118 — Blogger and VPS continuity lifecycle webhook contract
 
 - Pins the merged central API lifecycle schema revision `aeb60fc2ef7e5018c068fc1fbd0d3d1832a1920a`.
-- Registers metadata-only Blogger reconciliation, D1 quota observation, VPS journal acceptance/acknowledgment/expiry, replay completion and verified failback events.
+- Registers metadata-only Blogger reconciliation, D1 quota observation, signed Route 1 Blogger publishing relay receipts, VPS journal acceptance/acknowledgment/expiry, replay completion and verified failback events. Route 2 direct client publishing bypasses the VPS only after a definitive pre-provider relay failure and still requires Main admission and canonical receipt reconciliation.
 - Keeps the VPS journal command/lease protocol separate from event notifications. D1 remains the durable product authority; the VPS remains a bounded operation-specific continuity worker, never an unrestricted database mirror.
 - Requires event identity and canonical digest stability, per-consumer acknowledgment, lease fencing, bounded retries and explicit dead-letter handling. Runtime delivery stays inactive until its consumer credentials and endpoints are separately approved.
 
@@ -103,7 +103,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 
 - Main may transiently forward selected image uploads through Mail2Blogger to the creator's own Blogger blog; no image bytes are persisted in Cloudflare. Video binaries upload directly in the Blogger native editor.
 - The Worker may issue a bounded 64-byte signature/range probe, immediately discarded. It never serves or relays playback bytes; all playback and seek ranges go directly to Blogger.
-- The ten-repository CI mesh, canonical API contract and metadata-only D1 ownership remain unchanged.
+- The ten-authoritative-repository CI mesh, canonical API contract and Main-owned D1 authority remain unchanged; Route 1 and Route 2 share the same Blogger operation key and Main receipt authority.
 
 ## Version 107 — Blogger binary origin, Cloudflare metadata and ten-repository source integration
 
@@ -124,9 +124,9 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
 - The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
 - Only explicitly marked controlled test events may be created while runtime transport remains inactive. Normal production publication must fail closed.
-- `Trendyzima/Testagram-data-centre-` is the tenth supporting integration repository, not a tenth product runtime. It preserves historical source and participates in read-only boundary conformance; its receiver may write only its own metadata acknowledgment branch.
+- `Trendyzima/Testagram-data-centre-` is auxiliary read-only conformance support outside the authoritative ten and is not a mesh node. It preserves historical source; its receiver may write only its own metadata acknowledgment branch.
 - The standalone Data Centre PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, notification/platform APIs, VPS node-control-plane, Android removable-storage node, Linux node-agent/maintenance worker and historical realtime Worker remain archive-only. Blogger is the durable member-owned media origin; Main/Cloudflare owns production state.
-- Ten integration receiver acknowledgments—nine core repositories plus the supporting Data Centre node—must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
+- Ten integration receiver acknowledgments—one from each authoritative repository—must match the event ID, digest, source commit and registered node identity. Data Centre is auxiliary and does not count toward the ten. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
 
 ## Version 97 — Dynamic Main-owned public policy documents
 
@@ -137,8 +137,8 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 
 ## Version 96 — Blogger + Cloudflare + bounded VPS video-feed ingestion and canonical federation discovery
 
-- The platform has three cooperating layers: each member's Blogger blog is the durable publishing/media origin; Main Worker/Pages and D1 are the product, identity, ownership, feed and federation authority; the Instabox VPS runs only the isolated video-feed metadata ingestion worker from repository nine.
-- The VPS worker reads public Blogger Atom feed metadata for a specific connected blog and returns candidate post IDs/metadata to Main. Main accepts only candidates already matching the member-owned Blogger ownership ledger and writes metadata-only candidates into a D1 queue capped at 500 pending rows with a four-hour TTL. A separate Main verification batch re-fetches the exact Blogger post with that member's OAuth grant and verifies ownership, public blog/profile state, canonical URL, LIVE status and native video classification before public-feed promotion.
+- The platform has three cooperating layers: each member's Blogger blog is the durable publishing/media origin; Main Worker/Pages and D1 are the product, identity, ownership, feed and federation authority; the Instabox VPS runs bounded video-feed metadata staging and the signed Route 1 Blogger publishing relay. Route 2 provides a direct client-to-Blogger provider path while retaining Main admission and canonical receipt authority.
+- The VPS video worker reads public Blogger Atom feed metadata for a specific connected blog and returns candidate post IDs/metadata to Main. A separate signed Route 1 publishing relay handles only Main-authorized publishing operations and persists bounded idempotency/terminal receipts, never access tokens, post bodies or media bytes. Main accepts only candidates already matching the member-owned Blogger ownership ledger and writes metadata-only candidates into a D1 queue capped at 500 pending rows with a four-hour TTL. A separate Main verification batch re-fetches the exact Blogger post with that member's OAuth grant and verifies ownership, public blog/profile state, canonical URL, LIVE status and native video classification before public-feed promotion.
 - The worker stores only bounded metadata manifests/job payloads/checksums, never video bytes, OAuth credentials, cookies, private content or playback URLs. Blogger remains the only durable binary media host; clients play directly from Blogger.
 - Scratch TTL is at most four hours and successful Main/D1 acknowledgment requires immediate authenticated deletion. Default scratch ceiling is 10 MiB/100 files, max manifest 256 KiB, one concurrent job, one fetch per blog every 15 minutes and at most 12 jobs/hour; operators must configure lower limits if the provider plan requires it.
 - Main's durable admission budget is six jobs per rolling hour with a 30-minute per-blog cooldown; verification batches are limited to 10 candidates, concurrency five and five-second requests. The VPS worker's independent ceiling remains 12 jobs/hour and a 15-minute per-blog cooldown. Main remains available when the VPS sleeps or fails. Verified D1 video metadata and Blogger playback continue; only new ingestion is deferred. No keep-alive traffic, fake requests or wake loops may defeat provider free-tier terms.
@@ -150,7 +150,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - The Instabox Free-tier machine is not a host for the complete Testagram platform or the archived multi-service Compose stack. It may be used only as a short-lived, tightly bounded transitional bridge while the reported backend workload is inventoried and migrated.
 - Do not run PostgreSQL + the full Go API + object storage + media services + Prometheus/Grafana + CI/ranking on the free-tier host. Keep video bytes on member-owned Blogger origins and run CI/offline evaluation on ephemeral GitHub-hosted runners.
 - Measure provider CPU/RAM/disk/bandwidth quotas and real peak host telemetry before making any capacity claim. Preserve memory/disk headroom, cap concurrency/connections/queues, rotate logs, back up off-host and respect provider idle-pause limits. No keep-alive polling or repeated wake cycles.
-- Historical no-VPS guidance is superseded by v94's narrow metadata-only video-ingestion worker. It does not authorize the archived full-stack backend.
+- Historical no-VPS guidance is superseded by the bounded metadata-only video-ingestion worker and the separate signed Route 1 Blogger publishing relay. Neither authorizes the archived full-stack backend, a general-purpose VPS API or a second identity/database authority.
 
 ## Version 92 — nine-repository integration and no-VPS production boundary
 
