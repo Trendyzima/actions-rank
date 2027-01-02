@@ -216,7 +216,7 @@ if route_two.get("bypasses_vps") is not True or route_two.get("requires_main_adm
     raise SystemExit("Route 2 must bypass VPS only for the provider call while retaining Main admission and canonical reconciliation.")
 if route_two.get("shared_idempotency") != "Blogger customMetaData.blueskiPublishKey":
     raise SystemExit("Route 2 must share the exact Blogger operation marker with Route 1.")
-for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile"):
+for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile"):
     if endpoint not in route_two.get("main_endpoints", []):
         raise SystemExit("Route 2 is missing Main admission/claim/reconciliation endpoint " + endpoint)
 if route_two.get("provider_attempt_id_fences_one_attempt") is not True or route_two.get("main_receives_no_blogger_access_token_or_post_body") is not True:
@@ -830,7 +830,7 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
 main_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
-for token in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile", "BLOGGER_PUBLISH_RELAY_ENABLED"):
+for token in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile", "BLOGGER_PUBLISH_RELAY_ENABLED"):
     if token not in main_worker:
         raise SystemExit("Main publishing route implementation is missing: " + token)
 main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
@@ -841,6 +841,10 @@ flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").rea
 for token in ("blueskiPublishKey", "idempotencyKey"):
     if token not in flutter_direct:
         raise SystemExit("Flutter direct Blogger publisher is missing the shared operation identity: " + token)
+flutter_main_api = (flutter_source / "lib/core/main_blogger_api.dart").read_text(encoding="utf-8")
+for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-provider-failure", "/api/posts/direct-reconcile"):
+    if endpoint not in flutter_main_api:
+        raise SystemExit("Flutter Main API client is missing Route 2 operation " + endpoint)
 backend_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
 for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "FailureStage:"):
     if token not in backend_publish:
