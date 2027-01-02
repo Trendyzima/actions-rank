@@ -224,7 +224,7 @@ if route_two.get("provider_attempt_id_fences_one_attempt") is not True or route_
 if "Blogger provider quota or rate limit" not in route_two.get("may_not_bypass", []) or "ambiguous provider outcome reconciliation" not in route_two.get("may_not_bypass", []):
     raise SystemExit("Route 2 must not bypass Blogger provider limits or ambiguous-outcome reconciliation.")
 
-if contract.get("api_contract_revision") != "d5d0398f932fc30d612f575eb01ca4b55f4badda":
+if contract.get("api_contract_revision") != "59aa9300ee3b4d64d2951c658bd6c137f4b0a879":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 
 if contract["contract_version"] < 84:
