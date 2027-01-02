@@ -307,23 +307,23 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("node_id: federated-content", mesh_workflow)
         self.assertNotIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: ca07c10dbad99a354e78f3c00a2cf857519b9154"), 7)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b"), 7)
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 7cbf2312d505ccbdd20b7a1e3bc7b7d7dcb72c8f"), 1)
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e"), 1)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
-            ".github/workflows/fusion-mesh.yml": ("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd",),
-            ".github/workflows/publish-fusion-event.yml": ("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd",),
-            ".github/workflows/reconcile-fusion-acks.yml": ("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd",),
-            ".github/workflows/integration-contract.yml": ("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd",),
-            ".github/workflows/publish-blueski-webhook.yml": ("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd",),
+            ".github/workflows/fusion-mesh.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
+            ".github/workflows/publish-fusion-event.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
+            ".github/workflows/reconcile-fusion-acks.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
+            ".github/workflows/integration-contract.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
+            ".github/workflows/publish-blueski-webhook.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
         }
         for path, refs in expected_api_refs.items():
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
             for expected_api_ref in refs:
                 self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
-        self.assertIn("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd", reusable)
+        self.assertIn("ref: 2995cc1525990116971147c40d4ac6b3eb141812", reusable)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
