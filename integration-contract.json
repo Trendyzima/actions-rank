@@ -2634,7 +2634,10 @@
       "internal/activitypub/signature.go",
       "internal/activitypub/signature_test.go",
       "internal/httpapi/server_integration_test.go",
-      "internal/store/schema.sql"
+      "internal/store/schema.sql",
+      "go.mod",
+      "internal/store/store.go",
+      ".github/workflows/fusion-mesh-adapter.yml"
     ]
   },
   "required_federated_content_files": [
@@ -2644,7 +2647,10 @@
     "internal/activitypub/signature.go",
     "internal/activitypub/signature_test.go",
     "internal/httpapi/server_integration_test.go",
-    "internal/store/schema.sql"
+    "internal/store/schema.sql",
+    "go.mod",
+    "internal/store/store.go",
+    ".github/workflows/fusion-mesh-adapter.yml"
   ],
   "vps_blogger_publishing": {
     "repository": "Trendyzima/Testagram-backend-",
