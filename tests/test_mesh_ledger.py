@@ -323,7 +323,7 @@ class MeshLedgerTests(unittest.TestCase):
             for expected_api_ref in refs:
                 self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
-        self.assertIn("ref: 2de7e072e2c33209856634b1f4867d29f69e84bb", reusable)
+        self.assertIn("ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879", reusable)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
