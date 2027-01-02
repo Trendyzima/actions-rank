@@ -121,6 +121,6 @@ mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
 assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in mesh
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
-assert "ref: 2de7e072e2c33209856634b1f4867d29f69e84bb" in mesh
+assert "ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879" in mesh
 assert "github.head_ref == 'fix/authoritative-ten-repository-registry-20270102'" in mesh
 assert "candidate_ref: fix/ten-repository-authority-docs-20270102" in mesh
