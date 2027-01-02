@@ -153,7 +153,7 @@ class FusionMeshNodeTests(unittest.TestCase):
             workflow,
         )
         contract = json.loads((Path(__file__).resolve().parents[1] / "integration-contract.json").read_text(encoding="utf-8"))
-        self.assertEqual(refs, [contract["data_centre_integration"]["source_commit"]], "Data Centre workflow must use the stable immutable auxiliary source pin")
+        self.assertEqual(refs, [contract["data_centre_integration"]["reviewed_source_commit"]], "Data Centre workflow must use the reviewed immutable auxiliary source pin")
         self.assertRegex(contract["data_centre_integration"]["reviewed_source_commit"], r"^[a-f0-9]{40}$")
         self.assertNotEqual(contract["data_centre_integration"]["reviewed_source_commit"], contract["data_centre_integration"]["source_commit"])
         self.assertEqual(contract["data_centre_integration"]["source_commit"], "788140cb69100721ea08a0ed813c2a5d2c078a86")
