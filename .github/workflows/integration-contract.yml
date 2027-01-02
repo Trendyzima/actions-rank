@@ -30,42 +30,42 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout Actions Rank contract
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # Validate the current Main integration candidate; the contract targets main after the coordinated merge.
       - name: Checkout reviewed Main integration candidate (public read-only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd
+          ref: 84747d62a0b9cc7ffaa97cdb2ed37573358c87f6
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/testagram-api
-          ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a
+          ref: 1bae440f7254d1fca76fee543345267deb3967fc
           path: api-contracts
           persist-credentials: false
       - name: Verify immutable central API contract candidate
         run: |
           actual="$(git -C api-contracts rev-parse HEAD)"
-          echo "API contract checkout: actual=$actual expected=45ba90bd682ca074179a26cc832c7a9cbd4e016a"
-          test "$actual" = "45ba90bd682ca074179a26cc832c7a9cbd4e016a"
+          echo "API contract checkout: actual=$actual expected=1bae440f7254d1fca76fee543345267deb3967fc"
+          test "$actual" = "1bae440f7254d1fca76fee543345267deb3967fc"
       - name: Checkout reviewed API D1 continuity contract candidate (public read-only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/testagram-api
-          ref: 45ba90bd682ca074179a26cc832c7a9cbd4e016a
+          ref: 1bae440f7254d1fca76fee543345267deb3967fc
           path: api-continuity-contracts
           persist-credentials: false
       # Validate the reviewed Backend journal candidate read-only; no live VPS connection is made.
       - name: Checkout bounded Instabox video worker source (read-only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: d007497138ab4d8bd34f0441d7f8dbb1465de567
+          ref: 1b87c9c3225237c21d370110f62b36083815671f
           path: vps-video-worker
           persist-credentials: false
       - name: Verify VPS API schema and provider control-plane contract
@@ -115,7 +115,7 @@ jobs:
         env:
           TESTAGRAM_MAIN_WORKER_SOURCE: ../testagram-source/worker/index.ts
         run: |
-          node scripts/check-nine-repository-architecture.mjs
+          node scripts/check-ten-repository-architecture.mjs
           node -e 'const fs=require("fs");const graph=JSON.parse(fs.readFileSync("contracts/registry/repository-fusion-mesh-v1.json","utf8"));if(graph.nodes.length!==10||graph.edges.length<21)process.exit(1);console.log("Ten-node supporting integration mesh contract validated.")'
           npm run verify:main-worker
       - name: Test webhook publisher retry contract
@@ -124,11 +124,18 @@ jobs:
         run: python3 tool/test_actions_rank_orchestration.py
       # Keep this immutable source SHA synchronized with tests/test_fusion_mesh_node.py.
       - name: Checkout supporting Data Centre source (read-only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/Testagram-data-centre-
           ref: 788140cb69100721ea08a0ed813c2a5d2c078a86
           path: data-centre-source
+          persist-credentials: false
+      - name: Checkout Federated Content reference/conformance source (read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Trendyzima/federated-content
+          ref: c8aa01fb1c5d4e86fac0848d448089efb54129d9
+          path: federated-content-source
           persist-credentials: false
       - name: Verify D1 continuity, outbox retention and operation-scoped VPS recovery
         env:
@@ -161,7 +168,8 @@ jobs:
           worker_ci = (root / '.github/workflows/cloudflare-workers-ci.yml').read_text()
           retired_media_workflow = (root / '.github/workflows/media-provider-staging-acceptance.yml').read_text()
           assert 'Historical documentation' in readme and 'inert audit material' in readme
-          assert 'one of the ten integrated Blueski/Testagram organs' in readme and 'supporting conformance organ' in readme
+          assert 'auxiliary conformance support outside the ten authoritative' in readme and 'not one of the ten integrated organs' in readme
+          assert 'has no mesh receiver' in readme and 'does not publish mesh events' in readme
           assert 'not deployed' in media and 'not a production delivery path' in media
           assert 'ARCHIVED / NOT A TESTAGRAM PRODUCTION SERVICE' in realtime_readme
           assert 'realtime.testagram.site' not in realtime_wrangler and 'routes =' not in realtime_wrangler
@@ -179,7 +187,7 @@ jobs:
           print('PASS: Data Centre is supporting-only; standalone media, notification, platform, node and realtime services are archive-only; no independent runtime is activated.')
           PY
       - name: Checkout federation protocol library (public read-only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/federation
           ref: 2029e9f90b5f6f3f39cececf1650f2f8622a1786
@@ -360,38 +368,38 @@ jobs:
         working-directory: testagram-source
         run: node --experimental-strip-types tool/test_federation_identity.mjs
       - name: Checkout pinned Flutter media URL contract source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/testagram-flutter-client-
-          ref: 145d30be3ee069ff762aa51032f8930e282c8dd6
+          ref: 3727444e34ec36e31aacc5cbab04ee2680b0d32a
           path: flutter-source
           persist-credentials: false
       - name: Checkout pinned CDN compatibility source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/cdn-
-          ref: 686fb68b2c98c7a8b0543f14b39d8d5a16465183
+          ref: 8567a0baf1b19813d38c83fe1bd18708c9ec6295
           path: cdn-compat-source
           persist-credentials: false
       - name: Checkout pinned Algorithm offline evaluation source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/the-algorithm
-          ref: 33afde22acf02ddc82f2d948da69c17d7ad879f9
+          ref: 0def3c93079285eb1e2771fffe3f2022540f80a0
           path: algorithm-source
           persist-credentials: false
       - name: Checkout pinned Community Notes research source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/communitynotes
-          ref: 3e77ae489f4ea7420dda290f027c3e6d38166364
+          ref: 099a5a58ead7e20b9e87a99f58983372683535fc
           path: community-notes-source
           persist-credentials: false
       - name: Checkout pinned bounded video metadata worker source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/Testagram-backend-
-          ref: d007497138ab4d8bd34f0441d7f8dbb1465de567
+          ref: 1b87c9c3225237c21d370110f62b36083815671f
           path: video-worker-source
           persist-credentials: false
       - name: Link API contract source for ten-repository verification
