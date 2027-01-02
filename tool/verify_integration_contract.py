@@ -190,8 +190,50 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
+route_one = contract.get("vps_blogger_publishing", {})
+if route_one.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6" or route_one.get("enabled_by_default") is not False or route_one.get("production_enabled") is not False or route_one.get("writes_d1") is not False:
+    raise SystemExit("Route 1 must use the reviewed Backend source and remain disabled by default and non-authoritative.")
+if route_one.get("max_state_files") != 10000 or route_one.get("terminal_record_retention_seconds") != 2592000:
+    raise SystemExit("Route 1 publishing receipts must remain bounded to 10,000 files and 30-day terminal retention.")
+if route_one.get("shared_idempotency") != "Blogger customMetaData.blueskiPublishKey":
+    raise SystemExit("Route 1 must use the same Blogger operation marker as Route 2.")
+for forbidden in ("Blogger access token", "post body", "cookies", "media bytes"):
+    if forbidden not in route_one.get("never_persists", []):
+        raise SystemExit("Route 1 must never persist " + forbidden + ".")
+if "Blogger provider quota or rate limit" not in route_one.get("never_handoff_for", []) or "ambiguous provider outcome" not in route_one.get("never_handoff_for", []):
+    raise SystemExit("Route 1 must not hand a provider quota failure or ambiguous provider outcome to Route 2.")
+route_two = contract.get("route_two_direct_blogger", {})
+if route_two.get("bypasses_vps") is not True or route_two.get("requires_main_admission_and_reconciliation") is not True or route_two.get("uses_same_idempotency_key") is not True:
+    raise SystemExit("Route 2 must bypass VPS only for the provider call while retaining Main admission and canonical reconciliation.")
+if route_two.get("shared_idempotency") != "Blogger customMetaData.blueskiPublishKey":
+    raise SystemExit("Route 2 must share the exact Blogger operation marker with Route 1.")
+for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile"):
+    if endpoint not in route_two.get("main_endpoints", []):
+        raise SystemExit("Route 2 is missing Main admission/claim/reconciliation endpoint " + endpoint)
+if route_two.get("provider_attempt_id_fences_one_attempt") is not True or route_two.get("main_receives_no_blogger_access_token_or_post_body") is not True:
+    raise SystemExit("Route 2 must fence each provider attempt and keep Blogger credentials and post bodies out of Main requests.")
+if "Blogger provider quota or rate limit" not in route_two.get("may_not_bypass", []) or "ambiguous provider outcome reconciliation" not in route_two.get("may_not_bypass", []):
+    raise SystemExit("Route 2 must not bypass Blogger provider limits or ambiguous-outcome reconciliation.")
+
 if contract.get("api_contract_revision") != "d5d0398f932fc30d612f575eb01ca4b55f4badda":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
+main_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+for token in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile", "BLOGGER_PUBLISH_RELAY_ENABLED"):
+    if token not in main_worker:
+        raise SystemExit("Main publishing route implementation is missing: " + token)
+main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
+for token in ("blueskiPublishKey", "customMetaData", "idempotencyKey"):
+    if token not in main_direct:
+        raise SystemExit("Main direct Blogger publisher is missing the shared operation identity: " + token)
+flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").read_text(encoding="utf-8")
+for token in ("blueskiPublishKey", "idempotencyKey"):
+    if token not in flutter_direct:
+        raise SystemExit("Flutter direct Blogger publisher is missing the shared operation identity: " + token)
+backend_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "failureStage:"):
+    if token not in backend_publish:
+        raise SystemExit("Backend Route 1 relay is missing required authentication/idempotency behavior: " + token)
+
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
 dual_video = contract.get("dual_provider_video_policy", {})
