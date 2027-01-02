@@ -156,7 +156,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.assertEqual(refs, [contract["data_centre_integration"]["reviewed_source_commit"]], "Data Centre workflow must use the reviewed immutable auxiliary source pin")
         self.assertRegex(contract["data_centre_integration"]["reviewed_source_commit"], r"^[a-f0-9]{40}$")
         self.assertNotEqual(contract["data_centre_integration"]["reviewed_source_commit"], contract["data_centre_integration"]["source_commit"])
-        self.assertEqual(contract["data_centre_integration"]["source_commit"], "788140cb69100721ea08a0ed813c2a5d2c078a86")
+        self.assertEqual(contract["data_centre_integration"]["source_commit"], "814e78c781203e609392b268672caac987c7eaa2")
         self.assertFalse(contract["data_centre_integration"]["counts_as_mesh_receiver"])
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("docs/DATA_CENTRE_INTEGRATION.md", workflow)
@@ -179,7 +179,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         )
         self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
         self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
-        self.assertEqual(refs[0], "2995cc1525990116971147c40d4ac6b3eb141812", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertEqual(refs[0], "d5d0398f932fc30d612f575eb01ca4b55f4badda", "the reusable verifier must consume the current audited API registry and schemas")
         self.assertNotRegex(workflow, r"repository:\s*Trendyzima/testagram-api\s*\n\s*ref:\s*(?:main|master)")
 
 
