@@ -1,6 +1,6 @@
 > **Binding policy — contract v128:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten authoritative repositories are integrated in the CI mesh. Data Centre is auxiliary read-only conformance support outside the ten and is not a mesh receiver. YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 127**
+> **Machine-readable contract version: 128**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
