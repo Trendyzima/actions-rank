@@ -136,7 +136,7 @@ for key, expected_value in {
     "protocol_authority": "Trendyzima/federation",
     "application_authority": "Trendyzima/blogger-and-GitHub-",
     "storage_authority": "Main-owned product schema and state; Cloudflare D1 is the primary durable data layer, not the ActivityPub protocol authority",
-    "portability": "ActivityPub protocol primitives and conformance tests are provider-neutral; Main's production handlers and D1-backed durable state remain the only approved execution and persistence authority",
+    "portability": "ActivityPub protocol primitives and conformance tests are provider-neutral; Main's production handlers and D1-backed durable state remain the only approved execution and persistence authority.",
     "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled",
 }.items():
     if federation_architecture.get(key) != expected_value:
