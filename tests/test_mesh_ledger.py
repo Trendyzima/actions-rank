@@ -307,7 +307,8 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("node_id: federated-content", mesh_workflow)
         self.assertNotIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: ca07c10dbad99a354e78f3c00a2cf857519b9154"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: ca07c10dbad99a354e78f3c00a2cf857519b9154"), 8)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e"), 1)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
             ".github/workflows/fusion-mesh.yml": ("ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd",),
