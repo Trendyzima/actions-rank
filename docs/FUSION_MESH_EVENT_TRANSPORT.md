@@ -39,7 +39,7 @@ The 2026-12-26 controlled event and its ten receipt files were produced under th
 
 ## Current immutable source pins
 
-- Canonical API event and acknowledgment registry: `2995cc1525990116971147c40d4ac6b3eb141812`.
+- Canonical API event and acknowledgment registry: `d5d0398f932fc30d612f575eb01ca4b55f4badda`.
 - Shared reusable Actions Rank verifier used by non-Actions-Rank receivers: `d3567d6488fc48e8510b80ed0ddad9ccb058275b`.
 - Main's reusable ten-organ event orchestrator: `8623b9bca79fa84cc4266af3caefcbbe099ec414`.
 
