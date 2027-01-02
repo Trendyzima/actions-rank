@@ -1,23 +1,24 @@
 import unittest
 import re
+import json
 from pathlib import Path
 
 from tool.verify_fusion_mesh_node import validate, validate_event
 
 
 def fixture():
-    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"]
+    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "federated-content", "cdn-compat", "algorithm", "community-notes", "video-staging"]
     repos = [
         "Trendyzima/blogger-and-GitHub-",
         "Trendyzima/testagram-flutter-client-",
         "Trendyzima/testagram-api",
         "Trendyzima/actions-rank",
         "Trendyzima/federation",
+        "Trendyzima/federated-content",
         "Trendyzima/cdn-",
         "Trendyzima/the-algorithm",
         "Trendyzima/communitynotes",
         "Trendyzima/Testagram-backend-",
-        "Trendyzima/Testagram-data-centre-",
     ]
     nodes = [{"id": node_id, "repository": repo, "role": "sole-product-runtime-and-production-state-authority" if node_id == "main" else "test-node"} for node_id, repo in zip(ids, repos)]
     edges = [{"from": ids[i], "to": ids[(i + 1) % len(ids)], "channel": "contract-test"} for i in range(len(ids))]
@@ -137,6 +138,21 @@ class FusionMeshNodeTests(unittest.TestCase):
         self.schema["properties"]["token"] = {"type": "string"}
         self.assertTrue(any("secret or private-content" in error for error in self.validate()))
 
+
+    def test_federated_content_is_the_tenth_protocol_conformance_organ(self):
+        contract = json.loads((Path(__file__).resolve().parents[1] / "integration-contract.json").read_text(encoding="utf-8"))
+        ids = [item["id"] for item in contract["integrated_repositories"]]
+        self.assertEqual(len(ids), 10)
+        self.assertIn("federated-content", ids)
+        self.assertNotIn("data-centre", ids)
+        self.assertEqual(contract["core_repository_count"], 10)
+        self.assertEqual(contract["supporting_integration_repositories"], ["Trendyzima/Testagram-data-centre-"])
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
+        refs = re.findall(
+            r"repository:\\s*Trendyzima/federated-content\\s*\\n\\s*ref:\\s*([a-f0-9]{40})",
+            workflow,
+        )
+        self.assertEqual(refs, ["c8aa01fb1c5d4e86fac0848d448089efb54129d9"], "Federated Content must be pinned at one immutable conformance source commit")
 
     def test_data_centre_is_read_only_pinned_supporting_source(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
