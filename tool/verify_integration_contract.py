@@ -20,14 +20,14 @@ for key, value in expected.items():
         raise SystemExit(f"Invalid integration contract field: {key}")
 if not isinstance(contract.get("contract_version"), int) or contract["contract_version"] < 1:
     raise SystemExit("Integration contract version must be a positive integer.")
-if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 9:
-    raise SystemExit("Testagram must integrate all ten repositories: nine product-source repositories plus one supporting conformance repository.")
+if contract.get("repository_count") != 10 or contract.get("integrated_repository_count") != 10 or contract.get("core_repository_count") != 10:
+    raise SystemExit("Testagram must integrate exactly ten authoritative repositories; Data Centre is auxiliary conformance and excluded from the count.")
 if contract.get("integration_repository_count") != 10 or contract.get("mesh_node_count") != 10:
-    raise SystemExit("The integration control plane must contain ten nodes: nine core plus one supporting.")
+    raise SystemExit("The integration control plane must contain ten authoritative nodes; Data Centre is not a mesh node.")
 if contract.get("supporting_integration_repositories") != ["Trendyzima/Testagram-data-centre-"]:
-    raise SystemExit("Data Centre must be the sole tenth supporting integration repository.")
+    raise SystemExit("Data Centre must remain the sole auxiliary supporting conformance repository outside the authoritative ten.")
 data_centre = contract.get("data_centre_integration", {})
-if data_centre.get("node_id") != "data-centre" or data_centre.get("production_runtime") is not False:
+if data_centre.get("supporting_source_id") != "data-centre-conformance" or data_centre.get("production_runtime") is not False or data_centre.get("included_in_authoritative_ten") is not False or data_centre.get("included_in_mesh_node_count") is not False:
     raise SystemExit("Data Centre must remain a non-runtime supporting mesh participant.")
 if data_centre.get("acknowledgment_branch") != "testagram-mesh-acknowledgments":
     raise SystemExit("Data Centre must use only its repository-local metadata acknowledgment branch.")
@@ -35,8 +35,8 @@ if data_centre.get("source_commit") != "788140cb69100721ea08a0ed813c2a5d2c078a86
     raise SystemExit("Data Centre source must be pinned to the merged continuity conformance revision.")
 if data_centre.get("conformance_script") != "scripts/validate-d1-continuity-boundary.py" or data_centre.get("conformance_mode") != "read-only":
     raise SystemExit("Data Centre D1 continuity verifier must remain read-only and source-owned.")
-if contract.get("contract_version", 0) < 125:
-    raise SystemExit("Actions Rank contract v125 is required for the private-network D1 journal boundary and current Backend source pin.")
+if contract.get("contract_version", 0) < 126:
+    raise SystemExit("Actions Rank contract v126 is required for the exact ten-repository mesh, signed Route 1 Blogger relay and direct Route 2 contract.")
 # v60 closes the outgoing Fediverse-media privacy loop: the authoritative
 # CI must execute the regression that prevents automatic remote media loads.
 continuity = contract.get("d1_continuity_contract", {})
@@ -148,8 +148,14 @@ if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
 main_nodes = [item for item in integrated if item.get("production_runtime") is True]
 if len(main_nodes) != 1 or main_nodes[0].get("full_name") != "Trendyzima/blogger-and-GitHub-":
     raise SystemExit("Main must remain the only product runtime in the ten-repository architecture.")
-if not any(item.get("id") == "data-centre" and item.get("full_name") == "Trendyzima/Testagram-data-centre-" and item.get("production_runtime") is False for item in integrated):
-    raise SystemExit("Data Centre must be integrated as a non-runtime tenth repository.")
+if not any(item.get("id") == "federated-content" and item.get("full_name") == "Trendyzima/federated-content" and item.get("production_runtime") is False for item in integrated):
+    raise SystemExit("Federated Content must be the tenth protocol/conformance organ in the authoritative mesh.")
+if any(item.get("id") == "data-centre" or item.get("full_name") == "Trendyzima/Testagram-data-centre-" for item in integrated):
+    raise SystemExit("Data Centre is auxiliary conformance support and must not be counted as a mesh organ.")
+if "Trendyzima/Testagram-data-centre-" not in contract.get("supporting_integration_repositories", []):
+    raise SystemExit("Data Centre must remain available as read-only auxiliary conformance support.")
+if contract.get("federated_content_commit") != "c8aa01fb1c5d4e86fac0848d448089efb54129d9":
+    raise SystemExit("Federated Content must be pinned to its audited immutable conformance source.")
 media_authority = contract.get("blogger_cloudflare_media_authority", {})
 for key, expected_value in {
     "binary_provider": "member-owned-blogger",
@@ -170,8 +176,8 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "d007497138ab4d8bd34f0441d7f8dbb1465de567":
-    raise SystemExit("The bounded VPS source must use the merged Backend revision.")
+if vps_ingestion.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6":
+    raise SystemExit("The bounded VPS source must use the merged Backend revision including Route 1 relay tests.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
 if vps_ingestion.get("stores_video_binaries") is not False or vps_ingestion.get("hosts_federation") is not False:
@@ -693,7 +699,7 @@ if unexpected:
 prohibited = {
     "production frontend", "worker runtime", "Testagram API endpoints",
     "database migrations or direct database access", "scheduled publishing runtime",
-    "general-purpose VPS or always-on product runtime", "production credentials or publishing secrets",
+    "general-purpose VPS or always-on product runtime", "production credentials or publishing secrets", "VPS permanent video-byte storage or unbounded media relay", "VPS general-purpose API or identity authority",
 }
 missing = sorted(prohibited - set(contract.get("prohibited_capabilities", [])))
 if missing:
@@ -703,6 +709,7 @@ source = Path("testagram-source")
 flutter_source = Path("flutter-source")
 cdn_source = Path("cdn-compat-source")
 data_centre_source = Path("data-centre-source")
+federated_content_source = Path("federated-content-source")
 for relative in contract.get("required_media_boundary_files", []):
     path = Path(relative)
     if not path.is_file():
@@ -761,6 +768,25 @@ if playback_schema.get("$id", "").startswith("https://api.blueski.top/") is Fals
     raise SystemExit("Blogger playback schema must use the canonical Blueski API origin and Blogger provider.")
 if "api.testagram.site" in json.dumps([asset_schema, status_schema, playback_schema]):
     raise SystemExit("Legacy testagram.site schema origins must not remain in Blogger media contracts.")
+linked_identity_schema = json.loads((api_contracts / "contracts/schemas/linked-blogger-identity-v1.schema.json").read_text(encoding="utf-8"))
+if "googleClientId" not in linked_identity_schema.get("required", []) or linked_identity_schema.get("properties", {}).get("googleClientId", {}).get("type") != ["string", "null"]:
+    raise SystemExit("Route 2 requires Main's validated public OAuth audience in the linked identity contract.")
+if "client secret" not in linked_identity_schema.get("properties", {}).get("googleClientId", {}).get("description", "").lower():
+    raise SystemExit("The public OAuth audience contract must explicitly distinguish the client ID from secrets.")
+blogger_publish_contract = (api_contracts / "contracts/internal/openapi/vps-blogger-publish-v1.yaml").read_text(encoding="utf-8")
+for token in ("X-Testagram-Signature", "X-Testagram-Nonce", "CF-Access-Client-Id", "CF-Access-Client-Secret", "blueskiPublishKey"):
+    if token not in blogger_publish_contract:
+        raise SystemExit("Route 1 VPS Blogger publishing contract is missing: " + token)
+federated_content_readme = (federated_content_source / "README.md").read_text(encoding="utf-8")
+if "not an independently deployed product runtime" not in federated_content_readme or not (federated_content_source / "go.mod").is_file():
+    raise SystemExit("Federated Content must remain a pinned protocol reference/conformance organ, not a product runtime.")
+main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
+for token in ("googleClientId", "bloggerPublishKey", "Route 2"):
+    if token not in main_direct:
+        raise SystemExit("Main direct Blogger Route 2 contract is missing: " + token)
+flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").read_text(encoding="utf-8")
+if "googleServerClientId" not in flutter_direct or "Blogger" not in flutter_direct:
+    raise SystemExit("Flutter direct Blogger Route 2 publisher must consume Main's validated OAuth audience.")
 algorithm_source = Path("algorithm-source")
 algorithm_doc = (algorithm_source / "docs/fresh-platform-integration.md").read_text(encoding="utf-8")
 for token in ("Main Worker and Cloudflare D1 are the sole identity", "Blogger remains the media binary origin", "never downloads, stores, transforms or serves image/video bytes"):
@@ -833,12 +859,20 @@ for token in ("maxFeedBytes", "maxManifest", "maxJobTTL", "FeedBaseURL", "http.M
 for token in ("TestFeedParserReturnsOnlyVideoMetadata", "TestManifestJSONHasNoMediaBytesOrOAuthSecrets", "maxJobTTL"):
     if token not in video_worker_tests:
         raise SystemExit("Video staging metadata-only regression is missing: " + token)
+blogger_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
+blogger_publish_tests = (video_worker_source / "cmd/video-feed-ingest/blogger_publish_test.go").read_text(encoding="utf-8")
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Nonce", "X-Testagram-Signature", "blueskiPublishKey", "bodies, labels and access tokens are never part of the persisted state"):
+    if token not in blogger_publish:
+        raise SystemExit("Signed Route 1 Blogger relay implementation is missing: " + token)
+for token in ("TestBloggerPublishTwoInstancesShareAtomicOperationClaim", "TestBloggerPublishRecoversAcceptedInsertAfterRestartAndLostResponse", "TestBloggerPublishProviderQuotaIsNotRelayCapacity", "TestBloggerPublishFailsClosedWhenDuplicateScanIsIncomplete"):
+    if token not in blogger_publish_tests:
+        raise SystemExit("Route 1 idempotency/recovery regression is missing: " + token)
 if "HISTORICAL / SUPERSEDED" not in video_worker_doc or "must never download video bytes" not in video_worker_doc:
-    raise SystemExit("Legacy Backend media runtime must remain historical and the VPS worker metadata-only.")
+    raise SystemExit("Legacy Backend media runtime must remain historical; video staging stays metadata-only and the separate signed Blogger relay stores only bounded receipts.")
 data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
-for token in ("tenth integrated supporting repository", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
+for token in ("auxiliary read-only conformance source outside the authoritative ten", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
     if token not in data_centre_doc:
-        raise SystemExit("Data Centre conformance boundary is incomplete: " + token)
+        raise SystemExit("Data Centre auxiliary conformance boundary is incomplete: " + token)
 
 for path in contract.get("required_companion_files", []):
     if not Path(path).is_file():
@@ -1226,4 +1260,4 @@ if "npm run test:saved-searches" not in (source / ".github/workflows/testagram-c
 
 print(f"Actions Rank v{contract['contract_version']} contract passed: X.com-first frontend, global Action Hub, safe deep links, installable shell and ten integrated repository ownership.")
 print("Verified the authoritative Testagram runtime, Gemini provider security boundary, Community Knowledge Network schema/indexes/deployment checks/privacy regressions, ten-minute organic feed, authenticated federation discovery API, Blogger-only image/video metadata with idempotent upserts, editorial safeguards, and Fediverse protocol package.")
-print("No second product runtime, database, general-purpose VPS backend, or credentials are introduced; the bounded VPS worker is metadata-only and federation-independent.")
+print("Ten authoritative organs are registered; Data Centre is auxiliary. Main owns product authority, Route 1 uses the bounded signed VPS Blogger relay, Route 2 bypasses VPS but retains Main admission/receipts, and video bytes remain Blogger-origin.")
