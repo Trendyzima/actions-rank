@@ -1824,15 +1824,7 @@
     "tool/test_feed_quality.mjs",
     ".github/workflows/reconcile-fusion-acks.yml",
     "tool/mesh_ledger.py",
-    "tests/test_mesh_ledger.py",
-    "contracts/schemas/linked-blogger-identity-v1.schema.json",
-    "contracts/internal/openapi/vps-blogger-publish-v1.yaml",
-    "lib/core/direct_blogger_publisher.dart",
-    "test/core/direct_blogger_publisher_test.dart",
-    "cmd/video-feed-ingest/blogger_publish.go",
-    "cmd/video-feed-ingest/blogger_publish_test.go",
-    "README.md",
-    "go.mod"
+    "tests/test_mesh_ledger.py"
   ],
   "required_federation_activity_types": [
     "Create",
@@ -2702,5 +2694,31 @@
       "ambiguous provider outcome"
     ],
     "oauth_audience": "validated public Google OAuth web-client ID from authenticated Main GET /api/me; never a client secret"
+  },
+  "required_cross_repository_files": {
+    "main": [
+      "src/blogger-direct.ts",
+      "docs/architecture/direct-blogger-client-publishing-and-feed-reconciliation.md",
+      "tool/test_blogger_direct_route.mjs",
+      "tool/test_blogger_dual_route_contract.mjs",
+      "tool/test_blogger_dual_route_d1_integration.mjs"
+    ],
+    "flutter": [
+      "lib/core/direct_blogger_publisher.dart",
+      "test/core/direct_blogger_publisher_test.dart"
+    ],
+    "api-contracts": [
+      "contracts/schemas/linked-blogger-identity-v1.schema.json",
+      "contracts/internal/openapi/vps-blogger-publish-v1.yaml"
+    ],
+    "video-worker": [
+      "cmd/video-feed-ingest/blogger_publish.go",
+      "cmd/video-feed-ingest/blogger_publish_test.go"
+    ],
+    "federated-content": [
+      "README.md",
+      "go.mod",
+      "internal/store/store.go"
+    ]
   }
 }
