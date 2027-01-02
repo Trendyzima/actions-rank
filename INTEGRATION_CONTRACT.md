@@ -119,7 +119,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
 - The evidence remains CI/control-plane only. Production event transport is not implemented; retention/archival acceptance and a separate activation review remain mandatory.
 
-## Version 100 — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
+## Version 100 (historical; superseded by v126) — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
 
 - The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
 - The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
