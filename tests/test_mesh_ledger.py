@@ -162,7 +162,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("python3 data-centre-source/scripts/validate-d1-continuity-boundary.py", workflow)
         self.assertIn("MAIN_SOURCE_ROOT: testagram-source", workflow)
         self.assertEqual(contract["contract_version"], 126)
-        self.assertEqual(contract["data_centre_integration"]["source_commit"], "788140cb69100721ea08a0ed813c2a5d2c078a86")
+        self.assertEqual(contract["data_centre_integration"]["source_commit"], "814e78c781203e609392b268672caac987c7eaa2")
         self.assertRegex(contract["vps_video_ingestion"]["source_commit"], r"^[a-f0-9]{40}$")
         self.assertFalse(contract["data_centre_integration"]["production_runtime"])
 
@@ -312,18 +312,18 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e"), 0)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
         expected_api_refs = {
-            ".github/workflows/fusion-mesh.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
-            ".github/workflows/publish-fusion-event.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
-            ".github/workflows/reconcile-fusion-acks.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
-            ".github/workflows/integration-contract.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
-            ".github/workflows/publish-blueski-webhook.yml": ("ref: 2995cc1525990116971147c40d4ac6b3eb141812",),
+            ".github/workflows/fusion-mesh.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
+            ".github/workflows/publish-fusion-event.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
+            ".github/workflows/reconcile-fusion-acks.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
+            ".github/workflows/integration-contract.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
+            ".github/workflows/publish-blueski-webhook.yml": ("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda",),
         }
         for path, refs in expected_api_refs.items():
             workflow = (Path(__file__).resolve().parents[1] / path).read_text()
             for expected_api_ref in refs:
                 self.assertIn(expected_api_ref, workflow, path)
         reusable = (Path(__file__).resolve().parents[1] / ".github/workflows/reusable-fusion-check.yml").read_text()
-        self.assertIn("ref: 2995cc1525990116971147c40d4ac6b3eb141812", reusable)
+        self.assertIn("ref: d5d0398f932fc30d612f575eb01ca4b55f4badda", reusable)
 
 
     def test_non_string_receiver_identity_is_a_conflict_not_a_crash(self):
