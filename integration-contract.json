@@ -2295,7 +2295,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "45ba90bd682ca074179a26cc832c7a9cbd4e016a",
+  "api_contract_revision": "d5d0398f932fc30d612f575eb01ca4b55f4badda",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2548,7 +2548,7 @@
     "free_tier_capacity_certified": false
   },
   "d1_continuity_contract": {
-    "api_contract_revision": "45ba90bd682ca074179a26cc832c7a9cbd4e016a",
+    "api_contract_revision": "d5d0398f932fc30d612f575eb01ca4b55f4badda",
     "journal_operations": [
       "reaction.set.v1",
       "blogger.blogs.reconcile.v1",
