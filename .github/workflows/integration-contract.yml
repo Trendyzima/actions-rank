@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Trendyzima/blogger-and-GitHub-
-          ref: d1eb65ee52fd8403a1f0a21db55f269a39a4ac91
+          ref: 58268c0f5b085be666017869357687899a848457
           path: testagram-source
           persist-credentials: false
       - name: Checkout central Testagram API contracts (immutable)
