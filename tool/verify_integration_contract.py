@@ -107,7 +107,7 @@ if contract["contract_version"] < 85:
 if contract["contract_version"] < 96:
     raise SystemExit("Actions Rank contract v96 is required for bounded VPS video-feed ingestion, Main-owned D1 admission limits and federation isolation.")
 if contract["contract_version"] < 100:
-    raise SystemExit("Actions Rank contract v100 is required for the nine-core plus one supporting ten-node API mesh and guarded Main-owned policy delivery.")
+    raise SystemExit("Actions Rank contract v100 is required for the ten authoritative API mesh nodes and guarded Main-owned policy delivery.")
 if contract["contract_version"] < 101:
     raise SystemExit("Actions Rank contract v101 is required for the reconciled ten-of-ten API mesh acknowledgment evidence and current API contract pin.")
 if contract["contract_version"] < 102:
