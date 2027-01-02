@@ -1,6 +1,6 @@
 > **Binding policy — contract v125:** Each creator's own Blogger blog stores the actual public media binaries. Cloudflare D1 stores metadata and verified Blogger references only. Main is the sole production runtime; the Worker returns no-store Blogger redirects and may perform only a bounded 64-byte signature/range probe that is immediately discarded. Flutter consumes direct Blogger URLs; API contracts require `storage_provider: blogger`; Federation, CDN compatibility, Algorithm and Community Notes never become media origins. All ten repositories are integrated in the CI mesh (nine product-source repositories plus the supporting Data Centre conformance node). YouTube is read-only external metadata/link discovery only.
 
-> **Machine-readable contract version: 125**
+> **Machine-readable contract version: 126**
 >
 > Gemini topic annotation and live feed ranking remain local to Main. The former cross-repository PAT dispatch bridge is retired. Signed webhook delivery uses a metadata-only Main outbox and an Actions Rank poller authenticated only with its own repository-scoped `GITHUB_TOKEN`.
 
@@ -15,7 +15,7 @@
 
 ## Version 124 — Signed continuity, shared public revisions and honest free-tier capacity
 
-- Pins the coordinated canonical D1 continuity contract at API revision `45ba90bd682ca074179a26cc832c7a9cbd4e016a`, the Instabox journal/video-ingest implementation at `f8d62adcf3bcec64d1d83b5aa546b1df0f31077e`, and the supporting Data Centre verifier at `788140cb69100721ea08a0ed813c2a5d2c078a86`.
+- Pins the coordinated canonical D1 continuity contract at API revision `2995cc1525990116971147c40d4ac6b3eb141812`, the Instabox journal/video-ingest implementation at `1b87c9c3225237c21d370110f62b36083815671f`, and the supporting Data Centre verifier at `788140cb69100721ea08a0ed813c2a5d2c078a86`.
 - The only journal operations are `reaction.set.v1`, `blogger.blogs.reconcile.v1` and `blogger.blog.sync.v1`. Blogger reconciliation carries either verified member-owned blog metadata or Main-encrypted AES-GCM refresh-token ciphertext; Blogger sync carries only actor ID, verified Google subject and numeric blog ID. Main revalidates ownership and re-fetches canonical content from the creator's own blog.
 - D1 journal and video-ingest authentication require both their own Cloudflare Access service-token pair and a separately scoped HMAC-SHA256 signature. The signatures bind method, exact path, timestamp, one-use nonce and exact request-body digest. `D1_JOURNAL_HMAC_KEY` and `VIDEO_INGEST_HMAC_KEY` are distinct required credentials; the obsolete `CLOUDFLARE_TUNNEL_TOKEN` remains forbidden. Durable nonce state survives backend restarts, preventing replay after process recovery. The optional Federation relay retains its own separate HMAC key and Access pair.
 - The bounded VPS exposes only allowlisted journal, quota-signal and public-only snapshot operations. It is not an identity, authorization, payment, Blogger-ownership or D1-write authority. Public snapshots have a five-minute maximum TTL, 32-entry cap and 256 KiB payload cap; they remain disabled until privacy, deletion and moderation invalidation are verified. The video spool remains temporary and Blogger remains the permanent media store.
