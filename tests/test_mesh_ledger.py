@@ -415,7 +415,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertIn("Fail on conflicting acknowledgments", workflow)
-        self.assertIn('result["status"] in ("conflict", "unverified")', workflow)
+        self.assertIn('result["status"] in ("conflict", "unverified", "pending")', workflow)
         self.assertIn("fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-events", workflow)
         self.assertIn("fetch --depth=1 --no-tags origin refs/heads/testagram-mesh-acknowledgments", workflow)
         self.assertNotIn("raw.githubusercontent.com", workflow)
