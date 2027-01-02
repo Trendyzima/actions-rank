@@ -28,6 +28,7 @@ assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
 assert "ref: afc7865acf18dfd14069c313fe37f7bf0c083186" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: 8f1210f6a626eb8954ce97fc3b79411ee8745393" in contract, "integration contract must inspect the merged Flutter client source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
 assert "read-only cross-repository integration contract and CI guard" in readme
