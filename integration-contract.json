@@ -2353,10 +2353,10 @@
     "durable_media_origin": false,
     "public_api": false,
     "counts_as_mesh_receiver": false,
-    "source_commit": "814e78c781203e609392b268672caac987c7eaa2",
+    "source_commit": "fd10d97298f17724d816aef0139714f4dc35c65f",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
-    "reviewed_source_commit": "814e78c781203e609392b268672caac987c7eaa2"
+    "reviewed_source_commit": "fd10d97298f17724d816aef0139714f4dc35c65f"
   },
   "integrated_repository_count": 10,
   "integrated_repositories": [
