@@ -69,9 +69,9 @@ jobs:
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 1743836cfb001d5a5bc61230ca536cf0e278c384
           - node_id: federated-content
-            candidate_ref: 33b56e010c346a4a99bd4ca3a5b5534c0e654caf
+            candidate_ref: docs/ten-organ-reference-boundary-20270102
             repository: Trendyzima/federated-content
-            expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e
+            expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 1743836cfb001d5a5bc61230ca536cf0e278c384
     steps:
       - name: Checkout Actions Rank verifier
