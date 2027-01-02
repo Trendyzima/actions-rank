@@ -135,14 +135,14 @@ federation_architecture = contract.get("federation_architecture", {})
 for key, expected_value in {
     "protocol_authority": "Trendyzima/federation",
     "application_authority": "Trendyzima/blogger-and-GitHub-",
-    "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
-    "portability": "protocol library and conformance tests must run independently of Cloudflare Workers, D1, Queues and Cache APIs",
+    "storage_authority": "Main-owned product schema and state; Cloudflare D1 is the primary durable data layer, not the ActivityPub protocol authority",
+    "portability": "ActivityPub protocol primitives and conformance tests are provider-neutral; Main's production handlers and D1-backed durable state remain the only approved execution and persistence authority",
     "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled",
 }.items():
     if federation_architecture.get(key) != expected_value:
         raise SystemExit("Provider-neutral federation architecture invariant drifted: " + key)
-if "must not own ActivityPub semantics" not in federation_architecture.get("cloudflare_role", ""):
-    raise SystemExit("Cloudflare must remain a replaceable support adapter, not federation authority.")
+if "D1 is the primary durable data layer" not in federation_architecture.get("cloudflare_role", "") or "must not replace Main authorization or own ActivityPub semantics" not in federation_architecture.get("cloudflare_role", ""):
+    raise SystemExit("Cloudflare D1 must remain Main's primary durable data layer without replacing Main authorization or owning ActivityPub semantics.")
 integrated = contract.get("integrated_repositories", [])
 if len(integrated) != 10 or len({item.get("id") for item in integrated}) != 10:
     raise SystemExit("The integrated source architecture must register ten unique repositories.")
