@@ -70,6 +70,17 @@ ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workfl
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
 assert contract_data["api_contract_revision"] == "d5d0398f932fc30d612f575eb01ca4b55f4badda"
+route_one = contract_data["vps_blogger_publishing"]
+route_two = contract_data["route_two_direct_blogger"]
+assert route_one["source_commit"] == "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
+assert route_one["enabled_by_default"] is False and route_one["production_enabled"] is False and route_one["writes_d1"] is False
+assert route_one["max_state_files"] == 10000 and route_one["terminal_record_retention_seconds"] == 2592000
+assert route_one["shared_idempotency"] == route_two["shared_idempotency"] == "Blogger customMetaData.blueskiPublishKey"
+assert route_two["bypasses_vps"] is True and route_two["requires_main_admission_and_reconciliation"] is True
+assert route_two["provider_attempt_id_fences_one_attempt"] is True
+assert set(route_two["main_endpoints"]) == {"/api/posts/direct-admit", "/api/posts/direct-provider-claim", "/api/posts/direct-reconcile"}
+assert "Blogger provider quota or rate limit" in route_one["never_handoff_for"]
+assert "Blogger provider quota or rate limit" in route_two["may_not_bypass"]
 assert contract_data["blogger_cloudflare_media_authority"]["metadata_database"] == "blueski-core"
 assert contract_data["repository_count"] == 10 and contract_data["integrated_repository_count"] == 10 and contract_data["core_repository_count"] == 10
 assert contract_data["integration_repository_count"] == 10 and contract_data["mesh_node_count"] == 10
