@@ -182,7 +182,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6":
+if vps_ingestion.get("source_commit") != "3216b906c30770f1c45d1fc35602472cc3ae8adf":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
@@ -200,7 +200,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
 route_one = contract.get("vps_blogger_publishing", {})
-if route_one.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6" or route_one.get("enabled_by_default") is not False or route_one.get("production_enabled") is not False or route_one.get("writes_d1") is not False:
+if route_one.get("source_commit") != "3216b906c30770f1c45d1fc35602472cc3ae8adf" or route_one.get("enabled_by_default") is not False or route_one.get("production_enabled") is not False or route_one.get("writes_d1") is not False:
     raise SystemExit("Route 1 must use the reviewed Backend source and remain disabled by default and non-authoritative.")
 if route_one.get("max_state_files") != 10000 or route_one.get("terminal_record_retention_seconds") != 2592000:
     raise SystemExit("Route 1 publishing receipts must remain bounded to 10,000 files and 30-day terminal retention.")
