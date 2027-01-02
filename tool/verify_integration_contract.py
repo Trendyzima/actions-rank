@@ -12,7 +12,7 @@ expected = {
     "companion_role": "cross-repository-contract-and-ci",
     "runtime_owned_by_source": True,
     "federation_repository": "Trendyzima/federation",
-    "federation_commit": "2029e9f90b5f6f3f39cececf1650f2f8622a1786",
+    "federation_commit": "220a5b621b5fc7378c829bf98a2a3405fd468bf0",
     "federation_role": "activitypub-protocol-library-and-conformance-tests",
 }
 for key, value in expected.items():
@@ -32,7 +32,7 @@ if data_centre.get("counts_as_mesh_receiver") is not False or data_centre.get("p
 federated = contract.get("federated_content_integration", {})
 if federated.get("repository") != "Trendyzima/federated-content" or federated.get("production_runtime") is not False:
     raise SystemExit("Federated Content must be the non-runtime tenth repository.")
-if federated.get("source_commit") != "c8aa01fb1c5d4e86fac0848d448089efb54129d9":
+if federated.get("source_commit") != "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d":
     raise SystemExit("Federated Content must use the reviewed immutable source pin.")
 if not all(isinstance(path, str) and path for path in federated.get("required_files", [])):
     raise SystemExit("Federated Content must declare its required source files.")
@@ -173,7 +173,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "1b87c9c3225237c21d370110f62b36083815671f":
+if vps_ingestion.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
@@ -190,7 +190,7 @@ if main_dispatch.get("durable_global_budget") != "D1 rate_limits bucket, 6 jobs 
     raise SystemExit("Main must own the stricter durable VPS budget and keep the optional lane disabled until configured.")
 if main_dispatch.get("max_jobs_per_hour") != 6 or main_dispatch.get("per_blog_cooldown_seconds") != 1800:
     raise SystemExit("Main must cap the optional VPS lane at six jobs/hour and a 30-minute per-blog cooldown.")
-if contract.get("api_contract_revision") != "2995cc1525990116971147c40d4ac6b3eb141812":
+if contract.get("api_contract_revision") != "d5d0398f932fc30d612f575eb01ca4b55f4badda":
     raise SystemExit("Actions Rank must pin the current central ten-repository API contract revision.")
 if contract["contract_version"] < 84:
     raise SystemExit("Actions Rank contract v84 is required for direct Blogger CDN delivery and native token privacy.")
