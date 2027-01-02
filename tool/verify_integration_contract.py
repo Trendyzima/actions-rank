@@ -798,6 +798,20 @@ for token in ("Blogger media binaries", "Cloudflare D1 own authorization and med
     if token not in community_doc:
         raise SystemExit("Community Notes media-reference boundary is incomplete: " + token)
 video_worker_source = Path("video-worker-source")
+cross_repository_roots = {
+    "main": source,
+    "flutter": flutter_source,
+    "api-contracts": api_contracts,
+    "video-worker": video_worker_source,
+    "federated-content": federated_content_source,
+}
+for repository_key, required_paths in contract.get("required_cross_repository_files", {}).items():
+    root = cross_repository_roots.get(repository_key)
+    if root is None:
+        raise SystemExit("Unknown cross-repository source key: " + repository_key)
+    for relative in required_paths:
+        if not (root / relative).is_file():
+            raise SystemExit(f"Required {repository_key} source is missing: {relative}")
 journal_server = (video_worker_source / "cmd/d1-journal/main.go").read_text(encoding="utf-8")
 video_server = (video_worker_source / "cmd/video-feed-ingest/main.go").read_text(encoding="utf-8")
 compose = (video_worker_source / "docker-compose.yml").read_text(encoding="utf-8")
