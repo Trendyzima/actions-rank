@@ -154,7 +154,7 @@ if any(item.get("id") == "data-centre" or item.get("full_name") == "Trendyzima/T
     raise SystemExit("Data Centre is auxiliary conformance support and must not be counted as a mesh organ.")
 if "Trendyzima/Testagram-data-centre-" not in contract.get("supporting_integration_repositories", []):
     raise SystemExit("Data Centre must remain available as read-only auxiliary conformance support.")
-if contract.get("federated_content_commit") != "c8aa01fb1c5d4e86fac0848d448089efb54129d9":
+if contract.get("federated_content_commit") != "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d":
     raise SystemExit("Federated Content must be pinned to its audited immutable conformance source.")
 media_authority = contract.get("blogger_cloudflare_media_authority", {})
 for key, expected_value in {
