@@ -1,6 +1,6 @@
 # Current binding media policy (v115)
 
-> Machine-readable integration contract is version 127.
+> Machine-readable integration contract is version 128.
 
 > Version 128 pins the reviewed Backend worker source `b816738029d842837160de862bec9a0cd96117d4` and verifies the private D1 journal network boundary: loopback by default, explicit internal-network bind only, no published journal host port, and continuity-gateway-only access. It preserves the three operation allowlist, HMAC/Access authentication, disabled production continuity and Main-owned authorization. The 15,000-user shared aggregate-cache design remains a target, not measured capacity. Data Centre is auxiliary read-only conformance support outside the authoritative ten; it is not a platform organ or mesh receiver.
 
@@ -101,7 +101,7 @@ The runtime is not duplicated here. Pull-request, push, scheduled and manually d
 - No synthetic likes, views, comments, follows, reposts, or member impersonation.
 - Scheduled publication remains disabled until a human verifies the Testagram Editorial Blogger identity and explicitly enables both repository Actions variables.
 
-Historical version 121 record: the current machine-readable integration contract is version 127, matching `integration-contract.json`. The bounded VPS Backend organ performs temporary Blogger video-feed metadata staging and the signed Route 1 Blogger publishing relay; it stores no video binaries or post bodies, runs no ranking jobs and hosts no federation. Route 1 remains disabled by default. Route 2 bypasses the VPS for the provider call but still requires Main admission and canonical receipt reconciliation. Main/Cloudflare remains authoritative, and Actions Rank remains GitHub-Actions-only.
+Historical version 121 record: the current machine-readable integration contract is version 128, matching `integration-contract.json`. The bounded VPS Backend organ performs temporary Blogger video-feed metadata staging and the signed Route 1 Blogger publishing relay; it stores no video binaries or post bodies, runs no ranking jobs and hosts no federation. Route 1 remains disabled by default. Route 2 bypasses the VPS for the provider call but still requires Main admission and canonical receipt reconciliation. Main/Cloudflare remains authoritative, and Actions Rank remains GitHub-Actions-only.
 
 ## Machine-readable contract and guardrails
 
