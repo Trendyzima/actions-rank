@@ -119,6 +119,15 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - Two controlled event IDs were reconciled with ten of ten accepted receipts each, zero missing nodes and zero conflicts in read-only Actions Rank run `51633000014`.
 - The evidence remains CI/control-plane only. Production event transport is not implemented; retention/archival acceptance and a separate activation review remain mandatory.
 
+
+## Route 1 and Route 2 — shared Blogger publication identity
+
+- **Route 1 (hybrid VPS relay):** Main authenticates the member, verifies the writable connected Blogger blog and authorizes one operation. Main sends a short-lived, signed, Cloudflare Access-protected request to the bounded Backend relay. The relay forwards the operation to that member's Blogger blog and returns a provider receipt; Main verifies and commits the canonical D1 receipt and feed indexes. The VPS does not authenticate members, choose blogs, write D1, or persist access tokens, post bodies, cookies or media bytes. Its persistent state is limited to bounded idempotency/terminal receipts.
+- **Route 2 (direct Blogger):** Main first admits the operation and issues a one-attempt provider claim. The client then calls Blogger directly, without the VPS in the provider path, and submits the resulting post identity to Main for owner-scoped canonical reconciliation. Main never receives the Blogger token or post body through these admission/reconciliation requests.
+- **One identity across both routes:** Both use Blogger customMetaData.blueskiPublishKey. A provider-attempt ID fences one direct attempt; it is not a replacement idempotency key.
+- **Safe handoff:** Route 1 may hand off to Route 2 only when the relay is proven to have failed before contacting Blogger. A Blogger provider quota/rate-limit rejection is shared by both routes. An ambiguous provider outcome must be reconciled using the same operation key and must never trigger a competing insert.
+- **Current production state:** Route 1 remains disabled by default. Route 2 remains governed by Main admission and canonical receipt reconciliation. Neither route is declared live end-to-end merely because its source and contract tests pass.
+
 ## Version 100 (historical; superseded by v126) — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
 
 - The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
@@ -126,7 +135,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - Only explicitly marked controlled test events may be created while runtime transport remains inactive. Normal production publication must fail closed.
 - `Trendyzima/Testagram-data-centre-` is the tenth supporting integration repository, not a tenth product runtime. It preserves historical source and participates in read-only boundary conformance; its receiver may write only its own metadata acknowledgment branch.
 - The standalone Data Centre PostgreSQL/B2/R2 media service, FFmpeg/HLS video platform, notification/platform APIs, VPS node-control-plane, Android removable-storage node, Linux node-agent/maintenance worker and historical realtime Worker remain archive-only. Blogger is the durable member-owned media origin; Main/Cloudflare owns production state.
-- Ten integration receiver acknowledgments—nine core repositories plus the supporting Data Centre node—must match the event ID, digest, source commit and registered node identity. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
+- Ten integration receiver acknowledgments—one from each authoritative repository, including Federated Content—must match the event ID, digest, source commit and registered node identity. Data Centre is auxiliary read-only conformance support outside the ten and never acknowledges as a mesh node. Conflicts, duplicates, missing receipts and unreadable acknowledgments remain failures, not successful delivery.
 
 ## Version 97 — Dynamic Main-owned public policy documents
 
@@ -693,7 +702,7 @@ Production acceptance remains incomplete until actual authenticated Android and 
 
 ## Ten-node scope clarification
 
-The product source lock contains nine core repositories. The fusion mesh contains ten registered nodes by adding `Trendyzima/Testagram-data-centre-` as a supporting data-lifecycle and migration-conformance participant. The nine-core workflow is a narrower compatibility snapshot; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
+The product source lock and fusion mesh contain exactly ten authoritative repositories, including `Trendyzima/federated-content`. `Trendyzima/Testagram-data-centre-` is auxiliary read-only conformance support outside the ten and is never a mesh receiver. The legacy nine-repository workflow is a compatibility wrapper only; `fusion-mesh.yml` is the authoritative ten-node CI sweep. Neither workflow activates a production event bus.
 
 Retention and activation are governed by [FUSION_MESH_RETENTION_POLICY.md](docs/FUSION_MESH_RETENTION_POLICY.md). Until archival, restore, integrity and security gates pass, ledger events and receipts are not pruned and production transport stays disabled.
 
