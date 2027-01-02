@@ -178,6 +178,24 @@ if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ing
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
 if vps_ingestion.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6":
     raise SystemExit("The bounded VPS source must use the merged Backend revision including Route 1 relay tests.")
+publish_relay = contract.get("vps_blogger_publishing", {})
+if publish_relay.get("source_commit") != "ca33bd8c350525645b6ecb21382deb1a3dad38f6" or publish_relay.get("enabled_by_default") is not False or publish_relay.get("production_enabled") is not False:
+    raise SystemExit("Route 1 must be pinned to the merged VPS source and remain disabled by default.")
+if publish_relay.get("writes_d1") is not False or publish_relay.get("role") != "signed bounded Route 1 hybrid Blogger publishing relay":
+    raise SystemExit("Route 1 VPS relay must remain a bounded non-authoritative publisher.")
+persistent_publish_state = publish_relay.get("persistent_state", {})
+if persistent_publish_state.get("max_files") != 10000 or persistent_publish_state.get("terminal_record_retention_seconds") != 2592000:
+    raise SystemExit("Route 1 persistent operation receipts must remain bounded to 10,000 files and 30 days.")
+for forbidden_state in ("Blogger access token", "post body", "cookies", "media bytes"):
+    if forbidden_state not in persistent_publish_state.get("never_stores", []):
+        raise SystemExit("Route 1 must never persist " + forbidden_state + ".")
+route_two = contract.get("route_two_direct_blogger", {})
+if route_two.get("bypasses_vps") is not True or route_two.get("requires_main_admission_and_reconciliation") is not True or route_two.get("uses_same_idempotency_key") is not True:
+    raise SystemExit("Route 2 must bypass VPS while retaining Main admission and canonical receipt reconciliation.")
+if "Blogger provider quota or rate limit" not in route_two.get("may_not_bypass", []):
+    raise SystemExit("Route 2 must never bypass Blogger provider quota or rate limits.")
+if "Blogger customMetaData.blueskiPublishKey" not in publish_relay.get("shared_idempotency", ""):
+    raise SystemExit("Route 1 and Route 2 must share the same Blogger idempotency key.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
 if vps_ingestion.get("stores_video_binaries") is not False or vps_ingestion.get("hosts_federation") is not False:
