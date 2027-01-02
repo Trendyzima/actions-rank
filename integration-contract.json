@@ -2473,7 +2473,7 @@
     "video-worker-source/docs/architecture/native-media-lifecycle.md"
   ],
   "federation_architecture": {
-    "protocol_authority": "Trendyzima/federation (portable ActivityPub/WebFinger primitives and conformance)",
+    "protocol_authority": "Trendyzima/federation",
     "application_authority": "Trendyzima/blogger-and-GitHub- (sole product runtime and authorization authority)",
     "product_authority": "Main owns local identity, Blogger member ownership, visibility, moderation, blocks, follows, interactions, activity records and delivery state",
     "storage_authority": "Main-owned metadata schema; Cloudflare D1 is the current durable metadata adapter, not the ActivityPub protocol or federation authority",
