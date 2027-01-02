@@ -42,6 +42,7 @@ jobs:
           - node_id: actions-rank
             candidate_ref: fix/authoritative-ten-repository-registry-20270102
             repository: Trendyzima/actions-rank
+            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
           - node_id: federation
             candidate_ref: fix/federation-organ-boundary-20270102
             repository: Trendyzima/federation
