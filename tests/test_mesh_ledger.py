@@ -307,7 +307,7 @@ class MeshLedgerTests(unittest.TestCase):
         self.assertIn("node_id: federated-content", mesh_workflow)
         self.assertNotIn("node_id: data-centre", mesh_workflow)
         self.assertIn("matrix.expected_actions_rank_ref", mesh_workflow)
-        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38"), 9)
+        self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: dcbdfc1a526e456457b215df91faadcee169afe5"), 9)
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 7cbf2312d505ccbdd20b7a1e3bc7b7d7dcb72c8f"), 0)
         self.assertEqual(mesh_workflow.count("expected_actions_rank_ref: 45636a1fdfb4219d8093930fa9fb9bd7d2cd074e"), 0)
         self.assertNotIn("expected_actions_rank_ref: 230ebc1c3a7c78bebee9131cc7a05b9b1816349c", mesh_workflow)
