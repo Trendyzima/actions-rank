@@ -799,12 +799,17 @@ federated_content_readme = (federated_content_source / "README.md").read_text(en
 if "not an independently deployed product runtime" not in federated_content_readme or not (federated_content_source / "go.mod").is_file():
     raise SystemExit("Federated Content must remain a pinned protocol reference/conformance organ, not a product runtime.")
 main_direct = (source / "src/blogger-direct.ts").read_text(encoding="utf-8")
-for token in ("googleClientId", "bloggerPublishKey", "Route 2"):
+for token in ("Direct Blogger route", "blueskiPublishKey", "beforeInsert", "customMetaData"):
     if token not in main_direct:
         raise SystemExit("Main direct Blogger Route 2 contract is missing: " + token)
+main_worker = (source / "worker/index.ts").read_text(encoding="utf-8")
+for token in ("function publicOAuthClientId(env:Env):string|null", "googleClientId:publicOAuthClientId(e)"):
+    if token not in main_worker:
+        raise SystemExit("Main /api/me must expose only its validated public OAuth audience: " + token)
 flutter_direct = (flutter_source / "lib/core/direct_blogger_publisher.dart").read_text(encoding="utf-8")
-if "googleServerClientId" not in flutter_direct or "Blogger" not in flutter_direct:
-    raise SystemExit("Flutter direct Blogger Route 2 publisher must consume Main's validated OAuth audience.")
+for token in ("googleServerClientId", "Main did not provide a valid public Google OAuth client ID", "blueskiPublishKey"):
+    if token not in flutter_direct:
+        raise SystemExit("Flutter direct Blogger Route 2 publisher is missing: " + token)
 algorithm_source = Path("algorithm-source")
 algorithm_doc = (algorithm_source / "docs/fresh-platform-integration.md").read_text(encoding="utf-8")
 for token in ("Main Worker and Cloudflare D1 are the sole identity", "Blogger remains the media binary origin", "never downloads, stores, transforms or serves image/video bytes"):
