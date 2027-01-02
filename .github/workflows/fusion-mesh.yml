@@ -42,7 +42,6 @@ jobs:
           - node_id: actions-rank
             candidate_ref: chore/align-main-orchestrator-pin-20270101
             repository: Trendyzima/actions-rank
-            expected_main_orchestrator_ref: ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd
           - node_id: federation
             candidate_ref: chore/align-main-orchestrator-pin-20270101
             repository: Trendyzima/federation
