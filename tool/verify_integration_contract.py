@@ -706,6 +706,15 @@ source = Path("testagram-source")
 flutter_source = Path("flutter-source")
 cdn_source = Path("cdn-compat-source")
 data_centre_source = Path("data-centre-source")
+federated_content_source = Path("federated-content-source")
+federated_content = contract.get("federated_content_integration", {})
+required_federated_files = federated_content.get("required_files", [])
+if federated_content.get("repository") != "Trendyzima/federated-content" or not required_federated_files:
+    raise SystemExit("Federated Content reference/conformance source inventory is missing.")
+for relative in required_federated_files:
+    if not (federated_content_source / relative).is_file():
+        raise SystemExit("Federated Content required source file is missing: " + relative)
+
 for relative in contract.get("required_media_boundary_files", []):
     path = Path(relative)
     if not path.is_file():
