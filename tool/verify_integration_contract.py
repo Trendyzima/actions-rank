@@ -173,7 +173,7 @@ for key, expected_value in {
 vps_ingestion = contract.get("vps_video_ingestion", {})
 if vps_ingestion.get("repository") != "Trendyzima/Testagram-backend-" or vps_ingestion.get("source_path") != "cmd/video-feed-ingest":
     raise SystemExit("The VPS worker must be sourced only from repository nine's isolated video-ingestion command.")
-if vps_ingestion.get("source_commit") != "d007497138ab4d8bd34f0441d7f8dbb1465de567":
+if vps_ingestion.get("source_commit") != "1b87c9c3225237c21d370110f62b36083815671f":
     raise SystemExit("The bounded VPS source must use the merged Backend revision.")
 if vps_ingestion.get("max_scratch_ttl_seconds") != 14400 or vps_ingestion.get("delete_after_main_ack") is not True:
     raise SystemExit("The VPS metadata spool must expire within four hours and delete immediately after Main acknowledgment.")
