@@ -28,51 +28,51 @@ jobs:
           - node_id: main
             candidate_ref: fix/ten-repository-authority-docs-20270102
             repository: Trendyzima/blogger-and-GitHub-
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
           - node_id: flutter
             candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/testagram-flutter-client-
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: api-contracts
             candidate_ref: fix/authoritative-ten-repository-registry-20270102
             repository: Trendyzima/testagram-api
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: actions-rank
             candidate_ref: fix/authoritative-ten-repository-registry-20270102
             repository: Trendyzima/actions-rank
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: federation
             candidate_ref: fix/federation-organ-boundary-20270102
             repository: Trendyzima/federation
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: cdn-compat
             candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/cdn-
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: algorithm
             candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/the-algorithm
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: community-notes
             candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/communitynotes
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: video-staging
             candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/Testagram-backend-
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
           - node_id: federated-content
             candidate_ref: docs/ten-organ-reference-boundary-20270102
             repository: Trendyzima/federated-content
-            expected_actions_rank_ref: 067d6349814fc4875330cfffa526ce2b48c1bf4c
-            expected_main_orchestrator_ref: 471056342b93336760e9d0ddc14a175775a2fc85
+            expected_actions_rank_ref: 4052299bdcc2f4d97906e7a6b6676cccb005a1ec
+            expected_main_orchestrator_ref: ac67c4aaf8e029716569db203046b9a6027465da
     steps:
       - name: Checkout Actions Rank verifier
         uses: actions/checkout@v4
