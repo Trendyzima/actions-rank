@@ -76,7 +76,9 @@ assert contract_data["integration_repository_count"] == 10 and contract_data["me
 assert contract_data["supporting_integration_repositories"] == ["Trendyzima/Testagram-data-centre-"]
 assert "supporting_legacy_repositories" not in contract_data
 assert contract_data["data_centre_integration"]["production_runtime"] is False
-assert contract_data["data_centre_integration"]["acknowledgment_branch"] == "testagram-mesh-acknowledgments"
+assert contract_data["data_centre_integration"]["status"] == "auxiliary-read-only-conformance-support-outside-authoritative-ten"
+assert contract_data["data_centre_integration"]["counts_as_mesh_receiver"] is False
+assert "acknowledgment_branch" not in contract_data["data_centre_integration"]
 assert "auxiliary read-only conformance support outside the authoritative ten" in readme.lower()
 assert "ten integration receiver acknowledgments" in human.lower()
 mesh_transport = (root / "docs/FUSION_MESH_EVENT_TRANSPORT.md").read_text()
