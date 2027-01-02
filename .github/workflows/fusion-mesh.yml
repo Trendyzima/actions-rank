@@ -35,7 +35,7 @@ jobs:
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
           - node_id: api-contracts
-            candidate_ref: 63e7f0e06c6d00d144a9c18989b9dd586977b1bd
+            candidate_ref: 2995cc1525990116971147c40d4ac6b3eb141812
             repository: Trendyzima/testagram-api
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
