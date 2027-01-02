@@ -28,7 +28,7 @@ jobs:
           - node_id: main
             candidate_ref: fix/ten-repository-authority-docs-20270102
             repository: Trendyzima/blogger-and-GitHub-
-            expected_actions_rank_ref: ca07c10dbad99a354e78f3c00a2cf857519b9154
+            expected_actions_rank_ref: 7cbf2312d505ccbdd20b7a1e3bc7b7d7dcb72c8f
           - node_id: flutter
             candidate_ref: cd0e351533c74710a8d304ec5a55385c569e3178
             repository: Trendyzima/testagram-flutter-client-
