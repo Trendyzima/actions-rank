@@ -404,5 +404,5 @@ jobs:
           persist-credentials: false
       - name: Link API contract source for ten-repository verification
         run: ln -s api-contracts api-contracts-source
-      - name: Validate nine-core ownership and ten-node integration
+      - name: Validate ten-organ ownership and ten-node integration
         run: python3 tool/verify_integration_contract.py
