@@ -27,7 +27,7 @@ assert "repository_dispatch:" not in contract, "AI feed impulses must not trigge
 assert "types: [feed-impulse]" not in contract, "feed-impulse events belong only to the lightweight ten-minute ranking evaluator"
 assert "python3 tool/verify_integration_contract.py" in contract, "integration workflow must run the extracted verifier"
 assert len(contract.encode()) < 64000, "GitHub Actions workflow must remain below the 64 KB file limit"
-assert "ref: afc7865acf18dfd14069c313fe37f7bf0c083186" in contract, "integration contract must inspect the current immutable Main source snapshot"
+assert "ref: 3ae89e89eba03f93a8e6fe38167b9eb2c746bfae" in contract, "integration contract must inspect the current immutable Main source snapshot"
 assert "ref: 8f1210f6a626eb8954ce97fc3b79411ee8745393" in contract, "integration contract must inspect the merged Flutter client source snapshot"
 assert "without a fixed provider ratio" in integration_verifier, "integration verifier must validate the provider-neutral Main feed policy"
 assert "no member feed or private data is read" in evaluation
@@ -70,7 +70,7 @@ assert contract_data["contract_version"] == 127
 ci_workflow_tokens = contract_data["required_runtime_workflows"][".github/workflows/testagram-ci.yml"]
 assert "Verify built SPA and static assets with HTTP-only smoke checks" in ci_workflow_tokens
 assert not any("Chromium" in token or "Playwright" in token for token in ci_workflow_tokens)
-assert contract_data["api_contract_revision"] == "59aa9300ee3b4d64d2951c658bd6c137f4b0a879"
+assert contract_data["api_contract_revision"] == "277a15045378157eb5f85e3eb2958ab0e5bcea0e"
 route_one = contract_data["vps_blogger_publishing"]
 route_two = contract_data["route_two_direct_blogger"]
 assert route_one["source_commit"] == "3216b906c30770f1c45d1fc35602472cc3ae8adf"
@@ -123,6 +123,6 @@ mesh = (root / ".github/workflows/fusion-mesh.yml").read_text()
 assert "expected_actions_rank_ref: 29e8b7fd1832996b630a112c437a592b4c241d38" in mesh
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
-assert "ref: 59aa9300ee3b4d64d2951c658bd6c137f4b0a879" in mesh
+assert "ref: 277a15045378157eb5f85e3eb2958ab0e5bcea0e" in mesh
 assert "github.head_ref == 'fix/authoritative-ten-repository-registry-20270102'" in mesh
 assert "candidate_ref: fix/ten-repository-authority-docs-20270102" in mesh
