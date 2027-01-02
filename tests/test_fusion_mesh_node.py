@@ -152,7 +152,7 @@ class FusionMeshNodeTests(unittest.TestCase):
             r"repository:\s*Trendyzima/federated-content\s*\n\s*ref:\s*([a-f0-9]{40})",
             workflow,
         )
-        self.assertEqual(refs, ["c8aa01fb1c5d4e86fac0848d448089efb54129d9"], "Federated Content must be pinned at one immutable conformance source commit")
+        self.assertEqual(refs, ["99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d"], "Federated Content must be pinned at one immutable conformance source commit")
 
     def test_data_centre_is_read_only_pinned_supporting_source(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/integration-contract.yml").read_text(encoding="utf-8")
