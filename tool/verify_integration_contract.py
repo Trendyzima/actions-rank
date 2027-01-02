@@ -858,7 +858,7 @@ for token in ("TestFeedParserReturnsOnlyVideoMetadata", "TestManifestJSONHasNoMe
 if "HISTORICAL / SUPERSEDED" not in video_worker_doc or "must never download video bytes" not in video_worker_doc:
     raise SystemExit("Legacy Backend media runtime must remain historical and the VPS worker metadata-only.")
 data_centre_doc = (data_centre_source / "docs/BLOGGER_CLOUDFLARE_MEDIA_BOUNDARY.md").read_text(encoding="utf-8")
-for token in ("tenth integrated supporting repository", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
+for token in ("auxiliary conformance support outside the ten authoritative repositories", "Blogger blog stores the actual public image and video binaries", "Cloudflare D1 stores metadata and references only"):
     if token not in data_centre_doc:
         raise SystemExit("Data Centre conformance boundary is incomplete: " + token)
 
