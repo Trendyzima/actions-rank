@@ -2477,7 +2477,7 @@
     "application_authority": "Trendyzima/blogger-and-GitHub-",
     "product_authority": "Main owns local identity, Blogger member ownership, visibility, moderation, blocks, follows, interactions, activity records and delivery state",
     "storage_authority": "Main-owned product schema and state; Cloudflare D1 is the primary durable data layer, not the ActivityPub protocol authority",
-    "cloudflare_role": "Main's Cloudflare Workers provide production execution and D1 is the primary durable data layer; neither replaces Main authorization or owns ActivityPub semantics.",
+    "cloudflare_role": "Main's Cloudflare Workers provide production execution and D1 is the primary durable data layer; they must not replace Main authorization or own ActivityPub semantics.",
     "portability": "ActivityPub protocol primitives and conformance tests are provider-neutral; Main's production handlers and D1-backed durable state remain the only approved execution and persistence authority.",
     "media_authority": "originating remote instance for remote binaries; member-owned Blogger for member-authored binaries; no remote media import, proxy, cache or re-hosting",
     "discovery_policy": "User-directed discovery accepts any valid public HTTPS ActivityPub/WebFinger peer; seed candidates are suggestions only, peer metadata is bounded and never recursively crawled",
