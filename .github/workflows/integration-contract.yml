@@ -64,7 +64,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: Trendyzima/federated-content
-          ref: c8aa01fb1c5d4e86fac0848d448089efb54129d9
+          ref: 99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d
           path: federated-content-source
           persist-credentials: false
       - name: Set up Go for Federated Content conformance
