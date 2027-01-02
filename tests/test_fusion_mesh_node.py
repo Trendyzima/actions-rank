@@ -179,7 +179,7 @@ class FusionMeshNodeTests(unittest.TestCase):
         )
         self.assertEqual(len(refs), 2, "verify and poll must both checkout the canonical API contract")
         self.assertEqual(len(set(refs)), 1, "verify and poll must use the same immutable API revision")
-        self.assertEqual(refs[0], "63e7f0e06c6d00d144a9c18989b9dd586977b1bd", "the reusable verifier must consume the current audited API registry and schemas")
+        self.assertEqual(refs[0], "2995cc1525990116971147c40d4ac6b3eb141812", "the reusable verifier must consume the current audited API registry and schemas")
         self.assertNotRegex(workflow, r"repository:\s*Trendyzima/testagram-api\s*\n\s*ref:\s*(?:main|master)")
 
 
