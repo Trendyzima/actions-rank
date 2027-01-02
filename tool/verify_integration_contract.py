@@ -221,6 +221,8 @@ for endpoint in ("/api/posts/direct-admit", "/api/posts/direct-provider-claim", 
         raise SystemExit("Route 2 is missing Main admission/claim/reconciliation endpoint " + endpoint)
 if route_two.get("provider_attempt_id_fences_one_attempt") is not True or route_two.get("main_receives_no_blogger_access_token_or_post_body") is not True:
     raise SystemExit("Route 2 must fence each provider attempt and keep Blogger credentials and post bodies out of Main requests.")
+if route_two.get("supports_media") is not False or route_two.get("supports_drafts") is not False:
+    raise SystemExit("Route 2 is published text-and-links only; media and drafts must remain on Route 1 or Blogger-native publishing.")
 if "Blogger provider quota or rate limit" not in route_two.get("may_not_bypass", []) or "ambiguous provider outcome reconciliation" not in route_two.get("may_not_bypass", []):
     raise SystemExit("Route 2 must not bypass Blogger provider limits or ambiguous-outcome reconciliation.")
 
