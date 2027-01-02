@@ -1,5 +1,5 @@
 {
-  "contract_version": 127,
+  "contract_version": 128,
   "source_repository": "Trendyzima/blogger-and-GitHub-",
   "source_branch": "main",
   "production_domains": [
@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "3216b906c30770f1c45d1fc35602472cc3ae8adf"
+    "source_commit": "19c9159efeee11a148f38dca1ca8212d4e139d19"
   },
   "core_repository_count": 10,
   "integration_repository_count": 10,
@@ -2654,7 +2654,7 @@
   ],
   "vps_blogger_publishing": {
     "repository": "Trendyzima/Testagram-backend-",
-    "source_commit": "3216b906c30770f1c45d1fc35602472cc3ae8adf",
+    "source_commit": "19c9159efeee11a148f38dca1ca8212d4e139d19",
     "role": "signed bounded Route 1 hybrid Blogger publishing relay",
     "route": "Main -> signed VPS relay -> member-owned Blogger -> Main canonical receipt",
     "enabled_by_default": false,
