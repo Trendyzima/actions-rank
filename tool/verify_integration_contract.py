@@ -706,6 +706,16 @@ source = Path("testagram-source")
 flutter_source = Path("flutter-source")
 cdn_source = Path("cdn-compat-source")
 data_centre_source = Path("data-centre-source")
+expected_data_centre_candidate = data_centre.get("candidate_source_commit")
+if not re.fullmatch(r"[a-f0-9]{40}", expected_data_centre_candidate or ""):
+    raise SystemExit("Auxiliary Data Centre candidate must be a full immutable commit SHA.")
+actual_data_centre_candidate = subprocess.run(
+    ["git", "-C", str(data_centre_source), "rev-parse", "HEAD"],
+    check=True, capture_output=True, text=True,
+).stdout.strip()
+if actual_data_centre_candidate != expected_data_centre_candidate:
+    raise SystemExit("Auxiliary Data Centre checkout does not match its reviewed candidate source pin.")
+
 federated_content_source = Path("federated-content-source")
 federated_content = contract.get("federated_content_integration", {})
 required_federated_files = federated_content.get("required_files", [])
