@@ -30,12 +30,12 @@ jobs:
             repository: Trendyzima/blogger-and-GitHub-
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
           - node_id: flutter
-            candidate_ref: cd0e351533c74710a8d304ec5a55385c569e3178
+            candidate_ref: fix/mesh-verifier-pin-20270102
             repository: Trendyzima/testagram-flutter-client-
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
           - node_id: api-contracts
-            candidate_ref: 2995cc1525990116971147c40d4ac6b3eb141812
+            candidate_ref: fix/mesh-verifier-pin-20270102
             repository: Trendyzima/testagram-api
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
@@ -44,12 +44,12 @@ jobs:
             repository: Trendyzima/actions-rank
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
           - node_id: federation
-            candidate_ref: 8b24377d70966fcb64ba2553d1f5d7bf1e499069
+            candidate_ref: fix/federation-organ-boundary-20270102
             repository: Trendyzima/federation
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
           - node_id: cdn-compat
-            candidate_ref: 2bc2b775dddee23177e5b6fa784091e97b587568
+            candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/cdn-
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
@@ -59,12 +59,12 @@ jobs:
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
           - node_id: community-notes
-            candidate_ref: 84dda9dff6d2462dd79407e228c8db17af7ecf87
+            candidate_ref: fix/authoritative-ten-repository-inventory-20270102
             repository: Trendyzima/communitynotes
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
           - node_id: video-staging
-            candidate_ref: bba90e6b073ea3e7663a5cd9eca8c5a188889ec8
+            candidate_ref: fix/mesh-verifier-pin-20270102
             repository: Trendyzima/Testagram-backend-
             expected_actions_rank_ref: 35616a576243babd1775ffa9ea67a42de988508b
             expected_main_orchestrator_ref: 2ad34cdccfc6da3a2060130e163f8ae2c79ae156
