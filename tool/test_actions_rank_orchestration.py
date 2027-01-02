@@ -121,5 +121,5 @@ assert "expected_actions_rank_ref: d3567d6488fc48e8510b80ed0ddad9ccb058275b" in 
 assert "expected_main_orchestrator_ref: 8623b9bca79fa84cc4266af3caefcbbe099ec414" in mesh
 assert "--expected-main-orchestrator-ref" in mesh
 assert "ref: d5d0398f932fc30d612f575eb01ca4b55f4badda" in mesh
-assert "github.head_ref == 'chore/align-main-orchestrator-pin-20270101'" in mesh
-assert "candidate_ref: chore/align-main-orchestrator-pin-20270101" in mesh
+assert "github.head_ref == 'fix/ten-repository-authority-docs-20270102'" in mesh
+assert "candidate_ref: fix/ten-repository-authority-docs-20270102" in mesh
