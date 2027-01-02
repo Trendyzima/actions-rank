@@ -6,7 +6,7 @@
 
 ## Version 125 — Private D1 journal network boundary and current Backend source pin
 
-- Pins the bounded Backend journal/video-ingestion implementation to `d007497138ab4d8bd34f0441d7f8dbb1465de567`, including the explicit private-network bind guard and isolated Compose topology.
+- Pins the bounded Backend journal/video-ingestion implementation to `ca33bd8c350525645b6ecb21382deb1a3dad38f6`, including the explicit private-network bind guard and isolated Compose topology.
 - The journal binds to loopback by default. Compose may opt into a private-network bind only on the Docker-internal `d1-journal-private` network. The journal has no published host port; only the continuity gateway joins that network. The video worker and Cloudflare tunnel do not join it.
 - The existing tunnel remains loopback-bound to the continuity gateway. The gateway is the only path to the journal; the journal is never exposed directly to the host or tunnel.
 - Private Access ingress remains unconfigured and production continuity remains disabled. No VPS deployment, tunnel route, DNS change, production secret provisioning or D1 migration is authorized by this contract update.
@@ -15,7 +15,7 @@
 
 ## Version 124 — Signed continuity, shared public revisions and honest free-tier capacity
 
-- Pins the coordinated canonical D1 continuity contract at API revision `45ba90bd682ca074179a26cc832c7a9cbd4e016a`, the Instabox journal/video-ingest implementation at `f8d62adcf3bcec64d1d83b5aa546b1df0f31077e`, and the supporting Data Centre verifier at `788140cb69100721ea08a0ed813c2a5d2c078a86`.
+- Pins the coordinated canonical D1 continuity contract at API revision `45ba90bd682ca074179a26cc832c7a9cbd4e016a`, the Instabox journal/video-ingest implementation at `ca33bd8c350525645b6ecb21382deb1a3dad38f6`, and the supporting Data Centre verifier at `814e78c781203e609392b268672caac987c7eaa2`.
 - The only journal operations are `reaction.set.v1`, `blogger.blogs.reconcile.v1` and `blogger.blog.sync.v1`. Blogger reconciliation carries either verified member-owned blog metadata or Main-encrypted AES-GCM refresh-token ciphertext; Blogger sync carries only actor ID, verified Google subject and numeric blog ID. Main revalidates ownership and re-fetches canonical content from the creator's own blog.
 - D1 journal and video-ingest authentication require both their own Cloudflare Access service-token pair and a separately scoped HMAC-SHA256 signature. The signatures bind method, exact path, timestamp, one-use nonce and exact request-body digest. `D1_JOURNAL_HMAC_KEY` and `VIDEO_INGEST_HMAC_KEY` are distinct required credentials; the obsolete `CLOUDFLARE_TUNNEL_TOKEN` remains forbidden. Durable nonce state survives backend restarts, preventing replay after process recovery. The optional Federation relay retains its own separate HMAC key and Access pair.
 - The bounded VPS exposes only allowlisted journal, quota-signal and public-only snapshot operations. It is not an identity, authorization, payment, Blogger-ownership or D1-write authority. Public snapshots have a five-minute maximum TTL, 32-entry cap and 256 KiB payload cap; they remain disabled until privacy, deletion and moderation invalidation are verified. The video spool remains temporary and Blogger remains the permanent media store.
