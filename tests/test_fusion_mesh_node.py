@@ -141,7 +141,7 @@ class FusionMeshNodeTests(unittest.TestCase):
 
     def test_authoritative_mesh_matrix_has_exactly_ten_nodes_and_no_data_centre(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/fusion-mesh.yml").read_text(encoding="utf-8")
-        node_ids = re.findall(r"(?m)^\\s*- node_id:\\s*([a-z-]+)$", workflow)
+        node_ids = re.findall(r"(?m)^\s*- node_id:\s*([a-z-]+)$", workflow)
         self.assertEqual(node_ids, ["main", "flutter", "api-contracts", "actions-rank", "federation", "federated-content", "cdn-compat", "algorithm", "community-notes", "video-staging"])
         self.assertNotIn("data-centre", node_ids)
 
