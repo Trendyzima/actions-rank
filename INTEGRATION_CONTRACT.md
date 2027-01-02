@@ -128,7 +128,7 @@ Main CI validates the built SPA, viewport metadata, JavaScript bundle, manifest,
 - **Safe handoff:** Route 1 may hand off to Route 2 only when the relay is proven to have failed before contacting Blogger. A Blogger provider quota/rate-limit rejection is shared by both routes. An ambiguous provider outcome must be reconciled using the same operation key and must never trigger a competing insert.
 - **Current production state:** Route 1 remains disabled by default. Route 2 remains governed by Main admission and canonical receipt reconciliation. Neither route is declared live end-to-end merely because its source and contract tests pass.
 
-## Version 100 (historical; superseded by v127) — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
+## Version 100 (historical; superseded by v128) — Nine-core plus one supporting Data Centre integration mesh and runtime boundary
 
 - The canonical mesh registry and receiver-acknowledgment schema are pinned to the immutable API contract checkout recorded in `integration-contract.json`.
 - The registry state is `ci-control-plane-active-runtime-event-transport-not-implemented`: CI ledger validation and receiver adapters are present, but production runtime event transport is not accepted.
