@@ -5,7 +5,7 @@ from tool.verify_fusion_mesh_node import validate_event
 
 
 def fixtures():
-    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "data-centre"]
+    ids = ["main", "flutter", "api-contracts", "actions-rank", "federation", "cdn-compat", "algorithm", "community-notes", "video-staging", "federated-content"]
     repos = [
         "Trendyzima/blogger-and-GitHub-",
         "Trendyzima/testagram-flutter-client-",
@@ -16,12 +16,12 @@ def fixtures():
         "Trendyzima/the-algorithm",
         "Trendyzima/communitynotes",
         "Trendyzima/Testagram-backend-",
-        "Trendyzima/Testagram-data-centre-",
+        "Trendyzima/federated-content",
     ]
     nodes = [{"id": node_id, "repository": repo} for node_id, repo in zip(ids, repos)]
     edges = [
         {"from": "actions-rank", "to": target, "channel": "test"}
-        for target in ("main", "flutter", "federation", "cdn-compat", "algorithm", "community-notes", "data-centre")
+        for target in ("main", "flutter", "federation", "cdn-compat", "algorithm", "community-notes", "federated-content")
     ]
     registry = {"status": "active", "nodes": nodes, "edges": edges}
     schema = {
@@ -52,7 +52,8 @@ class FusionMeshEventBuilderTests(unittest.TestCase):
         self.assertEqual(len(recipients), 7)
         self.assertNotIn("Trendyzima/testagram-api", recipients)
         self.assertNotIn("Trendyzima/Testagram-backend-", recipients)
-        self.assertIn("Trendyzima/Testagram-data-centre-", recipients)
+        self.assertIn("Trendyzima/federated-content", recipients)
+        self.assertNotIn("Trendyzima/Testagram-data-centre-", recipients)
 
     def test_unknown_producer_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Producer is not registered"):
