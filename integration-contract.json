@@ -1882,7 +1882,7 @@
     "type: \"Hashtag\"",
     "validateActivityPubTags(object.tag)"
   ],
-  "federation_commit": "2029e9f90b5f6f3f39cececf1650f2f8622a1786",
+  "federation_commit": "220a5b621b5fc7378c829bf98a2a3405fd468bf0",
   "federation_signature_profile": {
     "algorithms": [
       "rsa-v1_5-sha256",
@@ -2288,7 +2288,7 @@
     "playback_boundary": "ranking metadata does not change the Blogger-only native player or enable external player embeds"
   },
   "api_contract_repository": "Trendyzima/testagram-api",
-  "api_contract_revision": "2995cc1525990116971147c40d4ac6b3eb141812",
+  "api_contract_revision": "d5d0398f932fc30d612f575eb01ca4b55f4badda",
   "repository_count": 10,
   "backend_migration_source": {
     "repository": "Trendyzima/Testagram-backend-",
@@ -2333,7 +2333,7 @@
       "acknowledgment": "D1 candidate queue commit before authenticated VPS manifest deletion; public promotion happens only after the separate verification batch",
       "disabled_until_configured": true
     },
-    "source_commit": "1b87c9c3225237c21d370110f62b36083815671f"
+    "source_commit": "ca33bd8c350525645b6ecb21382deb1a3dad38f6"
   },
   "core_repository_count": 10,
   "integration_repository_count": 10,
@@ -2353,7 +2353,7 @@
     "durable_media_origin": false,
     "public_api": false,
     "counts_as_mesh_receiver": false,
-    "source_commit": "788140cb69100721ea08a0ed813c2a5d2c078a86",
+    "source_commit": "814e78c781203e609392b268672caac987c7eaa2",
     "conformance_script": "scripts/validate-d1-continuity-boundary.py",
     "conformance_mode": "read-only",
     "reviewed_source_commit": "814e78c781203e609392b268672caac987c7eaa2"
@@ -2532,7 +2532,7 @@
     "free_tier_capacity_certified": false
   },
   "d1_continuity_contract": {
-    "api_contract_revision": "2995cc1525990116971147c40d4ac6b3eb141812",
+    "api_contract_revision": "d5d0398f932fc30d612f575eb01ca4b55f4badda",
     "journal_operations": [
       "reaction.set.v1",
       "blogger.blogs.reconcile.v1",
@@ -2626,7 +2626,7 @@
     "production_runtime": false,
     "local_identity_authority": false,
     "product_database_authority": false,
-    "source_commit": "c8aa01fb1c5d4e86fac0848d448089efb54129d9",
+    "source_commit": "99a7d91c7b0c2b7c302d59d35a5ffe8ed564ea9d",
     "required_files": [
       "README.md",
       "api/openapi.yaml",
