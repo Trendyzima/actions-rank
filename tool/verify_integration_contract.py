@@ -833,7 +833,7 @@ for token in ("blueskiPublishKey", "idempotencyKey"):
     if token not in flutter_direct:
         raise SystemExit("Flutter direct Blogger publisher is missing the shared operation identity: " + token)
 backend_publish = (video_worker_source / "cmd/video-feed-ingest/blogger_publish.go").read_text(encoding="utf-8")
-for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "failureStage:"):
+for token in ("CF-Access-Client-Id", "CF-Access-Client-Secret", "X-Testagram-Signature", "blueskiPublishKey", "FailureStage:"):
     if token not in backend_publish:
         raise SystemExit("Backend Route 1 relay is missing required authentication/idempotency behavior: " + token)
 
